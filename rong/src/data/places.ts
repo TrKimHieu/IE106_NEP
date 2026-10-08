@@ -1,0 +1,48 @@
+// Real places with real coordinates. Ids are unique across destinations.
+import type { Destination, Place } from './types';
+
+export const DESTINATIONS: Destination[] = [
+  { id: 'dalat', name: 'Đà Lạt', region: 'Lâm Đồng', cover: '1699425413886-a6490b7bd009', tagline: 'Sương sớm, đồi thông, cà phê' },
+  { id: 'hoian', name: 'Hội An', region: 'Quảng Nam', cover: '1563354860-799d15199ac3', tagline: 'Phố cổ, đèn lồng, sông Hoài' },
+  { id: 'sapa', name: 'Sa Pa', region: 'Lào Cai', cover: '1570366583862-f91883984fde', tagline: 'Ruộng bậc thang, mây núi' },
+];
+
+export const PLACES: Record<string, Place> = {
+  // ---------------- Đà Lạt ----------------
+  cho: { dest: 'dalat', name: 'Chợ Đà Lạt', cat: 'food', meta: 'Ăn sáng · bánh căn', duration: 45, img: '1594485770339-87069fe40467', ll: [11.9429, 108.4374], rate: '4,5', hours: '06:00–22:00', price: '~40.000 ₫ / người', desc: 'Khu chợ trung tâm. Buổi sáng có bánh căn, sữa đậu nành nóng và bánh mì xíu mại.' },
+  ho: { dest: 'dalat', name: 'Hồ Xuân Hương', cat: 'water', meta: 'Dạo bộ · đạp vịt', duration: 40, img: '1741524427564-0173c980c432', ll: [11.9417, 108.4445], rate: '4,6', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Hồ giữa trung tâm, đường quanh hồ dài khoảng 5 km, sáng sớm thường có sương.' },
+  che: { dest: 'dalat', name: 'Đồi chè Cầu Đất', cat: 'nature', meta: 'Săn mây · cà phê', duration: 90, img: '1584457173475-2996e0757ab8', ll: [11.8715, 108.564], rate: '4,7', hours: '05:00–18:00', price: '~60.000 ₫ / người', desc: 'Đồi chè hơn 90 năm tuổi, cách trung tâm khoảng 20 km, đẹp nhất khi có mây.' },
+  tho: { dest: 'dalat', name: 'Nhà thờ Con Gà', cat: 'checkin', meta: 'Ngắm hoàng hôn', duration: 40, img: '1648210777529-fe379b3b14fc', ll: [11.9368, 108.4381], rate: '4,5', hours: '05:00–18:00', price: 'Miễn phí', desc: 'Nhà thờ chính toà Đà Lạt, xây năm 1931, nổi bật với con gà trên đỉnh tháp.' },
+  dem: { dest: 'dalat', name: 'Chợ đêm Đà Lạt', cat: 'food', meta: 'Ăn vặt · lẩu gà lá é', duration: 90, img: '1688872010824-3112b9401806', ll: [11.9433, 108.4366], rate: '4,4', hours: '17:00–23:00', price: '~80.000 ₫ / người', desc: 'Khu ăn vặt và mua sắm buổi tối, nổi tiếng với bánh tráng nướng và sữa đậu.' },
+  thung: { dest: 'dalat', name: 'Thung lũng Tình Yêu', cat: 'nature', meta: 'Đi dạo · chụp ảnh', duration: 120, img: '1678099006439-dba9e4d3f9f5', ll: [11.9786, 108.4497], rate: '4,3', hours: '07:00–17:00', price: '250.000 ₫ / người', desc: 'Khu du lịch với rừng thông, hồ Đa Thiện và nhiều góc chụp ảnh.' },
+  dau: { dest: 'dalat', name: 'Vườn dâu Đất Thánh', cat: 'nature', meta: 'Hái dâu tại vườn', duration: 60, img: '1552310065-aad9ebece999', ll: [11.9686, 108.448], rate: '4,4', hours: '07:00–17:00', price: '~50.000 ₫ / người', desc: 'Vườn dâu tây công nghệ cao, được hái và mua dâu ngay tại chỗ.' },
+  ga: { dest: 'dalat', name: 'Ga Đà Lạt', cat: 'checkin', meta: 'Kiến trúc Pháp · tàu cổ', duration: 60, img: '1586595276832-b6840c79bdfc', ll: [11.9417, 108.4549], rate: '4,5', hours: '06:00–17:00', price: '10.000 ₫ / người', desc: 'Nhà ga cổ còn hoạt động, có chuyến tàu ngắn đi Trại Mát.' },
+  cafe: { dest: 'dalat', name: 'Cà phê Tùng', cat: 'food', meta: 'Cà phê lâu đời', duration: 60, img: '1712111554205-27688396a2cf', ll: [11.9427, 108.4371], rate: '4,3', hours: '07:00–22:00', price: '~35.000 ₫ / người', desc: 'Quán cà phê từ năm 1950 ở khu Hoà Bình, giữ nguyên nội thất xưa.' },
+  robin: { dest: 'dalat', name: 'Đồi Robin', cat: 'nature', meta: 'Cáp treo · rừng thông', duration: 90, img: '1626608017817-211d7c48177d', ll: [11.9009, 108.4359], rate: '4,5', hours: '07:30–17:00', price: '~100.000 ₫ / người', desc: 'Đi cáp treo qua rừng thông xuống thiền viện Trúc Lâm.' },
+  tuyen: { dest: 'dalat', name: 'Hồ Tuyền Lâm', cat: 'water', meta: 'Đạp vịt · ngắm thông', duration: 90, img: '1580824378537-e119885b93f7', ll: [11.8946, 108.43], rate: '4,6', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Hồ lớn giữa rừng thông, yên tĩnh, có thể thuê thuyền đi dạo.' },
+  thantho: { dest: 'dalat', name: 'Hồ Than Thở', cat: 'water', meta: 'Rừng thông · đi dạo', duration: 60, img: '1741524604351-3fdc230d324a', ll: [11.9475, 108.472], rate: '4,2', hours: '07:00–17:00', price: '~50.000 ₫ / người', desc: 'Hồ nhỏ bao quanh bởi đồi thông, gắn với nhiều truyền thuyết lãng mạn.' },
+  lamvien: { dest: 'dalat', name: 'Quảng trường Lâm Viên', cat: 'checkin', meta: 'Nụ hoa dã quỳ khổng lồ', duration: 40, img: '1609424360486-c5b2636741d1', ll: [11.9393, 108.4447], rate: '4,4', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Quảng trường bên hồ Xuân Hương với công trình hình hoa dã quỳ và nụ atiso.' },
+
+  // ---------------- Hội An ----------------
+  phoco: { dest: 'hoian', name: 'Phố cổ Hội An', cat: 'checkin', meta: 'Dạo phố · nhà cổ', duration: 90, img: '1781098390087-61a286cda241', ll: [15.877, 108.328], rate: '4,7', hours: 'Cả ngày', price: '120.000 ₫ vé tham quan', desc: 'Khu phố cổ với nhà gỗ, hội quán và tường vàng, di sản văn hoá thế giới.' },
+  chuacau: { dest: 'hoian', name: 'Chùa Cầu', cat: 'checkin', meta: 'Biểu tượng phố cổ', duration: 30, img: '1767603308450-4e0e5528d576', ll: [15.8771, 108.3262], rate: '4,5', hours: '07:00–21:30', price: 'Trong vé phố cổ', desc: 'Cây cầu gỗ có mái do thương nhân Nhật xây từ thế kỷ 17.' },
+  denlong: { dest: 'hoian', name: 'Phố đèn lồng', cat: 'checkin', meta: 'Chụp ảnh buổi tối', duration: 60, img: '1563354860-799d15199ac3', ll: [15.8766, 108.329], rate: '4,6', hours: '17:00–22:00', price: 'Miễn phí', desc: 'Các con phố treo đèn lồng nhiều màu, đẹp nhất khi trời vừa tối.' },
+  songhoai: { dest: 'hoian', name: 'Thả đèn sông Hoài', cat: 'water', meta: 'Đi thuyền · thả hoa đăng', duration: 45, img: '1728012046416-a04bcd94b832', ll: [15.876, 108.33], rate: '4,4', hours: '18:00–22:00', price: '~30.000 ₫ / người', desc: 'Đi thuyền nhỏ trên sông Hoài và thả hoa đăng cầu may.' },
+  baymau: { dest: 'hoian', name: 'Rừng dừa Bảy Mẫu', cat: 'water', meta: 'Thuyền thúng', duration: 90, img: '1722987170598-556327f43fc7', ll: [15.893, 108.37], rate: '4,5', hours: '07:00–17:00', price: '~150.000 ₫ / người', desc: 'Rừng dừa nước, trải nghiệm thuyền thúng quay và câu cua.' },
+  anbang: { dest: 'hoian', name: 'Biển An Bàng', cat: 'water', meta: 'Tắm biển · hoàng hôn', duration: 120, img: '1660562925534-3f6948ac654f', ll: [15.9137, 108.341], rate: '4,6', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Bãi biển yên tĩnh cách phố cổ khoảng 5 km, nhiều quán ven biển.' },
+  traque: { dest: 'hoian', name: 'Làng rau Trà Quế', cat: 'nature', meta: 'Đạp xe · làm nông', duration: 90, img: '1701397955118-79059690ef50', ll: [15.9, 108.337], rate: '4,4', hours: '07:00–17:00', price: '~50.000 ₫ / người', desc: 'Làng rau hữu cơ, đạp xe qua cánh đồng và thử làm nông cùng người dân.' },
+  caolau: { dest: 'hoian', name: 'Cao lầu phố cổ', cat: 'food', meta: 'Món đặc sản', duration: 45, img: '1787084888948-a57fd00fff47', ll: [15.879, 108.329], rate: '4,5', hours: '06:00–21:00', price: '~40.000 ₫ / người', desc: 'Cao lầu, mì Quảng và nước thảo mộc ở các quán nhỏ trong phố cổ.' },
+  chodemHA: { dest: 'hoian', name: 'Chợ đêm Nguyễn Hoàng', cat: 'food', meta: 'Ăn vặt · mua sắm', duration: 60, img: '1701397955184-a65af828f90a', ll: [15.876, 108.326], rate: '4,3', hours: '17:00–22:00', price: '~60.000 ₫ / người', desc: 'Chợ đêm bên sông với bánh mì, bánh xèo và đồ lưu niệm.' },
+
+  // ---------------- Sa Pa ----------------
+  nhathoda: { dest: 'sapa', name: 'Nhà thờ đá Sa Pa', cat: 'checkin', meta: 'Trung tâm thị trấn', duration: 40, img: '1622954077346-8bcc80fe0766', ll: [22.3353, 103.841], rate: '4,4', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Nhà thờ đá do người Pháp xây đầu thế kỷ 20, nằm giữa quảng trường thị trấn.' },
+  fansipan: { dest: 'sapa', name: 'Cáp treo Fansipan', cat: 'nature', meta: 'Nóc nhà Đông Dương', duration: 240, img: '1698809807686-42a1f8e14ea3', ll: [22.3343, 103.8], rate: '4,8', hours: '07:30–17:30', price: '~800.000 ₫ / người', desc: 'Cáp treo lên đỉnh Fansipan cao 3.143 m, trên mây khi trời đẹp.' },
+  catcat: { dest: 'sapa', name: 'Bản Cát Cát', cat: 'checkin', meta: 'Bản người Mông', duration: 120, img: '1696276959983-2da1448e695a', ll: [22.329, 103.832], rate: '4,4', hours: '07:00–18:00', price: '150.000 ₫ / người', desc: 'Bản làng dưới thung lũng, có thác nước và nghề dệt thổ cẩm.' },
+  tavan: { dest: 'sapa', name: 'Thung lũng Tả Van', cat: 'nature', meta: 'Ruộng bậc thang', duration: 150, img: '1609412058473-c199497c3c5d', ll: [22.299, 103.885], rate: '4,7', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Đi bộ giữa ruộng bậc thang Mường Hoa, đẹp nhất mùa lúa chín tháng 9.' },
+  hamrong: { dest: 'sapa', name: 'Núi Hàm Rồng', cat: 'nature', meta: 'Vườn hoa · ngắm thị trấn', duration: 90, img: '1531737212413-667205e1cda7', ll: [22.337, 103.847], rate: '4,3', hours: '06:00–18:00', price: '~70.000 ₫ / người', desc: 'Leo bậc đá qua vườn hoa lên đỉnh ngắm toàn cảnh thị trấn.' },
+  oquyho: { dest: 'sapa', name: 'Đèo Ô Quy Hồ', cat: 'nature', meta: 'Săn mây · hoàng hôn', duration: 60, img: '1480996408299-fc0e830b5db1', ll: [22.346, 103.773], rate: '4,6', hours: 'Cả ngày', price: 'Miễn phí', desc: 'Một trong tứ đại đỉnh đèo, ngắm biển mây và hoàng hôn.' },
+  nuongSP: { dest: 'sapa', name: 'Quán nướng ven đồi', cat: 'food', meta: 'Lẩu cá hồi · đồ nướng', duration: 90, img: '1665905905591-fb66b0496481', ll: [22.336, 103.843], rate: '4,3', hours: '10:00–23:00', price: '~200.000 ₫ / người', desc: 'Lẩu cá hồi và đồ nướng bên sườn đồi, hợp cho buổi tối se lạnh.' },
+};
+
+export const placesOf = (dest: string) => Object.keys(PLACES).filter(id => PLACES[id].dest === dest);
+export const destination = (id: string) => DESTINATIONS.find(d => d.id === id)!;
