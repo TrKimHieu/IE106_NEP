@@ -1,0 +1,326 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,346][1038,939]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Structured Pro",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,370][247,533]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Unlock All Features",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[268,388][590,431]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Structured Pro",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[268,452][615,514]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,598][996,734]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Start Free Trial",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[362,635][718,697]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "After your 1 week free trial, you\u0027ll be charged ₫250,000 / year unless canceled. Cancel anytime in Google Play subscriptions.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,776][996,897]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "SYNC",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1034][1038,1077]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1098][1038,1240]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Structured Cloud",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1145][547,1194]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Set Up",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[813,1148][922,1191]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "GENERAL",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1335][1038,1378]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1399][1038,1541]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Notifications \u0026 Alerts",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1446][636,1495]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Off",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[868,1449][922,1492]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1541][1038,1683]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Customization",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1588][498,1637]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1683][1038,1825]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Advanced",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1730][409,1779]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "INTEGRATIONS",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1920][1038,1963]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1984][1038,2126]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Energy Monitor",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,2031][514,2080]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Off",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[868,2034][922,2077]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2126][1038,2169]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[43,183][267,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,2169][270,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[94,2279][175,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[103,2195][166,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,2169][540,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[340,2279][470,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Timeline",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,2195][436,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[540,2169][810,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[659,2279][690,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "AI",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,2195][706,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[883,2279][1006,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Settings",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,2195][976,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

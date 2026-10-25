@@ -1,0 +1,110 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[589,676][1038,802]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Add to Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[621,718][828,761]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Add to Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[943,716][990,763]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[589,802][1038,928]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Change to All-Day",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[621,844][911,887]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Change to All-Day",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[943,842][990,889]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[589,928][1038,1054]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Adjust Time",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[621,970][818,1013]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Adjust Time",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[943,968][990,1015]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[589,1054][1038,1180]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Change Day",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[621,1096][817,1139]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Change Day",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[943,1094][990,1141]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

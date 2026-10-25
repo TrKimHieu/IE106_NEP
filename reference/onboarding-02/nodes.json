@@ -1,0 +1,146 @@
+﻿[
+    {
+        "text":  "A Timeline\nOf Your Day",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,346][1038,550]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "All your tasks in a visual timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,592][1038,641]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "7:30 AM - 7:45 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1311][675,1341]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Coffee",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1341][515,1384]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "7:45 AM - 8:30 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1524][675,1554]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Get Ready",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1554][574,1597]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "7:00 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,896][515,926]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Good Morning",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,926][642,969]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "8:30 AM - 9:00 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1800][675,1830]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Bike to office",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1830][623,1873]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "7:00 AM - 7:30 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1097][675,1127]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Yoga",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[403,1127][487,1170]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,2117][996,2253]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Continue",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[434,2154][647,2216]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

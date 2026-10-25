@@ -1,0 +1,80 @@
+// Dates are stored as local 'YYYY-MM-DD' keys, times as minutes since midnight.
+
+export const DAY = 24 * 60;
+
+export function dateKey(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+export function parseKey(key: string): Date {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+export function todayKey(): string {
+  return dateKey(new Date());
+}
+
+export function addDays(key: string, n: number): string {
+  const d = parseKey(key);
+  d.setDate(d.getDate() + n);
+  return dateKey(d);
+}
+
+/** Monday of the week containing `key`. */
+export function weekStart(key: string): string {
+  const d = parseKey(key);
+  const dow = (d.getDay() + 6) % 7; // Mon = 0
+  d.setDate(d.getDate() - dow);
+  return dateKey(d);
+}
+
+export function nowMinutes(): number {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+export function fmtTime(min: number): string {
+  const m = ((min % DAY) + DAY) % DAY;
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+/** Short duration: 15p, 1g, 1g 30p. */
+export function fmtDur(min: number): string {
+  if (min < 60) return `${min}p`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h}g ${m}p` : `${h}g`;
+}
+
+export function fmtRange(start: number, duration: number): string {
+  if (duration <= 0) return fmtTime(start);
+  return `${fmtTime(start)} - ${fmtTime(start + duration)}`;
+}
+
+export const WEEKDAYS_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+export const WEEKDAYS_LONG = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
+
+export function weekdayIndex(key: string): number {
+  return (parseKey(key).getDay() + 6) % 7;
+}
+
+export function fmtDate(key: string): string {
+  const d = parseKey(key);
+  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+}
+
+export function fmtDateLong(key: string): string {
+  const t = todayKey();
+  if (key === t) return 'Hôm nay';
+  if (key === addDays(t, 1)) return 'Ngày mai';
+  if (key === addDays(t, -1)) return 'Hôm qua';
+  return `${WEEKDAYS_LONG[weekdayIndex(key)]}, ${fmtDate(key)}`;
+}
+
+/** Round up to the next 5-minute slot. */
+export function nextSlot(min: number): number {
+  return Math.min(DAY - 5, Math.ceil(min / 5) * 5);
+}

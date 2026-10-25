@@ -1,0 +1,65 @@
+﻿[
+    {
+        "text":  "Structured\nis a Day Planner",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,346][1038,550]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Bring structure into your everyday life",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,592][1038,641]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Get started in just one minute—no account needed.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,2032][996,2075]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,2117][996,2253]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Get Started",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[405,2154][676,2216]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

@@ -1,0 +1,182 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "Close sheet",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,0][1080,736]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,736][603,863]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Drag handle",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[498,794][582,805]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "plus_circle_fill",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[42,923][116,997]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Start structuring your day",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[158,905][582,948]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Add Your First Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[158,953][636,1015]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Begin by setting up your upcoming task. Dismiss this message, then tap the large \u0027+\u0027 button below and specify the task\u0027s details. That\u0027s all to get started!\n\nBut tasks are very versatile—explore additional customization options listed below:",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1081][1038,1448]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "CheckBox",
+        "id":  "",
+        "bounds":  "[1,1473][127,1599]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Change the icon 👀",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,1511][500,1560]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "CheckBox",
+        "id":  "",
+        "bounds":  "[1,1602][127,1728]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Customize the color 🎨",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,1640][575,1689]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "CheckBox",
+        "id":  "",
+        "bounds":  "[1,1731][127,1857]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Make them repeat 🔁",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,1769][538,1818]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "CheckBox",
+        "id":  "",
+        "bounds":  "[1,1860][127,1986]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Fill in some notes 📔",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,1898][528,1947]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "CheckBox",
+        "id":  "",
+        "bounds":  "[1,1989][127,2115]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Add more subtasks ✅",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,2027][564,2076]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2159][1038,2295]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Delete",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[424,2204][471,2251]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Delete",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[487,2196][640,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

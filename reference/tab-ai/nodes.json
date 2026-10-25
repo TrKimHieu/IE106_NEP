@@ -1,0 +1,263 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1270][1038,1732]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Plan Faster With AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1312][817,1374]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "PRO",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[854,1323][896,1365]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "PRO",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[907,1322][980,1365]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Try Structured Pro for free and experience our AI-powered assistant.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1416][996,1512]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,1554][996,1690]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Upgrade Now",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[382,1591][699,1653]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1774][698,1945]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Learn French vocabulary",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[126,1808][534,1851]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Create French vocabulary to learn for every day of this week.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[63,1872][677,1911]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[719,1774][1080,1945]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Cook with leftovers",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[803,1808][1080,1851]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "I still have olives, feta and pasta at home. What dinner can I cook with those ingredients? Create a recipe task and a shopping list task with all missing ingredients.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[740,1872][1080,1911]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "EditText",
+        "id":  "",
+        "bounds":  "[42,1987][912,2134]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Tell me your plans...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,2033][513,2089]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,1999][1039,2125]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Hi there!",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,356][1038,429]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "What tasks do you need to organize?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,451][1038,608]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,2169][270,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[94,2279][175,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[103,2195][166,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,2169][540,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[340,2279][470,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Timeline",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,2195][436,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[659,2279][690,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "AI",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,2195][706,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[810,2169][1080,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[883,2279][1006,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Settings",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,2195][976,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

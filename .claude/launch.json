@@ -2,9 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "rong-web",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["rong/node_modules/expo/bin/cli", "start", "rong", "--web", "--port", "8081"],
+      "name": "nep-web",
+      "runtimeExecutable": "npx",
+      "cwd": "nep",
+      "runtimeArgs": ["expo", "start", "--web", "--port", "8081"],
       "port": 8081
     }
   ]

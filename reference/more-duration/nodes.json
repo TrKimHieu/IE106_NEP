@@ -1,0 +1,344 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "Close sheet",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,0][1080,1055]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,1055][603,1182]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Drag handle",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[498,1113][582,1124]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[313,1508][439,1613]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "0",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[363,1542][388,1600]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[313,1613][439,1718]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "1",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[363,1647][388,1705]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[313,1718][439,1844]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "2",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[363,1752][388,1810]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,1403][769,1508]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "0",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[693,1437][718,1495]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,1508][769,1613]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "1",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[693,1542][718,1600]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,1613][769,1718]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "2",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[693,1647][718,1705]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,1718][769,1844]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "3",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[693,1752][718,1810]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Presets",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1959][169,2002]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[879,1918][1038,2043]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Reset",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[911,1959][1006,2002]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2043][346,2169]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "1m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[74,2085][128,2128]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[232,2045][358,2171]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[388,2043][692,2169]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "15m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[420,2085][494,2128]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[578,2045][704,2171]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[734,2043][1038,2169]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "30m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[766,2085][840,2128]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[924,2045][1050,2171]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2169][346,2295]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "45m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[74,2211][148,2254]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[232,2171][358,2297]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[388,2169][692,2295]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "1h",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[420,2211][462,2254]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[578,2171][704,2297]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[734,2169][1038,2295]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "1h 30m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[766,2211][890,2254]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[924,2171][1050,2297]",
+        "clickable":  true,
+        "checked":  false
+    }
+]

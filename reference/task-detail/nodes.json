@@ -1,0 +1,173 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "Close sheet",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,0][1080,1566]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,1566][603,1693]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Drag handle",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[498,1624][582,1635]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "moon_fill",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[42,1753][116,1827]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "10/20/26, 10:00 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[158,1735][488,1778]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Is recurring",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[499,1738][536,1775]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Wind Down",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[158,1783][432,1845]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1932][346,2117]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Delete",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[171,1974][218,2021]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Delete",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[53,2032][335,2075]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[388,1932][692,2117]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Duplicate",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[517,1974][564,2021]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Duplicate",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[399,2032][681,2075]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[734,1932][1038,2117]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Complete",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[863,1974][910,2021]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Complete",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[745,2032][1027,2075]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2159][1038,2295]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Edit Task",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[392,2204][439,2251]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Edit Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[455,2196][672,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

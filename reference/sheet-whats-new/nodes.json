@@ -1,0 +1,83 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "Close sheet",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,0][1080,1446]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,1446][603,1573]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Drag handle",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[498,1504][582,1515]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Google Calendar and Color Palette are here",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1615][1038,1735]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "You can now bring Google Calendar events into your Structured timeline and customize your planning with more task colors.\n\nBoth are part of Structured Pro, designed to give your planning a little more power and personality.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1777][1038,2085]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2170][529,2296]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Dismiss",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[219,2211][352,2254]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[550,2170][1038,2296]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Learn more",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[702,2211][887,2254]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

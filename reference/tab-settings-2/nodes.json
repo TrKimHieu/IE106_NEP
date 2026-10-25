@@ -1,0 +1,344 @@
+﻿[
+    {
+        "text":  "INTEGRATIONS",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,331][1038,374]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,395][1038,537]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Energy Monitor",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,442][514,491]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Off",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[868,445][922,488]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,537][1038,679]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Google Calendar",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,584][539,633]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "PRO",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[801,588][843,630]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "PRO",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[854,587][927,630]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "SUPPORT",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,774][1038,817]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,838][1038,980]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Help \u0026 Feedback",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,885][544,934]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,980][1038,1122]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Structured Blog",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1027][522,1076]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1122][1038,1264]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Get Structured Everywhere",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1169][738,1218]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "ABOUT",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1359][1038,1402]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1423][1038,1565]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Privacy Policy",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[215,1470][489,1519]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Follow Us",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[458,1607][622,1650]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Instagram",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[116,1674][242,1800]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Twitter",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[297,1674][423,1800]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Mastodon",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[478,1674][604,1800]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Pinterest",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[658,1674][784,1800]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Linkedin",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[839,1674][965,1800]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Structured by unorderly GmbH · Version 3.9.6-30533",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1865][996,1908]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Unorderly",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[430,1992][651,2169]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[43,183][267,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,2169][270,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[94,2279][175,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[103,2195][166,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,2169][540,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[340,2279][470,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Timeline",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,2195][436,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[540,2169][810,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[659,2279][690,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "AI",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,2195][706,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[883,2279][1006,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Settings",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,2195][976,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

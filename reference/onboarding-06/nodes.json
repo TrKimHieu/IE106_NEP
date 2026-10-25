@@ -1,0 +1,83 @@
+﻿[
+    {
+        "text":  "Never Miss\nA Task!",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,346][1038,550]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Would you like timely alerts for your tasks?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,592][1038,641]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Customize them anytime in the settings. No spam, ever.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1843][996,1939]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,1939][996,2075]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Skip For Now",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[383,1976][697,2038]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,2117][996,2253]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Allow Notifications",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[315,2154][766,2216]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

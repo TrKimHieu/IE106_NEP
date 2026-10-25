@@ -1,0 +1,236 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "New Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[148,183][406,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "What?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,346][1038,408]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,451][169,577]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "at",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[74,482][137,545]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "EditText",
+        "id":  "",
+        "bounds":  "[210,450][1038,576]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Answer Emails",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[221,483][571,545]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,639][1038,791]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "at",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,684][147,747]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "10:45 PM - 11:00 PM (15m)",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,660][644,703]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Answer Emails",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,714][517,770]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,833][1038,985]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "tv_fill",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,878][147,941]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "11:59 PM - 01:29 AM (90m)",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,854][644,897]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Watch a Movie",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,908][515,964]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1027][1038,1179]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "person_2_fill",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,1072][147,1135]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "10:00 PM - 10:10 PM (10m)",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1048][644,1091]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Meet with Friends",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1102][587,1158]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1221][1038,1373]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "figure_run",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,1266][147,1329]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "10:45 PM - 11:30 PM (45m)",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1242][644,1285]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Go for a Run!",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1296][481,1352]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2159][1038,2295]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Continue",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[434,2196][647,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

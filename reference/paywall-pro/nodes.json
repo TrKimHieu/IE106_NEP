@@ -1,0 +1,245 @@
+﻿[
+    {
+        "text":  "Get More Done",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,525][605,624]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Structured Pro",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,645][593,744]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Plan Recurring Tasks",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[152,828][577,877]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Import Google Calendar",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[152,898][632,947]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Advanced Notifications",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[152,968][623,1017]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "550+ Premium Icons",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[152,1038][566,1087]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "AI-powered Assistant",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[152,1108][585,1157]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1262][1038,1493]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Monthly",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1304][604,1366]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "₫50,000 / month",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[604,1304][996,1366]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Most flexible. Try it out.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1408][975,1451]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1535][1038,1788]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Yearly",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1577][620,1639]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "₫250,000 / year",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[620,1577][996,1639]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Try 1 week for free",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1681][779,1724]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Free Trial",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[821,1692][975,1735]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1830][1038,2061]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Lifetime",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1872][640,1934]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "once ₫499,000",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[640,1872][996,1934]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Buy once, keep forever! No subscription.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1976][975,2019]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Unlock premium features with our subscription! Cancel anytime with ease on the link below. Thanks for supporting us!",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,2232][1038,2273]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[379,2285][701,2400]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Cancel Anytime",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[411,2321][669,2337]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,179][1039,305]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[944,210][1007,273]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2096][1038,2232]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Upgrade Now",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[382,2133][699,2195]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

@@ -1,0 +1,191 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,357][1038,520]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "at",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,407][147,470]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "15 min",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,389][304,432]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Buy milk",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,432][381,488]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[896,376][1022,502]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Add Task",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[922,402][996,476]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[43,183][191,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[94,2279][175,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[103,2195][166,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[147,2190][164,2232]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,2169][540,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[340,2279][470,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Timeline",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,2195][436,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[540,2169][810,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[659,2279][690,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "AI",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,2195][706,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[810,2169][1080,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[883,2279][1006,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Settings",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,2195][976,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[891,1980][1038,2127]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Add Task",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[933,2022][996,2085]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

@@ -1,0 +1,479 @@
+﻿[
+    {
+        "text":  "Select date",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[130,533][313,586]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Oct 20, 2026",
+        "desc":  "Current selection: Tuesday, October 20, 2026",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[130,656][616,761]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[855,646][981,772]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Switch to text input mode",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[886,677][949,740]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[99,818][468,944]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "October 2026",
+        "desc":  "October 2026",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[131,854][352,907]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Switch to selecting a year",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,849][436,912]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[729,818][855,944]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Change to previous month",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[760,849][823,912]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[855,818][981,944]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Change to next month",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[886,849][949,912]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Sunday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[99,953][225,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Monday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[225,953][351,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Tuesday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[351,953][477,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Wednesday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,953][603,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Thursday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[603,953][729,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Friday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[729,953][855,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Saturday",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[855,953][980,1079]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Thursday, October 1, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[603,1079][729,1205]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Friday, October 2, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[729,1079][855,1205]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Saturday, October 3, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[855,1079][981,1205]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Sunday, October 4, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[99,1205][225,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Monday, October 5, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[225,1205][351,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Tuesday, October 6, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[351,1205][477,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Wednesday, October 7, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[477,1205][603,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Thursday, October 8, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[603,1205][729,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Friday, October 9, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[729,1205][855,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Saturday, October 10, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[855,1205][981,1331]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Sunday, October 11, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[99,1331][225,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Monday, October 12, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[225,1331][351,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Tuesday, October 13, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[351,1331][477,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Wednesday, October 14, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[477,1331][603,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Thursday, October 15, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[603,1331][729,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Friday, October 16, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[729,1331][855,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Saturday, October 17, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[855,1331][981,1457]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Sunday, October 18, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[99,1457][225,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Monday, October 19, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[225,1457][351,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Today, Tuesday, October 20, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[351,1457][477,1583]",
+        "clickable":  true,
+        "checked":  true
+    },
+    {
+        "text":  "Wednesday, October 21, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[477,1457][603,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Thursday, October 22, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[603,1457][729,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Friday, October 23, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[729,1457][855,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Saturday, October 24, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[855,1457][981,1583]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Sunday, October 25, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[99,1583][225,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Monday, October 26, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[225,1583][351,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Tuesday, October 27, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[351,1583][477,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Wednesday, October 28, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[477,1583][603,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Thursday, October 29, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[603,1583][729,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Friday, October 30, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[729,1583][855,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Saturday, October 31, 2026",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[855,1583][981,1709]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[844,1836][996,1962]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "OK",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[895,1877][945,1920]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[646,1836][823,1962]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Cancel",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[678,1877][791,1920]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

@@ -1,0 +1,168 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
+
+import { DEFAULT_SETTINGS, seedState, uid } from './seed';
+import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
+import { addDays, todayKey } from '@/lib/time';
+
+import type { Settings, State, Task } from './types';
+
+const KEY = 'nep:v1';
+
+type Action =
+  | { type: 'hydrate'; state: State }
+  | { type: 'add'; task: Task }
+  | { type: 'update'; id: string; patch: Partial<Task> }
+  | { type: 'delete'; id: string }
+  | { type: 'duplicate'; id: string }
+  | { type: 'toggleDone'; id: string; date: string }
+  | { type: 'toggleSubtask'; id: string; subId: string }
+  | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'reset' };
+
+function reducer(state: State, a: Action): State {
+  const map = (fn: (t: Task) => Task) => state.tasks.map(fn);
+  switch (a.type) {
+    case 'hydrate':
+      return a.state;
+    case 'add':
+      return { ...state, tasks: [...state.tasks, a.task] };
+    case 'update':
+      return { ...state, tasks: map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) };
+    case 'delete':
+      return { ...state, tasks: state.tasks.filter((t) => t.id !== a.id) };
+    case 'duplicate': {
+      const src = state.tasks.find((t) => t.id === a.id);
+      if (!src) return state;
+      const copy: Task = {
+        ...src,
+        id: uid(),
+        kind: undefined,
+        doneDates: [],
+        subtasks: src.subtasks.map((s) => ({ ...s, id: uid(), done: false })),
+      };
+      return { ...state, tasks: [...state.tasks, copy] };
+    }
+    case 'toggleDone':
+      return {
+        ...state,
+        tasks: map((t) =>
+          t.id !== a.id
+            ? t
+            : { ...t, doneDates: t.doneDates.includes(a.date) ? t.doneDates.filter((d) => d !== a.date) : [...t.doneDates, a.date] },
+        ),
+      };
+    case 'toggleSubtask':
+      return {
+        ...state,
+        tasks: map((t) =>
+          t.id !== a.id ? t : { ...t, subtasks: t.subtasks.map((s) => (s.id === a.subId ? { ...s, done: !s.done } : s)) },
+        ),
+      };
+    case 'settings': {
+      const settings = { ...state.settings, ...a.patch };
+      // Keep the built-in wake/sleep anchors in sync with the settings.
+      const tasks = state.tasks.map((t) =>
+        t.kind === 'wake' ? { ...t, start: settings.wake } : t.kind === 'sleep' ? { ...t, start: settings.sleep } : t,
+      );
+      return { tasks, settings };
+    }
+    case 'reset':
+      // Keep onboarding + look, restore the demo tasks.
+      return seedState({ ...state.settings });
+  }
+}
+
+type Store = State & {
+  ready: boolean;
+  dispatch: (a: Action) => void;
+  /** The day shown on the timeline; the centre "+" adds tasks to it. Not persisted. */
+  viewDate: string;
+  setViewDate: (d: string) => void;
+};
+const Ctx = createContext<Store | null>(null);
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(reducer, undefined, () => seedState(DEFAULT_SETTINGS));
+  const [ready, setReady] = useState(false);
+  const [viewDate, setViewDate] = useState(todayKey());
+
+  // When midnight passes, anyone looking at "today" moves to the new today.
+  useEffect(() => {
+    let last = todayKey();
+    const id = setInterval(() => {
+      const k = todayKey();
+      if (k === last) return;
+      setViewDate((v) => (v === last ? k : v));
+      last = k;
+    }, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    AsyncStorage.getItem(KEY)
+      .then((raw) => {
+        if (raw) {
+          const parsed = JSON.parse(raw) as State;
+          const settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          // Accents from the earlier coral design are not in the new set: move them to the default.
+          if (!(ACCENTS as readonly string[]).includes(settings.accent)) settings.accent = DEFAULT_ACCENT;
+          // Task colors from the earlier saturated palette map to their softer counterparts.
+          const remap = new Map(LEGACY_PALETTES.flatMap((old) => old.map((c, i) => [c.toLowerCase(), PALETTE[i]] as const)));
+          const tasks = parsed.tasks.map((x) => ({ ...x, color: remap.get(x.color.toLowerCase()) ?? x.color }));
+          dispatch({ type: 'hydrate', state: { tasks, settings } });
+        }
+      })
+      .catch(() => {})
+      .finally(() => setReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (ready) AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
+  }, [state, ready]);
+
+  const value = useMemo(() => ({ ...state, ready, dispatch, viewDate, setViewDate }), [state, ready, viewDate]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useStore(): Store {
+  const s = useContext(Ctx);
+  if (!s) throw new Error('useStore must be used inside StoreProvider');
+  return s;
+}
+
+export function useAccent(): string {
+  return useStore().settings.accent;
+}
+
+/** Scheduled tasks visible on `date`, sorted by start time. */
+export function tasksOn(tasks: Task[], date: string): Task[] {
+  return tasks
+    .filter((t) => t.start !== null && (t.date === date || (t.repeat === 'daily' && t.date !== null && t.date <= date)))
+    .sort((a, b) => (a.start ?? 0) - (b.start ?? 0));
+}
+
+export function inboxTasks(tasks: Task[]): Task[] {
+  return tasks.filter((t) => t.date === null && !t.doneDates.length);
+}
+
+export function isDone(t: Task, date: string): boolean {
+  return t.doneDates.includes(date);
+}
+
+/** Tasks completed on `date` (daily tasks count once per day). */
+export function doneOn(tasks: Task[], date: string): number {
+  return tasks.filter((t) => t.doneDates.includes(date)).length;
+}
+
+/** Consecutive days with at least one completion, ending today (or yesterday if today is still empty). */
+export function streak(tasks: Task[]): number {
+  let d = todayKey();
+  if (!doneOn(tasks, d)) d = addDays(d, -1);
+  let n = 0;
+  while (doneOn(tasks, d) > 0 && n < 3650) {
+    n++;
+    d = addDays(d, -1);
+  }
+  return n;
+}

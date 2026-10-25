@@ -1,0 +1,191 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "Close sheet",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,0][1080,1042]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[477,1042][603,1169]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Drag handle",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[498,1100][582,1111]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Choose a color",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[53,1238][406,1300]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "#",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[791,1238][823,1300]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[834,1206][1027,1332]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "6185A8",
+        "desc":  "",
+        "cls":  "EditText",
+        "id":  "",
+        "bounds":  "[834,1206][1027,1332]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Presets",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[53,1701][180,1744]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[831,1660][1027,1786]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Edit",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[932,1701][995,1744]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[53,1885][179,2201]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "moon_fill",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[82,2009][150,2077]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[254,1812][380,1938]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[464,1812][590,1938]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[673,1812][799,1938]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[882,1812][1008,1938]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[254,1943][380,2069]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[464,1943][590,2069]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[673,1943][799,2069]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[882,1943][1008,2069]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[254,2074][380,2200]",
+        "clickable":  true,
+        "checked":  false
+    }
+]

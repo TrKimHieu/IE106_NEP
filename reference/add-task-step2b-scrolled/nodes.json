@@ -1,0 +1,416 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "New Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[148,183][406,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "What color?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,364][828,426]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[828,333][1038,459]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "More...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[860,370][1006,422]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[58,511][164,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[164,511][270,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,511][376,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[376,511][482,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[482,511][588,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[588,511][694,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[694,511][800,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[800,511][906,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[906,511][1032,637]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "How often?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,784][753,846]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[753,753][1038,879]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Unlock Pro",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[785,790][1006,842]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Once",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[58,965][299,1023]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Daily",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[299,965][540,1023]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Weekly",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[540,965][781,1023]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Monthly",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[781,965][1022,1023]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Once",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[118,965][220,1023]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Needs alerts?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1204][753,1266]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[753,1173][1038,1299]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Unlock Pro",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[785,1210][1006,1262]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "On",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[84,1372][147,1435]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "At start of task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1379][870,1428]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,1341][1039,1467]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Delete",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[944,1372][1007,1435]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Off",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[84,1540][147,1603]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "At end of task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1547][870,1596]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,1509][1039,1635]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Unlock Pro",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[944,1540][1007,1603]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Off",
+        "cls":  "ImageView",
+        "id":  "",
+        "bounds":  "[84,1708][147,1771]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "15m before start",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[189,1715][870,1764]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,1677][1039,1803]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Unlock Pro",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[944,1708][1007,1771]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,1844][1038,1970]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Add Alert",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[392,1881][445,1934]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Add Alert",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[466,1879][667,1935]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Any details?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,2075][1038,2137]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "EditText",
+        "id":  "",
+        "bounds":  "[42,2295][1038,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Add notes, meeting links or phone numbers...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,2333][952,2337]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2159][1038,2295]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Create Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[399,2196][682,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

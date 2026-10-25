@@ -1,0 +1,416 @@
+﻿[
+    {
+        "text":  "1",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,368][185,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "2",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[185,368][328,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "3",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[328,368][470,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "4",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[470,368][612,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "5",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[612,368][754,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "6",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[754,368][896,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "7",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[896,368][1038,405]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1:00 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[95,465][199,544]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1:15 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[95,583][199,662]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1:30 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[95,682][199,761]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "30m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[332,703][399,740]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "2:00 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[95,780][199,859]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "2:30 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[95,898][199,977]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "APP COLOR",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1223][281,1266]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Edit Palette",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[809,1182][996,1287]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[58,1298][164,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[164,1298][270,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,1298][376,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[376,1298][482,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[482,1298][588,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[588,1298][694,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[694,1298][800,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[800,1298][906,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[906,1298][1032,1424]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Customize the app\u0027s theme to match your style. This will not change the color of existing tasks.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1455][996,1534]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "LAYOUT",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1650][1038,1693]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Full",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[58,1759][380,1817]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Simplified",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[380,1759][701,1817]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Minimal",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[701,1759][1022,1817]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Simplified",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[438,1759][643,1817]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Simplified and Minimal layout will hide certain elements to make the interface less distracting.",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,1882][996,1961]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "BACKGROUND COLOR",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,2077][1038,2120]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Customization",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[148,183][535,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[0,2169][270,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Inbox",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[94,2279][175,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Inbox",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[103,2195][166,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,2169][540,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Timeline",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[340,2279][470,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Timeline",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[373,2195][436,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[540,2169][810,2337]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "AI",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[659,2279][690,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "AI",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[643,2195][706,2258]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Settings",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[883,2279][1006,2321]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Settings",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[913,2195][976,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

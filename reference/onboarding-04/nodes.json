@@ -1,0 +1,155 @@
+﻿[
+    {
+        "text":  "When Do You\nUsually Wake Up?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,346][1038,550]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Scroll to adjust the time",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,592][1038,641]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[444,1127][637,1232]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "07:50 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[444,1161][637,1219]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[444,1232][637,1334]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "07:55 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[444,1266][637,1324]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[444,1465][637,1547]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "08:05 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[444,1476][637,1534]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[444,1547][637,1673]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "08:10 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[444,1581][637,1639]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[199,1334][882,1465]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "08:00 AM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[433,1372][648,1428]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "You can always update this later",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[84,2032][996,2075]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[84,2117][996,2253]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Continue",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[434,2154][647,2216]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    }
+]

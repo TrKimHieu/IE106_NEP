@@ -1,11 +1,8 @@
-# dependencies and build output (the app keeps its own rules in rong/.gitignore)
+# dependencies and build output (the app keeps its own rules in nep/.gitignore)
 node_modules/
 .expo/
 dist/
 web-build/
-
-# brainstorming scratch screens
-.superpowers/
 
 # local Claude Code permissions
 .claude/settings.local.json

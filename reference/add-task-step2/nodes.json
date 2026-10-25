@@ -1,0 +1,416 @@
+﻿[
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[12,158][138,284]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "Close",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,189][106,252]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "New Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[148,183][406,257]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[43,389][169,515]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "at",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[74,420][137,483]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "Study",
+        "desc":  "",
+        "cls":  "EditText",
+        "id":  "",
+        "bounds":  "[210,388][1038,514]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "When?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,598][892,660]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "More...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[892,566][1038,692]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[445,650][637,755]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "10:15 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[445,684][637,742]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[445,755][637,857]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "10:30 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[445,789][637,847]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[445,988][637,1070]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "11:00 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[445,999][637,1057]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[445,1070][637,1196]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "11:15 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[445,1104][637,1162]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[199,857][882,988]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "10:45 - 11:00 PM",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[349,895][733,951]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "10/20/26",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[465,1171][674,1297]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "How long?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1399][828,1461]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[828,1368][1038,1494]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "More...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[860,1405][1006,1457]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[58,1580][218,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "15",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[218,1580][378,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "30",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[378,1580][539,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "45",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[539,1580][700,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1h",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[700,1580][861,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "1,5h",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[861,1580][1022,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "15m",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[237,1580][326,1638]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "What color?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,1819][828,1881]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[828,1788][1038,1914]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "More...",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[860,1825][1006,1877]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[58,1966][164,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[164,1966][270,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[270,1966][376,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[376,1966][482,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[482,1966][588,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[588,1966][694,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[694,1966][800,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[800,1966][906,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[906,1966][1032,2092]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "How often?",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[42,2295][753,2301]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[753,2295][1038,2334]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Unlock Pro",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[785,2295][1006,2297]",
+        "clickable":  false,
+        "checked":  false
+    },
+    {
+        "text":  "",
+        "desc":  "",
+        "cls":  "View",
+        "id":  "",
+        "bounds":  "[42,2159][1038,2295]",
+        "clickable":  true,
+        "checked":  false
+    },
+    {
+        "text":  "Create Task",
+        "desc":  "",
+        "cls":  "TextView",
+        "id":  "",
+        "bounds":  "[399,2196][682,2258]",
+        "clickable":  false,
+        "checked":  false
+    }
+]
