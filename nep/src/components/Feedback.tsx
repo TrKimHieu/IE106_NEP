@@ -6,15 +6,13 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withDelay,
-  withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDone, tasksOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
-import { haptic } from '@/lib/motion';
+import { TIMING, haptic } from '@/lib/motion';
 import { PALETTE, R, makeStyles, useTheme } from '@/lib/theme';
 import { fmtDur, fmtTime } from '@/lib/time';
 
@@ -81,7 +79,7 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   const o = useSharedValue(reduce ? 1 : 0);
 
   useEffect(() => {
-    y.value = withSpring(0, { damping: 18, stiffness: 260 });
+    y.value = withTiming(0, TIMING.base);
     o.value = withTiming(1, { duration: 160 });
     const id = setTimeout(onDone, TOAST_MS);
     return () => clearTimeout(id);
@@ -135,7 +133,7 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
 
   useEffect(() => {
     fade.value = withTiming(1, { duration: 200 });
-    pop.value = withSequence(withSpring(1.08, { damping: 9, stiffness: 260 }), withSpring(1));
+    pop.value = withTiming(1, TIMING.base);
   }, [fade, pop]);
 
   const scrim = useAnimatedStyle(() => ({ opacity: fade.value }));

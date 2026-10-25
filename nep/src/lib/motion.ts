@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { Platform } from 'react-native';
+import { Easing } from 'react-native-reanimated';
 
 /**
  * Reanimated layout animations (entering/exiting) on web mount the view with
@@ -10,6 +11,19 @@ import { Platform } from 'react-native';
 export function layoutAnim<T>(anim: T): T | undefined {
   return Platform.OS === 'web' ? undefined : anim;
 }
+
+/**
+ * One deceleration curve for every move in the app. No springs: things glide
+ * into place along a single curve and stop, never overshoot or wobble.
+ */
+export const EASE_OUT = Easing.bezier(0.22, 1, 0.36, 1);
+
+export const TIMING = {
+  /** Small feedback: lifting a row, a tick. */
+  fast: { duration: 180, easing: EASE_OUT },
+  /** Things entering: sheets, toasts, list rows, cards. */
+  base: { duration: 280, easing: EASE_OUT },
+} as const;
 
 const native = Platform.OS !== 'web';
 

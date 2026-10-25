@@ -1,12 +1,12 @@
 import { Fragment, useCallback, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, useCompetingGestures, usePanGesture } from 'react-native-gesture-handler';
-import Animated, { FadeInDown, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { FadeInDown, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { isDone } from '@/store';
 import type { Layout, Task } from '@/store/types';
-import { haptic, layoutAnim } from '@/lib/motion';
+import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, mix, onAccent, useTheme } from '@/lib/theme';
 import { DAY, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
@@ -98,7 +98,7 @@ export function Timeline({
 
         return (
           <Fragment key={task.id}>
-            <Animated.View entering={layoutAnim(FadeInDown.delay(Math.min(i, 8) * 40).springify().damping(20))}>
+            <Animated.View entering={layoutAnim(FadeInDown.delay(Math.min(i, 8) * 40).duration(TIMING.base.duration).easing(EASE_OUT))}>
               <TaskRow
                 task={task}
                 date={date}
@@ -275,7 +275,7 @@ function TaskRow({
       'worklet';
       dragging.value = true;
       target.value = start;
-      lift.value = withSpring(1, { damping: 16, stiffness: 300 });
+      lift.value = withTiming(1, TIMING.fast);
       scheduleOnRN(pickUp);
     },
     onUpdate: (e) => {

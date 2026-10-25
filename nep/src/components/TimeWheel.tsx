@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, PanResponder, Pressable, Text, View } from 'react-native';
+import { Animated, Easing, PanResponder, Pressable, Text, View } from 'react-native';
 
 import { F, R, makeStyles, onAccent } from '@/lib/theme';
 import { fmtTime } from '@/lib/time';
@@ -65,7 +65,7 @@ export function TimeWheel({
   // eslint-disable-next-line react-hooks/refs
   const [pan] = useState(() => {
     const settle = (target: number) =>
-      Animated.spring(pos, { toValue: clamp(target), useNativeDriver: false, bounciness: 0, speed: 18 }).start();
+      Animated.timing(pos, { toValue: clamp(target), duration: 220, easing: Easing.bezier(0.22, 1, 0.36, 1), useNativeDriver: false }).start();
     return {
       settle,
       responder: PanResponder.create({

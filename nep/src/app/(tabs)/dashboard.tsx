@@ -12,11 +12,11 @@ import { TaskSheet } from '@/components/TaskSheet';
 import { CheckCircle, Press, Txt } from '@/components/ui';
 import { WeekChart } from '@/components/WeekChart';
 import { inboxTasks, isDone, streak, tasksOn, useStore } from '@/store';
-import { layoutAnim } from '@/lib/motion';
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, fmtDate, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey, weekdayIndex } from '@/lib/time';
 
-const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).springify().damping(20));
+const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
 export default function Dashboard() {
   const { tasks } = useStore();

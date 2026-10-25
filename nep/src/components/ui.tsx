@@ -22,11 +22,11 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withSequence,
-  withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layoutAnim } from '@/lib/motion';
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 
 import { Icon, type IconName } from './Icon';
@@ -141,7 +141,7 @@ export function Sheet({
             <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
           </Animated.View>
           <Animated.View
-            entering={layoutAnim(SlideInDown.springify().damping(22).stiffness(220))}
+            entering={layoutAnim(SlideInDown.duration(TIMING.base.duration).easing(EASE_OUT))}
             exiting={layoutAnim(SlideOutDown.duration(200))}
             style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }, style]}>
             <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
@@ -163,7 +163,7 @@ export function Selection({ color, radius }: { color: string; radius: number }) 
   return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
 }
 
-/** Round completion toggle. Pops when ticked so the action registers. */
+/** Round completion toggle. Grows into place when ticked so the action registers. */
 export function CheckCircle({
   done,
   color,
@@ -181,7 +181,7 @@ export function CheckCircle({
   const reduce = useReducedMotion();
   const scale = useSharedValue(1);
   useEffect(() => {
-    if (done && !reduce) scale.value = withSequence(withSpring(1.22, { damping: 8, stiffness: 400 }), withSpring(1));
+    if (done && !reduce) scale.value = withSequence(withTiming(0.8, { duration: 0 }), withTiming(1, TIMING.base));
   }, [done, reduce, scale]);
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   const ring = taskInk(color, t);
