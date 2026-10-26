@@ -6,7 +6,7 @@
 
 | Màn hình | Chức năng |
 |---|---|
-| Lịch trình | Dòng thời gian theo ngày, vạch giờ hiện tại, khoảng trống giữa các task, đánh dấu xong. Vuốt task sang phải để đánh dấu xong, sang trái để xóa; nhấn giữ rồi kéo để đổi giờ. Mỗi thao tác có thông báo kèm nút Hoàn tác. Vuốt dải tuần để đổi tuần, chọn ngày trên lịch tháng. |
+| Lịch trình | Dòng thời gian theo ngày, vạch giờ hiện tại, khoảng trống giữa các task, đánh dấu xong. Vuốt task sang phải để đánh dấu xong, sang trái để xóa; nhấn giữ rồi kéo để đổi giờ. Mỗi thao tác có thông báo kèm nút Hoàn tác. Vuốt dải tuần để đổi tuần, chọn ngày trên lịch tháng. Nút chuyển Ngày / Tuần / Tháng: xem tuần liệt kê 7 ngày kèm biểu đồ số giờ đã lên lịch; xem tháng là lưới ngày có chấm màu theo task, chọn một ngày để xem việc của ngày đó. Ở cả hai chế độ đều đánh dấu xong được, nhấn vào ngày để mở dòng thời gian. |
 | Tập trung | Mở từ task đang diễn ra hoặc từ chi tiết task. Đếm ngược đến giờ kết thúc, tạm dừng / tiếp tục, thêm 5 phút, tích việc con, đánh dấu xong. |
 | Tạo / sửa task | Tên, icon (tự gợi ý theo tên), giờ bắt đầu, thời lượng, màu. Lặp hằng ngày, việc con và ghi chú nằm trong phần mở rộng. |
 | Inbox | Việc chưa có giờ. Xếp vào lịch khi cần. |

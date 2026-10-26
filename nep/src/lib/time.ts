@@ -78,3 +78,21 @@ export function fmtDateLong(key: string): string {
 export function nextSlot(min: number): number {
   return Math.min(DAY - 5, Math.ceil(min / 5) * 5);
 }
+
+/** Same day of the month `n` months later, clamped to the month's last day (31/1 + 1 → 28/2). */
+export function addMonths(key: string, n: number): string {
+  const d = parseKey(key);
+  const target = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(d.getDate(), last));
+  return dateKey(target);
+}
+
+/** Week span starting on `monday`: 20 – 26/10, or 27/10 – 2/11 across months. */
+export function fmtWeekRange(monday: string): string {
+  const a = parseKey(monday);
+  const b = parseKey(addDays(monday, 6));
+  return a.getMonth() === b.getMonth()
+    ? `${a.getDate()} – ${b.getDate()}/${b.getMonth() + 1}`
+    : `${a.getDate()}/${a.getMonth() + 1} – ${b.getDate()}/${b.getMonth() + 1}`;
+}

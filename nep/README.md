@@ -34,6 +34,7 @@ src/
 │   ├── Timeline.tsx        dòng thời gian trong ngày; vuốt xong / xóa, nhấn giữ kéo đổi giờ
 │   ├── Feedback.tsx        thông báo Hoàn tác, màn hình chúc mừng, useTaskActions()
 │   ├── WeekStrip.tsx       dải tuần vuốt ngang
+│   ├── Agenda.tsx          xem theo tuần (WeekView) và theo tháng (MonthView)
 │   ├── TimeWheel.tsx       bánh xe chọn giờ (bước 5 phút)
 │   ├── TaskSheet.tsx       chi tiết task
 │   ├── WeekChart.tsx, ProgressRing.tsx, MonthCalendar.tsx, IconPicker.tsx, Avatar.tsx
