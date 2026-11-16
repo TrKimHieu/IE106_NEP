@@ -399,7 +399,7 @@ const useSt = makeStyles((t) => ({
   // The selected slot, drawn behind the labels and animated as one piece so it
   // glides between slots. Absolute children sit against the padding box, so
   // `0` here already clears the switch's own `padding: 4`.
-  pill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: R.full },
+  pill: { position: 'absolute', left: 4, top: 4, bottom: 4, borderRadius: R.full },
   // Height is animated (see stripStyle); clipping lets the week capsules retreat
   // behind the edge instead of spilling over the week/month view.
   strip: { overflow: 'hidden' },

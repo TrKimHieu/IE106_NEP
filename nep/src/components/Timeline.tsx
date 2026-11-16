@@ -81,18 +81,19 @@ export function Timeline({
     </View>
   );
 
-  const firstStart = tasks[0].start ?? 0;
+  // The line sits after every task that has started, so it also shows while a task is running.
+  const nowAt = date === today ? tasks.filter((x) => (x.start ?? 0) <= now).length : -1;
 
   return (
     <View style={{ paddingTop: 14, paddingBottom: 24 }}>
-      {date === today && now < firstStart && nowLine(tasks[0])}
+      {nowAt === 0 && nowLine(tasks[0])}
       {tasks.map((task, i) => {
         const start = task.start ?? 0;
         const end = start + task.duration;
         const next = tasks[i + 1];
         const gapStart = Math.max(end, start);
         const gap = next ? (next.start ?? 0) - gapStart : 0;
-        const nowInGap = !!next && date === today && now >= gapStart && now < (next.start ?? 0);
+        const nowHere = nowAt === i + 1;
         const gapH = !next ? 0 : gap < 15 ? 10 : Math.max(34, Math.min(gap * 0.4, 110));
         const railColor = (next?.start ?? 0) <= now ? mix(task.color, t.surface, 0.55) : t.line;
 
@@ -118,15 +119,14 @@ export function Timeline({
                 <View style={{ width: railW, alignItems: 'center', alignSelf: 'stretch' }}>
                   <View style={{ width: LINE, flex: 1, backgroundColor: railColor }} />
                 </View>
-                {gap >= 30 && !nowInGap && layout !== 'minimal' && (
+                {gap >= 30 && !nowHere && layout !== 'minimal' && (
                   <View style={st.gapLabel}>
                     <Txt v="caption">Trống {fmtDur(gap)}</Txt>
                   </View>
                 )}
               </View>
             )}
-            {nowInGap && nowLine(next)}
-            {!next && date === today && now >= Math.max(start, end) && nowLine()}
+            {nowHere && nowLine(next)}
           </Fragment>
         );
       })}

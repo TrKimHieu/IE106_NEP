@@ -9,15 +9,17 @@ import { F, PALETTE, R, isHex, makeStyles, mix, onAccent, taskInk, useTheme } fr
 import { WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekdayIndex } from '@/lib/time';
 
 const ROW = 44;
+/** Inner radius + padding = outer radius, for every padded track. */
+const PAD = 6, CHIP_R = 10, SW_PAD = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** One selectable pill; selected pills fill with the task color. */
-function Chip({ selected, color, onPress, label, flex = true, expanded }: { selected: boolean; color: string; onPress: () => void; label: ReactNode; flex?: boolean; expanded?: boolean }) {
+function Chip({ selected, color, onPress, label, flex = true, expanded, fill }: { selected: boolean; color: string; onPress: () => void; label: ReactNode; flex?: boolean; expanded?: boolean; fill?: boolean }) {
   const st = useSt();
   const t = useTheme();
   return (
-    <Press onPress={onPress} style={[st.chip, flex && { flexGrow: 1 }]} accessibilityRole="radio" accessibilityState={{ selected, expanded }} accessibilityLabel={typeof label === 'string' ? label : 'Chọn ngày khác'}>
-      {selected && <Selection color={color} radius={10} />}
+    <Press onPress={onPress} style={[st.chip, flex && { flexGrow: 1 }, fill && st.fill]} accessibilityRole="radio" accessibilityState={{ selected, expanded }} accessibilityLabel={typeof label === 'string' ? label : 'Chọn ngày khác'}>
+      {selected && <Selection color={color} radius={CHIP_R} />}
       <Txt v="label" numberOfLines={1} color={selected ? onAccent(color) : taskInk(color, t)}>{label}</Txt>
     </Press>
   );
@@ -153,12 +155,12 @@ export function DurationPicker({ value, color, onChange }: { value: number; colo
   };
   return (
     <>
-      <View style={st.row}>
-        <Chip selected={!custom && value === 0} color={color} label="Không" onPress={() => { setCustom(false); onChange(0); }} />
+      <View style={[st.row, { flexWrap: 'nowrap' }]}>
+        <Chip fill selected={!custom && value === 0} color={color} label="Không" onPress={() => { setCustom(false); onChange(0); }} />
         {PRESETS.map((m) => (
-          <Chip key={m} selected={!custom && value === m} color={color} label={presetLabel(m)} onPress={() => { setCustom(false); onChange(m); }} />
+          <Chip fill key={m} selected={!custom && value === m} color={color} label={presetLabel(m)} onPress={() => { setCustom(false); onChange(m); }} />
         ))}
-        <Chip selected={custom} color={color} label="Khác" onPress={() => {
+        <Chip fill selected={custom} color={color} label="Khác" onPress={() => {
           setCustom(true);
           setHours(String(Math.floor(value / 60))); setMinutes(String(value % 60));
         }} />
@@ -214,18 +216,23 @@ export function ColorRow({ value, onChange }: { value: string; onChange: (c: str
   const inPalette = PALETTE.some((c) => c.toLowerCase() === value.toLowerCase());
   const [hexOpen, setHexOpen] = useState(!inPalette);
   const [hex, setHex] = useState(value.replace('#', '').toUpperCase());
+  // All swatches plus "#" share one row: size them from the measured width.
+  const [w, setW] = useState(0);
+  const ring = w ? Math.min(38, Math.floor((w - 2 * SW_PAD - PALETTE.length * 2) / (PALETTE.length + 1))) : 32;
+  const ringStyle = { width: ring, height: ring, borderRadius: ring / 2 };
+  const dot = { width: ring - 10, height: ring - 10, borderRadius: (ring - 10) / 2 };
   return (
     <>
-      <View style={st.swatches}>
+      <View style={[st.swatches, { borderRadius: ring / 2 + SW_PAD }]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
         {PALETTE.map((c) => (
           <Press key={c} onPress={() => { onChange(c); setHexOpen(false); setHex(c.slice(1).toUpperCase()); }} accessibilityLabel={`Màu ${c}`}
-            style={[st.swatchRing, c.toLowerCase() === value.toLowerCase() && { borderColor: c }]}>
-            <View style={[st.swatch, { backgroundColor: c }]} />
+            style={[st.swatchRing, ringStyle, c.toLowerCase() === value.toLowerCase() && { borderColor: c }]}>
+            <View style={[dot, { backgroundColor: c }]} />
           </Press>
         ))}
         <Press onPress={() => setHexOpen((v) => !v)} accessibilityLabel="Nhập mã màu"
-          style={[st.swatchRing, !inPalette && { borderColor: value }]}>
-          <View style={[st.swatch, { backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' }]}><Txt v="label">#</Txt></View>
+          style={[st.swatchRing, ringStyle, !inPalette && { borderColor: value }]}>
+          <View style={[dot, { backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' }]}><Txt v="label">#</Txt></View>
         </Press>
       </View>
       {hexOpen && (
@@ -246,16 +253,18 @@ export function ColorRow({ value, onChange }: { value: string; onChange: (c: str
 }
 
 const useSt = makeStyles((t) => ({
-  row: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: t.surface, borderRadius: R.card, padding: 6, gap: 4 },
-  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: t.surface, borderRadius: CHIP_R + PAD, padding: PAD, gap: 4 },
+  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: CHIP_R, alignItems: 'center', justifyContent: 'center' },
+  // Equal shares of one line: the row never wraps.
+  fill: { flex: 1, minWidth: 0, paddingHorizontal: 2 },
   clock: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
   column: { flex: 1, maxWidth: 120 },
   wheel: { height: ROW * 3, overflow: 'hidden', borderRadius: R.control, backgroundColor: t.surface },
   wheelRow: { height: ROW, alignItems: 'center', justifyContent: 'center' },
-  highlight: { position: 'absolute', top: ROW, left: 4, right: 4, height: ROW, borderRadius: R.control },
+  highlight: { position: 'absolute', top: ROW, left: 4, right: 4, height: ROW, borderRadius: R.control - 4 },
   fields: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
   input: { minWidth: 64, minHeight: 48, paddingHorizontal: 14, backgroundColor: t.chip, borderRadius: R.control, fontSize: 20, fontFamily: F.mono, color: t.text, textAlign: 'center' },
-  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, backgroundColor: t.surface, borderRadius: R.card, padding: 10 },
-  swatchRing: { width: 38, height: 38, borderRadius: 19, borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  swatches: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: t.surface, padding: SW_PAD },
+  swatchRing: { borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   swatch: { width: 28, height: 28, borderRadius: R.control },
 }));
