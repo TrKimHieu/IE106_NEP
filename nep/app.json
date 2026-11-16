@@ -3,7 +3,7 @@
     "name": "Nếp",
     "slug": "nep-planner",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "nep",
     "userInterfaceStyle": "automatic",
@@ -11,13 +11,15 @@
       "supportsTablet": false
     },
     "android": {
+      "package": "com.ie106.nep",
       "adaptiveIcon": {
         "backgroundColor": "#C5F03C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
       "output": "single",
@@ -51,6 +53,17 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#F2F3EF"
+    "backgroundColor": "#F2F3EF",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7316bd16-ad76-48d5-b381-5f2e498e6e20"
+      }
+    },
+    "owner": "trankimhieu"
   }
 }

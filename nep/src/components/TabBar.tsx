@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Text, View } from 'react-native';
 
+import { useViewport } from '@/lib/responsive';
 import { useStore } from '@/store';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
 
@@ -30,11 +31,24 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   const { viewDate } = useStore();
   const t = useTheme();
   const st = useSt();
+  const vp = useViewport();
+  // Short viewports (landscape, split-screen) drop the labels so the bar keeps a
+  // small share of the height. Icons stay labelled for screen readers.
+  const compact = vp.short;
   const byName = new Map(state.routes.map((r, i) => [r.name, { route: r, active: i === state.index }]));
 
   return (
-    <View style={[st.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      <View style={st.bar}>
+    <View
+      style={[
+        st.wrap,
+        {
+          paddingBottom: Math.max(insets.bottom, compact ? 6 : 10),
+          paddingLeft: Math.max(12, insets.left),
+          paddingRight: Math.max(12, insets.right),
+        },
+        compact && st.wrapCompact,
+      ]}>
+      <View style={[st.bar, compact && st.barCompact]}>
         {ORDER.map((name) => {
           if (name === 'add') {
             return (
@@ -43,13 +57,13 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
                 style={st.slot}
                 onPress={() => router.push({ pathname: '/task', params: { date: viewDate } })}
                 accessibilityRole="button"
-                accessibilityLabel="Thêm task">
-                <View style={st.iconBox}>
-                  <View style={st.add}>
-                    <Icon name="plus" size={24} color={t.onAccent} weight={{ ios: 'semibold' } as never} />
+                accessibilityLabel="Thêm tác vụ">
+                <View style={[st.iconBox, compact && st.iconBoxCompact]}>
+                  <View style={[st.add, compact && st.addCompact]}>
+                    <Icon name="plus" size={compact ? 22 : 24} color={t.onAccent} weight={{ ios: 'semibold' } as never} />
                   </View>
                 </View>
-                <Text style={[st.label, { color: t.text }]}>Thêm</Text>
+                {!compact && <Text style={[st.label, { color: t.text }]}>Thêm</Text>}
               </Press>
             );
           }
@@ -65,15 +79,17 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
               accessibilityRole="tab"
               accessibilityState={{ selected: entry.active }}
               accessibilityLabel={tab.label}>
-              <View style={st.iconBox}>
-                <View style={st.pill}>
+              <View style={[st.iconBox, compact && st.iconBoxCompact]}>
+                <View style={[st.pill, compact && st.pillCompact]}>
                   {entry.active && <Selection color={t.accentSoft} radius={R.full} />}
                   <Icon name={tab.icon} size={22} color={color} />
                 </View>
               </View>
-              <Text style={[st.label, { color }, entry.active && st.labelActive]} numberOfLines={1}>
-                {tab.label}
-              </Text>
+              {!compact && (
+                <Text style={[st.label, { color }, entry.active && st.labelActive]} numberOfLines={1}>
+                  {tab.label}
+                </Text>
+              )}
             </Press>
           );
         })}
@@ -84,18 +100,27 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
 
 const useSt = makeStyles((t) => ({
   wrap: { backgroundColor: t.bg, paddingHorizontal: 12, paddingTop: 6 },
+  wrapCompact: { paddingTop: 2 },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
     borderRadius: R.card,
+    // Keep the bar a comfortable size on wide screens (landscape, web).
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
     // Tonal elevation (Material 3): the bar is lifted by its lighter tone, not by a shadow or border.
     backgroundColor: t.dark ? t.raised : t.bar,
   },
+  barCompact: { paddingVertical: 4 },
   slot: { flex: 1, alignItems: 'center', gap: 2 },
   iconBox: { height: ICON_BOX, alignItems: 'center', justifyContent: 'center' },
+  iconBoxCompact: { height: 40 },
   pill: { width: PILL_W, height: PILL_H, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
+  pillCompact: { width: 48, height: 30 },
   add: { width: ICON_BOX, height: ICON_BOX, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
+  addCompact: { width: 40, height: 40 },
   label: { fontFamily: F.medium, fontSize: 11, lineHeight: 14 },
   labelActive: { fontFamily: F.semibold },
 }));

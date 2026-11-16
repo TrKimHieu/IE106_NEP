@@ -1,20 +1,20 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Avatar } from '@/components/Avatar';
 import { useTaskActions } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
 import { TaskSheet } from '@/components/TaskSheet';
-import { CheckCircle, Press, Txt } from '@/components/ui';
+import { CheckCircle, Press, Sheet, Txt } from '@/components/ui';
 import { WeekChart } from '@/components/WeekChart';
-import { inboxTasks, isDone, streak, tasksOn, useStore } from '@/store';
+import { countedOn, inboxTasks, isDone, streak, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, fmtDate, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey, weekdayIndex } from '@/lib/time';
+import { fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
@@ -22,47 +22,60 @@ export default function Dashboard() {
   const { tasks } = useStore();
   const { toggleDone } = useTaskActions();
   const insets = useSafeAreaInsets();
+  const vp = useViewport(true);
   const t = useTheme();
   const st = useSt();
+  const [, tick] = useState(0);
+  // Re-render every 30 s so "Tiếp theo" and the counts follow the clock.
+  useEffect(() => {
+    const id = setInterval(() => tick((n) => n + 1), 30_000);
+    return () => clearInterval(id);
+  }, []);
   const [openId, setOpenId] = useState<{ id: string; date: string | null } | null>(null);
+  const [showStreak, setShowStreak] = useState(false);
   const today = todayKey();
   const now = nowMinutes();
 
   const day = tasksOn(tasks, today);
-  const done = day.filter((x) => isDone(x, today)).length;
-  const planned = day.reduce((sum, x) => sum + x.duration, 0);
-  const upcoming = day.filter((x) => !isDone(x, today) && (x.start ?? 0) + x.duration >= now).slice(0, 3);
-  const next = upcoming[0];
+  const counted = countedOn(tasks, today);
+  const done = counted.filter((x) => isDone(x, today)).length;
+  const remaining = counted.filter((x) => !isDone(x, today));
+  const remainingDuration = remaining.reduce((sum, x) => sum + x.duration, 0);
+  const next = day.find((x) => !x.kind && !isDone(x, today) && (x.start ?? 0) + x.duration >= now);
+  const remainingList = remaining.filter((x) => x.id !== next?.id);
+  const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';
   const inbox = inboxTasks(tasks);
   const days = streak(tasks);
-  const ratio = day.length ? done / day.length : 0;
+  const ratio = counted.length ? done / counted.length : 0;
 
   return (
-    <View style={[st.root, { paddingTop: insets.top }]}>
-      <ScrollView contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
-        <View style={st.header}>
-          <View style={{ flex: 1 }}>
-            <Txt v="sub">
-              {WEEKDAYS_LONG[weekdayIndex(today)]}, {fmtDate(today)}
-            </Txt>
-            <Txt v="h1" numberOfLines={2} accessibilityRole="header">
-              Tổng quan
-            </Txt>
-          </View>
-          <Press onPress={() => router.navigate('/profile')} accessibilityRole="button" accessibilityLabel="Mở hồ sơ">
-            <Avatar size={48} />
-          </Press>
-        </View>
-
-        {/* Today at a glance, with the next task in the same group (one chunk instead of two). */}
+    <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
+      <ScrollView
+        contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]}
+        showsVerticalScrollIndicator={false}>
+        {/* No page header: the tab bar already names this screen, and the hero
+            card carries the date and the numbers. Content starts at the top. */}
         <Animated.View entering={enter(0)} style={st.hero}>
+          <View style={st.heroHeading}>
+            <Txt v="label" color={t.onAccent}>
+              Hôm nay
+            </Txt>
+            {days > 0 && (
+              <Press
+                style={[st.streakBadge, { backgroundColor: mix(t.onAccent, t.accent, 0.08) }]}
+                onPress={() => setShowStreak(true)}
+                accessibilityRole="button"
+                accessibilityLabel={`Chuỗi ${days} ngày liên tiếp có việc hoàn thành`}
+                accessibilityHint="Xem cách tính chuỗi ngày">
+                <Icon name="flame" size={18} color={t.onAccent} />
+                <Txt v="label" color={t.onAccent}>{days} ngày</Txt>
+              </Press>
+            )}
+          </View>
           <View style={st.heroTop}>
             <View style={{ flex: 1, gap: 2 }}>
-              <Txt v="label" color={t.onAccent}>
-                Hôm nay
-              </Txt>
               <Txt v="number" color={t.onAccent} style={{ fontSize: 44, lineHeight: 50 }}>
-                {done}/{day.length}
+                {done}/{counted.length}
               </Txt>
               <Txt v="sub" color={t.onAccent}>
                 việc đã xong
@@ -74,16 +87,23 @@ export default function Dashboard() {
               </Txt>
             </ProgressRing>
           </View>
+          <Txt v="sub" color={t.onAccent} style={st.remaining}>
+            {counted.length === 0
+              ? 'Chưa có việc hôm nay'
+              : remaining.length === 0
+                ? 'Đã hoàn thành hết việc hôm nay'
+                : `Còn ${remaining.length} việc${remainingDuration > 0 ? ` · ${fmtDur(remainingDuration)} ${remaining.some((x) => x.duration === 0) ? 'đã ước lượng' : 'dự kiến'}` : ''}`}
+          </Txt>
           {next && (
             <Press
               style={[st.heroNext, { borderTopColor: mix(t.onAccent, t.accent, 0.15) }]}
               onPress={() => setOpenId({ id: next.id, date: today })}
               accessibilityRole="button"
-              accessibilityLabel={`Việc tiếp theo: ${next.title}, ${fmtTime(next.start ?? 0)}`}>
+              accessibilityLabel={`${nextLabel}: ${next.title}, ${fmtTime(next.start ?? 0)}`}>
               <Icon name={next.icon} size={20} color={t.onAccent} />
               <View style={{ flex: 1 }}>
                 <Txt v="caption" color={t.onAccent}>
-                  Tiếp theo, {fmtTime(next.start ?? 0)}
+                  {nextLabel}, {fmtTime(next.start ?? 0)}
                 </Txt>
                 <Txt v="title" color={t.onAccent} numberOfLines={1}>
                   {next.title}
@@ -94,29 +114,11 @@ export default function Dashboard() {
           )}
         </Animated.View>
 
-        <Animated.View entering={enter(2)} style={st.statsRow}>
-          <View style={st.stat}>
-            <Icon name="clock" size={18} color={t.sub} />
-            <Txt v="number" style={st.statNum}>
-              {fmtDur(planned)}
-            </Txt>
-            <Txt v="caption">đã lên lịch</Txt>
-          </View>
-          <View style={st.statDivider} />
-          <View style={st.stat}>
-            <Icon name="flame" size={18} color={t.sub} />
-            <Txt v="number" style={st.statNum}>
-              {days}
-            </Txt>
-            <Txt v="caption">ngày liên tục</Txt>
-          </View>
-        </Animated.View>
-
-        <Animated.View entering={enter(3)}>
+        <Animated.View entering={enter(1)}>
           <WeekChart tasks={tasks} />
         </Animated.View>
 
-        {upcoming.length > 1 && (
+        {remainingList.length > 0 && (
           <>
             <View style={st.sectionHead}>
               <Txt v="h2">Còn lại hôm nay</Txt>
@@ -126,11 +128,11 @@ export default function Dashboard() {
                 </Txt>
               </Press>
             </View>
-            {upcoming.slice(1).map((x) => (
+            {remainingList.map((x) => (
               <View key={x.id} style={st.row}>
                 <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
                   <Txt v="mono" style={{ width: 92 }}>
-                    {x.duration ? fmtRange(x.start ?? 0, x.duration) : fmtTime(x.start ?? 0)}
+                    {x.start === null ? 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
                   </Txt>
                   <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
                     {x.title}
@@ -143,17 +145,17 @@ export default function Dashboard() {
         )}
 
         <View style={st.sectionHead}>
-          <Txt v="h2">Inbox</Txt>
-          <Press onPress={() => router.push({ pathname: '/task', params: { inbox: '1' } })} hitSlop={10} accessibilityRole="button" accessibilityLabel="Thêm vào Inbox">
+          <Txt v="h2">Hộp chờ</Txt>
+          <Press onPress={() => router.push('/task')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Thêm việc cho hôm nay">
             <Txt v="label" color={t.accentText}>
               Thêm
             </Txt>
           </Press>
         </View>
         {inbox.length === 0 ? (
-          <Txt v="sub">Inbox trống.</Txt>
+          <Txt v="sub">Hộp chờ trống.</Txt>
         ) : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={172} decelerationRate="fast" contentContainerStyle={{ gap: 12, paddingRight: 20 }} style={{ marginHorizontal: -20, paddingLeft: 20 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={172} decelerationRate="fast" contentContainerStyle={{ gap: 12, paddingLeft: 20, paddingRight: 20 }} style={{ marginHorizontal: -20 }}>
             {inbox.map((x) => (
               // The card's tap target sits behind its content as a sibling of the schedule button:
               // a button inside a button is invalid on web and confuses screen readers.
@@ -166,7 +168,7 @@ export default function Dashboard() {
                   </Txt>
                 </View>
                 <View style={st.inboxFoot} pointerEvents="box-none">
-                  <Txt v="mono">{fmtDur(x.duration)}</Txt>
+                  <Txt v="caption" style={{ flex: 1 }}>{x.duration ? fmtDur(x.duration) : 'Chưa ước lượng'}</Txt>
                   <Press
                     hitSlop={10}
                     style={st.schedule}
@@ -183,6 +185,20 @@ export default function Dashboard() {
       </ScrollView>
 
       <TaskSheet task={tasks.find((x) => x.id === openId?.id) ?? null} date={openId?.date ?? null} onClose={() => setOpenId(null)} />
+      <Sheet visible={showStreak} onClose={() => setShowStreak(false)} scroll>
+        <View style={st.streakInfo}>
+          <Txt v="h2" accessibilityRole="header">Chuỗi {days} ngày</Txt>
+          <Txt>
+            Mỗi ngày hoàn thành ít nhất một việc sẽ được tính vào chuỗi. Bạn không cần hoàn thành toàn bộ lịch trong ngày.
+          </Txt>
+          <Txt v="sub">
+            Nếu hôm nay chưa có việc hoàn thành, chuỗi được tính đến hôm qua. Hoàn thành một việc hôm nay để nối tiếp chuỗi.
+          </Txt>
+          <Press style={st.streakClose} onPress={() => setShowStreak(false)} accessibilityRole="button">
+            <Txt v="label" color={t.accentText}>Đã hiểu</Txt>
+          </Press>
+        </View>
+      </Sheet>
     </View>
   );
 }
@@ -190,14 +206,14 @@ export default function Dashboard() {
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
   scroll: { padding: 20, paddingBottom: 36, gap: 20 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 4, marginBottom: 6 },
   hero: { backgroundColor: t.accent, borderRadius: R.card, padding: 20 },
+  heroHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, marginBottom: 8 },
+  streakBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 48, borderRadius: R.full, flexShrink: 1 },
   heroTop: { flexDirection: 'row', alignItems: 'center' },
+  remaining: { marginTop: 12 },
   heroNext: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16, paddingTop: 14, minHeight: 48, borderTopWidth: 1 },
-  statsRow: { flexDirection: 'row', alignItems: 'stretch', paddingVertical: 6 },
-  stat: { flex: 1, gap: 2, paddingHorizontal: 4 },
-  statNum: { fontSize: 26, lineHeight: 30, marginTop: 4 },
-  statDivider: { width: 1, backgroundColor: t.line, marginHorizontal: 12 },
+  streakInfo: { gap: 16 },
+  streakClose: { minHeight: 48, justifyContent: 'center', alignItems: 'center' },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },

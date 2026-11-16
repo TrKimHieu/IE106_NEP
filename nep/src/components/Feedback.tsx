@@ -10,9 +10,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { isDone, tasksOn, useStore } from '@/store';
+import { countedOn, isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { TIMING, haptic } from '@/lib/motion';
+import { useViewport } from '@/lib/responsive';
 import { PALETTE, R, makeStyles, useTheme } from '@/lib/theme';
 import { fmtDur, fmtTime } from '@/lib/time';
 
@@ -30,8 +31,6 @@ type Feedback = {
 const Ctx = createContext<Feedback | null>(null);
 
 const TOAST_MS = 4500;
-/** Clears the floating tab bar (see TabBar: icon row + label + padding). */
-const ABOVE_TAB_BAR = 104;
 
 /**
  * App-wide feedback layer: the undo toast and the "all done" celebration.
@@ -74,6 +73,7 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   const t = useTheme();
   const st = useSt();
   const insets = useSafeAreaInsets();
+  const vp = useViewport(true);
   const reduce = useReducedMotion();
   const y = useSharedValue(reduce ? 0 : 24);
   const o = useSharedValue(reduce ? 1 : 0);
@@ -88,7 +88,7 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ translateY: y.value }] }));
 
   return (
-    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, st.toastWrap, { paddingBottom: insets.bottom + ABOVE_TAB_BAR }]}>
+    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, st.toastWrap, { paddingBottom: insets.bottom + vp.tabBarH + 12 }]}>
       <Animated.View style={[st.toast, anim]} accessibilityLiveRegion="polite" accessibilityRole="alert">
         {toast.icon && <Icon name={toast.icon} size={20} color={toast.color ?? t.accent} />}
         <Txt v="label" color={t.dark ? t.text : '#FFFFFF'} style={{ flex: 1 }} numberOfLines={2}>
@@ -154,7 +154,7 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
             Xong hết rồi!
           </Txt>
           <Txt v="sub" style={{ textAlign: 'center' }}>
-            {party.count} việc hôm nay, {fmtDur(party.minutes)} đã hoàn thành. Nghỉ ngơi xứng đáng.
+            Đã hoàn thành {party.count} việc hôm nay{party.minutes ? ` · ${fmtDur(party.minutes)} đã ước lượng` : ''}. Nghỉ ngơi xứng đáng.
           </Txt>
           <Button label="Tuyệt vời" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Animated.View>
@@ -219,7 +219,7 @@ export function useTaskActions() {
         haptic.tick();
         return;
       }
-      const day = tasksOn(tasks, date);
+      const day = countedOn(tasks, date);
       const left = day.filter((x) => x.id !== task.id && !isDone(x, date)).length;
       if (day.length >= 2 && left === 0) {
         haptic.success();

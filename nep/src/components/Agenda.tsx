@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Text, View } from 'react-native';
 
-import { isDone, tasksOn } from '@/store';
+import { countedOn, isDone } from '@/store';
 import type { Task } from '@/store/types';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, dateKey, fmtDateLong, fmtDur, fmtTime, parseKey, todayKey, weekdayIndex } from '@/lib/time';
+import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, dateKey, durationSummary, fmtDateLong, fmtDur, fmtTime, parseKey, todayKey, weekdayIndex } from '@/lib/time';
 
 import { Icon } from './Icon';
 import { CheckCircle, IconBubble, Press, Selection, Txt } from './ui';
@@ -15,7 +15,7 @@ import { CheckCircle, IconBubble, Press, Selection, Txt } from './ui';
  * on every day, so in an overview they would only repeat; the day timeline keeps them.
  */
 export function agendaOn(tasks: Task[], key: string): Task[] {
-  return tasksOn(tasks, key).filter((x) => !x.kind);
+  return countedOn(tasks, key);
 }
 
 type Handlers = {
@@ -26,20 +26,21 @@ type Handlers = {
 };
 
 /** One compact row: time, icon, title, done toggle. */
-function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task; date: string; first: boolean } & Omit<Handlers, 'onDay'>) {
+export function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task; date: string; first: boolean } & Omit<Handlers, 'onDay'>) {
   const t = useTheme();
   const st = useSt();
   const done = isDone(task, date);
   const start = task.start ?? 0;
+  const when = task.start === null ? 'Chưa có giờ' : fmtTime(start);
   return (
     <View style={[st.row, !first && st.rowLine]}>
       <Press
         style={st.rowMain}
         onPress={() => onOpen(task, date)}
         accessibilityRole="button"
-        accessibilityLabel={`${task.title}, ${fmtTime(start)}${task.duration ? `, ${fmtDur(task.duration)}` : ''}${done ? ', đã xong' : ''}`}>
+        accessibilityLabel={`${task.title}, ${when}${task.duration ? `, ${fmtDur(task.duration)}` : ''}${done ? ', đã xong' : ''}`}>
         <Txt v="mono" style={st.time}>
-          {fmtTime(start)}
+          {when}
         </Txt>
         <View style={{ opacity: done ? 0.45 : 1 }}>
           <IconBubble icon={task.icon} color={task.color} filled size={34} />
@@ -63,11 +64,11 @@ function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task; date: 
 
 function DayTotals({ items, date }: { items: Task[]; date: string }) {
   const done = items.filter((x) => isDone(x, date)).length;
-  const planned = items.reduce((n, x) => n + x.duration, 0);
+  const estimate = durationSummary(items);
   if (!items.length) return <Txt v="caption">Trống</Txt>;
   return (
     <Txt v="caption">
-      {done}/{items.length} xong{planned ? ` · ${fmtDur(planned)}` : ''}
+      {done}/{items.length} xong{estimate ? ` · ${estimate}` : ''}
     </Txt>
   );
 }
@@ -85,7 +86,7 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
   );
   const total = days.reduce((n, d) => n + d.items.length, 0);
   const done = days.reduce((n, d) => n + d.items.filter((x) => isDone(x, d.key)).length, 0);
-  const planned = days.reduce((n, d) => n + d.items.reduce((m, x) => m + x.duration, 0), 0);
+  const estimate = durationSummary(days.flatMap((d) => d.items));
   // Bars share one scale so the busiest day reads at a glance.
   const peak = Math.max(60, ...days.map((d) => d.items.reduce((m, x) => m + x.duration, 0)));
 
@@ -95,12 +96,7 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
         <Txt v="sub">
           {done}/{total} việc xong
         </Txt>
-        <Txt v="sub">
-          <Txt v="mono" color={t.text}>
-            {fmtDur(planned)}
-          </Txt>{' '}
-          đã lên lịch
-        </Txt>
+        {!!estimate && <Txt v="sub">{estimate}</Txt>}
       </View>
 
       <View style={st.bars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -264,7 +260,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
 }
 
 const useSt = makeStyles((t) => ({
-  scroll: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 130 },
+  scroll: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 24 },
   summary: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },
 
   bars: { flexDirection: 'row', gap: 6, marginTop: 14, marginBottom: 6 },

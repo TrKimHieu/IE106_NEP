@@ -5,10 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { TaskSheet } from '@/components/TaskSheet';
 import { IconBubble, Press, Selection, Txt } from '@/components/ui';
-import { useStore } from '@/store';
+import { occursOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
+import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { fmtDateLong, fmtDur, fmtRange, fmtTime, todayKey } from '@/lib/time';
+import { fmtDateLong, fmtRange, fmtTime, repeatLabel, todayKey } from '@/lib/time';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'past' | 'inbox' | 'done';
 const FILTERS: { key: Filter; label: string }[] = [
@@ -16,7 +17,7 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: 'today', label: 'Hôm nay' },
   { key: 'upcoming', label: 'Sắp tới' },
   { key: 'past', label: 'Đã qua' },
-  { key: 'inbox', label: 'Inbox' },
+  { key: 'inbox', label: 'Hộp chờ' },
   { key: 'done', label: 'Đã xong' },
 ];
 
@@ -31,16 +32,49 @@ function taskDone(t: Task, today: string) {
 
 /** Where a task lives, for grouping: Inbox, daily, or its date. */
 function groupKey(t: Task) {
-  return t.date === null ? 'inbox' : t.repeat === 'daily' ? 'daily' : t.date;
+  return t.date === null ? 'inbox' : t.repeat === 'daily' ? `daily:${repeatLabel(t)}` : t.date;
 }
 
 function groupLabel(k: string) {
-  return k === 'inbox' ? 'Inbox' : k === 'daily' ? 'Mỗi ngày' : fmtDateLong(k);
+  if (k.startsWith('daily:')) return k === 'daily:Hằng ngày' ? 'Mỗi ngày' : `Lặp ${k.slice(6)}`;
+  return k === 'inbox' ? 'Hộp chờ' : fmtDateLong(k);
+}
+
+/**
+ * Accent-insensitive match on the ORIGINAL string, so highlight slices line up
+ * with what the user typed. Mirrors `norm` (NFD + strip marks + lowercase + đ→d)
+ * but keeps original character indices for slicing.
+ */
+function accentChars(s: string): { ch: string; orig: number; len: number }[] {
+  const out: { ch: string; orig: number; len: number }[] = [];
+  let oi = 0;
+  for (const c of s) {
+    const cleaned = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
+    if (cleaned) out.push({ ch: cleaned, orig: oi, len: c.length });
+    oi += c.length;
+  }
+  return out;
+}
+
+function accentMatch(text: string, q: string): { index: number; length: number } | null {
+  if (!q) return null;
+  const qt = accentChars(text);
+  const qs = accentChars(q);
+  const n = qs.length;
+  outer: for (let i = 0; i + n <= qt.length; i++) {
+    for (let k = 0; k < n; k++) {
+      if (qt[i + k].ch !== qs[k].ch) continue outer;
+    }
+    const last = qt[i + n - 1];
+    return { index: qt[i].orig, length: last.orig + last.len - qt[i].orig };
+  }
+  return null;
 }
 
 export default function SearchScreen() {
   const { tasks } = useStore();
   const insets = useSafeAreaInsets();
+  const vp = useViewport(true);
   const t = useTheme();
   const st = useSt();
   const [query, setQuery] = useState('');
@@ -53,12 +87,12 @@ export default function SearchScreen() {
   const groups = useMemo(() => {
     const hits = tasks.filter((x) => {
       if (q) {
-        const hay = norm([x.title, x.notes, ...x.subtasks.map((s) => s.title)].join(' '));
+        const hay = norm([x.title, x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].join(' '));
         if (!hay.includes(q)) return false;
       }
       switch (filter) {
         case 'today':
-          return x.date !== null && (x.date === today || (x.repeat === 'daily' && x.date <= today));
+          return occursOn(x, today);
         case 'upcoming':
           return x.date !== null && x.repeat === 'none' && x.date > today;
         case 'past':
@@ -77,7 +111,7 @@ export default function SearchScreen() {
       map.set(k, [...(map.get(k) ?? []), x]);
     }
     // Inbox first, then daily, then dates from today onwards, then the past (most recent first).
-    const rank = (k: string) => (k === 'inbox' ? 0 : k === 'daily' ? 1 : k >= today ? 2 : 3);
+    const rank = (k: string) => (k === 'inbox' ? 0 : k.startsWith('daily:') ? 1 : k >= today ? 2 : 3);
     return [...map.entries()]
       .sort(([a], [b]) => rank(a) - rank(b) || (rank(a) === 3 ? b.localeCompare(a) : a.localeCompare(b)))
       .map(([k, items]) => ({ key: k, items: items.sort((x, y) => (x.start ?? 0) - (y.start ?? 0)) }));
@@ -85,46 +119,49 @@ export default function SearchScreen() {
 
   const count = groups.reduce((n, g) => n + g.items.length, 0);
 
-  /** Underline the matched part of the title (matching ignores accents, so slice by index). */
+  /** Underline the matched part of the title (matching ignores accents, so marks are folded). */
   const highlight = (text: string) => {
-    const i = q ? norm(text).indexOf(q) : -1;
-    if (i < 0) return text;
+    const m = accentMatch(text, q);
+    if (!m) return text;
+    const { index, length } = m;
     return (
       <>
-        {text.slice(0, i)}
-        <Text style={{ backgroundColor: t.accentSoft, fontFamily: F.bold }}>{text.slice(i, i + q.length)}</Text>
-        {text.slice(i + q.length)}
+        {text.slice(0, index)}
+        <Text style={{ backgroundColor: t.accentSoft, fontFamily: F.bold }}>{text.slice(index, index + length)}</Text>
+        {text.slice(index + length)}
       </>
     );
   };
 
   return (
-    <View style={[st.root, { paddingTop: insets.top }]}>
-      <Txt v="display" style={st.h1} accessibilityRole="header">
+    <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
+      <Txt v="display" style={[st.h1, st.column]} accessibilityRole="header">
         Tìm kiếm
       </Txt>
-      <View style={[st.search, focused && { borderColor: t.text }]}>
-        <Icon name="search" size={20} color={t.sub} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          placeholder="Tên việc, ghi chú, việc con"
-          placeholderTextColor={t.sub}
-          style={st.input}
-          autoCorrect={false}
-          returnKeyType="search"
-          accessibilityLabel="Tìm task"
-        />
-        {!!query && (
-          <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
-            <Icon name="close" size={18} color={t.sub} />
-          </Press>
-        )}
+      <View style={[st.column, st.chrome]}>
+        <View style={[st.search, focused && { borderColor: t.text }]}>
+          <Icon name="search" size={20} color={t.sub} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            placeholder="Tên việc, ghi chú, việc con"
+            placeholderTextColor={t.sub}
+            style={st.input}
+            autoCorrect={false}
+            returnKeyType="search"
+            accessibilityLabel="Tìm tác vụ"
+          />
+          {!!query && (
+            <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
+              <Icon name="close" size={18} color={t.sub} />
+            </Press>
+          )}
+        </View>
       </View>
 
-      <View>
+      <View style={st.column}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
           {FILTERS.map((f) => {
             const sel = f.key === filter;
@@ -138,7 +175,10 @@ export default function SearchScreen() {
         </ScrollView>
       </View>
 
-      <ScrollView contentContainerStyle={st.results} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+      <ScrollView
+        contentContainerStyle={[st.results, st.column]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag">
         <Txt v="caption">{count} kết quả</Txt>
         {count === 0 && (
           <View style={st.empty}>
@@ -146,7 +186,7 @@ export default function SearchScreen() {
               <Icon name="search" size={30} color={t.onAccent} />
             </View>
             <Txt v="h2" style={{ textAlign: 'center' }}>
-              {q ? `Không có kết quả cho “${query.trim()}”` : 'Không có task'}
+              {q ? `Không có kết quả cho “${query.trim()}”` : 'Không có tác vụ'}
             </Txt>
           </View>
         )}
@@ -157,7 +197,7 @@ export default function SearchScreen() {
             </Txt>
             <View style={st.card}>
               {g.items.map((x, i) => {
-                const noteHit = q && !norm(x.title).includes(q) ? [x.notes, ...x.subtasks.map((s) => s.title)].find((s) => norm(s).includes(q)) : null;
+                const noteHit = q && !norm(x.title).includes(q) ? [x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].find((s) => norm(s).includes(q)) : null;
                 const done = taskDone(x, today);
                 return (
                   <Press
@@ -173,7 +213,7 @@ export default function SearchScreen() {
                         {highlight(x.title)}
                       </Txt>
                       <Txt v="mono" numberOfLines={1}>
-                        {x.date === null ? fmtDur(x.duration) : x.duration ? fmtRange(x.start ?? 0, x.duration) : fmtTime(x.start ?? 0)}
+                        {x.start === null ? x.date === null ? 'Chưa gán ngày' : 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
                         {noteHit ? `  “${noteHit}”` : ''}
                       </Txt>
                     </View>
@@ -193,6 +233,10 @@ export default function SearchScreen() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
+  // Header, search field, filter chips and results share one reading column on
+  // wide screens; on a phone the max width never binds.
+  column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+  chrome: { paddingHorizontal: 20 },
   h1: { paddingHorizontal: 20, paddingTop: 14 },
   search: {
     flexDirection: 'row',
@@ -202,7 +246,6 @@ const useSt = makeStyles((t) => ({
     borderRadius: R.control,
     borderWidth: 1.5,
     borderColor: t.line,
-    marginHorizontal: 20,
     marginTop: 14,
     paddingHorizontal: 14,
     height: 54,

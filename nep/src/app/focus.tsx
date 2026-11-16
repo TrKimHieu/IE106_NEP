@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -18,6 +18,7 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { Button, IconBubble, Press, Selection, Txt } from '@/components/ui';
 import { isDone, useStore } from '@/store';
 import { haptic } from '@/lib/motion';
+import { useViewport, CONTENT_MAX_WIDTH } from '@/lib/responsive';
 import { F, R, makeStyles, markColor, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 import { fmtRange, nowMinutes, todayKey } from '@/lib/time';
 
@@ -47,7 +48,7 @@ export default function FocusScreen() {
   const task = tasks.find((x) => x.id === id);
   const date = dateParam || todayKey();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const vp = useViewport();
   const t = useTheme();
   const st = useSt();
   const reduce = useReducedMotion();
@@ -64,14 +65,14 @@ export default function FocusScreen() {
   });
   // The ring measures against the whole task, so joining mid-way shows how much is already gone.
   const [total, setTotal] = useState(() => Math.max(initial, (task?.duration ?? 0) * 60_000, 60_000));
-  const [endAt, setEndAt] = useState<number | null>(() => Date.now() + initial);
+  const [endAt, setEndAt] = useState<number | null>(() => task && task.start !== null && task.duration > 0 ? Date.now() + initial : null);
   const [paused, setPaused] = useState(initial);
   const [now, setNow] = useState(() => Date.now());
   const rang = useRef(false);
 
   const running = endAt !== null;
   const left = running ? Math.max(0, Math.min(total, endAt - now)) : paused;
-  const over = left <= 0;
+  const over = !!task && task.start !== null && task.duration > 0 && left <= 0;
 
   useEffect(() => {
     if (!running) return;
@@ -102,13 +103,30 @@ export default function FocusScreen() {
   if (!task) {
     return (
       <View style={[st.root, st.center, { paddingTop: insets.top }]}>
-        <Txt v="h2">Task không còn tồn tại.</Txt>
+        <Txt v="h2">Tác vụ không còn tồn tại.</Txt>
         <Button label="Quay lại" onPress={() => leave()} style={{ marginTop: 16 }} />
       </View>
     );
   }
 
-  const ring = Math.min(width - 96, 300);
+  if (task.start === null || task.duration <= 0) {
+    return (
+      <View style={[st.root, st.center, { paddingTop: insets.top, gap: 16 }]}>
+        <Icon name="timer" size={36} color={t.sub} />
+        <Txt v="h2">{task.start === null ? 'Chưa có giờ bắt đầu' : 'Chưa đặt thời lượng'}</Txt>
+        <Txt v="sub" style={{ textAlign: 'center' }}>Chọn giờ bắt đầu và thời lượng cho “{task.title}” để dùng bộ đếm tập trung.</Txt>
+        <Button label={task.start === null ? 'Đặt giờ' : 'Thêm thời lượng'} onPress={() => router.replace({ pathname: '/task', params: { id: task.id, date } })} />
+        <Button label="Quay lại" variant="ghost" onPress={leave} />
+      </View>
+    );
+  }
+
+  // Ring fits both axes: wide-and-short (landscape) must not push the timer off screen.
+  const compact = vp.short;
+  const ring = Math.max(120, Math.min(vp.width - 96, vp.usableH - (compact ? 240 : 320), 300));
+  // Full-size portrait keeps the original 54/62 clock; short viewports scale it down with the ring.
+  const clockSize = ring >= 280 ? 54 : Math.round(Math.max(26, Math.min(46, ring * 0.2)));
+  const clockLine = ring >= 280 ? 62 : Math.round(clockSize * 1.15);
   const mark = markColor(task.color, t.bg);
   const done = isDone(task, date);
 
@@ -139,7 +157,16 @@ export default function FocusScreen() {
   };
 
   return (
-    <View style={[st.root, { backgroundColor: mix(task.color, t.bg, t.dark ? 0.07 : 0.1), paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 16) }]}>
+    <View
+      style={[
+        st.root,
+        {
+          backgroundColor: mix(task.color, t.bg, t.dark ? 0.07 : 0.1),
+          paddingTop: insets.top,
+          paddingBottom: Math.max(insets.bottom, 16),
+        },
+        vp.extraPad(12),
+      ]}>
 
       <View style={st.header}>
         <Press onPress={() => leave()} style={st.close} accessibilityRole="button" accessibilityLabel="Thoát chế độ tập trung">
@@ -151,7 +178,9 @@ export default function FocusScreen() {
         <View style={{ width: 48 }} />
       </View>
 
-      <ScrollView contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]}
+        showsVerticalScrollIndicator={false}>
         <View style={st.taskHead}>
           <IconBubble icon={task.icon} color={task.color} filled size={44} />
           <View style={{ flex: 1 }}>
@@ -166,7 +195,7 @@ export default function FocusScreen() {
           <Animated.View style={[st.halo, { width: ring + 40, height: ring + 40, backgroundColor: mix(task.color, t.bg, t.dark ? 0.14 : 0.2) }, halo]} />
           <ProgressRing value={over ? 1 : left / total} size={ring} stroke={14} color={mark} track={mix(task.color, t.bg, 0.25)}>
             <Text
-              style={[st.clock, { color: t.text }]}
+              style={[st.clock, { color: t.text, fontSize: clockSize, lineHeight: clockLine }]}
               accessibilityRole="timer"
               accessibilityLabel={over ? 'Hết giờ' : `Còn ${Math.ceil(left / 60_000)} phút`}>
               {clock(left)}
@@ -175,11 +204,12 @@ export default function FocusScreen() {
           </ProgressRing>
         </View>
 
+        {!!task.notes && <Txt style={{ alignSelf: 'stretch' }} selectable>{task.notes}</Txt>}
         {task.subtasks.length > 0 && (
           <View style={st.subs}>
             {task.subtasks.map((s) => (
+              <View key={s.id}>
               <Press
-                key={s.id}
                 style={st.subRow}
                 onPress={() => {
                   haptic.tick();
@@ -193,25 +223,27 @@ export default function FocusScreen() {
                 </View>
                 <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', color: t.sub }]}>{s.title}</Txt>
               </Press>
+              {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
+              </View>
             ))}
           </View>
         )}
       </ScrollView>
 
-      <View style={st.controls}>
-        <Press onPress={addFive} style={st.side} accessibilityRole="button" accessibilityLabel="Thêm 5 phút">
-          <Icon name="plusFive" size={24} color={t.text} />
+      <View style={[st.controls, compact && st.controlsCompact]}>
+        <Press onPress={addFive} style={[st.side, compact && st.sideCompact]} accessibilityRole="button" accessibilityLabel="Thêm 5 phút">
+          <Icon name="plusFive" size={compact ? 20 : 24} color={t.text} />
           <Txt v="caption">+5 phút</Txt>
         </Press>
         <Press
           onPress={over ? finish : toggle}
-          style={[st.main, { backgroundColor: task.color }]}
+          style={[st.main, compact && st.mainCompact, { backgroundColor: task.color }]}
           accessibilityRole="button"
           accessibilityLabel={over ? 'Hoàn thành' : running ? 'Tạm dừng' : 'Tiếp tục'}>
-          <Icon name={over ? 'check' : running ? 'pause' : 'play'} size={38} color={onAccent(task.color)} />
+          <Icon name={over ? 'check' : running ? 'pause' : 'play'} size={compact ? 30 : 38} color={onAccent(task.color)} />
         </Press>
-        <Press onPress={finish} style={st.side} accessibilityRole="button" accessibilityLabel={done ? 'Đóng' : 'Đánh dấu xong'}>
-          <Icon name="checkCircle" size={24} color={t.text} />
+        <Press onPress={finish} style={[st.side, compact && st.sideCompact]} accessibilityRole="button" accessibilityLabel={done ? 'Đóng' : 'Đánh dấu xong'}>
+          <Icon name="checkCircle" size={compact ? 20 : 24} color={t.text} />
           <Txt v="caption">{done ? 'Đã xong' : 'Xong'}</Txt>
         </Press>
       </View>
@@ -233,6 +265,9 @@ const useSt = makeStyles((t) => ({
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   box: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', paddingTop: 8 },
+  controlsCompact: { paddingTop: 2 },
   side: { width: 76, height: 76, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  sideCompact: { width: 56, height: 56 },
   main: { width: 96, height: 96, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
+  mainCompact: { width: 72, height: 72 },
 }));

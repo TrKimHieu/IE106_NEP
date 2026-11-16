@@ -1,6 +1,7 @@
 # dependencies and build output (the app keeps its own rules in nep/.gitignore)
 node_modules/
 .expo/
+.superpowers/
 dist/
 web-build/
 

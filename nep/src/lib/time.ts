@@ -51,7 +51,29 @@ export function fmtDur(min: number): string {
 
 export function fmtRange(start: number, duration: number): string {
   if (duration <= 0) return fmtTime(start);
-  return `${fmtTime(start)} - ${fmtTime(start + duration)}`;
+  return `${fmtTime(start)} - ${endLabel(start, duration)}`;
+}
+
+export function endLabel(start: number, duration: number): string {
+  return `${fmtTime(start + duration)}${start + duration >= DAY ? ' ngày hôm sau' : ''}`;
+}
+
+export function durationLabel(minutes: number): string {
+  if (!minutes) return 'Không đặt';
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return [h ? `${h} giờ` : '', m ? `${m} phút` : ''].filter(Boolean).join(' ');
+}
+
+/** Only estimated durations contribute; an empty estimate is not a zero-length day. */
+export function durationSummary(items: { duration: number; start?: number | null }[]): string {
+  const total = items.reduce((sum, item) => sum + item.duration, 0);
+  return total ? `${fmtDur(total)} ${items.some((item) => item.duration === 0 || item.start === null) ? 'đã ước lượng' : 'đã lên lịch'}` : '';
+}
+
+/** Moving the start must not silently force a task's end back into the same day. */
+export function moveStartMinute(start: number, deltaMinutes: number): number {
+  'worklet';
+  return Math.max(0, Math.min(DAY - 1, start + Math.round(deltaMinutes / 5) * 5));
 }
 
 export const WEEKDAYS_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -88,11 +110,18 @@ export function addMonths(key: string, n: number): string {
   return dateKey(target);
 }
 
-/** Week span starting on `monday`: 20 – 26/10, or 27/10 – 2/11 across months. */
+/** Week span starting on `monday`: 20-26/10, or 27/10 - 2/11 across months. */
 export function fmtWeekRange(monday: string): string {
   const a = parseKey(monday);
   const b = parseKey(addDays(monday, 6));
   return a.getMonth() === b.getMonth()
-    ? `${a.getDate()} – ${b.getDate()}/${b.getMonth() + 1}`
-    : `${a.getDate()}/${a.getMonth() + 1} – ${b.getDate()}/${b.getMonth() + 1}`;
+    ? `${a.getDate()} - ${b.getDate()}/${b.getMonth() + 1}`
+    : `${a.getDate()}/${a.getMonth() + 1} - ${b.getDate()}/${b.getMonth() + 1}`;
+}
+
+/** "Hằng ngày", or the picked weekdays for a custom repeat: "T2, T4, T6". */
+export function repeatLabel(t: { repeat: 'none' | 'daily'; days?: number[] }): string {
+  if (t.repeat !== 'daily') return 'Một lần';
+  if (!t.days?.length || t.days.length === 7) return 'Hằng ngày';
+  return [...t.days].sort().map((d) => WEEKDAYS_SHORT[d]).join(', ');
 }

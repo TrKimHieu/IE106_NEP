@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 
-import { tasksOn } from '@/store';
+import { dayTasks } from '@/store';
 import type { Task } from '@/store/types';
+import { useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
 import { WEEKDAYS_SHORT, addDays, parseKey, todayKey, weekStart } from '@/lib/time';
 
 import { Press, Selection } from './ui';
 
 const RANGE = 52; // weeks before/after the current one
+
+/**
+ * Height of the strip. The screen that shows it also animates it to 0 when
+ * leaving day mode, so both places have to agree on the number.
+ */
+export function weekStripHeight(short: boolean, showDots: boolean): number {
+  return short ? 52 : showDots ? 84 : 72;
+}
 
 /**
  * Swipeable week of day capsules. The selected day is highlighted in the
@@ -27,6 +36,7 @@ export function WeekStrip({
 }) {
   const t = useTheme();
   const st = useSt();
+  const vp = useViewport();
   const [width, setWidth] = useState(0);
   const list = useRef<FlatList<string>>(null);
   const base = weekStart(todayKey());
@@ -37,7 +47,11 @@ export function WeekStrip({
     if (width && selIndex >= 0) list.current?.scrollToIndex({ index: selIndex, animated: true });
   }, [selIndex, width]);
 
-  const height = showDots ? 84 : 72;
+  // Short viewports (landscape) keep the strip but compress it: date numbers
+  // only, no dots, so the timeline still gets most of the height.
+  const compact = vp.short;
+  const dots = showDots && !compact;
+  const height = weekStripHeight(compact, showDots);
 
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height }}>
@@ -68,7 +82,7 @@ export function WeekStrip({
                 const key = addDays(wk, i);
                 const sel = key === selected;
                 const isToday = key === todayKey();
-                const day = tasksOn(tasks, key);
+                const day = dayTasks(tasks, key);
                 const fg = sel ? t.onAccent : t.text;
                 return (
                   <Press
@@ -77,12 +91,12 @@ export function WeekStrip({
                     onPress={() => onSelect(key)}
                     accessibilityRole="button"
                     accessibilityState={{ selected: sel }}
-                    accessibilityLabel={`${label} ngày ${parseKey(key).getDate()}, ${day.length} task${isToday ? ', hôm nay' : ''}`}>
+                    accessibilityLabel={`${label} ngày ${parseKey(key).getDate()}, ${day.length} tác vụ${isToday ? ', hôm nay' : ''}`}>
                     <View style={[st.capsule, { height: height - 4 }, isToday && !sel && st.today]}>
                       {sel && <Selection color={t.accent} radius={R.full} />}
-                      <Text style={[st.dow, { color: sel ? t.onAccent : t.sub }]}>{label}</Text>
-                      <Text style={[st.num, { color: fg }]}>{parseKey(key).getDate()}</Text>
-                      {showDots && (
+                      {!compact && <Text style={[st.dow, { color: sel ? t.onAccent : t.sub }]}>{label}</Text>}
+                      <Text style={[st.num, compact && st.numCompact, { color: fg }]}>{parseKey(key).getDate()}</Text>
+                      {dots && (
                         <View style={st.dots}>
                           {day.slice(0, 3).map((task) => (
                             <View key={task.id} style={[st.dot, { backgroundColor: sel ? t.onAccent : task.color }]} />
@@ -104,10 +118,12 @@ export function WeekStrip({
 const useSt = makeStyles((t) => ({
   week: { flexDirection: 'row', paddingHorizontal: 10 },
   slot: { flex: 1, alignItems: 'center' },
-  capsule: { width: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  // Fills its slot up to 48: never overflows on 320dp, stays a capsule on wide screens.
+  capsule: { width: '100%', maxWidth: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', gap: 2 },
   today: { borderWidth: 1.5, borderColor: t.text },
   dow: { fontFamily: F.medium, fontSize: 12, lineHeight: 15 },
   num: { fontFamily: F.bold, fontSize: 18, lineHeight: 22, fontVariant: ['tabular-nums'] },
+  numCompact: { fontSize: 17, lineHeight: 21 },
   dots: { flexDirection: 'row', gap: 3, height: 5, marginTop: 2 },
   dot: { width: 5, height: 5, borderRadius: 3 },
 }));

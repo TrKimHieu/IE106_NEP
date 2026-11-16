@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { R, makeStyles, onAccent, taskInk, useTheme } from '@/lib/theme';
-import { fmtDate, fmtDur, fmtTime, todayKey } from '@/lib/time';
+import { fmtDate, fmtDur, fmtRange, repeatLabel, todayKey } from '@/lib/time';
 
 import { useTaskActions } from './Feedback';
 import { Icon, type IconName } from './Icon';
@@ -25,8 +25,8 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
   const inInbox = task.date === null;
   const start = task.start ?? 0;
   const when = inInbox
-    ? `Inbox, ${fmtDur(task.duration)}`
-    : `${task.repeat === 'daily' ? 'Mỗi ngày' : fmtDate(task.date!)}, ${fmtTime(start)}${task.duration ? ` - ${fmtTime(start + task.duration)}` : ''}`;
+    ? `Hộp chờ${task.duration ? `, ${fmtDur(task.duration)}` : ''}`
+    : `${task.repeat === 'daily' ? repeatLabel(task) : fmtDate(task.date!)}, ${task.start === null ? 'Chưa có giờ' : fmtRange(start, task.duration)}`;
   const subDone = task.subtasks.filter((s) => s.done).length;
   const ink = taskInk(task.color, t);
 
@@ -54,7 +54,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
             </Txt>
             {task.repeat === 'daily' && (
               <View style={{ flexDirection: 'row' }}>
-                <Pill icon="repeat">Lặp hằng ngày</Pill>
+                <Pill icon="repeat">Lặp: {repeatLabel(task).toLowerCase()}</Pill>
               </View>
             )}
           </View>
@@ -74,7 +74,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
             {overflow
               .filter((a) => !a.hidden)
               .map((a, i) => (
-                <Press key={a.label} style={[st.menuItem, i > 0 && st.menuLine]} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={`${a.label} task`}>
+                <Press key={a.label} style={[st.menuItem, i > 0 && st.menuLine]} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={`${a.label} tác vụ`}>
                   <Icon name={a.icon} size={20} color={a.danger ? t.danger : t.text} />
                   <Txt v="label" color={a.danger ? t.danger : t.text}>
                     {a.label}
@@ -92,8 +92,8 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
               Việc con {subDone}/{task.subtasks.length}
             </Txt>
             {task.subtasks.map((s) => (
+              <View key={s.id}>
               <Press
-                key={s.id}
                 style={st.subRow}
                 onPress={() => dispatch({ type: 'toggleSubtask', id: task.id, subId: s.id })}
                 accessibilityRole="checkbox"
@@ -104,11 +104,15 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
                 </View>
                 <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', color: t.sub }]}>{s.title}</Txt>
               </Press>
+              {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
+              </View>
             ))}
           </View>
         )}
 
-        {!inInbox && !done && task.duration > 0 && (
+        {!inInbox && task.start === null && <Button label="Đặt giờ" icon="calendarEdit" variant="surface" style={{ marginTop: 22 }}
+          onPress={() => close(() => router.push({ pathname: '/task', params: { id: task.id, date: date ?? task.date ?? todayKey(), schedule: '1' } }))} />}
+        {!inInbox && task.start !== null && !done && task.duration > 0 && (
           <Button
             label="Bắt đầu tập trung"
             icon="timer"
@@ -118,7 +122,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
           />
         )}
         <Button
-          label="Sửa task"
+          label="Sửa tác vụ"
           icon="pencil"
           variant="surface"
           style={{ marginTop: !inInbox && !done && task.duration > 0 ? 10 : 22 }}

@@ -7,6 +7,7 @@ import { Timeline } from '@/components/Timeline';
 import { Press, Selection, Txt } from '@/components/ui';
 import { useStore } from '@/store';
 import type { Layout, Task } from '@/store/types';
+import { useViewport, CONTENT_MAX_WIDTH } from '@/lib/responsive';
 import { ACCENTS, F, PALETTE, R, makeStyles, onAccent, useTheme } from '@/lib/theme';
 
 const LAYOUTS: { key: Layout; label: string }[] = [
@@ -31,10 +32,14 @@ export default function Customization() {
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
+  const vp = useViewport();
+  // Six accents share one row: shrink the swatches on 320dp instead of clipping them.
+  // Five 6dp gaps plus the 20dp page padding are already spoken for.
+  const swatch = Math.max(32, Math.min(46, Math.floor((vp.width - 70) / 6)));
 
   return (
-    <View style={[st.root, { paddingTop: insets.top }]}>
-      <View style={st.top}>
+    <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
+      <View style={[st.top, st.column]}>
         <Press onPress={() => router.back()} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={22} color={t.text} />
         </Press>
@@ -42,7 +47,7 @@ export default function Customization() {
           Màu nhấn và bố cục
         </Txt>
       </View>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60 }}>
+      <ScrollView contentContainerStyle={[st.scroll, st.column]}>
         <View style={st.preview} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <Timeline date="2099-01-01" tasks={PREVIEW} layout={settings.layout} onOpen={() => {}} onToggle={() => {}} />
         </View>
@@ -61,8 +66,8 @@ export default function Customization() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: sel }}
                 accessibilityLabel={`Màu nhấn ${ACCENT_NAMES[i]}`}>
-                <View style={[st.swatch, { backgroundColor: c }, sel && { borderColor: t.text }]}>
-                  {sel && <Icon name="check" size={18} color={onAccent(c)} />}
+                <View style={[st.swatch, { backgroundColor: c, width: swatch, height: swatch, borderRadius: swatch / 2 }, sel && { borderColor: t.text }]}>
+                  {sel && <Icon name="check" size={swatch * 0.4} color={onAccent(c)} />}
                 </View>
                 <Txt v="caption" color={sel ? t.text : t.sub}>
                   {ACCENT_NAMES[i]}
@@ -96,13 +101,16 @@ export default function Customization() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
+  // Shared reading column so wide screens (landscape, web) do not stretch the form.
+  column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+  scroll: { padding: 20, paddingBottom: 60 },
   top: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingTop: 12 },
   back: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   preview: { backgroundColor: t.surface, borderRadius: R.card, maxHeight: 300, overflow: 'hidden' },
   label: { marginTop: 28, marginBottom: 12, marginLeft: 4 },
-  accents: { flexDirection: 'row', justifyContent: 'space-between' },
-  accentItem: { alignItems: 'center', gap: 6, width: 52 },
-  swatch: { width: 46, height: 46, borderRadius: R.full, borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  accents: { flexDirection: 'row', justifyContent: 'space-between', gap: 6 },
+  accentItem: { flex: 1, alignItems: 'center', gap: 6, maxWidth: 52 },
+  swatch: { borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   hint: { marginTop: 12 },
   segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.control, padding: 4, gap: 4 },
   segItem: { flex: 1, height: 42, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },

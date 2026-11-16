@@ -76,7 +76,7 @@ function reducer(state: State, a: Action): State {
 type Store = State & {
   ready: boolean;
   dispatch: (a: Action) => void;
-  /** The day shown on the timeline; the centre "+" adds tasks to it. Not persisted. */
+  /** The day shown on the timeline. New tasks default to today until explicitly reassigned. Not persisted. */
   viewDate: string;
   setViewDate: (d: string) => void;
 };
@@ -100,10 +100,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    let raw: string | null = null;
     AsyncStorage.getItem(KEY)
-      .then((raw) => {
+      .then((r) => {
+        raw = r;
         if (raw) {
           const parsed = JSON.parse(raw) as State;
+          if (!Array.isArray(parsed?.tasks)) throw new Error('bad tasks');
           const settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
           // Accents from the earlier coral design are not in the new set: move them to the default.
           if (!(ACCENTS as readonly string[]).includes(settings.accent)) settings.accent = DEFAULT_ACCENT;
@@ -113,7 +116,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           dispatch({ type: 'hydrate', state: { tasks, settings } });
         }
       })
-      .catch(() => {})
+      // Unreadable data: park it under a backup key before the seed overwrites it.
+      .catch(() => (raw ? AsyncStorage.setItem(`${KEY}:backup:${Date.now()}`, raw).catch(() => {}) : undefined))
       .finally(() => setReady(true));
   }, []);
 
@@ -135,12 +139,7 @@ export function useAccent(): string {
   return useStore().settings.accent;
 }
 
-/** Scheduled tasks visible on `date`, sorted by start time. */
-export function tasksOn(tasks: Task[], date: string): Task[] {
-  return tasks
-    .filter((t) => t.start !== null && (t.date === date || (t.repeat === 'daily' && t.date !== null && t.date <= date)))
-    .sort((a, b) => (a.start ?? 0) - (b.start ?? 0));
-}
+export { dayTasks, tasksOn, occursOn, unscheduledOn, countedOn } from '@/lib/taskSchedule';
 
 export function inboxTasks(tasks: Task[]): Task[] {
   return tasks.filter((t) => t.date === null && !t.doneDates.length);

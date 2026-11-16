@@ -8,8 +8,10 @@ import { Avatar } from '@/components/Avatar';
 import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
+import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
+import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
 import { fmtTime } from '@/lib/time';
 
@@ -49,6 +51,7 @@ export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
+  const vp = useViewport(true);
   const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'wake' | 'sleep'>(null);
   const [draftTime, setDraftTime] = useState(0);
   const [draftName, setDraftName] = useState(settings.name);
@@ -81,8 +84,8 @@ export default function ProfileScreen() {
   };
 
   return (
-    <View style={[st.root, { paddingTop: insets.top }]}>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
+    <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
+      <ScrollView contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]} showsVerticalScrollIndicator={false}>
         <View style={st.top}>
           <Press onPress={() => setSheet('photo')} accessibilityRole="button" accessibilityLabel="Đổi ảnh đại diện" style={st.avatarWrap}>
             <View style={st.avatarRing}>
@@ -111,7 +114,7 @@ export default function ProfileScreen() {
           {[
             { n: completed, l: 'lần hoàn thành' },
             { n: days, l: 'ngày liên tục' },
-            { n: tasks.length, l: 'task đang có' },
+            { n: tasks.length, l: 'tác vụ đang có' },
           ].map((s, i) => (
             <View key={s.l} style={[st.statBox, i > 0 && st.statLine]}>
               <Txt v="number" style={{ fontSize: 26, lineHeight: 30 }}>
@@ -147,7 +150,7 @@ export default function ProfileScreen() {
             right={
               <Switch
                 value={settings.notifications}
-                onValueChange={(v) => dispatch({ type: 'settings', patch: { notifications: v } })}
+                onValueChange={async (v) => dispatch({ type: 'settings', patch: { notifications: v && (await askReminderPermission()) } })}
                 trackColor={{ true: t.text, false: t.faint }}
                 thumbColor={settings.notifications ? t.accent : '#FFFFFF'}
                 accessibilityLabel="Nhắc nhở"
@@ -156,7 +159,8 @@ export default function ProfileScreen() {
           />
           <Row icon="alarm" label="Giờ thức dậy" value={fmtTime(settings.wake)} onPress={() => openTime('wake')} />
           <Row icon="moon" label="Giờ đi ngủ" value={fmtTime(settings.sleep)} onPress={() => openTime('sleep')} />
-          <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} last />
+          <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
+          <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} last />
         </View>
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
@@ -167,7 +171,7 @@ export default function ProfileScreen() {
             icon="reset"
             label="Đặt lại dữ liệu mẫu"
             onPress={() =>
-              confirm('Đặt lại dữ liệu mẫu?', 'Mọi task bạn đã thêm sẽ bị xóa và thay bằng dữ liệu mẫu ban đầu.', () => dispatch({ type: 'reset' }))
+              confirm('Đặt lại dữ liệu mẫu?', 'Mọi tác vụ bạn đã thêm sẽ bị xóa và thay bằng dữ liệu mẫu ban đầu.', () => dispatch({ type: 'reset' }))
             }
             last
           />
@@ -204,7 +208,7 @@ export default function ProfileScreen() {
         )}
       </Sheet>
 
-      <Sheet visible={sheet === 'name'} onClose={() => setSheet(null)}>
+      <Sheet visible={sheet === 'name'} onClose={() => setSheet(null)} scroll>
         <Txt v="h1" style={st.sheetTitle}>
           Đổi tên
         </Txt>
@@ -233,11 +237,11 @@ export default function ProfileScreen() {
         />
       </Sheet>
 
-      <Sheet visible={sheet === 'wake' || sheet === 'sleep'} onClose={() => setSheet(null)}>
+      <Sheet visible={sheet === 'wake' || sheet === 'sleep'} onClose={() => setSheet(null)} scroll>
         <Txt v="h1" style={st.sheetTitle}>
           {sheet === 'wake' ? 'Giờ thức dậy' : 'Giờ đi ngủ'}
         </Txt>
-        <TimeWheel value={draftTime} onChange={setDraftTime} color={t.accent} />
+        <TimeWheel value={draftTime} onChange={setDraftTime} color={t.accent} rows={vp.short ? 3 : 5} />
         <Button
           label="Lưu giờ"
           style={{ marginTop: 16 }}
@@ -253,6 +257,7 @@ export default function ProfileScreen() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
+  scroll: { padding: 20, paddingBottom: 40 },
   top: { alignItems: 'center', paddingTop: 12 },
   avatarWrap: { width: 108, height: 108 },
   avatarRing: { width: 108, height: 108, borderRadius: R.full, borderWidth: 3, borderColor: t.accent, alignItems: 'center', justifyContent: 'center' },

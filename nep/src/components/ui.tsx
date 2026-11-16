@@ -1,12 +1,13 @@
 import { useEffect, type ReactNode } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
   type PressableProps,
   type StyleProp,
   type TextProps,
@@ -26,6 +27,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useKeyboardHeight } from '@/lib/keyboard';
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 
@@ -98,6 +100,7 @@ export function Button({
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled }}
       style={[
         st.btn,
@@ -123,31 +126,66 @@ export function Sheet({
   children,
   handleColor,
   style,
+  scroll = false,
 }: {
   visible: boolean;
   onClose: () => void;
   children: ReactNode;
   handleColor?: string;
   style?: StyleProp<ViewStyle>;
+  /** Wrap the body in a ScrollView: needed when the content can outgrow a short viewport. */
+  scroll?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const t = useTheme();
   const st = useSt();
+  // Lift the whole sheet above the keyboard. Reading the keyboard height beats
+  // KeyboardAvoidingView here too: the same value positions and caps the sheet.
+  // Android resizes the window by itself, so only iOS pads.
+  const kbRaw = useKeyboardHeight();
+  const kb = Platform.OS === 'ios' ? kbRaw : 0;
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       {visible && (
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={st.sheetRoot}>
+        <View style={st.sheetRoot}>
           <Animated.View entering={layoutAnim(FadeIn.duration(180))} exiting={layoutAnim(FadeOut.duration(150))} style={StyleSheet.absoluteFill}>
             <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
           </Animated.View>
           <Animated.View
             entering={layoutAnim(SlideInDown.duration(TIMING.base.duration).easing(EASE_OUT))}
             exiting={layoutAnim(SlideOutDown.duration(200))}
-            style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }, style]}>
+            style={[
+              st.sheet,
+              {
+                // The keyboard covers the home-indicator strip, so its inset is not
+                // needed while it is up; only a small gap above the keyboard edge.
+                paddingBottom: kb > 0 ? 16 : Math.max(insets.bottom, 16) + 8,
+                paddingLeft: Math.max(20, insets.left),
+                paddingRight: Math.max(20, insets.right),
+                // 92% of the window ignored the notch and the status bar; cap to the
+                // visible area instead, minus whatever the keyboard takes.
+                maxHeight: height - insets.top - 16 - kb,
+                // Lifts the sheet off the keyboard without padding the root, which
+                // would shrink the full-screen backdrop and leave an undimmed strip.
+                marginBottom: kb,
+              },
+              style,
+            ]}>
             <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
-            {children}
+            {scroll ? (
+              <ScrollView
+                style={st.sheetBody}
+                contentContainerStyle={st.sheetBodyContent}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}>
+                {children}
+              </ScrollView>
+            ) : (
+              children
+            )}
           </Animated.View>
-        </KeyboardAvoidingView>
+        </View>
       )}
     </Modal>
   );
@@ -274,11 +312,12 @@ const useSt = makeStyles((t) => ({
   backdrop: { flex: 1 },
   sheet: {
     backgroundColor: t.bg,
-    borderTopLeftRadius: R.card + 6,
-    borderTopRightRadius: R.card + 6,
+    borderTopLeftRadius: R.card,
+    borderTopRightRadius: R.card,
     paddingHorizontal: 20,
     paddingTop: 10,
-    maxHeight: '92%',
   },
+  sheetBody: { flexGrow: 0, flexShrink: 1 },
+  sheetBodyContent: { paddingBottom: 4 },
   handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: 18 },
 }));

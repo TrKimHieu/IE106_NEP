@@ -1,19 +1,21 @@
 import type { IconName } from '@/components/Icon';
 
-export type Subtask = { id: string; title: string; done: boolean };
+export type Subtask = { id: string; title: string; done: boolean; notes?: string };
 
 export type Task = {
   id: string;
   title: string;
   icon: IconName;
   color: string;
-  /** null = in the Inbox (unscheduled). */
+  /** Assigned day; null only for legacy undated Inbox tasks. New tasks default to today. */
   date: string | null;
-  /** Minutes since midnight; null for Inbox tasks. */
+  /** Minutes since midnight; null = not timed yet (may still belong to a day). */
   start: number | null;
-  /** Minutes. 0 = a point-in-time task (e.g. wake up). */
+  /** Estimated minutes. 0 = no duration set (start-only task). */
   duration: number;
   repeat: 'none' | 'daily';
+  /** Custom repeat: weekdays (Mon = 0 ... Sun = 6) a 'daily' task runs on. Absent = every day. */
+  days?: number[];
   /** Dates (YYYY-MM-DD) on which this task was completed. */
   doneDates: string[];
   notes: string;
@@ -24,6 +26,8 @@ export type Task = {
 
 export type Layout = 'full' | 'simplified' | 'minimal';
 export type ThemeMode = 'system' | 'light' | 'dark';
+
+export type QuickTask = { title: string; icon: IconName; duration: number; color: string };
 
 export type Settings = {
   onboarded: boolean;
@@ -36,6 +40,8 @@ export type Settings = {
   /** data: URI of the profile photo (kept inline so it survives cache purges and works on web). */
   avatar: string | null;
   theme: ThemeMode;
+  /** User-editable templates shown on the first step of the task form. */
+  quickTasks: QuickTask[];
 };
 
 export type State = { tasks: Task[]; settings: Settings };

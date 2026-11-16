@@ -37,6 +37,12 @@ export const DEFAULT_SETTINGS: Settings = {
   name: 'Bạn',
   avatar: null,
   theme: 'system',
+  quickTasks: [
+    { title: 'Trả lời email', icon: 'at', duration: 15, color: PALETTE[0] },
+    { title: 'Xem phim', icon: 'tv', duration: 90, color: PALETTE[7] },
+    { title: 'Gặp bạn bè', icon: 'people', duration: 60, color: PALETTE[5] },
+    { title: 'Chạy bộ', icon: 'run', duration: 45, color: PALETTE[3] },
+  ],
 };
 
 /** Demo data, always relative to today so the timeline never looks stale. */

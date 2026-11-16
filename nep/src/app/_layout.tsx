@@ -15,13 +15,18 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { FeedbackProvider } from '@/components/Feedback';
 import { StoreProvider, useStore } from '@/store';
+import { syncReminders } from '@/lib/reminders';
 import { useTheme } from '@/lib/theme';
 
 // Keep the native splash up until fonts and saved data are ready: no spinner, no font flash.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Root({ fontsReady }: { fontsReady: boolean }) {
-  const { ready } = useStore();
+  const { ready, tasks, settings } = useStore();
+  // Keep scheduled reminders in step with the tasks and the switch.
+  useEffect(() => {
+    if (ready) syncReminders(tasks, settings.notifications).catch(() => {});
+  }, [ready, tasks, settings.notifications]);
   const t = useTheme();
   const loaded = ready && fontsReady;
 
@@ -36,8 +41,10 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
-        <Stack.Screen name="task" options={{ presentation: 'modal' }} />
+        {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
+        <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="customization" />
+        <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
         <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />
       </Stack>
     </>

@@ -8,7 +8,7 @@ import { isDone } from '@/store';
 import type { Layout, Task } from '@/store/types';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, mix, onAccent, useTheme } from '@/lib/theme';
-import { DAY, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
+import { fmtDur, fmtRange, fmtTime, moveStartMinute, nowMinutes, todayKey } from '@/lib/time';
 
 import { Icon } from './Icon';
 import { CheckCircle, IconBubble, Press, Txt } from './ui';
@@ -62,7 +62,7 @@ export function Timeline({
         <View style={st.emptyMark}>
           <Icon name="calendar" size={30} color={t.onAccent} />
         </View>
-        <Txt v="h2">Không có task</Txt>
+        <Txt v="h2">Không có tác vụ</Txt>
       </View>
     );
   }
@@ -84,7 +84,7 @@ export function Timeline({
   const firstStart = tasks[0].start ?? 0;
 
   return (
-    <View style={{ paddingTop: 14, paddingBottom: 130 }}>
+    <View style={{ paddingTop: 14, paddingBottom: 24 }}>
       {date === today && now < firstStart && nowLine(tasks[0])}
       {tasks.map((task, i) => {
         const start = task.start ?? 0;
@@ -140,7 +140,7 @@ export function Timeline({
  * - a long press that lifts the whole row so it can be dragged to a new time.
  * Taps still open the task, and the check circle stays a separate target.
  */
-function TaskRow({
+export function TaskRow({
   task,
   date,
   now,
@@ -154,6 +154,7 @@ function TaskRow({
   onDelete,
   onMove,
   onFocus,
+  frozen,
 }: {
   task: Task;
   date: string;
@@ -163,6 +164,8 @@ function TaskRow({
   layout: Layout;
   timeW: number;
   railW: number;
+  /** Pins a gesture state for the design component gallery. */
+  frozen?: { swipeX?: number; dragStart?: number };
 } & RowHandlers) {
   const t = useTheme();
   const st = useSt();
@@ -178,7 +181,8 @@ function TaskRow({
 
   const canSwipe = !!onDelete;
   const canDelete = canSwipe && !task.kind; // wake/sleep anchors are driven by settings
-  const canDrag = !!onMove && !task.kind;
+  // A repeating task has one start for every day, so a drag would move all of them.
+  const canDrag = !!onMove && !task.kind && task.repeat === 'none';
 
   // A swipe or drag ends with the pointer lifting over the row; on web (and
   // sometimes on Android) that also lands as a tap, which can arrive before the
@@ -196,7 +200,7 @@ function TaskRow({
   };
 
   // ----- swipe -----
-  const tx = useSharedValue(0);
+  const tx = useSharedValue(frozen?.swipeX ?? 0);
   const armed = useSharedValue(0); // -1 delete, 0 none, 1 done
   const swiping = useSharedValue(false);
 
@@ -244,11 +248,10 @@ function TaskRow({
 
   // ----- long-press drag -----
   const ty = useSharedValue(0);
-  const lift = useSharedValue(0);
+  const lift = useSharedValue(frozen?.dragStart != null ? 1 : 0);
   const target = useSharedValue(start);
   const dragging = useSharedValue(false);
-  const [preview, setPreview] = useState<number | null>(null);
-  const maxStart = DAY - Math.max(task.duration, 5);
+  const [preview, setPreview] = useState<number | null>(frozen?.dragStart ?? null);
 
   const pickUp = useCallback(() => {
     gestureStart();
@@ -281,7 +284,7 @@ function TaskRow({
     onUpdate: (e) => {
       'worklet';
       ty.value = e.translationY;
-      const m = Math.min(maxStart, Math.max(0, start + Math.round(e.translationY / PX_PER_STEP) * 5));
+      const m = moveStartMinute(start, e.translationY / PX_PER_STEP * 5);
       if (m !== target.value) {
         target.value = m;
         scheduleOnRN(stepTo, m);
@@ -436,7 +439,8 @@ const useSt = makeStyles((t) => ({
   timeEnd: { fontFamily: F.mono, fontSize: 11, color: t.sub, fontVariant: ['tabular-nums'] },
   rail: { alignItems: 'center', alignSelf: 'stretch', marginVertical: -6 },
   line: { position: 'absolute', width: LINE },
-  swipeArea: { flex: 1, alignSelf: 'stretch' },
+  // Clip the sliding card so a left swipe never covers the icon rail.
+  swipeArea: { flex: 1, alignSelf: 'stretch', overflow: 'hidden', borderRadius: R.control },
   action: {
     ...StyleSheet.absoluteFill,
     borderRadius: R.control,
