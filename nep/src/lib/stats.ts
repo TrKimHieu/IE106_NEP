@@ -1,7 +1,7 @@
 import type { Task } from '../store/types';
 import { streakHistory } from './streak';
 import { occursOn } from './taskSchedule';
-import { addDays, addMonths, weekStart } from './time';
+import { addDays, addMonths, todayKey, weekStart } from './time';
 
 export type Period = 'week' | 'month';
 export type Range = { start: string; end: string };
@@ -52,7 +52,8 @@ export type PeriodSummary = {
   insight: string;
 };
 
-export function periodSummary(tasks: Task[], period: Period, anchor: string): PeriodSummary {
+/** `today` cuts the streak history so future days are never missed days and past periods match the flame. */
+export function periodSummary(tasks: Task[], period: Period, anchor: string, today: string = todayKey()): PeriodSummary {
   const range = periodRange(period, anchor);
   const cur = minutesByTag(tasks, range);
   const prev = minutesByTag(tasks, previousRange(period, anchor));
@@ -63,7 +64,7 @@ export function periodSummary(tasks: Task[], period: Period, anchor: string): Pe
   const real = tasks.filter((t) => !t.kind);
   let doneCount = 0, scheduled = 0, best = 0, run = 0, longestStreak = 0;
   let bestDay: string | null = null;
-  const { status } = streakHistory(tasks, range.end);
+  const { status } = streakHistory(tasks, today);
   for (const d of days(range)) {
     const n = real.filter((t) => doneThatDay(t, d)).length;
     scheduled += real.filter((t) => occursOn(t, d)).length;
