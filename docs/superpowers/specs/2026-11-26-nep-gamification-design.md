@@ -1,4 +1,4 @@
-# Nếp — vòng gỗ, huy hiệu, Nếp Wrapped (thiết kế ngắn)
+# Nếp — huy hiệu, Nếp Wrapped (thiết kế ngắn)
 
 Ngày: 2026-11-26 · Bổ sung cho `2026-11-26-nep-xay-nep-song-design.md` · Nhánh `nep-xay-nep-song`
 
@@ -11,7 +11,7 @@ Làm Nếp hấp dẫn hơn khi demo: có điểm gắn cảm xúc (vòng gỗ l
 - Không làm: âm thanh, thông báo đẩy khi mở huy hiệu, vòng gỗ cho từng gói.
 
 ## Các hướng đã cân nhắc
-- **Hình thức:** người dùng xem 4 bản phác (cây minh hoạ, vòng gỗ, tấm vải dệt, chỉ số và chấm ngày) và **chọn vòng gỗ**. Lý do: cây minh hoạ trông "nhựa và giả"; vòng gỗ giữ ý lớn dần nhưng trừu tượng, cùng kiểu với các thanh tròn đồng tâm đã có trong app.
+- **Hình thức:** người dùng xem 4 bản phác (cây minh hoạ, vòng gỗ, tấm vải dệt, chỉ số và chấm ngày) và **chọn vòng gỗ**. Lý do: cây minh hoạ trông "nhựa và giả"; vòng gỗ giữ ý lớn dần nhưng trừu tượng, cùng kiểu với các thanh tròn đồng tâm đã có trong app. **Cập nhật sau khi xem trên app:** người dùng chọn bỏ hẳn vòng gỗ, chỉ giữ ngọn lửa + số chuỗi ngày đã có ở thẻ đầu Tổng quan.
 - **Huy hiệu:** (a) tính lại mỗi lần render từ dữ liệu; (b) lưu ngày mở khoá vào settings. **Chọn (a)** cho trạng thái mở khoá, thêm `settings.seenBadges` chỉ để biết huy hiệu nào mới mà hiện toast. Không phải migrate dữ liệu.
 - **Wrapped:** (a) màn riêng `/wrapped` dạng trang vuốt (dùng lại cách làm của `/guide`); (b) sheet trong Tổng quan. **Chọn (a)** vì toàn màn hình mới có cảm giác "story" để trình chiếu.
 
@@ -35,7 +35,7 @@ Làm Nếp hấp dẫn hơn khi demo: có điểm gắn cảm xúc (vòng gỗ l
    - tổng giờ đã làm
    - nhãn chăm nhất kèm % so với tháng trước
    - ngày đỉnh nhất
-   - chuỗi dài nhất và vòng gỗ của tháng
+   - chuỗi dài nhất (ngọn lửa)
    - huy hiệu mở trong tháng
 
    Trang cuối có nút chia sẻ. Nền dùng màu nhấn, chữ lớn.
