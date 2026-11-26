@@ -1,6 +1,6 @@
 import type { Task } from '../store/types';
 
-export type TaskDraft = Pick<Task, 'title' | 'icon' | 'color' | 'date' | 'start' | 'duration' | 'repeat' | 'days' | 'notes' | 'subtasks'>;
+export type TaskDraft = Pick<Task, 'title' | 'icon' | 'color' | 'tag' | 'date' | 'start' | 'duration' | 'repeat' | 'days' | 'notes' | 'subtasks'>;
 
 export function createTaskDraft(existing: TaskDraft | undefined, accent: string, defaultDate?: string): TaskDraft {
   const now = new Date();

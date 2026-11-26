@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ICON_GROUPS, Icon, type IconName } from '@/components/Icon';
 import { useFeedback } from '@/components/Feedback';
 import { IconPicker } from '@/components/IconPicker';
-import { ColorRow, DateChips, DurationPicker, RepeatPicker, StartClock } from '@/components/task-editor/FormPickers';
+import { ColorRow, DateChips, DurationPicker, RepeatPicker, StartClock, TagPicker } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Selection, Sheet, Txt } from '@/components/ui';
 import { useKeyboardHeight } from '@/lib/keyboard';
 import { validateTaskDraft } from '@/lib/taskDraft';
@@ -50,6 +50,7 @@ export default function TaskEditor() {
   const [icon, setIcon] = useState<IconName>(existing?.icon ?? 'at');
   const iconTouched = useRef(!!existing);
   const [color, setColor] = useState(existing?.color ?? settings.accent);
+  const [tag, setTag] = useState(existing?.tag ?? 'Cá nhân');
   const [date, setDate] = useState<string | null>(
     scheduling ? baseDate : existing ? existing.date : p.inbox === '1' ? null : baseDate,
   );
@@ -86,8 +87,8 @@ export default function TaskEditor() {
   const [discardAction, setDiscardAction] = useState<{ repeat: () => void } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const saving = useRef(false);
-  const [baseline] = useState(() => JSON.stringify({ title, icon, color, date, start, duration, repeat, repeatDays, notes, subtasks }));
-  const dirty = !!newSub.trim() || baseline !== JSON.stringify({ title, icon, color, date, start, duration, repeat, repeatDays, notes, subtasks });
+  const [baseline] = useState(() => JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, notes, subtasks }));
+  const dirty = !!newSub.trim() || baseline !== JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, notes, subtasks });
   const leave = () => { if (router.canGoBack()) router.back(); else router.replace('/'); };
   usePreventRemove(dirty && !saved && !discarding, ({ repeat }) => setDiscardAction({ repeat }));
   useEffect(() => { if (saved) { if (router.canGoBack()) router.back(); else router.replace('/'); } }, [saved]);
@@ -116,6 +117,7 @@ export default function TaskEditor() {
       title: title.trim(),
       icon,
       color,
+      tag,
       date: keepDate ? existing!.date : date,
       start: date === null ? null : start,
       duration,
@@ -149,7 +151,7 @@ export default function TaskEditor() {
     return settings.quickTasks.filter((x) => x.title.trim()).map((x) => ({ ...x, start: s0 }));
   }, [settings.quickTasks]);
   const isQuick = settings.quickTasks.some((q) => q.title === title.trim());
-  const saveQuick = () => dispatch({ type: 'settings', patch: { quickTasks: [...settings.quickTasks, { title: title.trim(), icon, duration, color }] } });
+  const saveQuick = () => dispatch({ type: 'settings', patch: { quickTasks: [...settings.quickTasks, { title: title.trim(), icon, duration, color, tag }] } });
 
   return (
     <View style={[st.root, { paddingTop: topPad }]}>
@@ -204,6 +206,7 @@ export default function TaskEditor() {
                   setIcon(sg.icon);
                   setDuration(sg.duration);
                   setColor(sg.color);
+                  if (sg.tag) setTag(sg.tag);
                   iconTouched.current = true;
                   setStep('form');
                 }}>
@@ -286,6 +289,9 @@ export default function TaskEditor() {
                   onChange={(r, d) => { setRepeat(r); setRepeatDays(d); }} />
               </>
             )}
+
+            <SectionTitle>Nhãn</SectionTitle>
+            <TagPicker value={tag} tags={settings.tags} color={color} onChange={setTag} onAdd={(name) => dispatch({ type: 'addTag', name })} />
 
             <SectionTitle>Màu</SectionTitle>
             <ColorRow value={color} onChange={setColor} />

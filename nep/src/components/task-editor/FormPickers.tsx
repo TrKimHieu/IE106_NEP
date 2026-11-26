@@ -61,6 +61,27 @@ export function DateChips({ date, color, onChange }: { date: string | null; colo
   );
 }
 
+/** One chip per tag, plus "+ Nhãn" to add a new one inline. */
+export function TagPicker({ value, tags, color, onChange, onAdd }: { value: string; tags: string[]; color: string; onChange: (tag: string) => void; onAdd: (tag: string) => void }) {
+  const st = useSt();
+  const t = useTheme();
+  const [adding, setAdding] = useState(false);
+  const [text, setText] = useState('');
+  const commit = () => {
+    const name = text.trim();
+    if (name) { onAdd(name); onChange(name); }
+    setText(''); setAdding(false);
+  };
+  return (
+    <View style={st.row}>
+      {tags.map((tag) => <Chip key={tag} flex={false} selected={value === tag} color={color} label={tag} onPress={() => onChange(tag)} />)}
+      {adding
+        ? <TextInput autoFocus value={text} onChangeText={setText} onSubmitEditing={commit} onBlur={commit} placeholder="Tên nhãn" placeholderTextColor={t.sub} style={[st.chip, { color: t.text, minWidth: 110 }]} accessibilityLabel="Tên nhãn mới" />
+        : <Chip flex={false} selected={false} color={color} label="+ Nhãn" onPress={() => setAdding(true)} />}
+    </View>
+  );
+}
+
 /**
  * Independent hour and minute lists, every value selectable. The list is drawn three
  * times and always re-centred on the middle copy, so it scrolls round both ways (00 ↔ 59).

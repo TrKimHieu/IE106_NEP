@@ -8,6 +8,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
+import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
 import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
@@ -52,7 +53,7 @@ export default function ProfileScreen() {
   const t = useTheme();
   const st = useSt();
   const vp = useViewport(true);
-  const [sheet, setSheet] = useState<null | 'photo' | 'name'>(null);
+  const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'tags'>(null);
   const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const dayGroupY = useRef(0);
@@ -182,7 +183,8 @@ export default function ProfileScreen() {
             </View>
           )}
           <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
-          <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} last />
+          <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} />
+          <Row icon="grid" label="Quản lý nhãn" value={String(settings.tags.length)} onPress={() => setSheet('tags')} last />
         </View>
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
@@ -259,6 +261,27 @@ export default function ProfileScreen() {
         />
       </Sheet>
 
+      <Sheet visible={sheet === 'tags'} onClose={() => setSheet(null)} scroll>
+        <Txt v="h1" style={st.sheetTitle}>Nhãn</Txt>
+        <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang "{FALLBACK_TAG}".</Txt>
+        {tagCounts(tasks, settings.tags).map(({ tag, count }) => (
+          <View key={tag} style={st.tagRow}>
+            <TextInput
+              defaultValue={tag}
+              editable={tag !== FALLBACK_TAG}
+              onEndEditing={(e) => { const to = e.nativeEvent.text.trim(); if (to && to !== tag) dispatch({ type: 'renameTag', from: tag, to }); }}
+              style={[st.nameInput, { flex: 1 }]}
+              accessibilityLabel={`Tên nhãn ${tag}`}
+            />
+            <Txt v="mono">{count}</Txt>
+            {tag !== FALLBACK_TAG && (
+              <Press hitSlop={10} onPress={() => dispatch({ type: 'deleteTag', name: tag })} accessibilityRole="button" accessibilityLabel={`Xoá nhãn ${tag}`}>
+                <Icon name="trash" size={20} color={t.danger} />
+              </Press>
+            )}
+          </View>
+        ))}
+      </Sheet>
     </View>
   );
 }
@@ -314,6 +337,7 @@ const useSt = makeStyles((t) => ({
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
   group: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
+  tagRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
   rowLine: { borderBottomWidth: 1, borderBottomColor: t.line },
   timeEditor: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: t.line },
   timeActions: { flexDirection: 'row', gap: 8, marginTop: 12 },
