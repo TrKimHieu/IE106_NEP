@@ -11,10 +11,12 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { PeriodCompare } from '@/components/PeriodCompare';
 import { ShareSheet } from '@/components/ShareSheet';
 import { periodSummary } from '@/lib/stats';
-import { REST_MAX, streakHistory } from '@/lib/streak';
+import { absence, REST_MAX, streakHistory } from '@/lib/streak';
 import type { Post } from '@/store/types';
 import { TaskSheet } from '@/components/TaskSheet';
-import { CheckCircle, Press, Sheet, Txt } from '@/components/ui';
+import { Button, CheckCircle, Press, Sheet, Txt } from '@/components/ui';
+import { PACKS } from '@/content/packs';
+import { activePack, restartPlan } from '@/lib/packs';
 import { WeekChart } from '@/components/WeekChart';
 import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
@@ -72,6 +74,18 @@ export default function Dashboard() {
   const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';
   const inbox = inboxTasks(tasks);
   const sh = streakHistory(tasks, today);
+  // Welcome back once per absence; the absence is keyed by its last completion date.
+  const away = absence(tasks, today);
+  const showWelcome = ready && !!away && settings.comebackSeen !== away.lastDone;
+  const restartId = activePack(tasks, today);
+  const restartable = PACKS.find((p) => p.id === restartId);
+  const closeWelcome = () => away && dispatch({ type: 'settings', patch: { comebackSeen: away.lastDone } });
+  const restart = () => {
+    if (!restartable) return;
+    dispatch({ type: 'restartPack', tasks: restartPlan(restartable, tasks, today, settings.wake, settings.sleep) });
+    closeWelcome();
+    toast({ message: 'Đã xếp lại gói từ hôm nay' });
+  };
   const days = sh.current;
   // Rest days used inside the current streak, which ends today or yesterday.
   const streakEnd = sh.status[today] ? today : addDays(today, -1);
@@ -268,6 +282,17 @@ export default function Dashboard() {
           <Txt v="sub">Nếu hôm nay chưa có việc hoàn thành, chuỗi được tính đến hôm qua.</Txt>
           <Press style={st.streakClose} onPress={() => setShowStreak(false)} accessibilityRole="button">
             <Txt v="label" color={t.accentText}>Đã hiểu</Txt>
+          </Press>
+        </View>
+      </Sheet>
+      <Sheet visible={showWelcome} onClose={closeWelcome} scroll>
+        <View style={st.streakInfo}>
+          <Txt v="h2" accessibilityRole="header">Chào mừng bạn quay lại</Txt>
+          <Txt>Bạn đã nghỉ {away?.days} ngày. Không sao cả, quay lại hôm nay đã là một bước.</Txt>
+          <Txt v="sub">Hoàn thành một việc hôm nay để mở huy hiệu "Quay lại".</Txt>
+          {restartable && <Button label={`Chạy lại "${restartable.title}" từ hôm nay`} onPress={restart} />}
+          <Press style={st.streakClose} onPress={closeWelcome} accessibilityRole="button">
+            <Txt v="label" color={t.accentText}>Bắt đầu lại</Txt>
           </Press>
         </View>
       </Sheet>

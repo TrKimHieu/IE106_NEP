@@ -58,6 +58,8 @@ export type Settings = {
   posts?: Post[];
   /** Badge ids already announced with a toast. */
   seenBadges?: string[];
+  /** lastDone date of the absence whose welcome was already shown. */
+  comebackSeen?: string;
 };
 
 export type Post = { id: string; author: string; at: string; text: string; card?: { title: string; lines: string[] } };
