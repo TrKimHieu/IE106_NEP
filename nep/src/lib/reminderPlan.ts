@@ -54,3 +54,9 @@ export function reminderPlan(tasks: Task[], today: string, now: Date): Reminder[
 export function settledToday(task: Task, date: string): boolean {
   return task.repeat === 'daily' && habitRun(task, addDays(date, 1)) === SETTLED_DAYS;
 }
+
+/** Done from a notification only marks a task that exists and is not done yet, so replays are harmless. */
+export function shouldMarkDone(tasks: Task[], taskId: string, date: string): boolean {
+  const t = tasks.find((x) => x.id === taskId);
+  return !!t && !t.doneDates.includes(date);
+}

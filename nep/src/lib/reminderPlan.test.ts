@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { Task } from '../store/types';
-import { habitRun, reminderPlan, remindOn, settledToday } from './reminderPlan';
+import { habitRun, reminderPlan, remindOn, settledToday, shouldMarkDone } from './reminderPlan';
 import { mk } from './taskSchedule.test';
 import { addDays } from './time';
 
@@ -67,4 +67,10 @@ test('settledToday fires on the 21st day only', () => {
   const t = mk({ date: '2026-10-01', doneDates: run('2026-11-06', TODAY) }); // 21 days ending today
   assert.equal(settledToday(t, TODAY), true);
   assert.equal(settledToday(mk({ date: '2026-10-01', doneDates: run('2026-11-05', TODAY) }), TODAY), false);
+});
+
+test('shouldMarkDone is idempotent', () => {
+  assert.equal(shouldMarkDone([mk({ id: 'x' })], 'x', TODAY), true);
+  assert.equal(shouldMarkDone([mk({ id: 'x', doneDates: [TODAY] })], 'x', TODAY), false);
+  assert.equal(shouldMarkDone([], 'x', TODAY), false);
 });

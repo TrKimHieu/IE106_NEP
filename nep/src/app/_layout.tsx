@@ -10,23 +10,30 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { FeedbackProvider } from '@/components/Feedback';
 import { StoreProvider, useStore } from '@/store';
-import { syncReminders } from '@/lib/reminders';
+import { listenReminderActions, syncReminders } from '@/lib/reminders';
 import { useTheme } from '@/lib/theme';
 
 // Keep the native splash up until fonts and saved data are ready: no spinner, no font flash.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Root({ fontsReady }: { fontsReady: boolean }) {
-  const { ready, tasks, settings } = useStore();
+  const { ready, tasks, settings, dispatch } = useStore();
   // Keep scheduled reminders in step with the tasks and the switch.
   useEffect(() => {
     if (ready) syncReminders(tasks, settings.notifications).catch(() => {});
   }, [ready, tasks, settings.notifications]);
+  // Buttons on a reminder act on the latest tasks, even when pressed while the app was closed.
+  const tasksRef = useRef(tasks);
+  tasksRef.current = tasks;
+  useEffect(() => {
+    if (!ready) return;
+    return listenReminderActions(() => tasksRef.current, (id, date) => dispatch({ type: 'toggleDone', id, date }));
+  }, [ready, dispatch]);
   const t = useTheme();
   const loaded = ready && fontsReady;
 
