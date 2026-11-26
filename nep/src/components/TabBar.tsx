@@ -13,11 +13,11 @@ import { Press, Selection } from './ui';
 const TABS: Record<string, { label: string; icon: IconName }> = {
   dashboard: { label: 'Tổng quan', icon: 'chart' },
   index: { label: 'Lịch trình', icon: 'grid' },
-  search: { label: 'Tìm kiếm', icon: 'search' },
+  explore: { label: 'Khám phá', icon: 'leaf' },
   profile: { label: 'Hồ sơ', icon: 'profile' },
 };
 /** Five equal columns; the add button owns the middle one, so nothing overlaps. */
-const ORDER = ['dashboard', 'index', 'add', 'search', 'profile'] as const;
+const ORDER = ['dashboard', 'index', 'add', 'explore', 'profile'] as const;
 
 const ICON_BOX = 44; // shared icon row height keeps every label on one baseline
 const PILL_W = 56;

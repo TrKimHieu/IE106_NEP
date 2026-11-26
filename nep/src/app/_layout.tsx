@@ -45,6 +45,7 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
         {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
         <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="customization" />
+        <Stack.Screen name="search" />
         <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
         <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />
       </Stack>

@@ -298,6 +298,9 @@ export default function TimelineScreen() {
             <Txt v="label">Hôm nay</Txt>
           </Press>
         )}
+        <Press onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
+          <Icon name="search" size={compact ? 20 : 22} color={t.text} />
+        </Press>
         {mode !== 'week' && (
           <Press onPress={() => setCalendar(true)} style={[st.chipBtn, compact && st.chipBtnCompact, st.dateBtn]} accessibilityRole="button" accessibilityLabel={`Đang xem ${fmtDate(date)}. Chọn ngày khác`}>
             <Txt v="label">{fmtDate(date).slice(0, 5)}</Txt>
