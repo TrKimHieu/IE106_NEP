@@ -28,6 +28,8 @@ export type Task = {
   doneDates: string[];
   notes: string;
   subtasks: Subtask[];
+  /** Minutes before start to remind; undefined = 5, null = off. */
+  remindBefore?: number | null;
   /** The two built-in daily anchors driven by onboarding. */
   kind?: 'wake' | 'sleep';
 };
