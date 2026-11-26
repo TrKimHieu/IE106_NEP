@@ -13,7 +13,8 @@ export function freeSlot(tasks: Task[], dates: string | string[], duration: numb
     .filter((t) => t.start !== null && !t.kind && days.some((d) => occursOn(t, d)))
     .map((t) => [t.start!, t.start! + Math.max(t.duration, 1)] as const);
   for (let s = Math.ceil(wake / STEP) * STEP; s + duration <= sleep; s += STEP) {
-    if (busy.every(([a, b]) => s + duration <= a || s >= b)) return s;
+    // A zero-length task still takes a minute, so two of them never share a start.
+    if (busy.every(([a, b]) => s + Math.max(duration, 1) <= a || s >= b)) return s;
   }
   return null;
 }

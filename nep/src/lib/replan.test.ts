@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { Task } from '../store/types';
-import { overdueTasks, replan } from './replan';
+import { overdueTasks, replan, undoPatches } from './replan';
 import { mk } from './taskSchedule.test';
 
 const TODAY = '2026-11-26';
@@ -54,4 +54,29 @@ test('replan keeps a task when tomorrow is full too, as untimed tomorrow', () =>
 
 test('replan moves nothing when nothing is late', () => {
   assert.deepEqual(replan([one({ date: TODAY, start: 900 })], TODAY, 600, WAKE, SLEEP), []);
+});
+
+test('zero-duration late tasks get separate slots', () => {
+  const tasks = [one({ id: 'a', date: '2026-11-25', start: null, duration: 0 }), one({ id: 'b', date: '2026-11-25', start: null, duration: 0 })];
+  const [a, b] = replan(tasks, TODAY, 605, WAKE, SLEEP);
+  assert.notEqual(a.start, b.start);
+});
+
+test('undo restores only tasks untouched since the replan', () => {
+  const before = [
+    { id: 'a', date: '2026-11-24', start: 600 },
+    { id: 'b', date: '2026-11-24', start: 660 },
+    { id: 'c', date: '2026-11-24', start: 700 },
+  ];
+  const moves = [
+    { id: 'a', date: TODAY, start: 645 },
+    { id: 'b', date: TODAY, start: 675 },
+    { id: 'c', date: TODAY, start: 705 },
+  ];
+  const now = [
+    one({ id: 'a', date: TODAY, start: 645 }),                        // untouched: restore
+    one({ id: 'b', date: TODAY, start: 675, doneDates: [TODAY] }),     // done after replan: keep
+    one({ id: 'c', date: TODAY, start: 900 }),                        // re-timed by hand: keep
+  ];
+  assert.deepEqual(undoPatches(now, moves, before), [{ id: 'a', patch: { date: '2026-11-24', start: 600 } }]);
 });

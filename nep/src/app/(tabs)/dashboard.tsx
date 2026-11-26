@@ -79,14 +79,14 @@ export default function Dashboard() {
     const tomorrow = addDays(today, 1);
     const moves = replan(tasks, today, nowMinutes(), settings.wake, settings.sleep);
     if (!moves.length) return;
-    const undo = moves.map((m) => { const x = tasks.find((y) => y.id === m.id)!; return { id: m.id, patch: { date: x.date, start: x.start } }; });
+    const before = moves.map((m) => { const x = tasks.find((y) => y.id === m.id)!; return { id: m.id, date: x.date!, start: x.start }; });
     dispatch({ type: 'patchMany', patches: moves.map(({ id, date, start }) => ({ id, patch: { date, start } })) });
     haptic.drop();
     const later = moves.filter((m) => m.date === tomorrow).length;
     toast({
       message: later ? `Đã xếp lại ${moves.length} việc, ${later} việc sang ngày mai` : `Đã xếp lại ${moves.length} việc`,
       icon: 'clock',
-      action: { label: 'Hoàn tác', run: () => dispatch({ type: 'patchMany', patches: undo }) },
+      action: { label: 'Hoàn tác', run: () => dispatch({ type: 'undoMoves', moves, before }) },
     });
   };
   const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';

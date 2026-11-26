@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
 import { migrateState } from '@/lib/migrate';
 import { markDoneOn } from '@/lib/reminderPlan';
+import { undoPatches, type Move } from '@/lib/replan';
 import { streakHistory } from '@/lib/streak';
 import { FALLBACK_TAG } from '@/lib/tags';
 import { todayKey } from '@/lib/time';
@@ -18,6 +19,7 @@ type Action =
   | { type: 'add'; task: Task }
   | { type: 'update'; id: string; patch: Partial<Task> }
   | { type: 'patchMany'; patches: { id: string; patch: Partial<Task> }[] }
+  | { type: 'undoMoves'; moves: Move[]; before: Move[] }
   | { type: 'delete'; id: string }
   | { type: 'duplicate'; id: string }
   | { type: 'toggleDone'; id: string; date: string }
@@ -45,6 +47,9 @@ export function reducer(state: State, a: Action): State {
       return { ...state, tasks: [...state.tasks, a.task] };
     case 'update':
       return { ...state, tasks: map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) };
+    case 'undoMoves':
+      // Computed on the current tasks, so a task done or re-timed after the replan keeps that change.
+      return reducer(state, { type: 'patchMany', patches: undoPatches(state.tasks, a.moves, a.before) });
     case 'patchMany': {
       const byId = new Map(a.patches.map((p) => [p.id, p.patch]));
       return { ...state, tasks: map((t) => (byId.has(t.id) ? { ...t, ...byId.get(t.id) } : t)) };

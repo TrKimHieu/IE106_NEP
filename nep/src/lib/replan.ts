@@ -31,3 +31,13 @@ export function replan(tasks: Task[], today: string, now: number, wake: number, 
   }
   return moves;
 }
+
+/** Undo patches for a replan: only tasks still exactly where it put them and not done there since. */
+export function undoPatches(tasks: Task[], moves: Move[], before: Move[]): { id: string; patch: Partial<Task> }[] {
+  return moves.flatMap((m) => {
+    const t = tasks.find((x) => x.id === m.id);
+    const old = before.find((b) => b.id === m.id);
+    if (!t || !old || t.date !== m.date || t.start !== m.start || t.doneDates.includes(m.date)) return [];
+    return [{ id: m.id, patch: { date: old.date, start: old.start } }];
+  });
+}
