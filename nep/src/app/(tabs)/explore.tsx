@@ -8,7 +8,7 @@ import { Icon } from '@/components/Icon';
 import { Press, Selection, Txt } from '@/components/ui';
 import { PACKS, TOPICS } from '@/content/packs';
 import { TOPIC_COLOR } from '@/lib/packColor';
-import { packProgress } from '@/lib/packs';
+import { packLevel, packProgress } from '@/lib/packs';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { todayKey } from '@/lib/time';
@@ -60,7 +60,7 @@ export default function ExploreScreen() {
                         <Txt v="mono">{pr.streak}</Txt>
                       </View>
                       <View style={st.bar}><View style={[st.barFill, { width: `${Math.round((pr.day / Math.max(pr.total, 1)) * 100)}%`, backgroundColor: c }]} /></View>
-                      <Txt v="caption">Ngày {pr.day}/{pr.total} · hoàn thành {pr.pct}%</Txt>
+                      <Txt v="caption">Cấp {packLevel(tasks, p, today) + 1} · Ngày {pr.day}/{pr.total} · hoàn thành {pr.pct}%</Txt>
                     </Press>
                   );
                 })}

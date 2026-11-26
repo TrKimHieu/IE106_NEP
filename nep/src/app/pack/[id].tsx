@@ -12,7 +12,7 @@ import { Button, Press, SectionTitle, Txt } from '@/components/ui';
 import { PACKS } from '@/content/packs';
 import { confirm } from '@/lib/confirm';
 import { TOPIC_COLOR } from '@/lib/packColor';
-import { packProgress, planPack } from '@/lib/packs';
+import { LEVEL_EXTRA_MIN, LEVEL_PASS, packLevel, packProgress, planPack, restartPlan } from '@/lib/packs';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { WEEKDAYS_SHORT, fmtDur, fmtTime, todayKey } from '@/lib/time';
 import { useStore } from '@/store';
@@ -39,8 +39,20 @@ export default function PackScreen() {
   if (!pack) return null;
   const color = TOPIC_COLOR[pack.topic];
   const ink = taskInk(color, t);
+  // Finished runs so far; the running one is level + 1. `ended` = the linked run is over but not restarted yet.
+  const level = packLevel(tasks, pack, today);
+  const ended = joined && own.every((x) => !!x.until && x.until < today);
+  const passed = ended && progress.pct >= LEVEL_PASS;
 
-  const startPreview = () => setPreview(planPack(pack, tasks, today, settings.wake, settings.sleep, color));
+  const startPreview = () => setPreview(planPack(pack, tasks, today, settings.wake, settings.sleep, color, LEVEL_EXTRA_MIN * level));
+  const rerun = () => {
+    dispatch({ type: 'restartPack', tasks: restartPlan(pack, tasks, today, settings.wake, settings.sleep) });
+    toast({
+      message: passed ? `Lên Cấp ${level + 1}: mỗi việc dài thêm ${LEVEL_EXTRA_MIN * level} phút` : `Đã chạy lại "${pack.title}"`,
+      icon: passed ? 'star' : 'checkCircle',
+      color,
+    });
+  };
   const setStart = (taskId: string, start: number) => {
     if (preview) setPreview(preview.map((x) => (x.id === taskId ? { ...x, start } : x)));
     // Joined: move this item's time for the whole pack (every day from start to end).
@@ -61,7 +73,9 @@ export default function PackScreen() {
           <Txt v="h1">{pack.title}</Txt>
           <Txt v="sub">{pack.blurb}</Txt>
           {joined && (
-            <Txt v="label" color={ink}>Ngày {progress.day}/{progress.total} · hoàn thành {progress.pct}% · chuỗi {progress.streak}</Txt>
+            <Txt v="label" color={ink}>
+              {ended ? `Đã xong lượt này · hoàn thành ${progress.pct}%` : `Cấp ${level + 1} · Ngày ${progress.day}/${progress.total} · hoàn thành ${progress.pct}% · chuỗi ${progress.streak}`}
+            </Txt>
           )}
           {joined && (
             <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ alignSelf: 'flex-start', paddingVertical: 4 }}>
@@ -116,9 +130,12 @@ export default function PackScreen() {
             toast({ message: `Đã bắt đầu "${pack.title}"`, icon: 'checkCircle', color });
           }} />
         ) : joined ? (
-          <Button label="Rời gói" variant="surface" onPress={() => confirm('Rời gói?', 'Các việc của gói sẽ bị xoá khỏi lịch.', () => dispatch({ type: 'leavePack', packId: pack.id }), 'Rời gói')} />
+          <View style={{ gap: 10 }}>
+            {ended && <Button label={passed ? `Chạy lại ở Cấp ${level + 1}` : 'Chạy lại'} color={color} onPress={rerun} />}
+            <Button label="Rời gói" variant="surface" onPress={() => confirm('Rời gói?', 'Các việc của gói sẽ bị xoá khỏi lịch.', () => dispatch({ type: 'leavePack', packId: pack.id }), 'Rời gói')} />
+          </View>
         ) : (
-          <Button label="Bắt đầu gói" color={color} onPress={startPreview} />
+          <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} onPress={startPreview} />
         )}
       </View>
       <ShareSheet
