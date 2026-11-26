@@ -221,7 +221,7 @@ export default function FocusScreen() {
                   {s.done && <Selection color={task.color} radius={7} />}
                   {s.done && <Icon name="check" size={14} color={onAccent(task.color)} />}
                 </View>
-                <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', color: t.sub }]}>{s.title}</Txt>
+                <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }]}>{s.title}</Txt>
               </Press>
               {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
               </View>

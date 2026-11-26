@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Animated, {
   FadeIn,
@@ -109,6 +109,15 @@ export default function TimelineScreen() {
   const t = useTheme();
   const st = useSt();
   const [mode, setMode] = useState<Mode>('day');
+  const { reset } = useLocalSearchParams<{ reset?: string }>();
+  // A new tab press (fresh `reset` param) puts the screen back on today's day view.
+  // An effect, not a render-time update: the date lives in the store provider, which must not change mid-render.
+  useEffect(() => {
+    if (!reset) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMode('day');
+    setDate(todayKey());
+  }, [reset, setDate]);
   // +1 heading forward (day → week → month), -1 going back; decides which way
   // the content slides so the motion matches the direction of the switch.
   const [dir, setDir] = useState(1);
@@ -122,6 +131,9 @@ export default function TimelineScreen() {
   // Week and month list tasks from other days, so the sheet keeps the row's own date.
   const [open, setOpen] = useState<{ id: string; date: string } | null>(null);
   const [calendar, setCalendar] = useState(false);
+  const dayScroll = useRef<ScrollViewInstance>(null);
+  const timelineY = useRef(0);
+  const scrolledFor = useRef('');
   const [, tick] = useState(0);
 
   // Re-render every 30 s so the now-line and gap countdown stay live.
@@ -161,7 +173,8 @@ export default function TimelineScreen() {
         : `${d.getFullYear()}${showsToday ? ', tháng này' : ''}`;
   const title = mode === 'day' ? `${d.getDate()} tháng ${d.getMonth() + 1}` : mode === 'week' ? fmtWeekRange(monday) : `Tháng ${d.getMonth() + 1}`;
 
-  const shift = (n: number) => setDate(mode === 'week' ? addDays(date, n * 7) : addMonths(date, n));
+  // Functional update: quick repeated taps each step from the latest date, never a stale one.
+  const shift = (n: number) => setDate((cur) => (mode === 'week' ? addDays(cur, n * 7) : addMonths(cur, n)));
   const openOn = (x: Task, k: string) => setOpen({ id: x.id, date: k });
   const showDay = (k: string) => {
     setDate(k);
@@ -285,7 +298,7 @@ export default function TimelineScreen() {
             <Txt v="label">Hôm nay</Txt>
           </Press>
         )}
-        {mode === 'day' && (
+        {mode !== 'week' && (
           <Press onPress={() => setCalendar(true)} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Chọn ngày trên lịch">
             <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
           </Press>
@@ -325,19 +338,26 @@ export default function TimelineScreen() {
           )}
           {mode === 'day' && (
             <>
-              {counted.length > 0 && (
-                <View style={[st.summary, compact && st.summaryCompact]}>
-                  <Txt v="sub">
-                    {done}/{counted.length} việc xong
-                  </Txt>
-                  {!!estimate && <Txt v="sub">{estimate}</Txt>}
-                </View>
-              )}
-              <ScrollView contentContainerStyle={{ paddingHorizontal: 6 }} showsVerticalScrollIndicator={false}>
+              <ScrollView ref={dayScroll} contentContainerStyle={{ paddingHorizontal: 6 }} showsVerticalScrollIndicator={false}>
+                {counted.length > 0 && (
+                  // Scrolls away with the day instead of sitting on top of it.
+                  <View style={[st.summary, compact && st.summaryCompact]}>
+                    <Txt v="sub">
+                      {done}/{counted.length} việc xong
+                    </Txt>
+                    {!!estimate && <Txt v="sub">{estimate}</Txt>}
+                  </View>
+                )}
                 <DayBacklog tasks={untimed} date={date} onOpen={(x) => openOn(x, date)} onToggle={(x) => toggleDone(x, date)}
                   onSchedule={(x) => router.push({ pathname: '/task', params: { id: x.id, date, schedule: '1' } })} />
-                {(day.length > 0 || untimed.length === 0) ? <Timeline
+                {(day.length > 0 || untimed.length === 0) ? <View onLayout={(e) => { timelineY.current = e.nativeEvent.layout.y; }}><Timeline
                   date={date}
+                  onNowY={(y) => {
+                    // Once per opened day: bring the now-line into view, leaving earlier context above it.
+                    if (scrolledFor.current === `${date}:${reset}`) return;
+                    scrolledFor.current = `${date}:${reset}`;
+                    setTimeout(() => dayScroll.current?.scrollTo({ y: Math.max(0, timelineY.current + y - 160), animated: true }), 50);
+                  }}
                   tasks={day}
                   layout={settings.layout}
                   onOpen={(x) => openOn(x, date)}
@@ -345,7 +365,7 @@ export default function TimelineScreen() {
                   onDelete={remove}
                   onMove={move}
                   onFocus={(x) => router.push({ pathname: '/focus', params: { id: x.id, date } })}
-                /> : <Txt v="sub" style={{ padding: 20 }}>Chọn “Đặt giờ” để đưa việc vào dòng thời gian.</Txt>}
+                /></View> : <Txt v="sub" style={{ padding: 20 }}>Chọn “Đặt giờ” để đưa việc vào dòng thời gian.</Txt>}
               </ScrollView>
             </>
           )}

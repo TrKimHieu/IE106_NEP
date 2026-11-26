@@ -206,7 +206,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
               <IconBubble icon="school" color={blue} filled size={40} />
             </View>
             <View style={{ flex: 1 }}>
-              <Txt v="title" style={done && { textDecorationLine: 'line-through', color: t.sub }}>
+              <Txt v="title" style={done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }}>
                 Học IE106
               </Txt>
               <Txt v="mono">{fmtRange(540, 90)}</Txt>

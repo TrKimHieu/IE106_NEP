@@ -1,19 +1,20 @@
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, Platform, ScrollView, Text, TextInput, View, type TextInputInstance } from 'react-native';
+import { Keyboard, Platform, ScrollView, Text, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ICON_GROUPS, Icon, type IconName } from '@/components/Icon';
+import { useFeedback } from '@/components/Feedback';
 import { IconPicker } from '@/components/IconPicker';
 import { ColorRow, DateChips, DurationPicker, RepeatPicker, StartClock } from '@/components/task-editor/FormPickers';
-import { Button, Press, SectionTitle, Selection, Sheet } from '@/components/ui';
+import { Button, Press, SectionTitle, Selection, Sheet, Txt } from '@/components/ui';
 import { useKeyboardHeight } from '@/lib/keyboard';
 import { validateTaskDraft } from '@/lib/taskDraft';
-import { useStore } from '@/store';
+import { tasksOn, useStore } from '@/store';
 import { uid } from '@/store/seed';
 import type { Subtask, Task } from '@/store/types';
 import { F, R, makeStyles, onAccent, taskInk, useTheme } from '@/lib/theme';
-import { fmtDur, fmtRange, nextSlot, nowMinutes, todayKey } from '@/lib/time';
+import { fmtDate, fmtDateLong, fmtDur, fmtRange, nextSlot, nowMinutes, todayKey } from '@/lib/time';
 
 function normalize(s: string) {
   return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -34,7 +35,8 @@ export default function TaskEditor() {
   const t = useTheme();
   const st = useSt();
   const p = useLocalSearchParams<{ id?: string; date?: string; inbox?: string; schedule?: string }>();
-  const { tasks, settings, dispatch } = useStore();
+  const { tasks, settings, dispatch, setViewDate } = useStore();
+  const { toast } = useFeedback();
   const insets = useSafeAreaInsets();
   const kb = useKeyboardHeight();
   const existing = tasks.find((t) => t.id === p.id);
@@ -44,6 +46,7 @@ export default function TaskEditor() {
 
   const [step, setStep] = useState<'what' | 'form'>(mode === 'new' ? 'what' : 'form');
   const [title, setTitle] = useState(existing?.title ?? '');
+  const hasTitle = title.trim().length > 0;
   const [icon, setIcon] = useState<IconName>(existing?.icon ?? 'at');
   const iconTouched = useRef(!!existing);
   const [color, setColor] = useState(existing?.color ?? settings.accent);
@@ -61,6 +64,19 @@ export default function TaskEditor() {
   const [subtasks, setSubtasks] = useState<Subtask[]>(existing?.subtasks ?? []);
   const [newSub, setNewSub] = useState('');
   const [sheet, setSheet] = useState<null | 'icon'>(null);
+  const [byEnd, setByEnd] = useState(false);
+  const clashes = useMemo(() => {
+    if (date === null || start === null) return [];
+    const end = start + Math.max(duration, 1);
+    return tasksOn(tasks, date).filter((o) => o.id !== existing?.id && o.start! < end && start < o.start! + Math.max(o.duration, 1));
+  }, [tasks, date, start, duration, existing?.id]);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const revealRepeat = useRef(false);
+  const addSub = () => {
+    if (!newSub.trim()) return;
+    setSubtasks((xs) => [...xs, { id: uid(), title: newSub.trim(), done: false }]);
+    setNewSub('');
+  };
 
   const isAnchor = !!existing?.kind;
   const ink = taskInk(color, t);
@@ -115,15 +131,22 @@ export default function TaskEditor() {
     Keyboard.dismiss();
     if (existing) dispatch({ type: 'update', id: existing.id, patch: result.value });
     else dispatch({ type: 'add', task: { id: uid(), doneDates: [], ...result.value } });
+    const savedDate = result.value.date;
+    toast({
+      message: savedDate === null ? 'Đã lưu vào Hộp chờ' : `Đã lưu vào ${fmtDateLong(savedDate)} (${fmtDate(savedDate).slice(0, 5)})`,
+      icon: 'checkCircle',
+      color,
+      action: savedDate === null ? undefined : { label: 'Xem', run: () => { setViewDate(savedDate); router.navigate('/'); } },
+    });
     setSaved(true);
   };
 
-  const header = mode === 'new' ? ['Tạo', 'task'] : mode === 'edit' ? ['Sửa', 'task'] : ['Xếp', 'lịch'];
+  const header = mode === 'new' ? ['Tạo', 'việc'] : mode === 'edit' ? ['Sửa', 'việc'] : ['Xếp', 'lịch'];
   const topPad = Platform.OS === 'ios' ? 14 : insets.top + 8;
 
   const suggestions = useMemo(() => {
     const s0 = nextSlot(nowMinutes());
-    return settings.quickTasks.map((x) => ({ ...x, start: s0 }));
+    return settings.quickTasks.filter((x) => x.title.trim()).map((x) => ({ ...x, start: s0 }));
   }, [settings.quickTasks]);
   const isQuick = settings.quickTasks.some((q) => q.title === title.trim());
   const saveQuick = () => dispatch({ type: 'settings', patch: { quickTasks: [...settings.quickTasks, { title: title.trim(), icon, duration, color }] } });
@@ -139,28 +162,37 @@ export default function TaskEditor() {
         </Text>
       </View>
 
-      <ScrollView contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      {/* The title stays put above the scrolling form, so scrolling never cuts it in half. */}
+      <View style={st.titleWrap}>
         {step === 'what' && <SectionTitle>Tên</SectionTitle>}
 
-        <View style={[st.titleRow, step === 'form' && { marginTop: 18 }]}>
+        <View style={[st.titleRow, step === 'form' && { marginTop: 10 }]}>
           <Press style={st.iconBtn} onPress={() => setSheet('icon')} accessibilityLabel="Chọn icon">
             <Icon name={icon} size={30} color={ink} />
           </Press>
           <TextInput
             value={title}
             onChangeText={onTitle}
-            placeholder="Tên task"
-            accessibilityLabel="Tên task"
+            placeholder="Tên việc"
+            accessibilityLabel="Tên việc"
             placeholderTextColor={t.sub}
             style={[st.titleInput, { borderBottomColor: color }]}
             ref={titleRef}
             returnKeyType="next"
-            onSubmitEditing={() => { if (title.trim()) { Keyboard.dismiss(); setStep('form'); } }}
+            onSubmitEditing={() => { if (hasTitle) { Keyboard.dismiss(); setStep('form'); } }}
           />
         </View>
+        {!hasTitle && (
+          <Txt v="sub" accessibilityLiveRegion="polite" style={st.titleHint}>
+            {step === 'what' ? 'Nhập tên tác vụ để tiếp tục.' : 'Nhập tên tác vụ để lưu.'}
+          </Txt>
+        )}
+      </View>
+
+      <ScrollView ref={scrollRef} contentContainerStyle={[st.scroll, { paddingBottom: 40 + kb }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
         {step === 'what' ? (
-          <View style={{ marginTop: 22, gap: 14 }}>
+          <View style={{ marginTop: 8, gap: 14 }}>
             {suggestions.map((sg) => (
               <Press
                 key={sg.title}
@@ -178,7 +210,7 @@ export default function TaskEditor() {
                 <Icon name={sg.icon} size={28} color={sg.color} />
                 <View>
                   <Text style={st.sugTime}>
-                    {inInbox ? fmtDur(sg.duration) : `${fmtRange(sg.start, sg.duration)} (${fmtDur(sg.duration)})`}
+                    {inInbox ? fmtDur(sg.duration) : `Gợi ý ${fmtRange(sg.start, sg.duration)} (${fmtDur(sg.duration)})`}
                   </Text>
                   <Text style={st.sugTitle}>{sg.title}</Text>
                 </View>
@@ -212,11 +244,40 @@ export default function TaskEditor() {
                 ) : (
                   <StartClock value={start} color={color} onChange={(fn) => setStart((v) => (typeof fn === 'function' ? fn(v ?? 0) : fn))} />
                 )}
+                {clashes.length > 0 && (
+                  <Text accessibilityRole="alert" style={[st.warn, { color: t.danger }]}>
+                    Trùng giờ với: {clashes.map((o) => `${o.title} (${fmtRange(o.start!, o.duration)})`).join(', ')}
+                  </Text>
+                )}
               </>
             )}
 
-            <SectionTitle>Thời lượng</SectionTitle>
-            <DurationPicker value={duration} color={color} onChange={setDuration} />
+            <SectionTitle right={!inInbox && start !== null && (
+              <Press onPress={() => setByEnd((v) => !v)} hitSlop={10} accessibilityRole="button">
+                <Text style={[st.range, { color: ink }]}>{byEnd ? 'Chọn thời lượng' : 'Chọn giờ kết thúc'}</Text>
+              </Press>
+            )}>{byEnd && start !== null && !inInbox ? 'Giờ kết thúc' : 'Thời lượng'}</SectionTitle>
+            {byEnd && start !== null && !inInbox ? (
+              // Ending at or before the start means the next day (overnight), at most 24 hours.
+              <StartClock value={(start + duration) % 1440} color={color} onChange={(fn) => setDuration((d) => {
+                const end = (start + d) % 1440;
+                const next = typeof fn === 'function' ? fn(end) : fn;
+                return (next - start + 1440) % 1440 || 1440;
+              })} />
+            ) : (
+              <View onLayout={({ nativeEvent: { layout } }) => {
+                if (!revealRepeat.current) return;
+                revealRepeat.current = false;
+                scrollRef.current?.scrollTo({ y: layout.y, animated: true });
+              }}>
+                <DurationPicker
+                  value={duration}
+                  color={color}
+                  onChange={setDuration}
+                  onCustomOpen={() => { revealRepeat.current = !inInbox && !isAnchor; }}
+                />
+              </View>
+            )}
 
             {!inInbox && !isAnchor && (
               <>
@@ -229,7 +290,7 @@ export default function TaskEditor() {
             <SectionTitle>Màu</SectionTitle>
             <ColorRow value={color} onChange={setColor} />
 
-            <SectionTitle>Việc con và ghi chú</SectionTitle>
+            <SectionTitle>Việc con</SectionTitle>
             <View style={st.details}>
               {subtasks.map((s) => (
                 <View key={s.id} style={st.subRow}>
@@ -242,7 +303,7 @@ export default function TaskEditor() {
                     {s.done && <Selection color={color} radius={6} />}
                     {s.done && <Icon name="check" size={13} color={onAccent(color)} />}
                   </Press>
-                  <Text style={[st.subText, s.done && { textDecorationLine: 'line-through', color: t.sub }]}>{s.title}</Text>
+                  <Text style={[st.subText, s.done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }]}>{s.title}</Text>
                   <Press onPress={() => setSubtasks((xs) => xs.filter((x) => x.id !== s.id))} hitSlop={15} accessibilityLabel="Xóa việc con">
                     <Icon name="close" size={18} color={t.sub} />
                   </Press>
@@ -259,14 +320,19 @@ export default function TaskEditor() {
                   style={st.subInput}
                   blurOnSubmit={false}
                   returnKeyType="done"
-                  onSubmitEditing={() => {
-                    if (!newSub.trim()) return;
-                    setSubtasks((xs) => [...xs, { id: uid(), title: newSub.trim(), done: false }]);
-                    setNewSub('');
-                  }}
+                  onSubmitEditing={addSub}
                 />
+                {!!newSub.trim() && (
+                  <Press onPress={addSub} hitSlop={10} style={[st.addSub, { backgroundColor: color }]} accessibilityRole="button" accessibilityLabel="Thêm việc con này">
+                    <Text style={[st.inboxText, { color: onAccent(color) }]}>Thêm</Text>
+                  </Press>
+                )}
               </View>
+            </View>
+            <SectionTitle>Ghi chú</SectionTitle>
+            <View style={st.details}>
               <TextInput
+                onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 250)}
                 value={notes}
                 accessibilityLabel="Ghi chú"
                 onChangeText={setNotes}
@@ -289,13 +355,13 @@ export default function TaskEditor() {
       <View style={[st.footer, { paddingBottom: Platform.OS === 'ios' && kb > 0 ? kb + 16 : Math.max(insets.bottom, 14) }]}>
         {error && <Text accessibilityRole="alert" style={{ color: t.danger, marginBottom: 8 }}>{error}</Text>}
         {step === 'what' ? (
-          <Button label="Tiếp tục" color={color} onPress={() => { Keyboard.dismiss(); setStep('form'); }} disabled={!title.trim()} />
+          <Button label="Tiếp tục" color={color} onPress={() => { Keyboard.dismiss(); setStep('form'); }} disabled={!hasTitle} />
         ) : (
           <Button
-            label={mode === 'edit' ? 'Cập nhật' : mode === 'schedule' ? 'Thêm vào lịch' : 'Tạo task'}
+            label={mode === 'edit' ? 'Cập nhật' : mode === 'schedule' ? 'Thêm vào lịch' : 'Tạo việc'}
             color={color}
             onPress={save}
-            disabled={!title.trim() || saved}
+            disabled={!hasTitle || saved}
           />
         )}
       </View>
@@ -324,7 +390,10 @@ const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
   top: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 20, paddingVertical: 8 },
   heading: { fontSize: 30, fontFamily: F.black, color: t.text },
-  scroll: { paddingHorizontal: 20, paddingBottom: 40 },
+  scroll: { paddingHorizontal: 20 },
+  titleWrap: { paddingHorizontal: 20, paddingBottom: 8, backgroundColor: t.bg },
+  titleHint: { marginTop: 8 },
+  addSub: { minHeight: 34, paddingHorizontal: 14, borderRadius: 17, justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   iconBtn: { width: 62, height: 62, borderRadius: R.control, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   titleInput: { flex: 1, minWidth: 0, fontSize: 24, fontFamily: F.bold, color: t.text, borderBottomWidth: 1.5, paddingVertical: 8 },
@@ -332,6 +401,7 @@ const useSt = makeStyles((t) => ({
   sugTime: { fontSize: 15, color: t.sub },
   sugTitle: { fontSize: 19, fontFamily: F.semibold, color: t.text, marginTop: 2 },
   range: { fontSize: 15, fontFamily: F.bold },
+  warn: { fontSize: 14, fontFamily: F.semibold, marginTop: 8 },
   editQuick: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, marginTop: 4 },
   inboxRow: { flexDirection: 'row', gap: 12 },
   inboxText: { fontSize: 16, fontFamily: F.bold },

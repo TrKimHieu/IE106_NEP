@@ -78,7 +78,7 @@ type Store = State & {
   dispatch: (a: Action) => void;
   /** The day shown on the timeline. New tasks default to today until explicitly reassigned. Not persisted. */
   viewDate: string;
-  setViewDate: (d: string) => void;
+  setViewDate: (d: string | ((prev: string) => string)) => void;
 };
 const Ctx = createContext<Store | null>(null);
 

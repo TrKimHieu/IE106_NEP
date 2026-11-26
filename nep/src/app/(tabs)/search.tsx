@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
 import { TaskSheet } from '@/components/TaskSheet';
-import { IconBubble, Press, Selection, Txt } from '@/components/ui';
+import { useTaskActions } from '@/components/Feedback';
+import { CheckCircle, IconBubble, Press, Selection, Txt } from '@/components/ui';
 import { occursOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
@@ -37,7 +38,7 @@ function groupKey(t: Task) {
 
 function groupLabel(k: string) {
   if (k.startsWith('daily:')) return k === 'daily:Hằng ngày' ? 'Mỗi ngày' : `Lặp ${k.slice(6)}`;
-  return k === 'inbox' ? 'Hộp chờ' : fmtDateLong(k);
+  return k === 'inbox' ? 'Hộp chờ' : k === 'today' ? 'Hôm nay' : fmtDateLong(k);
 }
 
 /**
@@ -73,6 +74,7 @@ function accentMatch(text: string, q: string): { index: number; length: number }
 
 export default function SearchScreen() {
   const { tasks } = useStore();
+  const { toggleDone } = useTaskActions();
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
   const t = useTheme();
@@ -107,14 +109,15 @@ export default function SearchScreen() {
     });
     const map = new Map<string, Task[]>();
     for (const x of hits) {
-      const k = groupKey(x);
+      // "Hôm nay" is one timeline: daily and dated tasks share one list sorted by time.
+      const k = filter === 'today' ? 'today' : groupKey(x);
       map.set(k, [...(map.get(k) ?? []), x]);
     }
     // Inbox first, then daily, then dates from today onwards, then the past (most recent first).
     const rank = (k: string) => (k === 'inbox' ? 0 : k.startsWith('daily:') ? 1 : k >= today ? 2 : 3);
     return [...map.entries()]
       .sort(([a], [b]) => rank(a) - rank(b) || (rank(a) === 3 ? b.localeCompare(a) : a.localeCompare(b)))
-      .map(([k, items]) => ({ key: k, items: items.sort((x, y) => (x.start ?? 0) - (y.start ?? 0)) }));
+      .map(([k, items]) => ({ key: k, items: items.sort((x, y) => (x.start ?? 1440) - (y.start ?? 1440)) }));
   }, [tasks, q, filter, today]);
 
   const count = groups.reduce((n, g) => n + g.items.length, 0);
@@ -179,7 +182,7 @@ export default function SearchScreen() {
         contentContainerStyle={[st.results, st.column]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag">
-        <Txt v="caption">{count} kết quả</Txt>
+        {!!q && <Txt v="caption">{count} kết quả</Txt>}
         {count === 0 && (
           <View style={st.empty}>
             <View style={st.emptyMark}>
@@ -217,7 +220,12 @@ export default function SearchScreen() {
                         {noteHit ? `  “${noteHit}”` : ''}
                       </Txt>
                     </View>
-                    <Icon name="chevronRight" size={18} color={t.sub} />
+                    {x.date === null ? (
+                      <Icon name="chevronRight" size={18} color={t.sub} />
+                    ) : (
+                      <CheckCircle done={done} color={x.color} size={26} label={x.title}
+                        onPress={() => toggleDone(x, x.repeat === 'daily' ? today : x.date!)} />
+                    )}
                   </Press>
                 );
               })}
@@ -251,15 +259,15 @@ const useSt = makeStyles((t) => ({
     height: 54,
   },
   input: { flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text },
-  chips: { gap: 8, paddingHorizontal: 20, paddingVertical: 14 },
-  chip: { paddingHorizontal: 16, height: 38, borderRadius: R.full, backgroundColor: t.surface, justifyContent: 'center' },
+  chips: { gap: 6, paddingHorizontal: 20, paddingVertical: 14 },
+  chip: { paddingHorizontal: 12, height: 38, borderRadius: R.full, backgroundColor: t.surface, justifyContent: 'center' },
   chipText: { fontFamily: F.semibold, fontSize: 14, color: t.text },
   results: { paddingHorizontal: 20, paddingBottom: 30 },
   group: { marginTop: 18, marginBottom: 8 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   rowLine: { borderTopWidth: 1, borderTopColor: t.line },
-  done: { textDecorationLine: 'line-through', color: t.sub },
+  done: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
   empty: { alignItems: 'center', paddingTop: 50, gap: 8, paddingHorizontal: 20 },
   emptyMark: { width: 64, height: 64, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
 }));

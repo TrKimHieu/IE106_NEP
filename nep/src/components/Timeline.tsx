@@ -42,11 +42,14 @@ export function Timeline({
   date,
   tasks,
   layout,
+  onNowY,
   ...handlers
 }: {
   date: string;
   tasks: Task[];
   layout: Layout;
+  /** Where the now-line sits, in Timeline coordinates, so the screen can scroll to it. */
+  onNowY?: (y: number) => void;
 } & RowHandlers) {
   const t = useTheme();
   const st = useSt();
@@ -68,7 +71,7 @@ export function Timeline({
   }
 
   const nowLine = (next?: Task) => (
-    <View style={st.nowRow} accessibilityLabel={`Bây giờ là ${fmtTime(now)}`}>
+    <View style={st.nowRow} onLayout={(e) => onNowY?.(e.nativeEvent.layout.y)} accessibilityLabel={`Bây giờ là ${fmtTime(now)}`}>
       <View style={st.nowBadge}>
         <Text style={st.nowTime}>{fmtTime(now)}</Text>
       </View>
@@ -338,9 +341,12 @@ export function TaskRow({
               preview !== null && { opacity: 0 },
             ]}
           />
-          <Press onPress={open} accessible={false} style={{ opacity: done ? 0.45 : 1 }}>
-            <IconBubble icon={task.icon} color={task.color} filled={started} size={BUBBLE} height={h} />
-          </Press>
+          {/* Opaque backing: a faded (done) bubble must hide the rail behind it, not let it cut through. */}
+          <View style={{ backgroundColor: t.surface, borderRadius: BUBBLE / 2 }}>
+            <Press onPress={open} accessible={false} style={{ opacity: done ? 0.45 : 1 }}>
+              <IconBubble icon={task.icon} color={task.color} filled={started} size={BUBBLE} height={h} />
+            </Press>
+          </View>
         </View>
 
         <View style={st.swipeArea}>
@@ -453,7 +459,7 @@ const useSt = makeStyles((t) => ({
   contentPress: { gap: 2, minHeight: BUBBLE - 4, justifyContent: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   title: { fontSize: 18, lineHeight: 23 },
-  titleDone: { textDecorationLine: 'line-through', color: t.sub },
+  titleDone: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
   checkCol: { width: 50, alignItems: 'center', paddingTop: 10 },
   focusChip: {
     alignSelf: 'flex-start',

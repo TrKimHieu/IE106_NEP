@@ -38,7 +38,8 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
   return (
     <>
       <StatusBar style={t.dark ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
+      {/* Also set per screen: native-stack screens (modals above all) otherwise keep the style they opened with. */}
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: t.dark ? 'light' : 'dark' }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
         {/* The form handle owns dismissal so picker wheels keep their own gestures. */}

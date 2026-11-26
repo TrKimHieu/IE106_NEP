@@ -24,31 +24,33 @@ export default function QuickTasks() {
   const [open, setOpen] = useState<number | null>(null);
   const [iconFor, setIconFor] = useState<number | null>(null);
 
+  // Untitled templates are never persisted: they are dropped when the card closes or the screen is left.
   const save = (next: QuickTask[]) => dispatch({ type: 'settings', patch: { quickTasks: next } });
+  const close = () => { save(list.filter((q) => q.title.trim())); setOpen(null); };
   const patch = (i: number, p: Partial<QuickTask>) => save(list.map((q, j) => (j === i ? { ...q, ...p } : q)));
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
       <View style={[st.top, st.column]}>
-        <Press onPress={() => router.back()} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => { close(); router.back(); }} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={22} color={t.text} />
         </Press>
         <Txt v="h1" accessibilityRole="header">Tác vụ nhanh</Txt>
       </View>
       <ScrollView contentContainerStyle={[st.scroll, st.column]} keyboardShouldPersistTaps="handled">
-        <Txt v="sub" color={t.sub}>Hiện ở bước đầu khi tạo task. Chạm một mục để sửa.</Txt>
+        <Txt v="sub" color={t.sub}>Hiện ở bước đầu khi tạo việc. Chạm một mục để sửa.</Txt>
         {list.map((q, i) => {
           const ink = taskInk(q.color, t);
           return (
             <View key={i} style={st.card}>
-              <Press style={st.row} onPress={() => setOpen(open === i ? null : i)} accessibilityRole="button" accessibilityState={{ expanded: open === i }}>
+              <Press style={st.row} onPress={() => (open === i ? close() : setOpen(i))} accessibilityRole="button" accessibilityState={{ expanded: open === i }}>
                 <Icon name={q.icon} size={26} color={q.color} />
                 <View style={{ flex: 1 }}>
                   <Txt v="title" numberOfLines={1}>{q.title || 'Chưa đặt tên'}</Txt>
                   <Txt v="sub" color={t.sub}>{q.duration ? fmtDur(q.duration) : 'Không đặt thời lượng'}</Txt>
                 </View>
                 <Press onPress={() => { save(list.filter((_, j) => j !== i)); setOpen(null); }} hitSlop={12} accessibilityLabel={`Xóa ${q.title}`}>
-                  <Icon name="close" size={20} color={t.sub} />
+                  <Icon name="trash" size={20} color={t.sub} />
                 </Press>
               </Press>
               {open === i && (
@@ -58,8 +60,9 @@ export default function QuickTasks() {
                       <Icon name={q.icon} size={24} color={ink} />
                     </Press>
                     <TextInput value={q.title} onChangeText={(v) => patch(i, { title: v })} placeholder="Tên" placeholderTextColor={t.sub}
-                      accessibilityLabel="Tên tác vụ nhanh" style={[st.input, { borderBottomColor: q.color }]} />
+                      accessibilityLabel="Tên tác vụ nhanh" style={[st.input, { borderBottomColor: q.title.trim() ? q.color : t.danger }]} />
                   </View>
+                  {!q.title.trim() && <Txt v="sub" color={t.danger} accessibilityRole="alert">Nhập tên, nếu không mẫu này sẽ không được lưu.</Txt>}
                   <SectionTitle>Thời lượng</SectionTitle>
                   <DurationPicker value={q.duration} color={q.color} onChange={(n) => patch(i, { duration: n })} />
                   <SectionTitle>Màu</SectionTitle>
@@ -70,8 +73,9 @@ export default function QuickTasks() {
           );
         })}
         <Button label="Thêm tác vụ nhanh" color={settings.accent} onPress={() => {
-          save([...list, { title: '', icon: 'at', duration: 30, color: settings.accent }]);
-          setOpen(list.length);
+          const kept = list.filter((q) => q.title.trim());
+          save([...kept, { title: '', icon: 'at', duration: 30, color: settings.accent }]);
+          setOpen(kept.length);
         }} />
       </ScrollView>
       <IconPicker visible={iconFor !== null} value={iconFor !== null ? list[iconFor].icon : 'at'} color={iconFor !== null ? list[iconFor].color : settings.accent}

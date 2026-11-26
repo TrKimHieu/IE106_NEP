@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,10 +11,10 @@ import type { Layout, Task } from '@/store/types';
 import { useViewport, CONTENT_MAX_WIDTH } from '@/lib/responsive';
 import { ACCENTS, F, PALETTE, R, makeStyles, onAccent, useTheme } from '@/lib/theme';
 
-const LAYOUTS: { key: Layout; label: string }[] = [
+const LAYOUTS: { key: Layout; label: string; hint?: string }[] = [
   { key: 'full', label: 'Đầy đủ' },
-  { key: 'simplified', label: 'Đơn giản' },
-  { key: 'minimal', label: 'Tối giản' },
+  { key: 'simplified', label: 'Đơn giản', hint: 'Ẩn việc con và ghi chú' },
+  { key: 'minimal', label: 'Tối giản', hint: 'Ẩn thêm cột giờ' },
 ];
 
 const ACCENT_NAMES = ['Chanh', 'Cam', 'Trời', 'Hồng', 'Bạc hà', 'Oải hương'];
@@ -33,9 +34,11 @@ export default function Customization() {
   const t = useTheme();
   const st = useSt();
   const vp = useViewport();
+  const [showLayoutHint, setShowLayoutHint] = useState(false);
   // Six accents share one row: shrink the swatches on 320dp instead of clipping them.
   // Five 6dp gaps plus the 20dp page padding are already spoken for.
   const swatch = Math.max(32, Math.min(46, Math.floor((vp.width - 70) / 6)));
+  const layoutHint = LAYOUTS.find((layout) => layout.key === settings.layout)?.hint;
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
@@ -69,8 +72,8 @@ export default function Customization() {
                 <View style={[st.swatch, { backgroundColor: c, width: swatch, height: swatch, borderRadius: swatch / 2 }, sel && { borderColor: t.text }]}>
                   {sel && <Icon name="check" size={swatch * 0.4} color={onAccent(c)} />}
                 </View>
-                <Txt v="caption" color={sel ? t.text : t.sub}>
-                  {ACCENT_NAMES[i]}
+                <Txt v="caption" color={sel ? t.text : t.sub} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center' }}>
+                  {ACCENT_NAMES[i] === 'Oải hương' ? 'Tím' : ACCENT_NAMES[i]}
                 </Txt>
               </Press>
             );
@@ -84,16 +87,17 @@ export default function Customization() {
           {LAYOUTS.map((l) => {
             const sel = l.key === settings.layout;
             return (
-              <Press key={l.key} onPress={() => dispatch({ type: 'settings', patch: { layout: l.key } })} style={st.segItem} accessibilityRole="button" accessibilityState={{ selected: sel }}>
+              <Press key={l.key} onPress={() => {
+                setShowLayoutHint(true);
+                dispatch({ type: 'settings', patch: { layout: l.key } });
+              }} style={st.segItem} accessibilityRole="button" accessibilityState={{ selected: sel }}>
                 {sel && <Selection color={t.accent} radius={R.control - 4} />}
                 <Text style={[st.segText, sel && { color: t.onAccent }]}>{l.label}</Text>
               </Press>
             );
           })}
         </View>
-        <Txt v="sub" style={st.hint}>
-          Đơn giản ẩn việc con và ghi chú. Tối giản ẩn thêm cột giờ.
-        </Txt>
+        {showLayoutHint && layoutHint && <Txt v="sub" accessibilityLiveRegion="polite" style={st.hint}>{layoutHint}</Txt>}
       </ScrollView>
     </View>
   );
@@ -109,7 +113,7 @@ const useSt = makeStyles((t) => ({
   preview: { backgroundColor: t.surface, borderRadius: R.card, maxHeight: 300, overflow: 'hidden' },
   label: { marginTop: 28, marginBottom: 12, marginLeft: 4 },
   accents: { flexDirection: 'row', justifyContent: 'space-between', gap: 6 },
-  accentItem: { flex: 1, alignItems: 'center', gap: 6, maxWidth: 52 },
+  accentItem: { flex: 1, alignItems: 'center', gap: 6 },
   swatch: { borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   hint: { marginTop: 12 },
   segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.control, padding: 4, gap: 4 },

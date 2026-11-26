@@ -13,6 +13,18 @@ const ROW = 44;
 const PAD = 6, CHIP_R = 10, SW_PAD = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
 
+function hsl(h: number, sat: number, l: number): string {
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = sat * Math.min(l, 1 - l);
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return '#' + [0, 8, 4].map((n) => Math.round(f(n) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+/** Wheel of extra colors behind the "+" swatch: 12 hues in a light, mid and deep tone, plus greys. */
+const WHEEL = [
+  ...[0.78, 0.64, 0.48].flatMap((l) => Array.from({ length: 12 }, (_, i) => hsl(i * 30, 0.62, l))),
+  '#D5D8DD', '#A9AFB8', '#7C838E', '#5A6069', '#3D4249', '#25292E',
+];
+
 /** One selectable pill; selected pills fill with the task color. */
 function Chip({ selected, color, onPress, label, flex = true, expanded, fill }: { selected: boolean; color: string; onPress: () => void; label: ReactNode; flex?: boolean; expanded?: boolean; fill?: boolean }) {
   const st = useSt();
@@ -25,7 +37,7 @@ function Chip({ selected, color, onPress, label, flex = true, expanded, fill }: 
   );
 }
 
-/** Today / tomorrow / other day / Inbox, all visible. */
+/** Today / tomorrow / other day / Hộp chờ, all visible. Real dates on every chip so "Ngày mai" is never read relative to the day being viewed. */
 export function DateChips({ date, color, onChange }: { date: string | null; color: string; onChange: (d: string | null) => void }) {
   const st = useSt();
   const t = useTheme();
@@ -35,10 +47,10 @@ export function DateChips({ date, color, onChange }: { date: string | null; colo
   return (
     <>
       <View style={st.row}>
-        <Chip selected={date === today} color={color} label="Hôm nay" onPress={() => { onChange(today); setCalendar(false); }} />
-        <Chip selected={date === tomorrow} color={color} label="Ngày mai" onPress={() => { onChange(tomorrow); setCalendar(false); }} />
+        <Chip selected={date === today} color={color} label={`Hôm nay ${fmtDate(today).slice(0, 5)}`} onPress={() => { onChange(today); setCalendar(false); }} />
+        <Chip selected={date === tomorrow} color={color} label={`Ngày mai ${fmtDate(tomorrow).slice(0, 5)}`} onPress={() => { onChange(tomorrow); setCalendar(false); }} />
         <Chip selected={other} expanded={calendar} color={color} label={other ? fmtDate(date!).slice(0, 5) : <Icon name="calendar" size={20} color={taskInk(color, t)} />} onPress={() => setCalendar((v) => !v)} />
-        <Chip selected={date === null} color={color} label="Inbox" onPress={() => { onChange(null); setCalendar(false); }} />
+        <Chip selected={date === null} color={color} label="Hộp chờ" onPress={() => { onChange(null); setCalendar(false); }} />
       </View>
       {calendar && (
         <View style={{ marginTop: 8 }}>
@@ -49,13 +61,18 @@ export function DateChips({ date, color, onChange }: { date: string | null; colo
   );
 }
 
-/** Independent hour and minute lists, every minute selectable. */
+/**
+ * Independent hour and minute lists, every value selectable. The list is drawn three
+ * times and always re-centred on the middle copy, so it scrolls round both ways (00 ↔ 59).
+ */
 export function ClockColumn({ label, count, value, color, onChange }: {
   label: string; count: number; value: number; color: string; onChange: (n: number) => void;
 }) {
   const st = useSt();
   const t = useTheme();
   const ref = useRef<ScrollViewInstance>(null);
+  const wrap = (n: number) => ((n % count) + count) % count;
+  const mid = (n: number) => (count + n) * ROW;
   const [initial] = useState(value);
   const [selected, setSelected] = useState(value);
   const mounted = useRef(false);
@@ -65,20 +82,21 @@ export function ClockColumn({ label, count, value, color, onChange }: {
   useEffect(() => {
     // Parent echoes from a drag must not cancel native momentum. Only outside edits reposition the column.
     if (value !== committed.current && mounted.current && !dragging.current) {
-      ref.current?.scrollTo({ y: value * ROW, animated: false });
+      ref.current?.scrollTo({ y: mid(value), animated: false });
       setSelected(value);
     }
     committed.current = value;
   }, [value]);
   const choose = (n: number) => {
-    const next = Math.max(0, Math.min(count - 1, n));
-    ref.current?.scrollTo({ y: next * ROW, animated: false });
+    const next = wrap(n);
+    ref.current?.scrollTo({ y: mid(next), animated: false });
     setSelected(next);
     committed.current = next;
     onChange(next);
   };
+  const indexAt = (e: NativeSyntheticEvent<NativeScrollEvent>) => Math.round(e.nativeEvent.contentOffset.y / ROW);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const next = Math.max(0, Math.min(count - 1, Math.round(e.nativeEvent.contentOffset.y / ROW)));
+    const next = wrap(indexAt(e));
     setSelected(next);
     // RN Web emits onScroll but not drag/momentum-end; only a real gesture may commit.
     if (Platform.OS === 'web' && webGesture.current && next !== committed.current) {
@@ -86,9 +104,12 @@ export function ClockColumn({ label, count, value, color, onChange }: {
       onChange(next);
     }
   };
-  const commit = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  const commit = (e: NativeSyntheticEvent<NativeScrollEvent>, recentre: boolean) => {
     dragging.current = false;
-    const next = Math.max(0, Math.min(count - 1, Math.round(e.nativeEvent.contentOffset.y / ROW)));
+    const i = indexAt(e);
+    const next = wrap(i);
+    // Left the middle copy: jump back to the same value there, invisibly. Never mid-fling, which would stop it.
+    if (recentre && (i < count || i >= 2 * count)) ref.current?.scrollTo({ y: mid(next), animated: false });
     committed.current = next;
     onChange(next);
   };
@@ -104,19 +125,19 @@ export function ClockColumn({ label, count, value, color, onChange }: {
           {...(Platform.OS === 'web' ? { onWheel: () => { webGesture.current = true; } } : {})}
           onTouchStart={() => { if (Platform.OS === 'web') webGesture.current = true; }}
           onPointerDown={() => { if (Platform.OS === 'web') webGesture.current = true; }}
-          contentContainerStyle={{ paddingVertical: ROW }} contentOffset={{ x: 0, y: initial * ROW }}
+          contentContainerStyle={{ paddingVertical: ROW }} contentOffset={{ x: 0, y: mid(initial) }}
           onContentSizeChange={() => {
             if (mounted.current) return;
             mounted.current = true;
-            ref.current?.scrollTo({ y: initial * ROW, animated: false });
+            ref.current?.scrollTo({ y: mid(initial), animated: false });
           }}
           snapToInterval={ROW} decelerationRate="fast" bounces={false} overScrollMode="never"
           onScroll={onScroll} onScrollBeginDrag={() => { dragging.current = true; }}
-          onScrollEndDrag={commit} onMomentumScrollEnd={commit}
+          onScrollEndDrag={(e) => commit(e, (e.nativeEvent.velocity?.y ?? 0) === 0)} onMomentumScrollEnd={(e) => commit(e, true)}
           scrollEventThrottle={32} keyboardShouldPersistTaps="handled">
-          {Array.from({ length: count }, (_, i) => (
+          {Array.from({ length: count * 3 }, (_, i) => (
             <Press key={i} onPress={() => choose(i)} style={st.wheelRow}>
-              <Txt v="number" style={{ fontSize: 26, opacity: i === selected ? 1 : 0.3 }}>{pad(i)}</Txt>
+              <Txt v="number" style={{ fontSize: 26, opacity: i % count === selected ? 1 : 0.3 }}>{pad(i % count)}</Txt>
             </Press>
           ))}
         </ScrollView>
@@ -141,7 +162,12 @@ const PRESETS = [15, 30, 60, 90];
 const presetLabel = (m: number) => (m === 60 ? '1g' : m === 90 ? '1,5g' : `${m}p`);
 
 /** A few common lengths plus a field for an exact one. */
-export function DurationPicker({ value, color, onChange }: { value: number; color: string; onChange: (n: number) => void }) {
+export function DurationPicker({ value, color, onChange, onCustomOpen }: {
+  value: number;
+  color: string;
+  onChange: (n: number) => void;
+  onCustomOpen?: () => void;
+}) {
   const st = useSt();
   const t = useTheme();
   const [custom, setCustom] = useState(!PRESETS.includes(value) && value > 0);
@@ -155,12 +181,13 @@ export function DurationPicker({ value, color, onChange }: { value: number; colo
   };
   return (
     <>
-      <View style={[st.row, { flexWrap: 'nowrap' }]}>
-        <Chip fill selected={!custom && value === 0} color={color} label="Không" onPress={() => { setCustom(false); onChange(0); }} />
+      <View style={st.row}>
+        <Chip selected={!custom && value === 0} color={color} label="Không" onPress={() => { setCustom(false); onChange(0); }} />
         {PRESETS.map((m) => (
-          <Chip fill key={m} selected={!custom && value === m} color={color} label={presetLabel(m)} onPress={() => { setCustom(false); onChange(m); }} />
+          <Chip key={m} selected={!custom && value === m} color={color} label={presetLabel(m)} onPress={() => { setCustom(false); onChange(m); }} />
         ))}
-        <Chip fill selected={custom} color={color} label="Khác" onPress={() => {
+        <Chip selected={custom} color={color} label="Khác" onPress={() => {
+          if (!custom) onCustomOpen?.();
           setCustom(true);
           setHours(String(Math.floor(value / 60))); setMinutes(String(value % 60));
         }} />
@@ -230,11 +257,26 @@ export function ColorRow({ value, onChange }: { value: string; onChange: (c: str
             <View style={[dot, { backgroundColor: c }]} />
           </Press>
         ))}
-        <Press onPress={() => setHexOpen((v) => !v)} accessibilityLabel="Nhập mã màu"
+        <Press onPress={() => setHexOpen((v) => !v)} accessibilityLabel="Thêm màu" accessibilityState={{ expanded: hexOpen }}
           style={[st.swatchRing, ringStyle, !inPalette && { borderColor: value }]}>
-          <View style={[dot, { backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' }]}><Txt v="label">#</Txt></View>
+          <View style={[dot, { backgroundColor: inPalette ? t.chip : value, alignItems: 'center', justifyContent: 'center' }]}>
+            <Icon name="plus" size={16} color={inPalette ? t.text : onAccent(value)} />
+          </View>
         </Press>
       </View>
+      {hexOpen && (
+        <View style={st.wheelGrid}>
+          {WHEEL.map((c) => {
+            const on = c.toLowerCase() === value.toLowerCase();
+            return (
+              <Press key={c} onPress={() => { onChange(c); setHex(c.slice(1)); }} accessibilityLabel={`Màu ${c}`} accessibilityState={{ selected: on }}
+                style={[st.wheelCell, on && { borderColor: t.text }]}>
+                <View style={[st.wheelDot, { backgroundColor: c }]} />
+              </Press>
+            );
+          })}
+        </View>
+      )}
       {hexOpen && (
         <View style={[st.fields, { marginTop: 8 }]}>
           <View style={[st.swatch, { backgroundColor: isHex(hex) ? `#${hex}` : t.faint }]} />
@@ -267,4 +309,8 @@ const useSt = makeStyles((t) => ({
   swatches: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: t.surface, padding: SW_PAD },
   swatchRing: { borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   swatch: { width: 28, height: 28, borderRadius: R.control },
+  // 12 per row: one hue per column, tones stacked.
+  wheelGrid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, padding: SW_PAD, backgroundColor: t.surface, borderRadius: R.card },
+  wheelCell: { width: `${100 / 12}%`, aspectRatio: 1, borderRadius: 999, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  wheelDot: { width: '76%', height: '76%', borderRadius: 999 },
 }));

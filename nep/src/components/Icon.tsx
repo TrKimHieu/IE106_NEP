@@ -24,6 +24,8 @@ const MAP = {
   lock: ['lock.fill', 'lock'],
   chevronRight: ['chevron.right', 'chevron_right'],
   chevronLeft: ['chevron.left', 'chevron_left'],
+  chevronDown: ['chevron.down', 'expand_more'],
+  chevronUp: ['chevron.up', 'expand_less'],
   palette: ['paintpalette.fill', 'palette'],
   bell: ['bell.fill', 'notifications'],
   cloud: ['icloud.fill', 'cloud'],

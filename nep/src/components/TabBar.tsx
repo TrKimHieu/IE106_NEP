@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Text, View } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { useViewport } from '@/lib/responsive';
 import { useStore } from '@/store';
@@ -48,6 +49,16 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
         },
         compact && st.wrapCompact,
       ]}>
+      {/* Content fades out above the bar instead of being cut by a hard edge. */}
+      <Svg pointerEvents="none" style={st.fade} width="100%" height={FADE_H}>
+        <Defs>
+          <LinearGradient id="tabFade" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={t.bg} stopOpacity={0} />
+            <Stop offset="1" stopColor={t.bg} stopOpacity={1} />
+          </LinearGradient>
+        </Defs>
+        <Rect width="100%" height={FADE_H} fill="url(#tabFade)" />
+      </Svg>
       <View style={[st.bar, compact && st.barCompact]}>
         {ORDER.map((name) => {
           if (name === 'add') {
@@ -75,7 +86,10 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
             <Press
               key={name}
               style={st.slot}
-              onPress={() => navigateToTab(entry.route.key)}
+              onPress={() =>
+                // The schedule tab always opens on today's day view; other links into it ("Xem", "Mở lịch") keep their date.
+                name === 'index' ? router.navigate({ pathname: '/', params: { reset: String(Date.now()) } }) : navigateToTab(entry.route.key)
+              }
               accessibilityRole="tab"
               accessibilityState={{ selected: entry.active }}
               accessibilityLabel={tab.label}>
@@ -98,7 +112,10 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   );
 }
 
+const FADE_H = 28;
+
 const useSt = makeStyles((t) => ({
+  fade: { position: 'absolute', left: 0, right: 0, top: -FADE_H },
   wrap: { backgroundColor: t.bg, paddingHorizontal: 12, paddingTop: 6 },
   wrapCompact: { paddingTop: 2 },
   bar: {

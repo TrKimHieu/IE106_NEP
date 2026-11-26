@@ -154,7 +154,7 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
             Xong hết rồi!
           </Txt>
           <Txt v="sub" style={{ textAlign: 'center' }}>
-            Đã hoàn thành {party.count} việc hôm nay{party.minutes ? ` · ${fmtDur(party.minutes)} đã ước lượng` : ''}. Nghỉ ngơi xứng đáng.
+            Đã hoàn thành {party.count} việc hôm nay{party.minutes ? ` · ${fmtDur(party.minutes)} dự kiến` : ''}. Nghỉ ngơi xứng đáng.
           </Txt>
           <Button label="Tuyệt vời" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Animated.View>

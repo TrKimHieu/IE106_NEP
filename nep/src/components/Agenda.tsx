@@ -167,7 +167,8 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
     const count = new Date(year, month + 1, 0).getDate();
     const keys = Array.from({ length: count }, (_, i) => dateKey(new Date(year, month, i + 1)));
     const cells: (string | null)[] = [...Array.from({ length: lead }, () => null), ...keys];
-    while (cells.length % 7) cells.push(null);
+    // Always six weeks, so the list below never jumps up and down between months.
+    while (cells.length < 42) cells.push(null);
     return { cells, byDay: new Map(keys.map((k) => [k, agendaOn(tasks, k)])) };
   }, [year, month, tasks]);
 
@@ -245,7 +246,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
         </Press>
       </View>
       {items.length > 0 ? (
-        <View style={st.list}>
+        <View style={[st.list, { marginLeft: 0 }]}>
           {items.map((x, i) => (
             <AgendaRow key={x.id} task={x} date={selected} first={i === 0} onOpen={onOpen} onToggle={onToggle} />
           ))}
@@ -282,7 +283,7 @@ const useSt = makeStyles((t) => ({
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40 },
   time: { width: 42 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  done: { textDecorationLine: 'line-through', color: t.sub },
+  done: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
   openBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 40, paddingHorizontal: 14, borderRadius: R.full, backgroundColor: t.chip },
   empty: { marginTop: 8 },
 

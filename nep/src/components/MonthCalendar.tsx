@@ -41,33 +41,52 @@ export function MonthCalendar({
     ...Array.from({ length: lead }, () => null),
     ...Array.from({ length: days }, (_, i) => dateKey(new Date(cursor.getFullYear(), cursor.getMonth(), i + 1))),
   ];
-  while (cells.length % 7) cells.push(null);
+  // Always six weeks, so the sheet keeps one height from month to month.
+  while (cells.length < 42) cells.push(null);
 
-  const shift = (n: number) => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + n, 1));
+  const shift = (n: number) => setCursor((c) => new Date(c.getFullYear(), c.getMonth() + n, 1));
+  const [picking, setPicking] = useState(false);
 
   return (
     <View>
       <View style={[st.head, compact && st.headCompact]}>
-        <Txt v="h1">
-          Tháng {cursor.getMonth() + 1}, {cursor.getFullYear()}
-        </Txt>
+        <Press onPress={() => setPicking((p) => !p)} style={st.title} accessibilityRole="button" accessibilityState={{ expanded: picking }} accessibilityHint="Chọn nhanh tháng và năm">
+          <Txt v="h1">
+            Tháng {cursor.getMonth() + 1}, {cursor.getFullYear()}
+          </Txt>
+          <Icon name={picking ? 'chevronUp' : 'chevronDown'} size={18} color={t.text} />
+        </Press>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Press onPress={() => shift(-1)} style={st.nav} accessibilityRole="button" accessibilityLabel="Tháng trước">
+          <Press onPress={() => shift(picking ? -12 : -1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm trước' : 'Tháng trước'}>
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Press>
-          <Press onPress={() => shift(1)} style={st.nav} accessibilityRole="button" accessibilityLabel="Tháng sau">
+          <Press onPress={() => shift(picking ? 12 : 1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm sau' : 'Tháng sau'}>
             <Icon name="chevronRight" size={20} color={t.text} />
           </Press>
         </View>
       </View>
-      <View style={st.row}>
+      {picking && (
+        <View style={st.months}>
+          {Array.from({ length: 12 }, (_, m) => {
+            const on = m === cursor.getMonth();
+            return (
+              <Press key={m} onPress={() => { setCursor(new Date(cursor.getFullYear(), m, 1)); setPicking(false); }}
+                style={st.month} accessibilityRole="button" accessibilityState={{ selected: on }}>
+                {on && <Selection color={fill} radius={R.full} />}
+                <Text style={[st.dayText, on && { color: t.onAccent }]}>Th {m + 1}</Text>
+              </Press>
+            );
+          })}
+        </View>
+      )}
+      {!picking && <View style={st.row}>
         {WEEKDAYS_SHORT.map((d) => (
           <Text key={d} style={st.dow}>
             {d}
           </Text>
         ))}
-      </View>
-      {Array.from({ length: cells.length / 7 }, (_, r) => (
+      </View>}
+      {!picking && Array.from({ length: cells.length / 7 }, (_, r) => (
         <View key={r} style={st.row}>
           {cells.slice(r * 7, r * 7 + 7).map((k, i) => {
             const sel = k === value;
@@ -102,6 +121,9 @@ const useSt = makeStyles((t) => ({
   headCompact: { marginBottom: 8 },
   nav: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row' },
+  title: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 },
+  months: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
+  month: { width: '25%', height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   dow: { flex: 1, textAlign: 'center', color: t.sub, fontFamily: F.semibold, fontSize: 12, marginBottom: 8 },
   cell: { flex: 1, alignItems: 'center', height: 50 },
   day: { width: 40, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },

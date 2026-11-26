@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
-import { Alert, Platform, ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import { useRef, useState, type ReactNode } from 'react';
+import { Alert, Platform, ScrollView, Switch, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
@@ -52,8 +52,11 @@ export default function ProfileScreen() {
   const t = useTheme();
   const st = useSt();
   const vp = useViewport(true);
-  const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'wake' | 'sleep'>(null);
-  const [draftTime, setDraftTime] = useState(0);
+  const [sheet, setSheet] = useState<null | 'photo' | 'name'>(null);
+  const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const dayGroupY = useRef(0);
+  const timeRowsY = useRef(0);
   const [draftName, setDraftName] = useState(settings.name);
 
   const completed = tasks.reduce((n, x) => n + x.doneDates.length, 0);
@@ -78,14 +81,9 @@ export default function ProfileScreen() {
     dispatch({ type: 'settings', patch: { avatar: uri } });
   };
 
-  const openTime = (k: 'wake' | 'sleep') => {
-    setDraftTime(settings[k]);
-    setSheet(k);
-  };
-
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
-      <ScrollView contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} nestedScrollEnabled contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]} showsVerticalScrollIndicator={false}>
         <View style={st.top}>
           <Press onPress={() => setSheet('photo')} accessibilityRole="button" accessibilityLabel="Đổi ảnh đại diện" style={st.avatarWrap}>
             <View style={st.avatarRing}>
@@ -106,7 +104,10 @@ export default function ProfileScreen() {
             <Txt v="h1" numberOfLines={1} style={{ flexShrink: 1 }}>
               {settings.name}
             </Txt>
-            <Icon name="pencil" size={16} color={t.sub} />
+            {/* A real button-sized target, not a 16px glyph next to the name. */}
+            <View style={st.pencil}>
+              <Icon name="pencil" size={16} color={t.text} />
+            </View>
           </Press>
         </View>
 
@@ -143,7 +144,7 @@ export default function ProfileScreen() {
         <Txt v="label" color={t.sub} style={st.groupTitle}>
           Ngày của bạn
         </Txt>
-        <View style={st.group}>
+        <View style={st.group} onLayout={(e) => { dayGroupY.current = e.nativeEvent.layout.y; }}>
           <Row
             icon="bell"
             label="Nhắc nhở"
@@ -151,14 +152,33 @@ export default function ProfileScreen() {
               <Switch
                 value={settings.notifications}
                 onValueChange={async (v) => dispatch({ type: 'settings', patch: { notifications: v && (await askReminderPermission()) } })}
-                trackColor={{ true: t.text, false: t.faint }}
-                thumbColor={settings.notifications ? t.accent : '#FFFFFF'}
+                // Both track states must stand out from the row in light and dark, or the thumb looks cut off.
+                trackColor={{ true: t.accentStrong, false: t.sub }}
+                thumbColor="#FFFFFF"
                 accessibilityLabel="Nhắc nhở"
               />
             }
           />
-          <Row icon="alarm" label="Giờ thức dậy" value={fmtTime(settings.wake)} onPress={() => openTime('wake')} />
-          <Row icon="moon" label="Giờ đi ngủ" value={fmtTime(settings.sleep)} onPress={() => openTime('sleep')} />
+          <View onLayout={(e) => { timeRowsY.current = e.nativeEvent.layout.y; }}>
+            <Row icon="alarm" label="Giờ thức dậy" value={fmtTime(settings.wake)} onPress={() => setEditingTime('wake')} />
+            <Row icon="moon" label="Giờ đi ngủ" value={fmtTime(settings.sleep)} onPress={() => setEditingTime('sleep')} />
+          </View>
+          {editingTime && (
+            <View
+              key={editingTime}
+              style={st.timeEditor}
+              onLayout={() => scrollRef.current?.scrollTo({ y: dayGroupY.current + timeRowsY.current, animated: true })}>
+              <TimeEditor
+                value={settings[editingTime]}
+                rows={vp.short ? 3 : 5}
+                onCancel={() => setEditingTime(null)}
+                onSave={(value) => {
+                  dispatch({ type: 'settings', patch: { [editingTime]: value } });
+                  setEditingTime(null);
+                }}
+              />
+            </View>
+          )}
           <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
           <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} last />
         </View>
@@ -237,21 +257,28 @@ export default function ProfileScreen() {
         />
       </Sheet>
 
-      <Sheet visible={sheet === 'wake' || sheet === 'sleep'} onClose={() => setSheet(null)} scroll>
-        <Txt v="h1" style={st.sheetTitle}>
-          {sheet === 'wake' ? 'Giờ thức dậy' : 'Giờ đi ngủ'}
-        </Txt>
-        <TimeWheel value={draftTime} onChange={setDraftTime} color={t.accent} rows={vp.short ? 3 : 5} />
-        <Button
-          label="Lưu giờ"
-          style={{ marginTop: 16 }}
-          onPress={() => {
-            if (sheet === 'wake' || sheet === 'sleep') dispatch({ type: 'settings', patch: { [sheet]: draftTime } });
-            setSheet(null);
-          }}
-        />
-      </Sheet>
     </View>
+  );
+}
+
+function TimeEditor({ value, rows, onCancel, onSave }: {
+  value: number;
+  rows: number;
+  onCancel: () => void;
+  onSave: (value: number) => void;
+}) {
+  const [draftTime, setDraftTime] = useState(value);
+  const st = useSt();
+  const t = useTheme();
+
+  return (
+    <>
+      <TimeWheel value={draftTime} onChange={setDraftTime} color={t.accent} rows={rows} />
+      <View style={st.timeActions}>
+        <Button label="Hủy" variant="ghost" style={st.timeAction} onPress={onCancel} />
+        <Button label="Lưu giờ" style={st.timeAction} onPress={() => onSave(draftTime)} />
+      </View>
+    </>
   );
 }
 
@@ -274,6 +301,7 @@ const useSt = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  pencil: { width: 32, height: 32, borderRadius: R.full, backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, maxWidth: '90%' },
   stats: { flexDirection: 'row', marginTop: 22, paddingVertical: 4 },
   statBox: { flex: 1, alignItems: 'center', gap: 2 },
@@ -285,6 +313,9 @@ const useSt = makeStyles((t) => ({
   group: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
   rowLine: { borderBottomWidth: 1, borderBottomColor: t.line },
+  timeEditor: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: t.line },
+  timeActions: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  timeAction: { flex: 1 },
   sheetTitle: { marginBottom: 16 },
   menuItem: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: t.surface, borderRadius: R.control, padding: 18, marginBottom: 10 },
   nameInput: { backgroundColor: t.surface, borderWidth: 1.5, borderColor: t.line, borderRadius: R.control, paddingHorizontal: 16, height: 54, fontFamily: F.medium, fontSize: 18, color: t.text },

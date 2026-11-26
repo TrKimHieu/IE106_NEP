@@ -23,6 +23,7 @@ export function unscheduledOn(tasks: Task[], date: string): Task[] {
   return dayTasks(tasks, date).filter((task) => task.start === null && !task.kind);
 }
 
+/** Everything the day's "x/y việc xong" counts, wake and sleep included, since both can be ticked. */
 export function countedOn(tasks: Task[], date: string): Task[] {
-  return dayTasks(tasks, date).filter((task) => !task.kind);
+  return dayTasks(tasks, date);
 }

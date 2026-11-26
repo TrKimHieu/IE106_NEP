@@ -67,7 +67,8 @@ export function durationLabel(minutes: number): string {
 /** Only estimated durations contribute; an empty estimate is not a zero-length day. */
 export function durationSummary(items: { duration: number; start?: number | null }[]): string {
   const total = items.reduce((sum, item) => sum + item.duration, 0);
-  return total ? `${fmtDur(total)} ${items.some((item) => item.duration === 0 || item.start === null) ? 'đã ước lượng' : 'đã lên lịch'}` : '';
+  // One word everywhere (Tổng quan and Lịch trình): "dự kiến".
+  return total ? `${fmtDur(total)} dự kiến` : '';
 }
 
 /** Moving the start must not silently force a task's end back into the same day. */

@@ -49,7 +49,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
           <IconBubble icon={task.icon} color={task.color} filled size={56} />
           <View style={{ flex: 1, gap: 4 }}>
             <Txt v="mono">{when}</Txt>
-            <Txt v="h1" style={done && { textDecorationLine: 'line-through', color: t.sub }}>
+            <Txt v="h1" style={done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }}>
               {task.title}
             </Txt>
             {task.repeat === 'daily' && (
@@ -102,7 +102,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
                   {s.done && <Selection color={task.color} radius={7} />}
                   {s.done && <Icon name="check" size={14} color={onAccent(task.color)} />}
                 </View>
-                <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', color: t.sub }]}>{s.title}</Txt>
+                <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }]}>{s.title}</Txt>
               </Press>
               {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
               </View>
@@ -139,7 +139,10 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
               : close(() => toggleDone(task, date ?? todayKey()))
           }
         />
-
+        {/* Visible, not only in the kebab menu or behind a swipe: testers could not find how to delete. */}
+        {!task.kind && (
+          <Button label="Xóa việc" icon="trash" variant="ghost" style={{ marginTop: 4 }} onPress={() => close(() => remove(task))} />
+        )}
       </ScrollView>
     </Sheet>
   );

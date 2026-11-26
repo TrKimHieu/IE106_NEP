@@ -24,7 +24,7 @@ export function DayBacklog({ tasks, date, onOpen, onSchedule, onToggle }: {
           <CheckCircle done={done} color={task.color} label={task.title} size={24} onPress={() => onToggle(task)} />
           <Press style={st.main} accessibilityRole="button" accessibilityLabel={`Chi tiết ${task.title}, chưa có giờ`} onPress={() => onOpen(task)}>
             <Icon name={task.icon} color={taskInk(task.color, t)} size={20} />
-            <View style={{ flex: 1, gap: 3 }}><Txt v="label" style={done && { textDecorationLine: 'line-through', color: t.sub }}>{task.title}</Txt>
+            <View style={{ flex: 1, gap: 3 }}><Txt v="label" style={done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }}>{task.title}</Txt>
               {task.duration > 0 && <Txt v="caption">{fmtDur(task.duration)} dự kiến</Txt>}
             </View>
           </Press>

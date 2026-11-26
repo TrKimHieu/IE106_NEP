@@ -23,6 +23,8 @@ export default function Dashboard() {
   const { toggleDone } = useTaskActions();
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
+  // Two cards and a clear slice of the third, so the row reads as scrollable instead of clipped.
+  const cardW = Math.round((Math.min(vp.width, CONTENT_MAX_WIDTH) - 40 - 24) / 2.35);
   const t = useTheme();
   const st = useSt();
   const [, tick] = useState(0);
@@ -42,7 +44,10 @@ export default function Dashboard() {
   const remaining = counted.filter((x) => !isDone(x, today));
   const remainingDuration = remaining.reduce((sum, x) => sum + x.duration, 0);
   const next = day.find((x) => !x.kind && !isDone(x, today) && (x.start ?? 0) + x.duration >= now);
-  const remainingList = remaining.filter((x) => x.id !== next?.id);
+  // Past their end time and still open: shown apart so "Còn lại" means what is still ahead.
+  const isOverdue = (x: (typeof remaining)[number]) => x.start !== null && x.start + x.duration < now && x.id !== next?.id;
+  const overdueList = remaining.filter((x) => !x.kind && isOverdue(x));
+  const remainingList = remaining.filter((x) => !x.kind && x.id !== next?.id && !isOverdue(x));
   const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';
   const inbox = inboxTasks(tasks);
   const days = streak(tasks);
@@ -92,7 +97,7 @@ export default function Dashboard() {
               ? 'Chưa có việc hôm nay'
               : remaining.length === 0
                 ? 'Đã hoàn thành hết việc hôm nay'
-                : `Còn ${remaining.length} việc${remainingDuration > 0 ? ` · ${fmtDur(remainingDuration)} ${remaining.some((x) => x.duration === 0) ? 'đã ước lượng' : 'dự kiến'}` : ''}`}
+                : `Còn ${remaining.length} việc${remainingDuration > 0 ? ` · ${fmtDur(remainingDuration)} dự kiến` : ''}`}
           </Txt>
           {next && (
             <Press
@@ -118,30 +123,34 @@ export default function Dashboard() {
           <WeekChart tasks={tasks} />
         </Animated.View>
 
-        {remainingList.length > 0 && (
-          <>
-            <View style={st.sectionHead}>
-              <Txt v="h2">Còn lại hôm nay</Txt>
-              <Press onPress={() => router.navigate('/')} hitSlop={10} accessibilityRole="link">
-                <Txt v="label" color={t.accentText}>
-                  Mở lịch
-                </Txt>
-              </Press>
-            </View>
-            {remainingList.map((x) => (
-              <View key={x.id} style={st.row}>
-                <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
-                  <Txt v="mono" style={{ width: 92 }}>
-                    {x.start === null ? 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
-                  </Txt>
-                  <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
-                    {x.title}
-                  </Txt>
-                </Press>
-                <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, today)} size={26} label={x.title} />
+        {([['Quá hạn', overdueList], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
+          list.length > 0 && (
+            <View key={heading} style={{ gap: 20 }}>
+              <View style={st.sectionHead}>
+                <Txt v="h2" color={li === 0 ? t.danger : undefined}>{heading}</Txt>
+                {li === 1 && (
+                  <Press onPress={() => router.navigate('/')} hitSlop={10} accessibilityRole="link">
+                    <Txt v="label" color={t.accentText}>
+                      Mở lịch
+                    </Txt>
+                  </Press>
+                )}
               </View>
-            ))}
-          </>
+              {list.map((x) => (
+                <View key={x.id} style={st.row}>
+                  <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
+                    <Txt v="mono" style={{ width: 92 }}>
+                      {x.start === null ? 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
+                    </Txt>
+                    <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
+                      {x.title}
+                    </Txt>
+                  </Press>
+                  <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, today)} size={26} label={x.title} />
+                </View>
+              ))}
+            </View>
+          ),
         )}
 
         <View style={st.sectionHead}>
@@ -155,11 +164,11 @@ export default function Dashboard() {
         {inbox.length === 0 ? (
           <Txt v="sub">Hộp chờ trống.</Txt>
         ) : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={172} decelerationRate="fast" contentContainerStyle={{ gap: 12, paddingLeft: 20, paddingRight: 20 }} style={{ marginHorizontal: -20 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={cardW + 12} decelerationRate="fast" contentContainerStyle={{ gap: 12, paddingLeft: 20, paddingRight: 20 }} style={{ marginHorizontal: -20 }}>
             {inbox.map((x) => (
               // The card's tap target sits behind its content as a sibling of the schedule button:
               // a button inside a button is invalid on web and confuses screen readers.
-              <View key={x.id} style={[st.inboxCard, { backgroundColor: mix(x.color, t.surface, t.dark ? 0.18 : 0.12) }]}>
+              <View key={x.id} style={[st.inboxCard, { width: cardW,  backgroundColor: mix(x.color, t.surface, t.dark ? 0.18 : 0.12) }]}>
                 <Press style={StyleSheet.absoluteFill} onPress={() => setOpenId({ id: x.id, date: null })} accessibilityRole="button" accessibilityLabel={x.title} />
                 <View pointerEvents="none" style={{ flex: 1 }}>
                   <Icon name={x.icon} size={26} color={taskInk(x.color, t)} />
@@ -217,7 +226,7 @@ const useSt = makeStyles((t) => ({
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
-  inboxCard: { width: 160, height: 150, borderRadius: R.card, padding: 16 },
+  inboxCard: { height: 150, borderRadius: R.card, padding: 16 },
   inboxFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
   schedule: { width: 34, height: 34, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
 }));
