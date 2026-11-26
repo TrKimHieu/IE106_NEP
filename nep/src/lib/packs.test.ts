@@ -1,0 +1,65 @@
+/// <reference types="node" />
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { PACKS, type Pack } from '../content/packs';
+import { freeSlot, packProgress, planPack } from './packs';
+import { mk } from './taskSchedule.test';
+
+const D = '2026-11-23'; // Monday
+
+test('freeSlot avoids timed tasks', () => {
+  const busy = mk({ date: D, repeat: 'none', start: 420, duration: 60 });
+  assert.equal(freeSlot([busy], D, 30, 420, 1320), 480);
+});
+
+test('freeSlot full day returns null', () => {
+  const busy = mk({ date: D, repeat: 'none', start: 420, duration: 900 });
+  assert.equal(freeSlot([busy], D, 30, 420, 1320), null);
+});
+
+const pack: Pack = {
+  id: 'p', title: 'P', topic: 'Ngoại ngữ', days: 30, tag: 'Học', blurb: '', resources: [],
+  items: [{ title: 'A', icon: 'book', duration: 30 }, { title: 'B', icon: 'book', duration: 30 }],
+};
+
+test('planPack sets until and packId', () => {
+  const out = planPack(pack, [], D, 420, 1320);
+  assert.equal(out.length, 2);
+  for (const t of out) {
+    assert.equal(t.until, '2026-12-22');
+    assert.equal(t.packId, 'p');
+    assert.equal(t.tag, 'Học');
+    assert.equal(t.repeat, 'daily');
+  }
+});
+
+test('planPack items do not overlap each other', () => {
+  const [a, b] = planPack(pack, [], D, 420, 1320);
+  assert.equal(a.start, 420);
+  assert.equal(b.start, 450);
+});
+
+test('planPack with no free slot leaves start null', () => {
+  const busy = mk({ date: D, repeat: 'none', start: 420, duration: 900 });
+  assert.equal(planPack(pack, [busy], D, 420, 1320)[0].start, null);
+});
+
+test('packProgress skips rest days', () => {
+  // Mon/Wed/Fri pack; done Mon 23 and Wed 25; today Fri 27 not yet done.
+  const t = mk({ packId: 'p', date: D, until: '2026-12-22', days: [0, 2, 4], doneDates: ['2026-11-23', '2026-11-25'] });
+  const p = packProgress([t], 'p', '2026-11-27');
+  assert.equal(p.streak, 2);
+  assert.equal(p.day, 5);
+  assert.equal(p.total, 30);
+});
+
+test('packProgress breaks streak on a missed scheduled day', () => {
+  const t = mk({ packId: 'p', date: D, until: '2026-12-22', days: [0, 2, 4], doneDates: ['2026-11-23'] });
+  assert.equal(packProgress([t], 'p', '2026-11-27').streak, 0);
+});
+
+test('PACKS ids unique', () => {
+  assert.equal(new Set(PACKS.map((p) => p.id)).size, PACKS.length);
+  assert.ok(PACKS.length >= 6);
+});
