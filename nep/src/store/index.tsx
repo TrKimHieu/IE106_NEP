@@ -20,6 +20,8 @@ type Action =
   | { type: 'toggleDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'login'; session: { email: string; name: string } }
+  | { type: 'logout' }
   | { type: 'replaceTask'; id: string; tasks: Task[] }
   | { type: 'post'; post: Post }
   | { type: 'joinPack'; tasks: Task[] }
@@ -76,6 +78,12 @@ export function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
+    case 'login':
+      // A fresh profile takes its display name from the account.
+      return { ...state, settings: { ...state.settings, session: a.session, name: state.settings.name === DEFAULT_SETTINGS.name ? a.session.name : state.settings.name } };
+    case 'logout':
+      // Tasks stay on the device; only the session goes.
+      return { ...state, settings: { ...state.settings, session: null } };
     case 'replaceTask':
       return { ...state, tasks: state.tasks.flatMap((t) => (t.id === a.id ? a.tasks : [t])) };
     case 'post':

@@ -102,6 +102,7 @@ export default function ProfileScreen() {
               <Icon name="pencil" size={16} color={t.text} />
             </View>
           </Press>
+          <Txt v="caption">{settings.session?.email || 'Đang dùng thử (khách)'}</Txt>
         </View>
 
         <View style={st.stats}>
@@ -188,6 +189,14 @@ export default function ProfileScreen() {
             label="Đặt lại dữ liệu mẫu"
             onPress={() =>
               confirm('Đặt lại dữ liệu mẫu?', 'Mọi tác vụ bạn đã thêm sẽ bị xóa và thay bằng dữ liệu mẫu ban đầu.', () => dispatch({ type: 'reset' }))
+            }
+          />
+          <Row icon="info" label="Hướng dẫn sử dụng" onPress={() => router.push('/guide')} />
+          <Row
+            icon="lock"
+            label="Đăng xuất"
+            onPress={() =>
+              confirmBase('Đăng xuất?', 'Dữ liệu vẫn được giữ trên máy này.', () => { dispatch({ type: 'logout' }); router.replace('/login'); }, 'Đăng xuất')
             }
             last
           />

@@ -41,11 +41,13 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
       {/* Also set per screen: native-stack screens (modals above all) otherwise keep the style they opened with. */}
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: t.dark ? 'light' : 'dark' }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="login" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
         {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
         <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="customization" />
         <Stack.Screen name="search" />
+        <Stack.Screen name="guide" options={{ animation: 'fade' }} />
         <Stack.Screen name="pack/[id]" />
         <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
         <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />

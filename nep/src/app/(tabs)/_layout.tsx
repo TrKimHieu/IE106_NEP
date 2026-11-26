@@ -6,6 +6,7 @@ import { useStore } from '@/store';
 
 export default function TabsLayout() {
   const { settings } = useStore();
+  if (!settings.session) return <Redirect href="/login" />;
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
   return (
