@@ -27,6 +27,11 @@ function task(p: Partial<Task> & Pick<Task, 'title' | 'icon'>): Task {
   };
 }
 
+/** The last `n` days before `today` (1 = yesterday) that `keep` accepts. */
+function pastDays(today: string, n: number, keep: (daysAgo: number) => boolean): string[] {
+  return Array.from({ length: n }, (_, k) => k + 1).filter(keep).map((k) => addDays(today, -k));
+}
+
 export const DEFAULT_TAGS = ['Học', 'Tập luyện', 'Công việc', 'Cá nhân', 'Nghỉ ngơi'];
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -95,6 +100,12 @@ export function seedState(settings: Settings = DEFAULT_SETTINGS): State {
     task({ title: 'Mua sữa', tag: 'Cá nhân', icon: 'cart', color: rose, duration: 15 }),
     task({ title: 'Gọi điện cho mẹ', tag: 'Cá nhân', icon: 'phone', color: green, duration: 10 }),
     task({ title: 'Đọc sách “Atomic Habits”', tag: 'Học', icon: 'book', color: violet, duration: 30 }),
+
+    // History so Tổng quan has something to compare: more English this week, fewer gym sessions.
+    task({ title: 'Học tiếng Anh', tag: 'Học', icon: 'school', color: teal, date: addDays(t, -34), start: 21 * 60, duration: 30, repeat: 'daily',
+      doneDates: pastDays(t, 34, (i) => (i <= 7 ? i !== 3 : i % 3 !== 0)) }),
+    task({ title: 'Tập gym buổi sáng', tag: 'Tập luyện', icon: 'gym', color: green, date: addDays(t, -34), start: 6 * 60 + 15, duration: 45, repeat: 'daily', days: [0, 2, 4],
+      doneDates: pastDays(t, 34, (i) => (i <= 7 ? i % 4 === 0 : true)) }),
   ];
   return { tasks, settings };
 }

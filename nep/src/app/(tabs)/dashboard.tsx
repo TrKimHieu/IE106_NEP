@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTaskActions } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
+import { PeriodCompare } from '@/components/PeriodCompare';
 import { TaskSheet } from '@/components/TaskSheet';
 import { CheckCircle, Press, Sheet, Txt } from '@/components/ui';
 import { WeekChart } from '@/components/WeekChart';
@@ -121,6 +122,10 @@ export default function Dashboard() {
 
         <Animated.View entering={enter(1)}>
           <WeekChart tasks={tasks} />
+        </Animated.View>
+
+        <Animated.View entering={enter(2)}>
+          <PeriodCompare tasks={tasks} />
         </Animated.View>
 
         {([['Quá hạn', overdueList], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
