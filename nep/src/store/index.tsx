@@ -27,6 +27,7 @@ type Action =
   | { type: 'post'; post: Post }
   | { type: 'joinPack'; tasks: Task[] }
   | { type: 'leavePack'; packId: string }
+  | { type: 'restartPack'; tasks: Task[] }
   | { type: 'addTag'; name: string }
   | { type: 'renameTag'; from: string; to: string }
   | { type: 'deleteTag'; name: string }
@@ -93,6 +94,8 @@ export function reducer(state: State, a: Action): State {
       return { ...state, tasks: [...state.tasks, ...a.tasks] };
     case 'leavePack':
       return { ...state, tasks: state.tasks.filter((t) => t.packId !== a.packId) };
+    case 'restartPack':
+      return { ...state, tasks: a.tasks };
     case 'addTag': {
       const name = a.name.trim();
       if (!name || state.settings.tags.includes(name)) return state;

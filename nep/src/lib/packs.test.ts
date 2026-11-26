@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { PACKS, type Pack } from '../content/packs';
-import { freeSlot, packProgress, planPack } from './packs';
+import { activePack, freeSlot, packProgress, planPack, restartPlan } from './packs';
 import { mk } from './taskSchedule.test';
 
 const D = '2026-11-23'; // Monday
@@ -69,4 +69,30 @@ test('planPack avoids tasks on later days of the pack', () => {
   const later = mk({ date: '2026-11-24', repeat: 'daily', days: [0, 1, 2, 3, 4], start: 420, duration: 60 });
   const [a] = planPack(pack, [later], D, 420, 1320);
   assert.equal(a.start, 480);
+});
+
+const rPack = PACKS[0]; // 30 days, so a run started 11-10 still runs on 11-26
+const oldRun = () => planPack(rPack, [], '2026-11-10', 420, 1380).map((t, i) => (i === 0 ? { ...t, doneDates: ['2026-11-10', '2026-11-11'] } : t));
+
+test('activePack picks the running pack', () => {
+  assert.equal(activePack(oldRun(), '2026-11-26'), rPack.id);
+  assert.equal(activePack([], '2026-11-26'), null);
+});
+
+test('restartPlan keeps history and starts a fresh run today', () => {
+  const old = oldRun();
+  const next = restartPlan(rPack, old, '2026-11-26', 420, 1380);
+  const kept = next.filter((t) => old.some((o) => o.id === t.id));
+  assert.equal(kept.length, old.length);
+  assert.ok(kept.every((t) => t.packId === undefined && t.until === '2026-11-25'));
+  assert.deepEqual(kept[0].doneDates, ['2026-11-10', '2026-11-11']);
+  const fresh = next.filter((t) => t.packId === rPack.id);
+  assert.equal(fresh.length, rPack.items.length);
+  assert.ok(fresh.every((t) => t.date === '2026-11-26'));
+});
+
+test('restart plans slots as if the old run were gone', () => {
+  const old = oldRun();
+  const fresh = restartPlan(rPack, old, '2026-11-26', 420, 1380).filter((t) => t.packId === rPack.id);
+  assert.deepEqual(fresh.map((t) => t.start), old.map((t) => t.start));
 });

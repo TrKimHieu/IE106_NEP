@@ -81,3 +81,25 @@ export function packProgress(tasks: Task[], packId: string, today: string): { da
   }
   return { day, total, pct: scheduled ? Math.round((done / scheduled) * 100) : 0, streak };
 }
+
+/** The running pack (a task of it lasts until today or later) that started most recently, or null. */
+export function activePack(tasks: Task[], today: string): string | null {
+  let best: { id: string; start: string } | null = null;
+  for (const t of tasks) {
+    if (!t.packId || !t.until || t.until < today || !t.date) continue;
+    if (!best || t.date > best.start) best = { id: t.packId, start: t.date };
+  }
+  return best?.id ?? null;
+}
+
+/**
+ * The whole task list after restarting `pack` today. The old run stays as history
+ * (ends yesterday, no packId) so its completions still count; the new run is planned
+ * as if the old one were gone, so it gets the same free slots.
+ */
+export function restartPlan(pack: Pack, tasks: Task[], today: string, wake: number, sleep: number): Task[] {
+  const old = tasks.filter((t) => t.packId === pack.id);
+  const others = tasks.filter((t) => t.packId !== pack.id);
+  const kept = old.map(({ packId: _, ...t }) => ({ ...t, until: addDays(today, -1) }));
+  return [...others, ...kept, ...planPack(pack, others, today, wake, sleep, old[0]?.color ?? '')];
+}
