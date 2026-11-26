@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ICON_GROUPS, Icon, type IconName } from '@/components/Icon';
 import { useFeedback } from '@/components/Feedback';
 import { IconPicker } from '@/components/IconPicker';
-import { ColorRow, DateChips, DurationPicker, RepeatPicker, StartClock, TagPicker } from '@/components/task-editor/FormPickers';
+import { ColorRow, DateChips, DurationPicker, ReminderPicker, RepeatPicker, StartClock, TagPicker } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Selection, Sheet, Txt } from '@/components/ui';
 import { useKeyboardHeight } from '@/lib/keyboard';
 import { editFuture, editOccurrence } from '@/lib/series';
@@ -63,6 +63,7 @@ export default function TaskEditor() {
   const [duration, setDuration] = useState(existing?.duration ?? 15);
   const [repeat, setRepeat] = useState<Task['repeat']>(existing?.repeat ?? 'none');
   const [repeatDays, setRepeatDays] = useState(existing?.days ? [...existing.days] : undefined);
+  const [remindBefore, setRemindBefore] = useState(existing?.remindBefore);
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [subtasks, setSubtasks] = useState<Subtask[]>(existing?.subtasks ?? []);
   const [newSub, setNewSub] = useState('');
@@ -89,8 +90,8 @@ export default function TaskEditor() {
   const [discardAction, setDiscardAction] = useState<{ repeat: () => void } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const saving = useRef(false);
-  const [baseline] = useState(() => JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, notes, subtasks }));
-  const dirty = !!newSub.trim() || baseline !== JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, notes, subtasks });
+  const [baseline] = useState(() => JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, remindBefore, notes, subtasks }));
+  const dirty = !!newSub.trim() || baseline !== JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, remindBefore, notes, subtasks });
   const leave = () => { if (router.canGoBack()) router.back(); else router.replace('/'); };
   usePreventRemove(dirty && !saved && !discarding, ({ repeat }) => setDiscardAction({ repeat }));
   useEffect(() => { if (saved) { if (router.canGoBack()) router.back(); else router.replace('/'); } }, [saved]);
@@ -125,6 +126,7 @@ export default function TaskEditor() {
       duration,
       repeat: date === null ? 'none' : repeat,
       days: date === null || repeat === 'none' ? undefined : repeatDays,
+      remindBefore,
       notes,
       subtasks: newSub.trim() ? [...subtasks, { id: uid(), title: newSub.trim(), done: false }] : subtasks,
     } satisfies Partial<Task>;
@@ -302,6 +304,13 @@ export default function TaskEditor() {
                 <SectionTitle>Lặp lại</SectionTitle>
                 <RepeatPicker repeat={repeat} days={repeatDays} date={date!} color={color}
                   onChange={(r, d) => { setRepeat(r); setRepeatDays(d); }} />
+              </>
+            )}
+
+            {!inInbox && !isAnchor && start !== null && (
+              <>
+                <SectionTitle>Nhắc nhở</SectionTitle>
+                <ReminderPicker value={remindBefore} color={color} onChange={setRemindBefore} />
               </>
             )}
 

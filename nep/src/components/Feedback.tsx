@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { countedOn, isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
+import { settledToday } from '@/lib/reminderPlan';
 import { TIMING, haptic } from '@/lib/motion';
 import { useViewport } from '@/lib/responsive';
 import { PALETTE, R, makeStyles, useTheme } from '@/lib/theme';
@@ -217,6 +218,11 @@ export function useTaskActions() {
       dispatch({ type: 'toggleDone', id: task.id, date });
       if (isDone(task, date)) {
         haptic.tick();
+        return;
+      }
+      if (settledToday({ ...task, doneDates: [...task.doneDates, date] }, date)) {
+        haptic.success();
+        toast({ message: 'Thói quen này đã thành nếp', icon: 'star', color: task.color });
         return;
       }
       const day = countedOn(tasks, date);

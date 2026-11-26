@@ -4,6 +4,7 @@ import { Platform, ScrollView, TextInput, View, type NativeScrollEvent, type Nat
 import { Icon } from '@/components/Icon';
 import { MonthCalendar } from '@/components/MonthCalendar';
 import { Press, Selection, Txt } from '@/components/ui';
+import { DEFAULT_LEAD } from '@/lib/reminderPlan';
 import { parseDuration } from '@/lib/taskDraft';
 import { F, PALETTE, R, isHex, makeStyles, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 import { WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekdayIndex } from '@/lib/time';
@@ -335,3 +336,21 @@ const useSt = makeStyles((t) => ({
   wheelCell: { width: `${100 / 12}%`, aspectRatio: 1, borderRadius: 999, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   wheelDot: { width: '76%', height: '76%', borderRadius: 999 },
 }));
+
+const REMIND_OPTIONS: { value: number | null; label: string }[] = [
+  { value: null, label: 'Tắt' },
+  { value: 0, label: 'Đúng giờ' },
+  { value: 5, label: 'Trước 5 phút' },
+  { value: 15, label: 'Trước 15 phút' },
+];
+
+/** Per-task reminder: off, or minutes before start. `undefined` shows as the 5-minute default. */
+export function ReminderPicker({ value, color, onChange }: { value: number | null | undefined; color: string; onChange: (v: number | null) => void }) {
+  const st = useSt();
+  const cur = value === undefined ? DEFAULT_LEAD : value;
+  return (
+    <View style={st.row}>
+      {REMIND_OPTIONS.map((o) => <Chip key={o.label} selected={cur === o.value} color={color} label={o.label} onPress={() => onChange(o.value)} />)}
+    </View>
+  );
+}
