@@ -123,18 +123,24 @@ export function retire(own: Task[], today: string): Task[] {
   const yesterday = addDays(today, -1);
   return own
     .filter((t) => t.date !== null && t.date < today)
-    .map(({ packId, ...t }) => ({ ...t, packRun: packId, until: t.until && t.until < yesterday ? t.until : yesterday }));
+    // A task already done today keeps today, so leaving does not erase today's completion.
+    .map(({ packId, ...t }) => ({ ...t, packRun: packId, until: t.until && t.until < yesterday ? t.until : t.doneDates.includes(today) ? today : yesterday }));
 }
 
 /** Finished runs of `pack`: full length and at least LEVEL_PASS % of days done. Kept runs plus the linked one once it ended. */
 export function packLevel(tasks: Task[], pack: Pack, today: string): number {
-  const runs = new Map<string, Task[]>();
-  for (const t of tasks) {
-    if (t.packRun !== pack.id || !t.date) continue;
-    runs.set(t.date, [...(runs.get(t.date) ?? []), t]);
-  }
   const linked = tasks.filter((t) => t.packId === pack.id);
-  const groups = [...runs.values()];
+  const groups = keptRuns(tasks, pack.id);
   if (linked.length && linked.every((t) => !!t.until && t.until < today)) groups.push(linked);
   return groups.filter((own) => { const p = runProgress(own, today); return p.total === pack.days && p.pct >= LEVEL_PASS; }).length;
+}
+
+/** Runs of a pack kept as history, one group per run start date. */
+export function keptRuns(tasks: Task[], packId: string): Task[][] {
+  const runs = new Map<string, Task[]>();
+  for (const t of tasks) {
+    if (t.packRun !== packId || !t.date) continue;
+    runs.set(t.date, [...(runs.get(t.date) ?? []), t]);
+  }
+  return [...runs.values()];
 }

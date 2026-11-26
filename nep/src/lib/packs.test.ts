@@ -137,3 +137,10 @@ test('restart adds 5 minutes per level, cumulatively', () => {
   const third = restartPlan(rPack, done2, '2026-12-01', 420, 1380).filter((t) => t.packId === rPack.id);
   assert.deepEqual(third.map((t) => t.duration), rPack.items.map((i) => i.duration + 10));
 });
+
+test('retire keeps today when today was already done', () => {
+  const run = oldRun().map((t, i) => (i === 0 ? { ...t, doneDates: [...t.doneDates, '2026-11-26'] } : t));
+  const kept = retire(run, '2026-11-26');
+  assert.equal(kept[0].until, '2026-11-26');
+  assert.equal(kept[1].until, '2026-11-25');
+});

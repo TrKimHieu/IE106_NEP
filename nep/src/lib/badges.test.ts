@@ -2,7 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { PACKS } from '../content/packs';
 import { BADGES, unlocked } from './badges';
+import { planPack, retire } from './packs';
+import { occursOn } from './taskSchedule';
+import { addDays } from './time';
 import { mk } from './taskSchedule.test';
 
 const TODAY = '2026-11-26';
@@ -71,4 +75,19 @@ test('wake-only history unlocks no streak badge', () => {
 test('comeback badge unlocks after a three-day gap', () => {
   assert.equal(get('comeback').check([mk({ date: '2026-10-01', doneDates: ['2026-11-20', '2026-11-24'] })], TODAY).done, true);
   assert.equal(get('comeback').check([mk({ date: '2026-10-01', doneDates: days(5) })], TODAY).done, false);
+});
+
+test('pack badges survive a restart or leave', () => {
+  const pack = PACKS[0];
+  const all = Array.from({ length: pack.days }, (_, i) => addDays('2026-10-01', i));
+  const full = planPack(pack, [], '2026-10-01', 420, 1380).map((t) => ({ ...t, doneDates: all.filter((d) => occursOn(t, d)) }));
+  const kept = retire(full, TODAY);
+  assert.equal(get('packDone').check(kept, TODAY).done, true);
+  assert.equal(get('packJoin').check(kept, TODAY).done, true);
+});
+
+test('a run cut short is not a finished pack, even at 100% so far', () => {
+  const pack = PACKS[0];
+  const run = planPack(pack, [], '2026-11-20', 420, 1380).map((t) => ({ ...t, doneDates: ['2026-11-20', '2026-11-21'].filter((d) => occursOn(t, d)) }));
+  assert.equal(get('packDone').check(retire(run, '2026-11-22'), TODAY).done, false);
 });

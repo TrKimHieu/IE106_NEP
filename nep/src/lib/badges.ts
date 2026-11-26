@@ -1,6 +1,7 @@
 import type { IconName } from '../components/Icon';
 import type { Task } from '../store/types';
-import { packProgress } from './packs';
+import { PACKS } from '../content/packs';
+import { keptRuns, packProgress, runProgress } from './packs';
 import { cameBack, completions, streakHistory } from './streak';
 
 export type BadgeState = { done: boolean; have: number; goal: number };
@@ -9,7 +10,10 @@ export type Badge = { id: string; title: string; note: string; icon: IconName; c
 const count = (have: number, goal: number): BadgeState => ({ done: have >= goal, have: Math.min(have, goal), goal });
 const flag = (ok: boolean): BadgeState => ({ done: ok, have: ok ? 1 : 0, goal: 1 });
 const timed = (tasks: Task[], ok: (start: number) => boolean) => completions(tasks).some((c) => c.task.start !== null && ok(c.task.start));
-const packIds = (tasks: Task[]) => [...new Set(tasks.map((t) => t.packId).filter((p): p is string => !!p))];
+// Kept runs count too, so restarting or leaving a pack never takes a pack badge away.
+const packIds = (tasks: Task[]) => [...new Set(tasks.map((t) => t.packId ?? t.packRun).filter((p): p is string => !!p))];
+const keptDone = (tasks: Task[], p: string, today: string) =>
+  keptRuns(tasks, p).some((run) => { const r = runProgress(run, today); return r.total === PACKS.find((x) => x.id === p)?.days && r.pct === 100; });
 
 export const BADGES: Badge[] = [
   { id: 'first', title: 'Khởi đầu', note: 'Hoàn thành việc đầu tiên', icon: 'checkCircle', check: (t) => count(completions(t).length, 1) },
@@ -21,7 +25,7 @@ export const BADGES: Badge[] = [
   { id: 'packJoin', title: 'Bắt đầu một nếp', note: 'Tham gia gói nếp đầu tiên', icon: 'leaf', check: (t) => flag(packIds(t).length > 0) },
   {
     id: 'packDone', title: 'Về đích', note: 'Hoàn thành trọn một gói nếp', icon: 'heart',
-    check: (t, today) => flag(packIds(t).some((p) => { const pr = packProgress(t, p, today); return pr.day >= pr.total && pr.pct === 100; })),
+    check: (t, today) => flag(packIds(t).some((p) => { const pr = packProgress(t, p, today); return (pr.total > 0 && pr.day >= pr.total && pr.pct === 100) || keptDone(t, p, today); })),
   },
   { id: 'owl', title: 'Cú đêm', note: 'Xong một việc sau 22:00', icon: 'moon', check: (t) => flag(timed(t, (s) => s >= 22 * 60)) },
   { id: 'bird', title: 'Chim sớm', note: 'Xong một việc trước 7:00', icon: 'sun', check: (t) => flag(timed(t, (s) => s < 7 * 60)) },
