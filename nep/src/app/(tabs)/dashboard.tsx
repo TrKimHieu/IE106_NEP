@@ -4,7 +4,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTaskActions } from '@/components/Feedback';
+import { useFeedback, useTaskActions } from '@/components/Feedback';
+import { BADGES, unlocked } from '@/lib/badges';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
 import { PeriodCompare } from '@/components/PeriodCompare';
@@ -24,8 +25,22 @@ import { fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
 export default function Dashboard() {
-  const { tasks } = useStore();
+  const { tasks, settings, dispatch, ready } = useStore();
   const { toggleDone } = useTaskActions();
+  const { toast } = useFeedback();
+
+  // Announce each newly unlocked badge once. First run: record what is already earned without a toast flood.
+  const earned = unlocked(tasks, todayKey()).join(',');
+  useEffect(() => {
+    if (!ready) return;
+    const ids = earned ? earned.split(',') : [];
+    const seen = settings.seenBadges;
+    const fresh = seen ? ids.filter((id) => !seen.includes(id)) : [];
+    if (seen && !fresh.length) return;
+    dispatch({ type: 'settings', patch: { seenBadges: [...new Set([...(seen ?? []), ...ids])] } });
+    const b = BADGES.find((x) => x.id === fresh[0]);
+    if (b) toast({ message: `Mở huy hiệu mới: ${b.title}`, icon: b.icon, action: { label: 'Xem', run: () => router.navigate('/profile') } });
+  }, [earned, ready, settings.seenBadges, dispatch, toast]);
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
   // Two cards and a clear slice of the third, so the row reads as scrollable instead of clipped.

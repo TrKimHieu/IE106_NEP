@@ -9,13 +9,16 @@ import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
 import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
+import { BADGES, unlocked, type Badge } from '@/lib/badges';
+import { BadgeGrid } from '@/components/BadgeGrid';
+import { ShareSheet } from '@/components/ShareSheet';
 import { confirm as confirmBase } from '@/lib/confirm';
 import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { fmtTime } from '@/lib/time';
+import { fmtTime, todayKey } from '@/lib/time';
 
 const confirm = (title: string, msg: string, onOk: () => void) => confirmBase(title, msg, onOk, 'Đặt lại');
 
@@ -46,6 +49,7 @@ export default function ProfileScreen() {
   const st = useSt();
   const vp = useViewport(true);
   const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'tags'>(null);
+  const [badgeShare, setBadgeShare] = useState<Badge | null>(null);
   const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const dayGroupY = useRef(0);
@@ -119,6 +123,11 @@ export default function ProfileScreen() {
             </View>
           ))}
         </View>
+
+        <Txt v="label" color={t.sub} style={st.groupTitle}>
+          Huy hiệu · {unlocked(tasks, todayKey()).length}/{BADGES.length}
+        </Txt>
+        <BadgeGrid tasks={tasks} onOpen={(b) => setBadgeShare(b)} />
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
           Giao diện
@@ -262,6 +271,11 @@ export default function ProfileScreen() {
         />
       </Sheet>
 
+      <ShareSheet
+        card={badgeShare && { title: `Huy hiệu: ${badgeShare.title}`, lines: [badgeShare.note, 'Mở khoá trên Nếp'] }}
+        text={badgeShare ? `Mình vừa mở huy hiệu "${badgeShare.title}" trên Nếp.` : ''}
+        onClose={() => setBadgeShare(null)}
+      />
       <Sheet visible={sheet === 'tags'} onClose={() => setSheet(null)} scroll>
         <Txt v="h1" style={st.sheetTitle}>Nhãn</Txt>
         <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang {`"${FALLBACK_TAG}"`}.</Txt>

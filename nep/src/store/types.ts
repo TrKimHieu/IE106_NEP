@@ -56,6 +56,8 @@ export type Settings = {
   session: { email: string; name: string } | null;
   /** Posts the user shared to Bảng tin (newest first). */
   posts?: Post[];
+  /** Badge ids already announced with a toast. */
+  seenBadges?: string[];
 };
 
 export type Post = { id: string; author: string; at: string; text: string; card?: { title: string; lines: string[] } };
