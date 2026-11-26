@@ -47,6 +47,7 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="customization" />
         <Stack.Screen name="search" />
+        <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="guide" options={{ animation: 'fade' }} />
         <Stack.Screen name="pack/[id]" />
         <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />

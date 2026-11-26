@@ -144,6 +144,14 @@ export default function Dashboard() {
         </Animated.View>
 
         <Animated.View entering={enter(2)}>
+          <Press onPress={() => router.push('/wrapped')} style={[st.wrapped, { backgroundColor: t.accent }]} accessibilityRole="button">
+            <Icon name="star" size={22} color={t.onAccent} />
+            <Txt v="title" color={t.onAccent} style={{ flex: 1 }}>Xem Nếp Wrapped tháng này</Txt>
+            <Icon name="chevronRight" size={20} color={t.onAccent} />
+          </Press>
+        </Animated.View>
+
+        <Animated.View entering={enter(2)}>
           <PeriodCompare tasks={tasks} onShare={(period) => {
             const s = periodSummary(tasks, period, today);
             setShare({
@@ -269,6 +277,7 @@ const useSt = makeStyles((t) => ({
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   inboxCard: { height: 150, borderRadius: R.card, padding: 16 },
   inboxFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
+  wrapped: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: R.card },
   inboxEmpty: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: R.card, backgroundColor: t.surface },
   schedule: { paddingHorizontal: 10, height: 30, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
 }));
