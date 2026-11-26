@@ -20,7 +20,8 @@ export function freeSlot(tasks: Task[], dates: string | string[], duration: numb
 }
 
 /** The pack's items as repeating tasks starting `start`, each placed in the first free slot. */
-export function planPack(pack: Pack, tasks: Task[], start: string, wake: number, sleep: number, color = ''): Task[] {
+/** `extra` minutes are added to every item (pack levels). */
+export function planPack(pack: Pack, tasks: Task[], start: string, wake: number, sleep: number, color = '', extra = 0): Task[] {
   const out: Task[] = [];
   const range: string[] = [];
   for (let i = 0; i < pack.days; i++) range.push(addDays(start, i));
@@ -33,8 +34,8 @@ export function planPack(pack: Pack, tasks: Task[], start: string, wake: number,
       icon: item.icon,
       color,
       date: start,
-      start: freeSlot([...tasks, ...out], runs, item.duration, wake, sleep),
-      duration: item.duration,
+      start: freeSlot([...tasks, ...out], runs, item.duration + extra, wake, sleep),
+      duration: item.duration + extra,
       repeat: 'daily',
       ...(item.weekdays ? { days: item.weekdays } : {}),
       until: addDays(start, pack.days - 1),
@@ -52,7 +53,11 @@ const daysBetween = (a: string, b: string) => Math.round((parseKey(b).getTime() 
 
 /** Day X of N, % of scheduled pack days completed so far, and the run of completed scheduled days. */
 export function packProgress(tasks: Task[], packId: string, today: string): { day: number; total: number; pct: number; streak: number } {
-  const own = tasks.filter((t) => t.packId === packId);
+  return runProgress(tasks.filter((t) => t.packId === packId), today);
+}
+
+/** packProgress for one run's own tasks, linked or kept as history. */
+export function runProgress(own: Task[], today: string): { day: number; total: number; pct: number; streak: number } {
   if (!own.length) return { day: 0, total: 0, pct: 0, streak: 0 };
   const start = own.reduce((m, t) => (t.date! < m ? t.date! : m), own[0].date!);
   const end = own.reduce((m, t) => (t.until && t.until > m ? t.until : m), start);
@@ -101,6 +106,35 @@ export function activePack(tasks: Task[], today: string): string | null {
 export function restartPlan(pack: Pack, tasks: Task[], today: string, wake: number, sleep: number): Task[] {
   const old = tasks.filter((t) => t.packId === pack.id);
   const others = tasks.filter((t) => t.packId !== pack.id);
-  const kept = old.map(({ packId: _, ...t }) => ({ ...t, until: addDays(today, -1) }));
-  return [...others, ...kept, ...planPack(pack, others, today, wake, sleep, old[0]?.color ?? '')];
+  const extra = LEVEL_EXTRA_MIN * packLevel(tasks, pack, today);
+  return [...others, ...retire(old, today), ...planPack(pack, others, today, wake, sleep, old[0]?.color ?? '', extra)];
+}
+
+/** % of a run's days that must be fully done for it to count as a level. */
+export const LEVEL_PASS = 80;
+/** Minutes each item grows per level. */
+export const LEVEL_EXTRA_MIN = 5;
+
+/**
+ * A run's tasks kept as history: past days stay (packId moves to packRun, ends by yesterday)
+ * so streaks and levels survive; tasks that never ran are dropped.
+ */
+export function retire(own: Task[], today: string): Task[] {
+  const yesterday = addDays(today, -1);
+  return own
+    .filter((t) => t.date !== null && t.date < today)
+    .map(({ packId, ...t }) => ({ ...t, packRun: packId, until: t.until && t.until < yesterday ? t.until : yesterday }));
+}
+
+/** Finished runs of `pack`: full length and at least LEVEL_PASS % of days done. Kept runs plus the linked one once it ended. */
+export function packLevel(tasks: Task[], pack: Pack, today: string): number {
+  const runs = new Map<string, Task[]>();
+  for (const t of tasks) {
+    if (t.packRun !== pack.id || !t.date) continue;
+    runs.set(t.date, [...(runs.get(t.date) ?? []), t]);
+  }
+  const linked = tasks.filter((t) => t.packId === pack.id);
+  const groups = [...runs.values()];
+  if (linked.length && linked.every((t) => !!t.until && t.until < today)) groups.push(linked);
+  return groups.filter((own) => { const p = runProgress(own, today); return p.total === pack.days && p.pct >= LEVEL_PASS; }).length;
 }

@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
 import { migrateState } from '@/lib/migrate';
 import { markDoneOn } from '@/lib/reminderPlan';
+import { retire } from '@/lib/packs';
 import { undoPatches, type Move } from '@/lib/replan';
 import { streakHistory } from '@/lib/streak';
 import { FALLBACK_TAG } from '@/lib/tags';
@@ -107,7 +108,8 @@ export function reducer(state: State, a: Action): State {
     case 'joinPack':
       return { ...state, tasks: [...state.tasks, ...a.tasks] };
     case 'leavePack':
-      return { ...state, tasks: state.tasks.filter((t) => t.packId !== a.packId) };
+      // Past days stay as history (streak, levels); only the schedule from today on goes.
+      return { ...state, tasks: [...state.tasks.filter((t) => t.packId !== a.packId), ...retire(state.tasks.filter((t) => t.packId === a.packId), todayKey())] };
     case 'restartPack':
       return { ...state, tasks: a.tasks };
     case 'addTag': {

@@ -24,6 +24,8 @@ export type Task = {
   tag?: string;
   /** Habit pack this task was created from. */
   packId?: string;
+  /** Pack id of a finished or left run kept as history (packId is cleared). */
+  packRun?: string;
   /** Dates (YYYY-MM-DD) on which this task was completed. */
   doneDates: string[];
   notes: string;

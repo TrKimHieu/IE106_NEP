@@ -3,7 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { PACKS, type Pack } from '../content/packs';
-import { activePack, freeSlot, packProgress, planPack, restartPlan } from './packs';
+import { activePack, freeSlot, packLevel, packProgress, planPack, restartPlan, retire } from './packs';
+import { occursOn } from './taskSchedule';
+import { addDays } from './time';
 import { mk } from './taskSchedule.test';
 
 const D = '2026-11-23'; // Monday
@@ -95,4 +97,43 @@ test('restart plans slots as if the old run were gone', () => {
   const old = oldRun();
   const fresh = restartPlan(rPack, old, '2026-11-26', 420, 1380).filter((t) => t.packId === rPack.id);
   assert.deepEqual(fresh.map((t) => t.start), old.map((t) => t.start));
+});
+
+// A whole 30-day run from `start`, with every scheduled item done for the first round(30 * ratio) days.
+const fullRun = (start: string, ratio: number) => {
+  const doneDays = Array.from({ length: Math.round(30 * ratio) }, (_, i) => addDays(start, i));
+  return planPack(rPack, [], start, 420, 1380).map((t) => ({ ...t, doneDates: doneDays.filter((d) => occursOn(t, d)) }));
+};
+
+test('retire keeps past days as history and drops never-run tasks', () => {
+  const run = oldRun(); // started 11-10
+  const kept = retire(run, '2026-11-26');
+  assert.equal(kept.length, run.length);
+  assert.ok(kept.every((t) => t.packId === undefined && t.packRun === rPack.id && t.until === '2026-11-25'));
+  assert.deepEqual(retire(planPack(rPack, [], '2026-11-26', 420, 1380), '2026-11-26'), []);
+});
+
+test('retire never extends a run that already ended', () => {
+  assert.ok(retire(fullRun('2026-10-01', 1), '2026-11-26').every((t) => t.until === '2026-10-30'));
+});
+
+test('a full run at 80% or more counts as one level', () => {
+  assert.equal(packLevel(fullRun('2026-10-01', 0.8), rPack, '2026-11-26'), 1); // ended, still linked
+  assert.equal(packLevel(fullRun('2026-10-01', 0.7), rPack, '2026-11-26'), 0);
+  assert.equal(packLevel(retire(fullRun('2026-10-01', 1), '2026-11-26'), rPack, '2026-11-26'), 1); // retired
+});
+
+test('a run cut short does not count, even at 100% so far', () => {
+  const cut = retire(fullRun('2026-11-10', 1).map((t) => ({ ...t, doneDates: t.doneDates.filter((d) => d < '2026-11-26') })), '2026-11-26');
+  assert.equal(packLevel(cut, rPack, '2026-11-26'), 0);
+});
+
+test('restart adds 5 minutes per level, cumulatively', () => {
+  const second = restartPlan(rPack, fullRun('2026-10-01', 1), '2026-11-01', 420, 1380);
+  assert.deepEqual(second.filter((t) => t.packId === rPack.id).map((t) => t.duration), rPack.items.map((i) => i.duration + 5));
+  // finish the second run, restart again: +10, not +15
+  const days2 = Array.from({ length: 30 }, (_, i) => addDays('2026-11-01', i));
+  const done2 = second.map((t) => (t.packId === rPack.id ? { ...t, doneDates: days2.filter((d) => occursOn(t, d)) } : t));
+  const third = restartPlan(rPack, done2, '2026-12-01', 420, 1380).filter((t) => t.packId === rPack.id);
+  assert.deepEqual(third.map((t) => t.duration), rPack.items.map((i) => i.duration + 10));
 });
