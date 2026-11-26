@@ -1,18 +1,11 @@
 import type { IconName } from '../components/Icon';
 import type { Task } from '../store/types';
 import { packProgress } from './packs';
-import { occursOn } from './taskSchedule';
+import { completions } from './streak';
 import { addDays } from './time';
 
 export type BadgeState = { done: boolean; have: number; goal: number };
 export type Badge = { id: string; title: string; note: string; icon: IconName; check: (tasks: Task[], today: string) => BadgeState };
-
-const real = (tasks: Task[]) => tasks.filter((t) => !t.kind);
-
-/** Completions that count: the task was actually scheduled that day. */
-function completions(tasks: Task[]): { task: Task; date: string }[] {
-  return real(tasks).flatMap((task) => task.doneDates.filter((d) => occursOn(task, d)).map((date) => ({ task, date })));
-}
 
 function longestRun(tasks: Task[]): number {
   const days = [...new Set(completions(tasks).map((c) => c.date))].sort();
