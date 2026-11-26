@@ -20,6 +20,8 @@ type Action =
   | { type: 'toggleDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'joinPack'; tasks: Task[] }
+  | { type: 'leavePack'; packId: string }
   | { type: 'addTag'; name: string }
   | { type: 'renameTag'; from: string; to: string }
   | { type: 'deleteTag'; name: string }
@@ -72,6 +74,10 @@ export function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
+    case 'joinPack':
+      return { ...state, tasks: [...state.tasks, ...a.tasks] };
+    case 'leavePack':
+      return { ...state, tasks: state.tasks.filter((t) => t.packId !== a.packId) };
     case 'addTag': {
       const name = a.name.trim();
       if (!name || state.settings.tags.includes(name)) return state;

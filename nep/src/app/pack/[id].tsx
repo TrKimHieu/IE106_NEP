@@ -1,0 +1,130 @@
+import * as WebBrowser from 'expo-web-browser';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { useFeedback } from '@/components/Feedback';
+import { Icon } from '@/components/Icon';
+import { StartClock } from '@/components/task-editor/FormPickers';
+import { Button, Press, SectionTitle, Txt } from '@/components/ui';
+import { PACKS } from '@/content/packs';
+import { confirm } from '@/lib/confirm';
+import { TOPIC_COLOR } from '@/lib/packColor';
+import { packProgress, planPack } from '@/lib/packs';
+import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
+import { WEEKDAYS_SHORT, fmtDur, fmtTime, todayKey } from '@/lib/time';
+import { useStore } from '@/store';
+import type { Task } from '@/store/types';
+
+const weekdaysLabel = (days?: number[]) => (days?.length ? days.map((d) => WEEKDAYS_SHORT[d]).join(', ') : 'Mỗi ngày');
+
+export default function PackScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const pack = PACKS.find((p) => p.id === id);
+  const { tasks, settings, dispatch } = useStore();
+  const { toast } = useFeedback();
+  const insets = useSafeAreaInsets();
+  const t = useTheme();
+  const st = useSt();
+  const today = todayKey();
+  const own = tasks.filter((x) => x.packId === id);
+  const joined = own.length > 0;
+  const [preview, setPreview] = useState<Task[] | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const progress = useMemo(() => packProgress(tasks, id ?? '', today), [tasks, id, today]);
+
+  if (!pack) return null;
+  const color = TOPIC_COLOR[pack.topic];
+  const ink = taskInk(color, t);
+
+  const startPreview = () => setPreview(planPack(pack, tasks, today, settings.wake, settings.sleep, color));
+  const setStart = (taskId: string, start: number) => {
+    if (preview) setPreview(preview.map((x) => (x.id === taskId ? { ...x, start } : x)));
+    // Joined: move this item's time for the whole pack (every day from start to end).
+    else dispatch({ type: 'update', id: taskId, patch: { start } });
+  };
+  const rows: Task[] = preview ?? own;
+
+  return (
+    <View style={[st.root, { paddingTop: insets.top }]}>
+      <View style={st.top}>
+        <Press onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+          <Icon name="chevronLeft" size={26} color={t.text} />
+        </Press>
+      </View>
+      <ScrollView contentContainerStyle={st.scroll}>
+        <View style={[st.hero, { backgroundColor: mix(color, t.surface, t.dark ? 0.24 : 0.18) }]}>
+          <Txt v="caption" color={ink}>{pack.topic} · {pack.days} ngày</Txt>
+          <Txt v="h1">{pack.title}</Txt>
+          <Txt v="sub">{pack.blurb}</Txt>
+          {joined && (
+            <Txt v="label" color={ink}>Ngày {progress.day}/{progress.total} · hoàn thành {progress.pct}% · chuỗi {progress.streak}</Txt>
+          )}
+        </View>
+
+        <SectionTitle>{preview ? 'Xem trước lịch' : joined ? 'Lịch của gói' : 'Mỗi ngày gồm'}</SectionTitle>
+        {(preview || joined ? rows : pack.items.map((it, i) => ({ id: String(i), title: it.title, icon: it.icon, duration: it.duration, days: it.weekdays, start: null }) as unknown as Task)).map((row) => (
+          <View key={row.id} style={st.item}>
+            <View style={st.itemRow}>
+              <Icon name={row.icon} size={22} color={ink} />
+              <View style={{ flex: 1 }}>
+                <Txt v="label">{row.title}</Txt>
+                <Txt v="caption">{fmtDur(row.duration)} · {weekdaysLabel(row.days)}</Txt>
+              </View>
+              {(preview || joined) && (
+                <Press onPress={() => setEditing(editing === row.id ? null : row.id)} style={st.time} accessibilityRole="button" accessibilityLabel={`Đổi giờ ${row.title}`}>
+                  <Txt v="mono">{row.start === null ? 'Chưa có giờ' : fmtTime(row.start)}</Txt>
+                </Press>
+              )}
+            </View>
+            {editing === row.id && (
+              <StartClock value={row.start ?? settings.wake} color={color} onChange={(fn) => setStart(row.id, typeof fn === 'function' ? fn(row.start ?? settings.wake) : fn)} />
+            )}
+          </View>
+        ))}
+        {preview && <Txt v="caption">Nếp đã chọn giờ trống trong ngày của bạn. Bấm vào giờ để đổi.</Txt>}
+
+        <SectionTitle>Tài liệu gợi ý</SectionTitle>
+        {pack.resources.map((r) => (
+          <Press key={r.title} disabled={!r.url} onPress={() => r.url && WebBrowser.openBrowserAsync(r.url)} style={st.item} accessibilityRole={r.url ? 'link' : undefined}>
+            <View style={st.itemRow}>
+              <Icon name={r.kind === 'Sách' ? 'book' : r.kind === 'App' ? 'phone' : 'school'} size={22} color={ink} />
+              <View style={{ flex: 1 }}>
+                <Txt v="label">{r.title}</Txt>
+                <Txt v="caption">{r.kind} · {r.note}</Txt>
+              </View>
+              {r.url && <Icon name="chevronRight" size={18} color={t.sub} />}
+            </View>
+          </Press>
+        ))}
+      </ScrollView>
+
+      <View style={[st.foot, { paddingBottom: insets.bottom + 12 }]}>
+        {preview ? (
+          <Button label="Xác nhận và thêm vào lịch" color={color} onPress={() => {
+            dispatch({ type: 'joinPack', tasks: preview });
+            setPreview(null);
+            setEditing(null);
+            toast({ message: `Đã bắt đầu "${pack.title}"`, icon: 'checkCircle', color });
+          }} />
+        ) : joined ? (
+          <Button label="Rời gói" variant="surface" onPress={() => confirm('Rời gói?', 'Các việc của gói sẽ bị xoá khỏi lịch.', () => dispatch({ type: 'leavePack', packId: pack.id }), 'Rời gói')} />
+        ) : (
+          <Button label="Bắt đầu gói" color={color} onPress={startPreview} />
+        )}
+      </View>
+    </View>
+  );
+}
+
+const useSt = makeStyles((t) => ({
+  root: { flex: 1, backgroundColor: t.bg },
+  top: { paddingHorizontal: 16, paddingVertical: 8 },
+  scroll: { paddingHorizontal: 20, paddingBottom: 120 },
+  hero: { borderRadius: R.card, padding: 18, gap: 6 },
+  item: { backgroundColor: t.surface, borderRadius: 16, padding: 14, marginBottom: 8, gap: 10 },
+  itemRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  time: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: R.full, backgroundColor: t.bg },
+  foot: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: t.bg },
+}));

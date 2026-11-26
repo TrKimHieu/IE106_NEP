@@ -9,6 +9,9 @@ import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
 import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
+import { confirm as confirmBase } from '@/lib/confirm';
+
+const confirm = (title: string, msg: string, onOk: () => void) => confirmBase(title, msg, onOk, 'Đặt lại');
 import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
@@ -22,17 +25,6 @@ const MODES: { key: ThemeMode; label: string }[] = [
   { key: 'system', label: 'Tự động' },
 ];
 
-/** Alert.alert is a no-op on web; fall back to window.confirm there. */
-function confirm(title: string, msg: string, onOk: () => void) {
-  if (Platform.OS === 'web') {
-    if (globalThis.confirm?.(`${title}\n\n${msg}`)) onOk();
-    return;
-  }
-  Alert.alert(title, msg, [
-    { text: 'Hủy', style: 'cancel' },
-    { text: 'Đặt lại', style: 'destructive', onPress: onOk },
-  ]);
-}
 
 function Row({ icon, label, value, onPress, right, last }: { icon: IconName; label: string; value?: string; onPress?: () => void; right?: ReactNode; last?: boolean }) {
   const t = useTheme();

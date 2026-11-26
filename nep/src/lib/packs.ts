@@ -18,14 +18,14 @@ export function freeSlot(tasks: Task[], date: string, duration: number, wake: nu
 }
 
 /** The pack's items as repeating tasks starting `start`, each placed in the first free slot. */
-export function planPack(pack: Pack, tasks: Task[], start: string, wake: number, sleep: number): Task[] {
+export function planPack(pack: Pack, tasks: Task[], start: string, wake: number, sleep: number, color = ''): Task[] {
   const out: Task[] = [];
   for (const item of pack.items) {
     out.push({
       id: uid(),
       title: item.title,
       icon: item.icon,
-      color: '',
+      color,
       date: start,
       start: freeSlot([...tasks, ...out], start, item.duration, wake, sleep),
       duration: item.duration,
