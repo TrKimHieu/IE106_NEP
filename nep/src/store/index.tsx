@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
 import { migrateState } from '@/lib/migrate';
+import { markDoneOn } from '@/lib/reminderPlan';
 import { streakHistory } from '@/lib/streak';
 import { FALLBACK_TAG } from '@/lib/tags';
 import { todayKey } from '@/lib/time';
@@ -19,6 +20,7 @@ type Action =
   | { type: 'delete'; id: string }
   | { type: 'duplicate'; id: string }
   | { type: 'toggleDone'; id: string; date: string }
+  | { type: 'markDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'login'; session: { email: string; name: string } }
@@ -56,6 +58,8 @@ export function reducer(state: State, a: Action): State {
       };
       return { ...state, tasks: [...state.tasks, copy] };
     }
+    case 'markDone':
+      return { ...state, tasks: markDoneOn(state.tasks, a.id, a.date) };
     case 'toggleDone':
       return {
         ...state,

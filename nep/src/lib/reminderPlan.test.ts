@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { Task } from '../store/types';
-import { habitRun, reminderPlan, remindOn, settledToday, shouldMarkDone } from './reminderPlan';
+import { habitRun, markDoneOn, reminderPlan, remindOn, serial, settledToday, shouldMarkDone, staleSnooze } from './reminderPlan';
 import { mk } from './taskSchedule.test';
 import { addDays } from './time';
 
@@ -73,4 +73,34 @@ test('shouldMarkDone is idempotent', () => {
   assert.equal(shouldMarkDone([mk({ id: 'x' })], 'x', TODAY), true);
   assert.equal(shouldMarkDone([mk({ id: 'x', doneDates: [TODAY] })], 'x', TODAY), false);
   assert.equal(shouldMarkDone([], 'x', TODAY), false);
+});
+
+test('markDoneOn never un-does a task', () => {
+  const once = markDoneOn([mk({ id: 'x' })], 'x', TODAY);
+  const twice = markDoneOn(once, 'x', TODAY);
+  assert.deepEqual(twice[0].doneDates, [TODAY]);
+});
+
+test('staleSnooze drops snoozes for done, deleted or muted tasks', () => {
+  const tasks = [mk({ id: 'x' }), mk({ id: 'y', doneDates: [TODAY] })];
+  assert.equal(staleSnooze(tasks, { taskId: 'x', date: TODAY }, true), false);
+  assert.equal(staleSnooze(tasks, { taskId: 'y', date: TODAY }, true), true);
+  assert.equal(staleSnooze(tasks, { taskId: 'gone', date: TODAY }, true), true);
+  assert.equal(staleSnooze(tasks, { taskId: 'x', date: TODAY }, false), true);
+});
+
+test('serial runs overlapping calls one after another', async () => {
+  const log: string[] = [];
+  const wait = () => new Promise((r) => setTimeout(r, 5));
+  const run = serial(async (n: number) => { log.push(`start ${n}`); await wait(); log.push(`end ${n}`); });
+  await Promise.all([run(1), run(2)]);
+  assert.deepEqual(log, ['start 1', 'end 1', 'start 2', 'end 2']);
+});
+
+test('serial keeps going after a failed run', async () => {
+  const log: number[] = [];
+  const run = serial(async (n: number) => { if (n === 1) throw new Error('x'); log.push(n); });
+  await run(1).catch(() => {});
+  await run(2);
+  assert.deepEqual(log, [2]);
 });

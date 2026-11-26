@@ -60,3 +60,23 @@ export function shouldMarkDone(tasks: Task[], taskId: string, date: string): boo
   const t = tasks.find((x) => x.id === taskId);
   return !!t && !t.doneDates.includes(date);
 }
+
+/** Tasks with `date` added to the task's doneDates; a second call changes nothing. */
+export function markDoneOn(tasks: Task[], taskId: string, date: string): Task[] {
+  return tasks.map((t) => (t.id === taskId && !t.doneDates.includes(date) ? { ...t, doneDates: [...t.doneDates, date] } : t));
+}
+
+/** A snoozed reminder no longer makes sense once its task is done, deleted, or reminders are off. */
+export function staleSnooze(tasks: Task[], data: { taskId?: string; date?: string }, on: boolean): boolean {
+  return !on || !data.taskId || !data.date || !shouldMarkDone(tasks, data.taskId, data.date);
+}
+
+/** Wraps an async job so overlapping calls run one at a time, in call order; a failure does not block the next call. */
+export function serial<A>(fn: (arg: A) => Promise<void>): (arg: A) => Promise<void> {
+  let last: Promise<unknown> = Promise.resolve();
+  return (arg) => {
+    const next = last.catch(() => {}).then(() => fn(arg));
+    last = next;
+    return next;
+  };
+}

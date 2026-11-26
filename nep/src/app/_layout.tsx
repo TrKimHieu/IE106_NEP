@@ -32,7 +32,7 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
   tasksRef.current = tasks;
   useEffect(() => {
     if (!ready) return;
-    return listenReminderActions(() => tasksRef.current, (id, date) => dispatch({ type: 'toggleDone', id, date }));
+    return listenReminderActions(() => tasksRef.current, (id, date) => dispatch({ type: 'markDone', id, date }));
   }, [ready, dispatch]);
   const t = useTheme();
   const loaded = ready && fontsReady;
