@@ -292,7 +292,7 @@ export default function Dashboard() {
           <Txt v="sub">Hoàn thành một việc hôm nay để mở huy hiệu "Quay lại".</Txt>
           {restartable && <Button label={`Chạy lại "${restartable.title}" từ hôm nay`} onPress={restart} />}
           <Press style={st.streakClose} onPress={closeWelcome} accessibilityRole="button">
-            <Txt v="label" color={t.accentText}>Bắt đầu lại</Txt>
+            <Txt v="label" color={t.accentText}>Để sau</Txt>
           </Press>
         </View>
       </Sheet>
