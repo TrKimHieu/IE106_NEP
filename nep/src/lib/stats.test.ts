@@ -45,3 +45,10 @@ test('insight mentions the biggest change', () => {
 test('insight with no data', () => {
   assert.equal(periodSummary([], 'week', '2026-11-26').insight, 'Hoàn thành vài việc để xem so sánh.');
 });
+
+test('period longest streak runs through a rest day', () => {
+  // week of 2026-11-23 (Mon) .. 2026-11-29; done 11-16..11-22 earns a rest day, 11-24 missed
+  const done = ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-25', '2026-11-26'];
+  const t = mk({ repeat: 'daily', date: '2026-10-01', doneDates: done, tag: 'Học' });
+  assert.equal(periodSummary([t], 'week', '2026-11-26').longestStreak, 4); // 23, 24 rest, 25, 26
+});

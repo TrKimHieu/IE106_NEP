@@ -1,4 +1,5 @@
 import type { Task } from '../store/types';
+import { streakHistory } from './streak';
 import { occursOn } from './taskSchedule';
 import { addDays, addMonths, weekStart } from './time';
 
@@ -62,12 +63,13 @@ export function periodSummary(tasks: Task[], period: Period, anchor: string): Pe
   const real = tasks.filter((t) => !t.kind);
   let doneCount = 0, scheduled = 0, best = 0, run = 0, longestStreak = 0;
   let bestDay: string | null = null;
+  const { status } = streakHistory(tasks, range.end);
   for (const d of days(range)) {
     const n = real.filter((t) => doneThatDay(t, d)).length;
     scheduled += real.filter((t) => occursOn(t, d)).length;
     doneCount += n;
     if (n > best) { best = n; bestDay = d; }
-    run = n > 0 ? run + 1 : 0;
+    run = status[d] ? run + 1 : 0;
     longestStreak = Math.max(longestStreak, run);
   }
 

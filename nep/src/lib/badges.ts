@@ -1,21 +1,10 @@
 import type { IconName } from '../components/Icon';
 import type { Task } from '../store/types';
 import { packProgress } from './packs';
-import { completions } from './streak';
-import { addDays } from './time';
+import { completions, streakHistory } from './streak';
 
 export type BadgeState = { done: boolean; have: number; goal: number };
 export type Badge = { id: string; title: string; note: string; icon: IconName; check: (tasks: Task[], today: string) => BadgeState };
-
-function longestRun(tasks: Task[]): number {
-  const days = [...new Set(completions(tasks).map((c) => c.date))].sort();
-  let best = 0, run = 0;
-  days.forEach((d, i) => {
-    run = i > 0 && addDays(days[i - 1], 1) === d ? run + 1 : 1;
-    best = Math.max(best, run);
-  });
-  return best;
-}
 
 const count = (have: number, goal: number): BadgeState => ({ done: have >= goal, have: Math.min(have, goal), goal });
 const flag = (ok: boolean): BadgeState => ({ done: ok, have: ok ? 1 : 0, goal: 1 });
@@ -24,9 +13,9 @@ const packIds = (tasks: Task[]) => [...new Set(tasks.map((t) => t.packId).filter
 
 export const BADGES: Badge[] = [
   { id: 'first', title: 'Khởi đầu', note: 'Hoàn thành việc đầu tiên', icon: 'checkCircle', check: (t) => count(completions(t).length, 1) },
-  { id: 'streak3', title: '3 ngày liền', note: 'Giữ chuỗi 3 ngày', icon: 'flame', check: (t) => count(longestRun(t), 3) },
-  { id: 'streak7', title: 'Một tuần trọn', note: 'Giữ chuỗi 7 ngày', icon: 'flame', check: (t) => count(longestRun(t), 7) },
-  { id: 'streak30', title: 'Nếp đã thành', note: 'Giữ chuỗi 30 ngày', icon: 'star', check: (t) => count(longestRun(t), 30) },
+  { id: 'streak3', title: '3 ngày liền', note: 'Giữ chuỗi 3 ngày', icon: 'flame', check: (t, today) => count(streakHistory(t, today).best, 3) },
+  { id: 'streak7', title: 'Một tuần trọn', note: 'Giữ chuỗi 7 ngày', icon: 'flame', check: (t, today) => count(streakHistory(t, today).best, 7) },
+  { id: 'streak30', title: 'Nếp đã thành', note: 'Giữ chuỗi 30 ngày', icon: 'star', check: (t, today) => count(streakHistory(t, today).best, 30) },
   { id: 'tasks50', title: '50 việc', note: 'Hoàn thành 50 việc', icon: 'checklist', check: (t) => count(completions(t).length, 50) },
   { id: 'tasks200', title: '200 việc', note: 'Hoàn thành 200 việc', icon: 'bolt', check: (t) => count(completions(t).length, 200) },
   { id: 'packJoin', title: 'Bắt đầu một nếp', note: 'Tham gia gói nếp đầu tiên', icon: 'leaf', check: (t) => flag(packIds(t).length > 0) },

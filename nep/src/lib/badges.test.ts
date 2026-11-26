@@ -54,3 +54,16 @@ test('pack badges', () => {
   const finished = { ...joined, doneDates: ['2026-11-25', '2026-11-26'] };
   assert.equal(get('packDone').check([finished], TODAY).done, true);
 });
+
+test('streak badge counts a bridged rest day', () => {
+  // 14 oldest days done (earns 2 rest days), TODAY-15 missed, last 15 days done: run of 30 only with the rest day
+  const done = days(30).filter((_, i) => i !== 15);
+  const t = mk({ date: '2026-10-01', doneDates: done });
+  assert.equal(get('streak30').check([t], TODAY).done, true);
+});
+
+// regression guard: already passes today, must keep passing
+test('wake-only history unlocks no streak badge', () => {
+  const t = mk({ kind: 'wake', date: '2026-10-01', doneDates: days(7) });
+  assert.equal(get('streak3').check([t], TODAY).done, false);
+});

@@ -4,8 +4,9 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
 import { migrateState } from '@/lib/migrate';
+import { streakHistory } from '@/lib/streak';
 import { FALLBACK_TAG } from '@/lib/tags';
-import { addDays, todayKey } from '@/lib/time';
+import { todayKey } from '@/lib/time';
 
 import type { Post, Settings, State, Task } from './types';
 
@@ -200,14 +201,7 @@ export function doneOn(tasks: Task[], date: string): number {
   return tasks.filter((t) => t.doneDates.includes(date)).length;
 }
 
-/** Consecutive days with at least one completion, ending today (or yesterday if today is still empty). */
+/** Current streak: same rule as badges and stats (real scheduled tasks, earned rest days bridge misses). */
 export function streak(tasks: Task[]): number {
-  let d = todayKey();
-  if (!doneOn(tasks, d)) d = addDays(d, -1);
-  let n = 0;
-  while (doneOn(tasks, d) > 0 && n < 3650) {
-    n++;
-    d = addDays(d, -1);
-  }
-  return n;
+  return streakHistory(tasks, todayKey()).current;
 }
