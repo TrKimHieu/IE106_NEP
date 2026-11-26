@@ -20,6 +20,7 @@ type Action =
   | { type: 'toggleDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'replaceTask'; id: string; tasks: Task[] }
   | { type: 'post'; post: Post }
   | { type: 'joinPack'; tasks: Task[] }
   | { type: 'leavePack'; packId: string }
@@ -75,6 +76,8 @@ export function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
+    case 'replaceTask':
+      return { ...state, tasks: state.tasks.flatMap((t) => (t.id === a.id ? a.tasks : [t])) };
     case 'post':
       return { ...state, settings: { ...state.settings, posts: [a.post, ...(state.settings.posts ?? [])] } };
     case 'joinPack':

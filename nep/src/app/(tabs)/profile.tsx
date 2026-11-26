@@ -10,14 +10,14 @@ import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
 import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
 import { confirm as confirmBase } from '@/lib/confirm';
-
-const confirm = (title: string, msg: string, onOk: () => void) => confirmBase(title, msg, onOk, 'Đặt lại');
 import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
 import { fmtTime } from '@/lib/time';
+
+const confirm = (title: string, msg: string, onOk: () => void) => confirmBase(title, msg, onOk, 'Đặt lại');
 
 const MODES: { key: ThemeMode; label: string }[] = [
   { key: 'light', label: 'Sáng' },
@@ -255,7 +255,7 @@ export default function ProfileScreen() {
 
       <Sheet visible={sheet === 'tags'} onClose={() => setSheet(null)} scroll>
         <Txt v="h1" style={st.sheetTitle}>Nhãn</Txt>
-        <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang "{FALLBACK_TAG}".</Txt>
+        <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang {`"${FALLBACK_TAG}"`}.</Txt>
         {tagCounts(tasks, settings.tags).map(({ tag, count }) => (
           <View key={tag} style={st.tagRow}>
             <TextInput

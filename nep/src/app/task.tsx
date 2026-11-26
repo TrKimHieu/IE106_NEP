@@ -9,6 +9,7 @@ import { IconPicker } from '@/components/IconPicker';
 import { ColorRow, DateChips, DurationPicker, RepeatPicker, StartClock, TagPicker } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Selection, Sheet, Txt } from '@/components/ui';
 import { useKeyboardHeight } from '@/lib/keyboard';
+import { editFuture, editOccurrence } from '@/lib/series';
 import { validateTaskDraft } from '@/lib/taskDraft';
 import { tasksOn, useStore } from '@/store';
 import { uid } from '@/store/seed';
@@ -51,6 +52,7 @@ export default function TaskEditor() {
   const iconTouched = useRef(!!existing);
   const [color, setColor] = useState(existing?.color ?? settings.accent);
   const [tag, setTag] = useState(existing?.tag ?? 'Cá nhân');
+  const [seriesPatch, setSeriesPatch] = useState<(Partial<Task> & { date: string | null }) | null>(null);
   const [date, setDate] = useState<string | null>(
     scheduling ? baseDate : existing ? existing.date : p.inbox === '1' ? null : baseDate,
   );
@@ -129,11 +131,24 @@ export default function TaskEditor() {
     const result = validateTaskDraft(data);
     if (!result.value) { setError(result.error!); return; }
     if (scheduling && (result.value.date === null || result.value.start === null)) { setError('Chọn giờ bắt đầu để thêm vào lịch.'); return; }
+    // Editing one day of a repeating task: ask whether the change is for that day or the rest of the series.
+    if (existing && existing.repeat === 'daily' && result.value.repeat === 'daily' && p.date && !scheduling && !seriesPatch) {
+      Keyboard.dismiss();
+      setSeriesPatch(result.value);
+      return;
+    }
+    commit(result.value, 'all');
+  };
+
+  const commit = (value: Partial<Task> & { date: string | null }, scope: 'all' | 'one' | 'future') => {
     saving.current = true;
     Keyboard.dismiss();
-    if (existing) dispatch({ type: 'update', id: existing.id, patch: result.value });
-    else dispatch({ type: 'add', task: { id: uid(), doneDates: [], ...result.value } });
-    const savedDate = result.value.date;
+    const occurrence = p.date!;
+    if (existing && scope === 'one') dispatch({ type: 'replaceTask', id: existing.id, tasks: editOccurrence(existing, occurrence, { ...value, date: occurrence }) });
+    else if (existing && scope === 'future') dispatch({ type: 'replaceTask', id: existing.id, tasks: editFuture(existing, occurrence, (({ date: _date, ...rest }) => rest)(value)) });
+    else if (existing) dispatch({ type: 'update', id: existing.id, patch: value });
+    else dispatch({ type: 'add', task: { id: uid(), doneDates: [], ...(value as Omit<Task, 'id' | 'doneDates'>) } });
+    const savedDate = scope === 'all' ? value.date : occurrence;
     toast({
       message: savedDate === null ? 'Đã lưu vào Hộp chờ' : `Đã lưu vào ${fmtDateLong(savedDate)} (${fmtDate(savedDate).slice(0, 5)})`,
       icon: 'checkCircle',
@@ -372,6 +387,12 @@ export default function TaskEditor() {
         )}
       </View>
 
+      <Sheet visible={seriesPatch !== null} onClose={() => setSeriesPatch(null)}>
+        <Text style={st.sheetTitle}>Áp dụng thay đổi cho</Text>
+        <Button label={`Chỉ ngày ${fmtDate(p.date ?? baseDate).slice(0, 5)}`} color={color} onPress={() => { const v = seriesPatch!; setSeriesPatch(null); commit(v, 'one'); }} />
+        <Button label="Từ ngày này về sau" variant="surface" onPress={() => { const v = seriesPatch!; setSeriesPatch(null); commit(v, 'future'); }} />
+        <Button label="Tất cả các ngày" variant="ghost" onPress={() => { const v = seriesPatch!; setSeriesPatch(null); commit(v, 'all'); }} />
+      </Sheet>
       <Sheet visible={discardAction !== null} onClose={() => setDiscardAction(null)}>
         <Text style={st.sheetTitle}>Bỏ thay đổi?</Text>
         <Button label="Tiếp tục sửa" color={color} onPress={() => setDiscardAction(null)} />
