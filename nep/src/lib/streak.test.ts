@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { streakHistory } from './streak';
+import { absence, cameBack, streakHistory } from './streak';
 import { mk } from './taskSchedule.test';
 import { addDays } from './time';
 
@@ -71,4 +71,30 @@ test('wake and sleep tasks do not count', () => {
 test('completion on an unscheduled day does not count', () => {
   const t = mk({ repeat: 'none', date: '2026-11-25', doneDates: ['2026-11-24'] });
   assert.equal(streakHistory([t], TODAY).current, 0);
+});
+
+test('no history is not an absence', () => {
+  assert.equal(absence([], TODAY), null);
+});
+
+test('two missed days is not an absence', () => {
+  assert.equal(absence([daily(['2026-11-23'])], TODAY), null); // 24, 25 missed
+});
+
+test('three missed days is an absence', () => {
+  assert.deepEqual(absence([daily(['2026-11-22'])], TODAY), { lastDone: '2026-11-22', days: 3 });
+});
+
+test('done today ends the absence', () => {
+  assert.equal(absence([daily(['2026-11-10', TODAY])], TODAY), null);
+});
+
+test('wake-only completions do not end an absence', () => {
+  const wake = mk({ kind: 'wake', repeat: 'daily', date: '2026-10-01', doneDates: run('2026-11-20', TODAY) });
+  assert.deepEqual(absence([daily(['2026-11-19']), wake], TODAY), { lastDone: '2026-11-19', days: 6 });
+});
+
+test('came back after a three-day gap', () => {
+  assert.equal(cameBack([daily(['2026-11-20', '2026-11-24'])], TODAY), true); // 21, 22, 23 missed
+  assert.equal(cameBack([daily(['2026-11-20', '2026-11-23'])], TODAY), false); // only 2 missed
 });

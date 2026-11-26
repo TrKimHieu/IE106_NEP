@@ -67,3 +67,8 @@ test('wake-only history unlocks no streak badge', () => {
   const t = mk({ kind: 'wake', date: '2026-10-01', doneDates: days(7) });
   assert.equal(get('streak3').check([t], TODAY).done, false);
 });
+
+test('comeback badge unlocks after a three-day gap', () => {
+  assert.equal(get('comeback').check([mk({ date: '2026-10-01', doneDates: ['2026-11-20', '2026-11-24'] })], TODAY).done, true);
+  assert.equal(get('comeback').check([mk({ date: '2026-10-01', doneDates: days(5) })], TODAY).done, false);
+});

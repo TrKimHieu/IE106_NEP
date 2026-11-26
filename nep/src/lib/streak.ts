@@ -1,6 +1,6 @@
 import type { Task } from '../store/types';
 import { occursOn } from './taskSchedule';
-import { addDays } from './time';
+import { addDays, parseKey } from './time';
 
 export type DayStatus = 'done' | 'rest';
 export type StreakHistory = { current: number; best: number; restLeft: number; status: Record<string, DayStatus> };
@@ -57,4 +57,26 @@ export function streakHistory(tasks: Task[], today: string): StreakHistory {
 
   best = Math.max(best, run);
   return { current: run, best, restLeft: run > 0 ? rest : 0, status };
+}
+
+/** Full days missed in a row before a user counts as away. */
+export const ABSENCE_DAYS = 3;
+
+const doneDays = (tasks: Task[], today: string) => [...new Set(completions(tasks).map((c) => c.date))].filter((d) => d <= today).sort();
+// Full days strictly between two date keys.
+const missedBetween = (a: string, b: string) => Math.round((parseKey(b).getTime() - parseKey(a).getTime()) / 86_400_000) - 1;
+
+/** The user's current absence, if they have finished something before and then missed ABSENCE_DAYS or more full days. */
+export function absence(tasks: Task[], today: string): { lastDone: string; days: number } | null {
+  const days = doneDays(tasks, today);
+  const lastDone = days[days.length - 1];
+  if (!lastDone || lastDone === today) return null;
+  const missed = missedBetween(lastDone, today);
+  return missed >= ABSENCE_DAYS ? { lastDone, days: missed } : null;
+}
+
+/** Whether the user ever finished something after an absence. */
+export function cameBack(tasks: Task[], today: string): boolean {
+  const days = doneDays(tasks, today);
+  return days.some((d, i) => i > 0 && missedBetween(days[i - 1], d) >= ABSENCE_DAYS);
 }

@@ -1,7 +1,7 @@
 import type { IconName } from '../components/Icon';
 import type { Task } from '../store/types';
 import { packProgress } from './packs';
-import { completions, streakHistory } from './streak';
+import { cameBack, completions, streakHistory } from './streak';
 
 export type BadgeState = { done: boolean; have: number; goal: number };
 export type Badge = { id: string; title: string; note: string; icon: IconName; check: (tasks: Task[], today: string) => BadgeState };
@@ -25,6 +25,7 @@ export const BADGES: Badge[] = [
   },
   { id: 'owl', title: 'Cú đêm', note: 'Xong một việc sau 22:00', icon: 'moon', check: (t) => flag(timed(t, (s) => s >= 22 * 60)) },
   { id: 'bird', title: 'Chim sớm', note: 'Xong một việc trước 7:00', icon: 'sun', check: (t) => flag(timed(t, (s) => s < 7 * 60)) },
+  { id: 'comeback', title: 'Quay lại', note: 'Hoàn thành một việc sau 3 ngày vắng', icon: 'reset', check: (t, today) => flag(cameBack(t, today)) },
 ];
 
 export function unlocked(tasks: Task[], today: string): string[] {
