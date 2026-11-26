@@ -8,6 +8,7 @@ import { useTaskActions } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
 import { PeriodCompare } from '@/components/PeriodCompare';
+import { WoodRings } from '@/components/WoodRings';
 import { ShareSheet } from '@/components/ShareSheet';
 import { periodSummary } from '@/lib/stats';
 import type { Post } from '@/store/types';
@@ -122,6 +123,10 @@ export default function Dashboard() {
               <Icon name="chevronRight" size={18} color={t.onAccent} />
             </Press>
           )}
+        </Animated.View>
+
+        <Animated.View entering={enter(1)}>
+          <WoodRings tasks={tasks} streak={days} onPress={() => setShowStreak(true)} />
         </Animated.View>
 
         <Animated.View entering={enter(1)}>
