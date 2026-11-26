@@ -154,7 +154,10 @@ export default function Dashboard() {
         )}
 
         <View style={st.sectionHead}>
-          <Txt v="h2">Hộp chờ</Txt>
+          <View style={{ flex: 1 }}>
+            <Txt v="h2">Hộp chờ · chưa xếp ngày</Txt>
+            <Txt v="caption">{inbox.length ? `${inbox.length} việc chưa gắn ngày. Bấm "Xếp lịch" khi bạn sẵn sàng.` : 'Ghi nhanh việc cần làm, xếp ngày sau.'}</Txt>
+          </View>
           <Press onPress={() => router.push('/task')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Thêm việc cho hôm nay">
             <Txt v="label" color={t.accentText}>
               Thêm
@@ -162,7 +165,11 @@ export default function Dashboard() {
           </Press>
         </View>
         {inbox.length === 0 ? (
-          <Txt v="sub">Hộp chờ trống.</Txt>
+          <Press onPress={() => router.push('/task')} style={st.inboxEmpty} accessibilityRole="button" accessibilityLabel="Thêm việc vào hộp chờ">
+            <Icon name="plus" size={18} color={t.accentText} />
+            <Txt v="sub" style={{ flex: 1 }}>Chưa có việc nào đang chờ.</Txt>
+            <Txt v="label" color={t.accentText}>Thêm việc</Txt>
+          </Press>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={cardW + 12} decelerationRate="fast" contentContainerStyle={{ gap: 12, paddingLeft: 20, paddingRight: 20 }} style={{ marginHorizontal: -20 }}>
             {inbox.map((x) => (
@@ -184,7 +191,7 @@ export default function Dashboard() {
                     accessibilityRole="button"
                     accessibilityLabel={`Xếp lịch ${x.title}`}
                     onPress={() => router.push({ pathname: '/task', params: { id: x.id, schedule: '1' } })}>
-                    <Icon name="calendarEdit" size={18} color={t.text} />
+                    <Txt v="caption" color={t.text}>Xếp lịch</Txt>
                   </Press>
                 </View>
               </View>
@@ -228,5 +235,6 @@ const useSt = makeStyles((t) => ({
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   inboxCard: { height: 150, borderRadius: R.card, padding: 16 },
   inboxFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
-  schedule: { width: 34, height: 34, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
+  inboxEmpty: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: R.card, backgroundColor: t.surface },
+  schedule: { paddingHorizontal: 10, height: 30, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
 }));

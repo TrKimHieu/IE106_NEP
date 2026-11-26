@@ -31,7 +31,7 @@ import type { Task } from '@/store/types';
 import { INLINE_MODE_SWITCH_W, useViewport } from '@/lib/responsive';
 import { EASE_OUT, SWITCH_DELAY, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, addDays, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
+import { WEEKDAYS_LONG, addDays, fmtDate, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
 type Mode = 'day' | 'week' | 'month';
 /** Width the day/week/month switch keeps in day mode; it grows to fill the row for week/month. */
@@ -299,8 +299,9 @@ export default function TimelineScreen() {
           </Press>
         )}
         {mode !== 'week' && (
-          <Press onPress={() => setCalendar(true)} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Chọn ngày trên lịch">
-            <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
+          <Press onPress={() => setCalendar(true)} style={[st.chipBtn, compact && st.chipBtnCompact, st.dateBtn]} accessibilityRole="button" accessibilityLabel={`Đang xem ${fmtDate(date)}. Chọn ngày khác`}>
+            <Txt v="label">{fmtDate(date).slice(0, 5)}</Txt>
+            <Icon name="chevronDown" size={16} color={t.text} />
           </Press>
         )}
       </View>
@@ -401,6 +402,7 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   iconBtnCompact: { width: 40, height: 40 },
+  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   chipBtn: {
     height: 48,
     paddingHorizontal: 16,

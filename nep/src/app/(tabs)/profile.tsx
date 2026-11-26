@@ -153,8 +153,10 @@ export default function ProfileScreen() {
                 value={settings.notifications}
                 onValueChange={async (v) => dispatch({ type: 'settings', patch: { notifications: v && (await askReminderPermission()) } })}
                 // Both track states must stand out from the row in light and dark, or the thumb looks cut off.
-                trackColor={{ true: t.accentStrong, false: t.sub }}
+                trackColor={{ true: t.accent, false: t.sub }}
                 thumbColor="#FFFFFF"
+                // Android adds vertical margin to Switch, which pushed it above the row's centre line.
+                style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }}
                 accessibilityLabel="Nhắc nhở"
               />
             }
