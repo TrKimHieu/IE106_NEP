@@ -11,15 +11,16 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { PeriodCompare } from '@/components/PeriodCompare';
 import { ShareSheet } from '@/components/ShareSheet';
 import { periodSummary } from '@/lib/stats';
+import { REST_MAX, streakHistory } from '@/lib/streak';
 import type { Post } from '@/store/types';
 import { TaskSheet } from '@/components/TaskSheet';
 import { CheckCircle, Press, Sheet, Txt } from '@/components/ui';
 import { WeekChart } from '@/components/WeekChart';
-import { countedOn, inboxTasks, isDone, streak, tasksOn, useStore } from '@/store';
+import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
-import { fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
+import { addDays, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
@@ -70,7 +71,14 @@ export default function Dashboard() {
   const remainingList = remaining.filter((x) => !x.kind && x.id !== next?.id && !isOverdue(x));
   const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';
   const inbox = inboxTasks(tasks);
-  const days = streak(tasks);
+  const sh = streakHistory(tasks, today);
+  const days = sh.current;
+  // Rest days used inside the current streak, which ends today or yesterday.
+  const streakEnd = sh.status[today] ? today : addDays(today, -1);
+  const restUsed = Array.from({ length: days }, (_, i) => addDays(streakEnd, -i))
+    .filter((d) => sh.status[d] === 'rest')
+    .reverse()
+    .map((d) => `${d.slice(8)}/${d.slice(5, 7)}`);
   const ratio = counted.length ? done / counted.length : 0;
 
   return (
@@ -247,11 +255,17 @@ export default function Dashboard() {
         <View style={st.streakInfo}>
           <Txt v="h2" accessibilityRole="header">Chuỗi {days} ngày</Txt>
           <Txt>
-            Mỗi ngày hoàn thành ít nhất một việc sẽ được tính vào chuỗi. Bạn không cần hoàn thành toàn bộ lịch trong ngày.
+            Mỗi ngày hoàn thành ít nhất một việc trong lịch sẽ được tính vào chuỗi. Đánh dấu thức dậy hay đi ngủ không tính.
           </Txt>
-          <Txt v="sub">
-            Nếu hôm nay chưa có việc hoàn thành, chuỗi được tính đến hôm qua. Hoàn thành một việc hôm nay để nối tiếp chuỗi.
+          <Txt>
+            Cứ 7 ngày làm đều, bạn kiếm được 1 ngày nghỉ (giữ tối đa 2). Lỡ một ngày, ngày nghỉ tự được dùng để chuỗi không đứt.
           </Txt>
+          <View style={st.row}>
+            <Icon name="leaf" size={20} color={t.accentText} />
+            <Txt v="label">Ngày nghỉ còn lại: {sh.restLeft}/{REST_MAX}</Txt>
+          </View>
+          {restUsed.length > 0 && <Txt v="sub">Đã dùng ngày nghỉ: {restUsed.join(', ')}</Txt>}
+          <Txt v="sub">Nếu hôm nay chưa có việc hoàn thành, chuỗi được tính đến hôm qua.</Txt>
           <Press style={st.streakClose} onPress={() => setShowStreak(false)} accessibilityRole="button">
             <Txt v="label" color={t.accentText}>Đã hiểu</Txt>
           </Press>
