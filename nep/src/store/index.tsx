@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
+import { migrateState } from '@/lib/migrate';
 import { addDays, todayKey } from '@/lib/time';
 
 import type { Settings, State, Task } from './types';
@@ -20,7 +21,7 @@ type Action =
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'reset' };
 
-function reducer(state: State, a: Action): State {
+export function reducer(state: State, a: Action): State {
   const map = (fn: (t: Task) => Task) => state.tasks.map(fn);
   switch (a.type) {
     case 'hydrate':
@@ -105,8 +106,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then((r) => {
         raw = r;
         if (raw) {
-          const parsed = JSON.parse(raw) as State;
-          if (!Array.isArray(parsed?.tasks)) throw new Error('bad tasks');
+          const loaded = JSON.parse(raw) as State;
+          if (!Array.isArray(loaded?.tasks)) throw new Error('bad tasks');
+          // Migrate before defaults are merged in, so an absent session is told apart from a signed-out one.
+          const parsed = migrateState({ ...loaded, settings: loaded.settings ?? ({} as State['settings']) });
           const settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
           // Accents from the earlier coral design are not in the new set: move them to the default.
           if (!(ACCENTS as readonly string[]).includes(settings.accent)) settings.accent = DEFAULT_ACCENT;

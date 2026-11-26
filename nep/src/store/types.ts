@@ -35,7 +35,7 @@ export type Task = {
 export type Layout = 'full' | 'simplified' | 'minimal';
 export type ThemeMode = 'system' | 'light' | 'dark';
 
-export type QuickTask = { title: string; icon: IconName; duration: number; color: string };
+export type QuickTask = { title: string; icon: IconName; duration: number; color: string; tag?: string };
 
 export type Settings = {
   onboarded: boolean;
@@ -50,6 +50,10 @@ export type Settings = {
   theme: ThemeMode;
   /** User-editable templates shown on the first step of the task form. */
   quickTasks: QuickTask[];
+  /** Tag names, in display order. */
+  tags: string[];
+  /** Mock sign-in; null = signed out. */
+  session: { email: string; name: string } | null;
 };
 
 export type State = { tasks: Task[]; settings: Settings };

@@ -27,6 +27,8 @@ function task(p: Partial<Task> & Pick<Task, 'title' | 'icon'>): Task {
   };
 }
 
+export const DEFAULT_TAGS = ['Học', 'Tập luyện', 'Công việc', 'Cá nhân', 'Nghỉ ngơi'];
+
 export const DEFAULT_SETTINGS: Settings = {
   onboarded: false,
   accent: DEFAULT_ACCENT,
@@ -37,11 +39,13 @@ export const DEFAULT_SETTINGS: Settings = {
   name: 'Bạn',
   avatar: null,
   theme: 'system',
+  tags: DEFAULT_TAGS,
+  session: null,
   quickTasks: [
-    { title: 'Trả lời email', icon: 'at', duration: 15, color: PALETTE[0] },
-    { title: 'Xem phim', icon: 'tv', duration: 90, color: PALETTE[7] },
-    { title: 'Gặp bạn bè', icon: 'people', duration: 60, color: PALETTE[5] },
-    { title: 'Chạy bộ', icon: 'run', duration: 45, color: PALETTE[3] },
+    { title: 'Trả lời email', tag: 'Công việc', icon: 'at', duration: 15, color: PALETTE[0] },
+    { title: 'Xem phim', tag: 'Nghỉ ngơi', icon: 'tv', duration: 90, color: PALETTE[7] },
+    { title: 'Gặp bạn bè', tag: 'Cá nhân', icon: 'people', duration: 60, color: PALETTE[5] },
+    { title: 'Chạy bộ', tag: 'Tập luyện', icon: 'run', duration: 45, color: PALETTE[3] },
   ],
 };
 
@@ -49,11 +53,11 @@ export const DEFAULT_SETTINGS: Settings = {
 export function seedState(settings: Settings = DEFAULT_SETTINGS): State {
   const t = todayKey();
   const tasks: Task[] = [
-    task({ title: 'Thức dậy', icon: 'alarm', color: amber, date: ANCHOR_DATE, start: settings.wake, duration: 0, repeat: 'daily', kind: 'wake' }),
-    task({ title: 'Đi ngủ', icon: 'moon', color: indigo, date: ANCHOR_DATE, start: settings.sleep, duration: 0, repeat: 'daily', kind: 'sleep' }),
-    task({ title: 'Cà phê & lên kế hoạch', icon: 'coffee', color: violet, date: t, start: settings.wake + 30, duration: 15 }),
+    task({ title: 'Thức dậy', tag: 'Nghỉ ngơi', icon: 'alarm', color: amber, date: ANCHOR_DATE, start: settings.wake, duration: 0, repeat: 'daily', kind: 'wake' }),
+    task({ title: 'Đi ngủ', tag: 'Nghỉ ngơi', icon: 'moon', color: indigo, date: ANCHOR_DATE, start: settings.sleep, duration: 0, repeat: 'daily', kind: 'sleep' }),
+    task({ title: 'Cà phê & lên kế hoạch', tag: 'Cá nhân', icon: 'coffee', color: violet, date: t, start: settings.wake + 30, duration: 15 }),
     task({
-      title: 'Học IE106',
+      title: 'Học IE106', tag: 'Học',
       icon: 'book',
       color: blue,
       date: t,
@@ -66,9 +70,9 @@ export function seedState(settings: Settings = DEFAULT_SETTINGS): State {
         { id: uid(), title: 'Gửi câu hỏi cho giảng viên', done: false },
       ],
     }),
-    task({ title: 'Ăn trưa', icon: 'food', color: amber, date: t, start: 12 * 60, duration: 45 }),
+    task({ title: 'Ăn trưa', tag: 'Cá nhân', icon: 'food', color: amber, date: t, start: 12 * 60, duration: 45 }),
     task({
-      title: 'Họp nhóm đồ án',
+      title: 'Họp nhóm đồ án', tag: 'Học',
       icon: 'people',
       color: teal,
       date: t,
@@ -80,17 +84,17 @@ export function seedState(settings: Settings = DEFAULT_SETTINGS): State {
         { id: uid(), title: 'Phân công quay video demo', done: false },
       ],
     }),
-    task({ title: 'Chạy bộ', icon: 'run', color: green, date: t, start: 17 * 60 + 30, duration: 45 }),
-    task({ title: 'Xem phim', icon: 'tv', color: indigo, date: t, start: 20 * 60, duration: 90 }),
+    task({ title: 'Chạy bộ', tag: 'Tập luyện', icon: 'run', color: green, date: t, start: 17 * 60 + 30, duration: 45 }),
+    task({ title: 'Xem phim', tag: 'Nghỉ ngơi', icon: 'tv', color: indigo, date: t, start: 20 * 60, duration: 90 }),
 
-    task({ title: 'Nộp báo cáo tuần', icon: 'at', color: tomato, date: addDays(t, 1), start: 10 * 60, duration: 30 }),
-    task({ title: 'Tập gym', icon: 'gym', color: green, date: addDays(t, 1), start: 18 * 60, duration: 60 }),
-    task({ title: 'Sinh nhật Lan', icon: 'cake', color: amber, date: addDays(t, 3), start: 19 * 60, duration: 120 }),
-    task({ title: 'Dọn phòng', icon: 'clean', color: slate, date: addDays(t, -1), start: 16 * 60, duration: 30, doneDates: [addDays(t, -1)] }),
+    task({ title: 'Nộp báo cáo tuần', tag: 'Công việc', icon: 'at', color: tomato, date: addDays(t, 1), start: 10 * 60, duration: 30 }),
+    task({ title: 'Tập gym', tag: 'Tập luyện', icon: 'gym', color: green, date: addDays(t, 1), start: 18 * 60, duration: 60 }),
+    task({ title: 'Sinh nhật Lan', tag: 'Cá nhân', icon: 'cake', color: amber, date: addDays(t, 3), start: 19 * 60, duration: 120 }),
+    task({ title: 'Dọn phòng', tag: 'Cá nhân', icon: 'clean', color: slate, date: addDays(t, -1), start: 16 * 60, duration: 30, doneDates: [addDays(t, -1)] }),
 
-    task({ title: 'Mua sữa', icon: 'cart', color: rose, duration: 15 }),
-    task({ title: 'Gọi điện cho mẹ', icon: 'phone', color: green, duration: 10 }),
-    task({ title: 'Đọc sách “Atomic Habits”', icon: 'book', color: violet, duration: 30 }),
+    task({ title: 'Mua sữa', tag: 'Cá nhân', icon: 'cart', color: rose, duration: 15 }),
+    task({ title: 'Gọi điện cho mẹ', tag: 'Cá nhân', icon: 'phone', color: green, duration: 10 }),
+    task({ title: 'Đọc sách “Atomic Habits”', tag: 'Học', icon: 'book', color: violet, duration: 30 }),
   ];
   return { tasks, settings };
 }
