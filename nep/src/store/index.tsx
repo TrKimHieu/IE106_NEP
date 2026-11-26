@@ -7,7 +7,7 @@ import { migrateState } from '@/lib/migrate';
 import { FALLBACK_TAG } from '@/lib/tags';
 import { addDays, todayKey } from '@/lib/time';
 
-import type { Settings, State, Task } from './types';
+import type { Post, Settings, State, Task } from './types';
 
 const KEY = 'nep:v1';
 
@@ -20,6 +20,7 @@ type Action =
   | { type: 'toggleDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'post'; post: Post }
   | { type: 'joinPack'; tasks: Task[] }
   | { type: 'leavePack'; packId: string }
   | { type: 'addTag'; name: string }
@@ -74,6 +75,8 @@ export function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
+    case 'post':
+      return { ...state, settings: { ...state.settings, posts: [a.post, ...(state.settings.posts ?? [])] } };
     case 'joinPack':
       return { ...state, tasks: [...state.tasks, ...a.tasks] };
     case 'leavePack':

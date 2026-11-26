@@ -8,6 +8,9 @@ import { useTaskActions } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
 import { PeriodCompare } from '@/components/PeriodCompare';
+import { ShareSheet } from '@/components/ShareSheet';
+import { periodSummary } from '@/lib/stats';
+import type { Post } from '@/store/types';
 import { TaskSheet } from '@/components/TaskSheet';
 import { CheckCircle, Press, Sheet, Txt } from '@/components/ui';
 import { WeekChart } from '@/components/WeekChart';
@@ -36,6 +39,7 @@ export default function Dashboard() {
   }, []);
   const [openId, setOpenId] = useState<{ id: string; date: string | null } | null>(null);
   const [showStreak, setShowStreak] = useState(false);
+  const [share, setShare] = useState<{ text: string; card: NonNullable<Post['card']> } | null>(null);
   const today = todayKey();
   const now = nowMinutes();
 
@@ -125,7 +129,16 @@ export default function Dashboard() {
         </Animated.View>
 
         <Animated.View entering={enter(2)}>
-          <PeriodCompare tasks={tasks} />
+          <PeriodCompare tasks={tasks} onShare={(period) => {
+            const s = periodSummary(tasks, period, today);
+            setShare({
+              text: s.insight,
+              card: {
+                title: period === 'week' ? 'Tổng kết tuần' : 'Tổng kết tháng',
+                lines: [...s.byTag.slice(0, 2).map((r) => `${r.tag} ${fmtDur(r.cur) || '0p'}${r.pct === null ? ' · mới' : ` · ${r.pct > 0 ? '+' : ''}${r.pct}%`}`), `${s.doneCount} việc xong`],
+              },
+            });
+          }} />
         </Animated.View>
 
         {([['Quá hạn', overdueList], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
@@ -205,6 +218,7 @@ export default function Dashboard() {
         )}
       </ScrollView>
 
+      <ShareSheet card={share?.card ?? null} text={share?.text ?? ''} onClose={() => setShare(null)} />
       <TaskSheet task={tasks.find((x) => x.id === openId?.id) ?? null} date={openId?.date ?? null} onClose={() => setOpenId(null)} />
       <Sheet visible={showStreak} onClose={() => setShowStreak(false)} scroll>
         <View style={st.streakInfo}>

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useFeedback } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
+import { ShareSheet } from '@/components/ShareSheet';
 import { StartClock } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Txt } from '@/components/ui';
 import { PACKS } from '@/content/packs';
@@ -32,6 +33,7 @@ export default function PackScreen() {
   const joined = own.length > 0;
   const [preview, setPreview] = useState<Task[] | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
   const progress = useMemo(() => packProgress(tasks, id ?? '', today), [tasks, id, today]);
 
   if (!pack) return null;
@@ -60,6 +62,11 @@ export default function PackScreen() {
           <Txt v="sub">{pack.blurb}</Txt>
           {joined && (
             <Txt v="label" color={ink}>Ngày {progress.day}/{progress.total} · hoàn thành {progress.pct}% · chuỗi {progress.streak}</Txt>
+          )}
+          {joined && (
+            <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ alignSelf: 'flex-start', paddingVertical: 4 }}>
+              <Txt v="label" color={t.accentText}>Chia sẻ tiến độ</Txt>
+            </Press>
           )}
         </View>
 
@@ -114,6 +121,11 @@ export default function PackScreen() {
           <Button label="Bắt đầu gói" color={color} onPress={startPreview} />
         )}
       </View>
+      <ShareSheet
+        card={sharing ? { title: progress.day >= progress.total ? 'Hoàn thành gói nếp' : 'Đang theo gói nếp', lines: [pack.title, `Ngày ${progress.day}/${progress.total}`, `Chuỗi ${progress.streak} · hoàn thành ${progress.pct}%`] } : null}
+        text={`Mình đang theo gói "${pack.title}" trên Nếp.`}
+        onClose={() => setSharing(false)}
+      />
     </View>
   );
 }

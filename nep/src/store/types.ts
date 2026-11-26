@@ -54,6 +54,10 @@ export type Settings = {
   tags: string[];
   /** Mock sign-in; null = signed out. */
   session: { email: string; name: string } | null;
+  /** Posts the user shared to Bảng tin (newest first). */
+  posts?: Post[];
 };
+
+export type Post = { id: string; author: string; at: string; text: string; card?: { title: string; lines: string[] } };
 
 export type State = { tasks: Task[]; settings: Settings };
