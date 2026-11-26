@@ -16,6 +16,14 @@ export type Task = {
   repeat: 'none' | 'daily';
   /** Custom repeat: weekdays (Mon = 0 ... Sun = 6) a 'daily' task runs on. Absent = every day. */
   days?: number[];
+  /** Last day (YYYY-MM-DD) a repeating task runs; absent = no end. */
+  until?: string;
+  /** Days a repeating series skips, e.g. after "chỉ hôm nay" edits. */
+  skipDates?: string[];
+  /** Tag name from Settings.tags. Filled by migrateState for old data. */
+  tag?: string;
+  /** Habit pack this task was created from. */
+  packId?: string;
   /** Dates (YYYY-MM-DD) on which this task was completed. */
   doneDates: string[];
   notes: string;
