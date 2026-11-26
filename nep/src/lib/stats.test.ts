@@ -1,0 +1,47 @@
+/// <reference types="node" />
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { compare, minutesByTag, periodRange, periodSummary, previousRange } from './stats';
+import { mk } from './taskSchedule.test';
+
+test('periodRange week starts Monday', () => {
+  assert.deepEqual(periodRange('week', '2026-11-26'), { start: '2026-11-23', end: '2026-11-29' });
+});
+
+test('periodRange month', () => {
+  assert.deepEqual(periodRange('month', '2026-11-26'), { start: '2026-11-01', end: '2026-11-30' });
+});
+
+test('previousRange', () => {
+  assert.deepEqual(previousRange('week', '2026-11-26'), { start: '2026-11-16', end: '2026-11-22' });
+  assert.deepEqual(previousRange('month', '2026-03-31'), { start: '2026-02-01', end: '2026-02-28' });
+});
+
+test('minutesByTag sums done durations', () => {
+  const t = mk({ tag: 'Học', duration: 30, doneDates: ['2026-11-23', '2026-11-24', '2026-11-25'] });
+  assert.deepEqual(minutesByTag([t], periodRange('week', '2026-11-26')), { Học: 90 });
+});
+
+test('compare prev zero', () => {
+  assert.equal(compare(60, 0).pct, null);
+});
+
+test('compare growth', () => {
+  assert.equal(compare(140, 100).pct, 40);
+  assert.equal(compare(85, 100).pct, -15);
+});
+
+test('insight mentions the biggest change', () => {
+  const cur = ['2026-11-23', '2026-11-24'];
+  const prev = ['2026-11-16'];
+  const t = mk({ tag: 'Học', duration: 70, doneDates: [...prev, ...cur].slice(0, 3) });
+  // prev week: 70, this week: 140 → +100%
+  const s = periodSummary([t], 'week', '2026-11-26');
+  assert.match(s.insight, /Học/);
+  assert.match(s.insight, /100%/);
+});
+
+test('insight with no data', () => {
+  assert.equal(periodSummary([], 'week', '2026-11-26').insight, 'Hoàn thành vài việc để xem so sánh.');
+});
