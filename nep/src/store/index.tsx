@@ -17,6 +17,7 @@ type Action =
   | { type: 'hydrate'; state: State }
   | { type: 'add'; task: Task }
   | { type: 'update'; id: string; patch: Partial<Task> }
+  | { type: 'patchMany'; patches: { id: string; patch: Partial<Task> }[] }
   | { type: 'delete'; id: string }
   | { type: 'duplicate'; id: string }
   | { type: 'toggleDone'; id: string; date: string }
@@ -44,6 +45,10 @@ export function reducer(state: State, a: Action): State {
       return { ...state, tasks: [...state.tasks, a.task] };
     case 'update':
       return { ...state, tasks: map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) };
+    case 'patchMany': {
+      const byId = new Map(a.patches.map((p) => [p.id, p.patch]));
+      return { ...state, tasks: map((t) => (byId.has(t.id) ? { ...t, ...byId.get(t.id) } : t)) };
+    }
     case 'delete':
       return { ...state, tasks: state.tasks.filter((t) => t.id !== a.id) };
     case 'duplicate': {

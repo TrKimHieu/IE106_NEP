@@ -19,7 +19,8 @@ import { PACKS } from '@/content/packs';
 import { activePack, restartPlan } from '@/lib/packs';
 import { WeekChart } from '@/components/WeekChart';
 import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
-import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
+import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { addDays, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
@@ -71,6 +72,23 @@ export default function Dashboard() {
   const isOverdue = (x: (typeof remaining)[number]) => x.start !== null && x.start + x.duration < now && x.id !== next?.id;
   const overdueList = remaining.filter((x) => !x.kind && isOverdue(x));
   const remainingList = remaining.filter((x) => !x.kind && x.id !== next?.id && !isOverdue(x));
+  // Late one-off tasks, including earlier days that the Quá hạn list itself does not show.
+  const late = overdueTasks(tasks, today, now);
+  const latePast = late.filter((x) => x.date! < today).length;
+  const replanLate = () => {
+    const tomorrow = addDays(today, 1);
+    const moves = replan(tasks, today, nowMinutes(), settings.wake, settings.sleep);
+    if (!moves.length) return;
+    const undo = moves.map((m) => { const x = tasks.find((y) => y.id === m.id)!; return { id: m.id, patch: { date: x.date, start: x.start } }; });
+    dispatch({ type: 'patchMany', patches: moves.map(({ id, date, start }) => ({ id, patch: { date, start } })) });
+    haptic.drop();
+    const later = moves.filter((m) => m.date === tomorrow).length;
+    toast({
+      message: later ? `Đã xếp lại ${moves.length} việc, ${later} việc sang ngày mai` : `Đã xếp lại ${moves.length} việc`,
+      icon: 'clock',
+      action: { label: 'Hoàn tác', run: () => dispatch({ type: 'patchMany', patches: undo }) },
+    });
+  };
   const nextLabel = next && (next.start ?? 0) <= now ? 'Đến giờ' : 'Tiếp theo';
   const inbox = inboxTasks(tasks);
   const sh = streakHistory(tasks, today);
@@ -187,10 +205,15 @@ export default function Dashboard() {
         </Animated.View>
 
         {([['Quá hạn', overdueList], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
-          list.length > 0 && (
+          (list.length > 0 || (li === 0 && late.length > 0)) && (
             <View key={heading} style={{ gap: 20 }}>
               <View style={st.sectionHead}>
                 <Txt v="h2" color={li === 0 ? t.danger : undefined}>{heading}</Txt>
+                {li === 0 && late.length > 0 && (
+                  <Press onPress={replanLate} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Xếp lại ${late.length} việc trễ`}>
+                    <Txt v="label" color={t.accentText}>Xếp lại</Txt>
+                  </Press>
+                )}
                 {li === 1 && (
                   <Press onPress={() => router.navigate('/')} hitSlop={10} accessibilityRole="link">
                     <Txt v="label" color={t.accentText}>
@@ -199,6 +222,7 @@ export default function Dashboard() {
                   </Press>
                 )}
               </View>
+              {li === 0 && latePast > 0 && <Txt v="sub">{latePast} việc trễ từ những ngày trước</Txt>}
               {list.map((x) => (
                 <View key={x.id} style={st.row}>
                   <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
