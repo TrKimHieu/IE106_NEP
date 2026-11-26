@@ -6,10 +6,11 @@ import { addDays, parseKey } from './time';
 
 const STEP = 15;
 
-/** Earliest start on a 15-minute step in [wake, sleep) where [s, s+duration) overlaps no timed task that day. */
-export function freeSlot(tasks: Task[], date: string, duration: number, wake: number, sleep: number): number | null {
+/** Earliest start on a 15-minute step in [wake, sleep) where [s, s+duration) overlaps no timed task on any of the given days. */
+export function freeSlot(tasks: Task[], dates: string | string[], duration: number, wake: number, sleep: number): number | null {
+  const days = typeof dates === 'string' ? [dates] : dates;
   const busy = tasks
-    .filter((t) => t.start !== null && !t.kind && occursOn(t, date))
+    .filter((t) => t.start !== null && !t.kind && days.some((d) => occursOn(t, d)))
     .map((t) => [t.start!, t.start! + Math.max(t.duration, 1)] as const);
   for (let s = Math.ceil(wake / STEP) * STEP; s + duration <= sleep; s += STEP) {
     if (busy.every(([a, b]) => s + duration <= a || s >= b)) return s;
@@ -20,14 +21,18 @@ export function freeSlot(tasks: Task[], date: string, duration: number, wake: nu
 /** The pack's items as repeating tasks starting `start`, each placed in the first free slot. */
 export function planPack(pack: Pack, tasks: Task[], start: string, wake: number, sleep: number, color = ''): Task[] {
   const out: Task[] = [];
+  const range: string[] = [];
+  for (let i = 0; i < pack.days; i++) range.push(addDays(start, i));
   for (const item of pack.items) {
+    // Only the days this item actually runs need to be free.
+    const runs = range.filter((d) => !item.weekdays?.length || item.weekdays.includes((parseKey(d).getDay() + 6) % 7));
     out.push({
       id: uid(),
       title: item.title,
       icon: item.icon,
       color,
       date: start,
-      start: freeSlot([...tasks, ...out], start, item.duration, wake, sleep),
+      start: freeSlot([...tasks, ...out], runs, item.duration, wake, sleep),
       duration: item.duration,
       repeat: 'daily',
       ...(item.weekdays ? { days: item.weekdays } : {}),

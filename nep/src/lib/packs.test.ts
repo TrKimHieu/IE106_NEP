@@ -63,3 +63,10 @@ test('PACKS ids unique', () => {
   assert.equal(new Set(PACKS.map((p) => p.id)).size, PACKS.length);
   assert.ok(PACKS.length >= 6);
 });
+
+test('planPack avoids tasks on later days of the pack', () => {
+  // Nothing at 07:00 on the join day, but a Mon–Fri 07:00 task starts tomorrow.
+  const later = mk({ date: '2026-11-24', repeat: 'daily', days: [0, 1, 2, 3, 4], start: 420, duration: 60 });
+  const [a] = planPack(pack, [later], D, 420, 1320);
+  assert.equal(a.start, 480);
+});
