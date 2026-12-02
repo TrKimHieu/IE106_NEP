@@ -6,13 +6,14 @@ import { useStore } from '@/store';
 
 export default function TabsLayout() {
   const { settings } = useStore();
+  if (!settings.session) return <Redirect href="/login" />;
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
   return (
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen name="dashboard" />
       <Tabs.Screen name="index" />
-      <Tabs.Screen name="search" />
+      <Tabs.Screen name="explore" />
       <Tabs.Screen name="profile" />
     </Tabs>
   );

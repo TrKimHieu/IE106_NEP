@@ -16,10 +16,22 @@ export type Task = {
   repeat: 'none' | 'daily';
   /** Custom repeat: weekdays (Mon = 0 ... Sun = 6) a 'daily' task runs on. Absent = every day. */
   days?: number[];
+  /** Last day (YYYY-MM-DD) a repeating task runs; absent = no end. */
+  until?: string;
+  /** Days a repeating series skips, e.g. after "chỉ hôm nay" edits. */
+  skipDates?: string[];
+  /** Tag name from Settings.tags. Filled by migrateState for old data. */
+  tag?: string;
+  /** Habit pack this task was created from. */
+  packId?: string;
+  /** Pack id of a finished or left run kept as history (packId is cleared). */
+  packRun?: string;
   /** Dates (YYYY-MM-DD) on which this task was completed. */
   doneDates: string[];
   notes: string;
   subtasks: Subtask[];
+  /** Minutes before start to remind; undefined = 5, null = off. */
+  remindBefore?: number | null;
   /** The two built-in daily anchors driven by onboarding. */
   kind?: 'wake' | 'sleep';
 };
@@ -27,7 +39,7 @@ export type Task = {
 export type Layout = 'full' | 'simplified' | 'minimal';
 export type ThemeMode = 'system' | 'light' | 'dark';
 
-export type QuickTask = { title: string; icon: IconName; duration: number; color: string };
+export type QuickTask = { title: string; icon: IconName; duration: number; color: string; tag?: string };
 
 export type Settings = {
   onboarded: boolean;
@@ -42,6 +54,18 @@ export type Settings = {
   theme: ThemeMode;
   /** User-editable templates shown on the first step of the task form. */
   quickTasks: QuickTask[];
+  /** Tag names, in display order. */
+  tags: string[];
+  /** Mock sign-in; null = signed out. */
+  session: { email: string; name: string } | null;
+  /** Posts the user shared to Bảng tin (newest first). */
+  posts?: Post[];
+  /** Badge ids already announced with a toast. */
+  seenBadges?: string[];
+  /** lastDone date of the absence whose welcome was already shown. */
+  comebackSeen?: string;
 };
+
+export type Post = { id: string; author: string; at: string; text: string; card?: { title: string; lines: string[] } };
 
 export type State = { tasks: Task[]; settings: Settings };

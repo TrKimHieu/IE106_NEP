@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { backOrReplace } from '@/lib/navigation';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,7 +43,7 @@ export default function Customization() {
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
       <View style={[st.top, st.column]}>
-        <Press onPress={() => router.back()} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => backOrReplace('/profile')} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={22} color={t.text} />
         </Press>
         <Txt v="h1" accessibilityRole="header">

@@ -1,6 +1,6 @@
 import type { Task } from '../store/types';
 
-export type TaskDraft = Pick<Task, 'title' | 'icon' | 'color' | 'date' | 'start' | 'duration' | 'repeat' | 'days' | 'notes' | 'subtasks'>;
+export type TaskDraft = Pick<Task, 'title' | 'icon' | 'color' | 'tag' | 'date' | 'start' | 'duration' | 'repeat' | 'days' | 'notes' | 'subtasks' | 'remindBefore'>;
 
 export function createTaskDraft(existing: TaskDraft | undefined, accent: string, defaultDate?: string): TaskDraft {
   const now = new Date();
@@ -10,6 +10,7 @@ export function createTaskDraft(existing: TaskDraft | undefined, accent: string,
     date: existing.date, start: existing.start, duration: existing.duration,
     repeat: existing.repeat, ...(existing.days ? { days: [...existing.days] } : {}),
     notes: existing.notes, subtasks: existing.subtasks.map((s) => ({ ...s })),
+    ...(existing.remindBefore !== undefined ? { remindBefore: existing.remindBefore } : {}),
   } : {
     title: '', icon: 'at', color: accent, date: today, start: null,
     duration: 0, repeat: 'none', notes: '', subtasks: [],

@@ -8,12 +8,19 @@ import { Avatar } from '@/components/Avatar';
 import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
 import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
+import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
+import { BADGES, unlocked, type Badge } from '@/lib/badges';
+import { BadgeGrid } from '@/components/BadgeGrid';
+import { ShareSheet } from '@/components/ShareSheet';
+import { confirm as confirmBase } from '@/lib/confirm';
 import { askReminderPermission } from '@/lib/reminders';
 import { streak, useStore } from '@/store';
 import type { ThemeMode } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { fmtTime } from '@/lib/time';
+import { fmtTime, todayKey } from '@/lib/time';
+
+const confirm = (title: string, msg: string, onOk: () => void) => confirmBase(title, msg, onOk, 'Đặt lại');
 
 const MODES: { key: ThemeMode; label: string }[] = [
   { key: 'light', label: 'Sáng' },
@@ -21,17 +28,6 @@ const MODES: { key: ThemeMode; label: string }[] = [
   { key: 'system', label: 'Tự động' },
 ];
 
-/** Alert.alert is a no-op on web; fall back to window.confirm there. */
-function confirm(title: string, msg: string, onOk: () => void) {
-  if (Platform.OS === 'web') {
-    if (globalThis.confirm?.(`${title}\n\n${msg}`)) onOk();
-    return;
-  }
-  Alert.alert(title, msg, [
-    { text: 'Hủy', style: 'cancel' },
-    { text: 'Đặt lại', style: 'destructive', onPress: onOk },
-  ]);
-}
 
 function Row({ icon, label, value, onPress, right, last }: { icon: IconName; label: string; value?: string; onPress?: () => void; right?: ReactNode; last?: boolean }) {
   const t = useTheme();
@@ -52,7 +48,8 @@ export default function ProfileScreen() {
   const t = useTheme();
   const st = useSt();
   const vp = useViewport(true);
-  const [sheet, setSheet] = useState<null | 'photo' | 'name'>(null);
+  const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'tags'>(null);
+  const [badgeShare, setBadgeShare] = useState<Badge | null>(null);
   const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const dayGroupY = useRef(0);
@@ -109,6 +106,7 @@ export default function ProfileScreen() {
               <Icon name="pencil" size={16} color={t.text} />
             </View>
           </Press>
+          <Txt v="caption">{settings.session?.email || 'Đang dùng thử (khách)'}</Txt>
         </View>
 
         <View style={st.stats}>
@@ -125,6 +123,11 @@ export default function ProfileScreen() {
             </View>
           ))}
         </View>
+
+        <Txt v="label" color={t.sub} style={st.groupTitle}>
+          Huy hiệu · {unlocked(tasks, todayKey()).length}/{BADGES.length}
+        </Txt>
+        <BadgeGrid tasks={tasks} onOpen={(b) => setBadgeShare(b)} />
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
           Giao diện
@@ -153,8 +156,10 @@ export default function ProfileScreen() {
                 value={settings.notifications}
                 onValueChange={async (v) => dispatch({ type: 'settings', patch: { notifications: v && (await askReminderPermission()) } })}
                 // Both track states must stand out from the row in light and dark, or the thumb looks cut off.
-                trackColor={{ true: t.accentStrong, false: t.sub }}
+                trackColor={{ true: t.accent, false: t.sub }}
                 thumbColor="#FFFFFF"
+                // Android adds vertical margin to Switch, which pushed it above the row's centre line.
+                style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }}
                 accessibilityLabel="Nhắc nhở"
               />
             }
@@ -180,7 +185,8 @@ export default function ProfileScreen() {
             </View>
           )}
           <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
-          <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} last />
+          <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} />
+          <Row icon="grid" label="Quản lý nhãn" value={String(settings.tags.length)} onPress={() => setSheet('tags')} last />
         </View>
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
@@ -192,6 +198,14 @@ export default function ProfileScreen() {
             label="Đặt lại dữ liệu mẫu"
             onPress={() =>
               confirm('Đặt lại dữ liệu mẫu?', 'Mọi tác vụ bạn đã thêm sẽ bị xóa và thay bằng dữ liệu mẫu ban đầu.', () => dispatch({ type: 'reset' }))
+            }
+          />
+          <Row icon="info" label="Hướng dẫn sử dụng" onPress={() => router.push('/guide')} />
+          <Row
+            icon="lock"
+            label="Đăng xuất"
+            onPress={() =>
+              confirmBase('Đăng xuất?', 'Dữ liệu vẫn được giữ trên máy này.', () => { dispatch({ type: 'logout' }); router.replace('/login'); }, 'Đăng xuất')
             }
             last
           />
@@ -257,6 +271,32 @@ export default function ProfileScreen() {
         />
       </Sheet>
 
+      <ShareSheet
+        card={badgeShare && { title: `Huy hiệu: ${badgeShare.title}`, lines: [badgeShare.note, 'Mở khoá trên Nếp'] }}
+        text={badgeShare ? `Mình vừa mở huy hiệu "${badgeShare.title}" trên Nếp.` : ''}
+        onClose={() => setBadgeShare(null)}
+      />
+      <Sheet visible={sheet === 'tags'} onClose={() => setSheet(null)} scroll>
+        <Txt v="h1" style={st.sheetTitle}>Nhãn</Txt>
+        <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang {`"${FALLBACK_TAG}"`}.</Txt>
+        {tagCounts(tasks, settings.tags).map(({ tag, count }) => (
+          <View key={tag} style={st.tagRow}>
+            <TextInput
+              defaultValue={tag}
+              editable={tag !== FALLBACK_TAG}
+              onEndEditing={(e) => { const to = e.nativeEvent.text.trim(); if (to && to !== tag) dispatch({ type: 'renameTag', from: tag, to }); }}
+              style={[st.nameInput, { flex: 1 }]}
+              accessibilityLabel={`Tên nhãn ${tag}`}
+            />
+            <Txt v="mono">{count}</Txt>
+            {tag !== FALLBACK_TAG && (
+              <Press hitSlop={10} onPress={() => dispatch({ type: 'deleteTag', name: tag })} accessibilityRole="button" accessibilityLabel={`Xoá nhãn ${tag}`}>
+                <Icon name="trash" size={20} color={t.danger} />
+              </Press>
+            )}
+          </View>
+        ))}
+      </Sheet>
     </View>
   );
 }
@@ -312,6 +352,7 @@ const useSt = makeStyles((t) => ({
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
   group: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
+  tagRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
   rowLine: { borderBottomWidth: 1, borderBottomColor: t.line },
   timeEditor: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: t.line },
   timeActions: { flexDirection: 'row', gap: 8, marginTop: 12 },

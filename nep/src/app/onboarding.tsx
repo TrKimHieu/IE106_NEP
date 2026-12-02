@@ -35,7 +35,7 @@ export default function Onboarding() {
 
   const finish = async (notifications: boolean) => {
     dispatch({ type: 'settings', patch: { onboarded: true, wake, sleep, notifications: notifications && (await askReminderPermission()) } });
-    router.replace('/');
+    router.replace({ pathname: '/guide', params: { from: 'onboarding' } });
   };
 
   return (

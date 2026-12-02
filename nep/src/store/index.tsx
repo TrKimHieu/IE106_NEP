@@ -3,9 +3,15 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
-import { addDays, todayKey } from '@/lib/time';
+import { migrateState } from '@/lib/migrate';
+import { markDoneOn } from '@/lib/reminderPlan';
+import { retire } from '@/lib/packs';
+import { undoPatches, type Move } from '@/lib/replan';
+import { streakHistory } from '@/lib/streak';
+import { FALLBACK_TAG } from '@/lib/tags';
+import { todayKey } from '@/lib/time';
 
-import type { Settings, State, Task } from './types';
+import type { Post, Settings, State, Task } from './types';
 
 const KEY = 'nep:v1';
 
@@ -13,14 +19,27 @@ type Action =
   | { type: 'hydrate'; state: State }
   | { type: 'add'; task: Task }
   | { type: 'update'; id: string; patch: Partial<Task> }
+  | { type: 'patchMany'; patches: { id: string; patch: Partial<Task> }[] }
+  | { type: 'undoMoves'; moves: Move[]; before: Move[] }
   | { type: 'delete'; id: string }
   | { type: 'duplicate'; id: string }
   | { type: 'toggleDone'; id: string; date: string }
+  | { type: 'markDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'login'; session: { email: string; name: string } }
+  | { type: 'logout' }
+  | { type: 'replaceTask'; id: string; tasks: Task[] }
+  | { type: 'post'; post: Post }
+  | { type: 'joinPack'; tasks: Task[] }
+  | { type: 'leavePack'; packId: string }
+  | { type: 'restartPack'; tasks: Task[] }
+  | { type: 'addTag'; name: string }
+  | { type: 'renameTag'; from: string; to: string }
+  | { type: 'deleteTag'; name: string }
   | { type: 'reset' };
 
-function reducer(state: State, a: Action): State {
+export function reducer(state: State, a: Action): State {
   const map = (fn: (t: Task) => Task) => state.tasks.map(fn);
   switch (a.type) {
     case 'hydrate':
@@ -29,6 +48,13 @@ function reducer(state: State, a: Action): State {
       return { ...state, tasks: [...state.tasks, a.task] };
     case 'update':
       return { ...state, tasks: map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) };
+    case 'undoMoves':
+      // Computed on the current tasks, so a task done or re-timed after the replan keeps that change.
+      return reducer(state, { type: 'patchMany', patches: undoPatches(state.tasks, a.moves, a.before) });
+    case 'patchMany': {
+      const byId = new Map(a.patches.map((p) => [p.id, p.patch]));
+      return { ...state, tasks: map((t) => (byId.has(t.id) ? { ...t, ...byId.get(t.id) } : t)) };
+    }
     case 'delete':
       return { ...state, tasks: state.tasks.filter((t) => t.id !== a.id) };
     case 'duplicate': {
@@ -43,6 +69,8 @@ function reducer(state: State, a: Action): State {
       };
       return { ...state, tasks: [...state.tasks, copy] };
     }
+    case 'markDone':
+      return { ...state, tasks: markDoneOn(state.tasks, a.id, a.date) };
     case 'toggleDone':
       return {
         ...state,
@@ -67,6 +95,42 @@ function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
+    case 'login':
+      // A fresh profile takes its display name from the account.
+      return { ...state, settings: { ...state.settings, session: a.session, name: state.settings.name === DEFAULT_SETTINGS.name ? a.session.name : state.settings.name } };
+    case 'logout':
+      // Tasks stay on the device; only the session goes.
+      return { ...state, settings: { ...state.settings, session: null } };
+    case 'replaceTask':
+      return { ...state, tasks: state.tasks.flatMap((t) => (t.id === a.id ? a.tasks : [t])) };
+    case 'post':
+      return { ...state, settings: { ...state.settings, posts: [a.post, ...(state.settings.posts ?? [])] } };
+    case 'joinPack':
+      return { ...state, tasks: [...state.tasks, ...a.tasks] };
+    case 'leavePack':
+      // Past days stay as history (streak, levels); only the schedule from today on goes.
+      return { ...state, tasks: [...state.tasks.filter((t) => t.packId !== a.packId), ...retire(state.tasks.filter((t) => t.packId === a.packId), todayKey())] };
+    case 'restartPack':
+      return { ...state, tasks: a.tasks };
+    case 'addTag': {
+      const name = a.name.trim();
+      if (!name || state.settings.tags.includes(name)) return state;
+      return { ...state, settings: { ...state.settings, tags: [...state.settings.tags, name] } };
+    }
+    case 'renameTag': {
+      const to = a.to.trim();
+      if (!to || a.from === FALLBACK_TAG || state.settings.tags.includes(to)) return state;
+      return {
+        tasks: map((t) => (t.tag === a.from ? { ...t, tag: to } : t)),
+        settings: { ...state.settings, tags: state.settings.tags.map((x) => (x === a.from ? to : x)) },
+      };
+    }
+    case 'deleteTag':
+      if (a.name === FALLBACK_TAG) return state;
+      return {
+        tasks: map((t) => (t.tag === a.name ? { ...t, tag: FALLBACK_TAG } : t)),
+        settings: { ...state.settings, tags: state.settings.tags.filter((x) => x !== a.name) },
+      };
     case 'reset':
       // Keep onboarding + look, restore the demo tasks.
       return seedState({ ...state.settings });
@@ -105,8 +169,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then((r) => {
         raw = r;
         if (raw) {
-          const parsed = JSON.parse(raw) as State;
-          if (!Array.isArray(parsed?.tasks)) throw new Error('bad tasks');
+          const loaded = JSON.parse(raw) as State;
+          if (!Array.isArray(loaded?.tasks)) throw new Error('bad tasks');
+          // Migrate before defaults are merged in, so an absent session is told apart from a signed-out one.
+          const parsed = migrateState({ ...loaded, settings: loaded.settings ?? ({} as State['settings']) });
           const settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
           // Accents from the earlier coral design are not in the new set: move them to the default.
           if (!(ACCENTS as readonly string[]).includes(settings.accent)) settings.accent = DEFAULT_ACCENT;
@@ -154,14 +220,7 @@ export function doneOn(tasks: Task[], date: string): number {
   return tasks.filter((t) => t.doneDates.includes(date)).length;
 }
 
-/** Consecutive days with at least one completion, ending today (or yesterday if today is still empty). */
+/** Current streak: same rule as badges and stats (real scheduled tasks, earned rest days bridge misses). */
 export function streak(tasks: Task[]): number {
-  let d = todayKey();
-  if (!doneOn(tasks, d)) d = addDays(d, -1);
-  let n = 0;
-  while (doneOn(tasks, d) > 0 && n < 3650) {
-    n++;
-    d = addDays(d, -1);
-  }
-  return n;
+  return streakHistory(tasks, todayKey()).current;
 }

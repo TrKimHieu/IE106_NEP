@@ -1,3 +1,4 @@
+import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,16 +8,17 @@ import { TaskSheet } from '@/components/TaskSheet';
 import { useTaskActions } from '@/components/Feedback';
 import { CheckCircle, IconBubble, Press, Selection, Txt } from '@/components/ui';
 import { occursOn, useStore } from '@/store';
+import { tagCounts } from '@/lib/tags';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { fmtDateLong, fmtRange, fmtTime, repeatLabel, todayKey } from '@/lib/time';
+import { addDays, fmtDateLong, fmtRange, fmtTime, repeatLabel, todayKey } from '@/lib/time';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'past' | 'inbox' | 'done';
 const FILTERS: { key: Filter; label: string }[] = [
   { key: 'all', label: 'Tất cả' },
   { key: 'today', label: 'Hôm nay' },
-  { key: 'upcoming', label: 'Sắp tới' },
+  { key: 'upcoming', label: '7 ngày tới' },
   { key: 'past', label: 'Đã qua' },
   { key: 'inbox', label: 'Hộp chờ' },
   { key: 'done', label: 'Đã xong' },
@@ -73,7 +75,7 @@ function accentMatch(text: string, q: string): { index: number; length: number }
 }
 
 export default function SearchScreen() {
-  const { tasks } = useStore();
+  const { tasks, settings } = useStore();
   const { toggleDone } = useTaskActions();
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
@@ -82,12 +84,15 @@ export default function SearchScreen() {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
+  const [tag, setTag] = useState<string | null>(null);
+  const tagChips = useMemo(() => tagCounts(tasks, settings.tags).filter((c) => c.count > 0), [tasks, settings.tags]);
   const [open, setOpen] = useState<{ id: string; date: string | null } | null>(null);
   const today = todayKey();
   const q = norm(query.trim());
 
   const groups = useMemo(() => {
     const hits = tasks.filter((x) => {
+      if (tag && x.tag !== tag) return false;
       if (q) {
         const hay = norm([x.title, x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].join(' '));
         if (!hay.includes(q)) return false;
@@ -96,7 +101,7 @@ export default function SearchScreen() {
         case 'today':
           return occursOn(x, today);
         case 'upcoming':
-          return x.date !== null && x.repeat === 'none' && x.date > today;
+          return x.date !== null && x.repeat === 'none' && x.date > today && x.date <= addDays(today, 7);
         case 'past':
           return x.date !== null && x.repeat === 'none' && x.date < today;
         case 'inbox':
@@ -118,7 +123,7 @@ export default function SearchScreen() {
     return [...map.entries()]
       .sort(([a], [b]) => rank(a) - rank(b) || (rank(a) === 3 ? b.localeCompare(a) : a.localeCompare(b)))
       .map(([k, items]) => ({ key: k, items: items.sort((x, y) => (x.start ?? 1440) - (y.start ?? 1440)) }));
-  }, [tasks, q, filter, today]);
+  }, [tasks, q, filter, today, tag]);
 
   const count = groups.reduce((n, g) => n + g.items.length, 0);
 
@@ -138,9 +143,12 @@ export default function SearchScreen() {
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
-      <Txt v="display" style={[st.h1, st.column]} accessibilityRole="header">
-        Tìm kiếm
-      </Txt>
+      <View style={[st.h1, st.column, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
+        <Press onPress={() => backOrReplace('/')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+          <Icon name="chevronLeft" size={26} color={t.text} />
+        </Press>
+        <Txt v="display" accessibilityRole="header">Tìm kiếm</Txt>
+      </View>
       <View style={[st.column, st.chrome]}>
         <View style={[st.search, focused && { borderColor: t.text }]}>
           <Icon name="search" size={20} color={t.sub} />
@@ -176,6 +184,19 @@ export default function SearchScreen() {
             );
           })}
         </ScrollView>
+        {tagChips.length > 0 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+            {tagChips.map((c) => {
+              const sel = c.tag === tag;
+              return (
+                <Press key={c.tag} onPress={() => setTag(sel ? null : c.tag)} style={st.chip} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={`Nhãn ${c.tag}, ${c.count} việc`}>
+                  {sel && <Selection color={t.accentSoft} radius={R.full} />}
+                  <Text style={st.chipText}>{c.tag} · {c.count}</Text>
+                </Press>
+              );
+            })}
+          </ScrollView>
+        )}
       </View>
 
       <ScrollView

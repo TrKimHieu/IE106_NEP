@@ -3,6 +3,7 @@ import type { Task } from '../store/types';
 /** A task belongs to a day independently of whether it already has a start time. */
 export function occursOn(task: Task, date: string): boolean {
   if (task.date === null || task.date > date) return false;
+  if ((task.until && date > task.until) || task.skipDates?.includes(date)) return false;
   // Date keys are local calendar dates. Noon avoids DST transitions around midnight.
   const weekday = (new Date(`${date}T12:00:00`).getDay() + 6) % 7;
   const onWeekday = task.repeat !== 'daily' || !task.days?.length || task.days.includes(weekday);
