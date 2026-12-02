@@ -1,5 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { StartClock } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Txt } from '@/components/ui';
 import { PACKS } from '@/content/packs';
 import { confirm } from '@/lib/confirm';
+import { backOrReplace } from '@/lib/navigation';
 import { TOPIC_COLOR } from '@/lib/packColor';
 import { LEVEL_EXTRA_MIN, LEVEL_PASS, packLevel, packProgress, planPack, restartPlan } from '@/lib/packs';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
@@ -63,7 +64,7 @@ export default function PackScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }]}>
       <View style={st.top}>
-        <Press onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => backOrReplace('/explore')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={26} color={t.text} />
         </Press>
       </View>

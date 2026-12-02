@@ -104,11 +104,11 @@ export function ClockColumn({ label, count, value, color, onChange }: {
   useEffect(() => {
     // Parent echoes from a drag must not cancel native momentum. Only outside edits reposition the column.
     if (value !== committed.current && mounted.current && !dragging.current) {
-      ref.current?.scrollTo({ y: mid(value), animated: false });
+      ref.current?.scrollTo({ y: (count + value) * ROW, animated: false });
       setSelected(value);
     }
     committed.current = value;
-  }, [value]);
+  }, [count, value]);
   const choose = (n: number) => {
     const next = wrap(n);
     ref.current?.scrollTo({ y: mid(next), animated: false });

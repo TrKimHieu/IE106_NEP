@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -144,7 +144,7 @@ export default function SearchScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
       <View style={[st.h1, st.column, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
-        <Press onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => backOrReplace('/')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={26} color={t.text} />
         </Press>
         <Txt v="display" accessibilityRole="header">Tìm kiếm</Txt>

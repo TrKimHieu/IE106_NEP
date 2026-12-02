@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { backOrReplace } from '@/lib/navigation';
 import { useRef, useState } from 'react';
 import { ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,7 +27,7 @@ export default function GuideScreen() {
   const [page, setPage] = useState(0);
   const ref = useRef<ScrollViewInstance>(null);
   const last = page === PAGES.length - 1;
-  const done = () => (from === 'onboarding' ? router.replace('/') : router.back());
+  const done = () => (from === 'onboarding' ? router.replace('/') : backOrReplace('/profile'));
 
   return (
     <View style={[st.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>

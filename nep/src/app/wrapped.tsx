@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useRef, useState } from 'react';
 import { ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -46,7 +46,7 @@ export default function WrappedScreen() {
       <View style={st.bars}>
         {pages.map((p, i) => <View key={p.kicker} style={[st.bar, { backgroundColor: t.onAccent, opacity: i <= page ? 0.9 : 0.25 }]} />)}
       </View>
-      <Press onPress={() => router.back()} hitSlop={12} style={st.close} accessibilityRole="button" accessibilityLabel="Đóng">
+      <Press onPress={() => backOrReplace('/dashboard')} hitSlop={12} style={st.close} accessibilityRole="button" accessibilityLabel="Đóng">
         <Icon name="close" size={24} color={t.onAccent} />
       </Press>
       <ScrollView
@@ -72,7 +72,7 @@ export default function WrappedScreen() {
         {last && w.hasData ? (
           <Button label="Chia sẻ tổng kết tháng" color={t.onAccent} onPress={() => setSharing(true)} />
         ) : (
-          <Button label={last ? 'Đóng' : 'Tiếp'} color={t.onAccent} onPress={() => (last ? router.back() : ref.current?.scrollTo({ x: (page + 1) * width, animated: true }))} />
+          <Button label={last ? 'Đóng' : 'Tiếp'} color={t.onAccent} onPress={() => (last ? backOrReplace('/dashboard') : ref.current?.scrollTo({ x: (page + 1) * width, animated: true }))} />
         )}
       </View>
       <ShareSheet

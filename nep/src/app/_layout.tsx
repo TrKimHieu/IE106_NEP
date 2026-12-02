@@ -29,7 +29,9 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
   }, [ready, tasks, settings.notifications]);
   // Buttons on a reminder act on the latest tasks, even when pressed while the app was closed.
   const tasksRef = useRef(tasks);
-  tasksRef.current = tasks;
+  useEffect(() => {
+    tasksRef.current = tasks;
+  }, [tasks]);
   useEffect(() => {
     if (!ready) return;
     return listenReminderActions(() => tasksRef.current, (id, date) => dispatch({ type: 'markDone', id, date }));

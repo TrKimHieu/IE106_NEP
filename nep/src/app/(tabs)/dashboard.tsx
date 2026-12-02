@@ -313,7 +313,7 @@ export default function Dashboard() {
         <View style={st.streakInfo}>
           <Txt v="h2" accessibilityRole="header">Chào mừng bạn quay lại</Txt>
           <Txt>Bạn đã nghỉ {away?.days} ngày. Không sao cả, quay lại hôm nay đã là một bước.</Txt>
-          <Txt v="sub">Hoàn thành một việc hôm nay để mở huy hiệu "Quay lại".</Txt>
+          <Txt v="sub">Hoàn thành một việc hôm nay để mở huy hiệu “Quay lại”.</Txt>
           {restartable && <Button label={`Chạy lại "${restartable.title}" từ hôm nay`} onPress={restart} />}
           <Press style={st.streakClose} onPress={closeWelcome} accessibilityRole="button">
             <Txt v="label" color={t.accentText}>Để sau</Txt>
