@@ -164,6 +164,20 @@ export default function ProfileScreen() {
               />
             }
           />
+          <Row
+            icon="sparkles"
+            label="Nút Nếp AI"
+            right={
+              <Switch
+                value={settings.aiAssistant !== false}
+                onValueChange={(v) => dispatch({ type: 'settings', patch: { aiAssistant: v } })}
+                trackColor={{ true: t.accent, false: t.sub }}
+                thumbColor="#FFFFFF"
+                style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }}
+                accessibilityLabel="Nút Nếp AI"
+              />
+            }
+          />
           <View onLayout={(e) => { timeRowsY.current = e.nativeEvent.layout.y; }}>
             <Row icon="alarm" label="Giờ thức dậy" value={fmtTime(settings.wake)} onPress={() => setEditingTime('wake')} />
             <Row icon="moon" label="Giờ đi ngủ" value={fmtTime(settings.sleep)} onPress={() => setEditingTime('sleep')} />

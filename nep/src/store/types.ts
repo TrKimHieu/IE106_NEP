@@ -62,6 +62,8 @@ export type Settings = {
   posts?: Post[];
   /** Badge ids already announced with a toast. */
   seenBadges?: string[];
+  /** Floating Nếp AI bubble; absent = on. */
+  aiAssistant?: boolean;
   /** lastDone date of the absence whose welcome was already shown. */
   comebackSeen?: string;
 };

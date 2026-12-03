@@ -1,6 +1,7 @@
 import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 
+import { NepAI } from '@/components/NepAI';
 import { TabBar } from '@/components/TabBar';
 import { useStore } from '@/store';
 
@@ -10,11 +11,15 @@ export default function TabsLayout() {
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
   return (
-    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="dashboard" />
-      <Tabs.Screen name="index" />
-      <Tabs.Screen name="explore" />
-      <Tabs.Screen name="profile" />
-    </Tabs>
+    <>
+      <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+        <Tabs.Screen name="dashboard" />
+        <Tabs.Screen name="index" />
+        <Tabs.Screen name="explore" />
+        <Tabs.Screen name="profile" />
+      </Tabs>
+      {/* Plain sibling of the JS tabs, so it always draws on top of them (a sibling of the root native stack could end up behind it on iOS). */}
+      {settings.aiAssistant !== false && <NepAI />}
+    </>
   );
 }

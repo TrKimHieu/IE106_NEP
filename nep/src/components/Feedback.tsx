@@ -21,7 +21,8 @@ import { fmtDur, fmtTime } from '@/lib/time';
 import { Icon, type IconName } from './Icon';
 import { Button, Press, Txt } from './ui';
 
-type Toast = { id: number; message: string; icon?: IconName; color?: string; action?: { label: string; run: () => void } };
+/** `ms`: how long it stays; bulk changes give the user longer to reach Undo. */
+type Toast = { id: number; message: string; icon?: IconName; color?: string; ms?: number; action?: { label: string; run: () => void } };
 type Celebration = { count: number; minutes: number };
 
 type Feedback = {
@@ -82,9 +83,9 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   useEffect(() => {
     y.value = withTiming(0, TIMING.base);
     o.value = withTiming(1, { duration: 160 });
-    const id = setTimeout(onDone, TOAST_MS);
+    const id = setTimeout(onDone, toast.ms ?? TOAST_MS);
     return () => clearTimeout(id);
-  }, [onDone, o, y]);
+  }, [onDone, o, y, toast.ms]);
 
   const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ translateY: y.value }] }));
 

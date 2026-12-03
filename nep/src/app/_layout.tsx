@@ -11,6 +11,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
+import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { FeedbackProvider } from '@/components/Feedback';
@@ -47,8 +48,9 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
   return (
     <>
       <StatusBar style={t.dark ? 'light' : 'dark'} />
-      {/* Also set per screen: native-stack screens (modals above all) otherwise keep the style they opened with. */}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: t.dark ? 'light' : 'dark' }}>
+      {/* Android: also set per screen, else native-stack screens (modals above all) keep the style they opened with.
+          iOS: per-screen style needs UIViewControllerBasedStatusBarAppearance=YES, which Expo Go lacks (red-box error); <StatusBar> above covers it. */}
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="login" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
