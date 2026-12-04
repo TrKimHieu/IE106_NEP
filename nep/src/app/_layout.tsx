@@ -11,11 +11,11 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { FeedbackProvider } from '@/components/Feedback';
-import { StoreProvider, useStore } from '@/store';
+import { StoreProvider, saveState, useStore } from '@/store';
 import { listenReminderActions, syncReminders } from '@/lib/reminders';
 import { useTheme } from '@/lib/theme';
 
@@ -30,9 +30,19 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
   }, [ready, tasks, settings.notifications]);
   // Buttons on a reminder act on the latest tasks, even when pressed while the app was closed.
   const tasksRef = useRef(tasks);
+  const settingsRef = useRef(settings);
   useEffect(() => {
     tasksRef.current = tasks;
-  }, [tasks]);
+    settingsRef.current = settings;
+  }, [tasks, settings]);
+  // The store saves a moment after the last change; save at once when the app leaves the foreground.
+  useEffect(() => {
+    if (!ready) return;
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s !== 'active') saveState({ tasks: tasksRef.current, settings: settingsRef.current });
+    });
+    return () => sub.remove();
+  }, [ready]);
   useEffect(() => {
     if (!ready) return;
     return listenReminderActions(() => tasksRef.current, (id, date) => dispatch({ type: 'markDone', id, date }));

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
@@ -190,33 +190,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Saving serialises every task; doing it on each tap made ticks (subtasks above all) feel slow.
-  // Save once taps settle, and right away when the app leaves the foreground so nothing is lost.
-  const latest = useRef(state);
+  // Save once taps settle; _layout also calls saveState when the app leaves the foreground.
   useEffect(() => {
     if (!ready) return;
-    latest.current = state;
     const id = setTimeout(() => AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {}), SAVE_DELAY_MS);
     return () => clearTimeout(id);
   }, [state, ready]);
-  useEffect(() => {
-    if (!ready) return;
-    let sub: { remove: () => void } | undefined;
-    let gone = false;
-    // Loaded here, not at the top: the reducer tests import this file and cannot parse react-native.
-    import('react-native').then(({ AppState }) => {
-      if (gone) return;
-      sub = AppState.addEventListener('change', (s) => {
-        if (s !== 'active') AsyncStorage.setItem(KEY, JSON.stringify(latest.current)).catch(() => {});
-      });
-    });
-    return () => {
-      gone = true;
-      sub?.remove();
-    };
-  }, [ready]);
 
   const value = useMemo(() => ({ ...state, ready, dispatch, viewDate, setViewDate }), [state, ready, viewDate]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** Write state to disk now (the provider otherwise saves a moment after the last change). */
+export function saveState(state: State): void {
+  AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
 }
 
 export function useStore(): Store {
