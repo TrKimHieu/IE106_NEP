@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import {
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -142,9 +141,9 @@ export function Sheet({
   const st = useSt();
   // Lift the whole sheet above the keyboard. Reading the keyboard height beats
   // KeyboardAvoidingView here too: the same value positions and caps the sheet.
-  // Android resizes the window by itself, so only iOS pads.
-  const kbRaw = useKeyboardHeight();
-  const kb = Platform.OS === 'ios' ? kbRaw : 0;
+  // Both platforms pad: on Android a statusBarTranslucent Modal is its own window that
+  // the app's adjustResize does not shrink, so the keyboard covered the rename field.
+  const kb = useKeyboardHeight();
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       {visible && (

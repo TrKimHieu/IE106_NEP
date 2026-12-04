@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { freeMinutes, intentOf, lateTasks, mockPlan, replyFor, shiftItem } from './aiMock';
+import { VOICE_SAMPLE, clashes, freeMinutes, intentOf, lateTasks, mockPlan, replyFor, retime } from './aiMock';
 import { mk } from './taskSchedule.test';
 
 const DAY = '2026-12-03';
@@ -53,12 +53,25 @@ test('reply lists tasks in card order and names the day when empty', () => {
   assert.match(replyFor('late', [], '2030-01-05'), /^Ngày 05\/01 không có việc nào trễ/);
 });
 
-test('shiftItem moves to the next free slot and skips taken ones', () => {
+test('retime keeps order, snaps to 5 and flags a clash', () => {
   const plan = mockPlan('study', [], [], DAY, 420, 1350, 0); // IE106 07:00-08:30, gym 08:30-09:15
-  const moved = shiftItem(plan, plan[1].task.id, [], DAY, 420, 1350, 0);
-  const gym = moved.find((p) => p.task.title === 'Tập gym')!;
-  assert.equal(gym.task.start, 8 * 60 + 45);
-  noOverlap(moved.map((p) => p.task));
+  const moved = retime(plan, plan[1].task.id, 7 * 60 + 32, 420, 1350);
+  assert.deepEqual(moved.map((p) => p.task.title), ['Ôn IE106', 'Tập gym']);
+  assert.equal(moved[1].task.start, 7 * 60 + 30);
+  assert.deepEqual([...clashes(moved, [], DAY)].sort(), [plan[0].task.id, plan[1].task.id].sort());
+  assert.equal(clashes(plan, [], DAY).size, 0);
+});
+
+test('voice sample gives exactly its three tasks, afternoon and evening', () => {
+  const plan = mockPlan(intentOf(VOICE_SAMPLE), [], [mk({ date: null, start: null, id: 'i', repeat: 'none' })], DAY, 420, 1350, 0);
+  assert.deepEqual(plan.map((p) => p.task.title), ['Ôn IE106', 'Tập gym', 'Đọc sách']);
+  assert.ok(plan[0].task.start! >= 13 * 60 && plan[2].task.start! >= 19 * 60);
+});
+
+test('late tasks can be pushed to another day', () => {
+  const late = mk({ id: 'late1', date: DAY, start: 600, duration: 60, repeat: 'none' });
+  const plan = mockPlan('late', [late], [], '2026-12-04', 420, 1350, 0, [late]);
+  assert.deepEqual(plan.map((p) => [p.task.id, p.task.date, p.status]), [['late1', '2026-12-04', 'moved']]);
 });
 
 test('free text and voice fall back to the today plan', () => {

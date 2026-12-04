@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
 import { ACCENTS, DEFAULT_ACCENT, LEGACY_PALETTES, PALETTE } from '@/lib/palette';
@@ -14,6 +14,8 @@ import { todayKey } from '@/lib/time';
 import type { Post, Settings, State, Task } from './types';
 
 const KEY = 'nep:v1';
+/** Quiet time after the last change before saving to disk. */
+const SAVE_DELAY_MS = 400;
 
 type Action =
   | { type: 'hydrate'; state: State }
@@ -187,9 +189,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
+  // Saving serialises every task; doing it on each tap made ticks (subtasks above all) feel slow.
+  // Save once taps settle, and right away when the app leaves the foreground so nothing is lost.
+  const latest = useRef(state);
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
+    if (!ready) return;
+    latest.current = state;
+    const id = setTimeout(() => AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {}), SAVE_DELAY_MS);
+    return () => clearTimeout(id);
   }, [state, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    let sub: { remove: () => void } | undefined;
+    let gone = false;
+    // Loaded here, not at the top: the reducer tests import this file and cannot parse react-native.
+    import('react-native').then(({ AppState }) => {
+      if (gone) return;
+      sub = AppState.addEventListener('change', (s) => {
+        if (s !== 'active') AsyncStorage.setItem(KEY, JSON.stringify(latest.current)).catch(() => {});
+      });
+    });
+    return () => {
+      gone = true;
+      sub?.remove();
+    };
+  }, [ready]);
 
   const value = useMemo(() => ({ ...state, ready, dispatch, viewDate, setViewDate }), [state, ready, viewDate]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

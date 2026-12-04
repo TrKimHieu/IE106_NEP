@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Feed } from '@/components/Feed';
@@ -20,6 +20,7 @@ export default function ExploreScreen() {
   const { tasks } = useStore();
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
+  const { width } = useWindowDimensions();
   const t = useTheme();
   const st = useSt();
   const [tab, setTab] = useState<Tab>('packs');
@@ -71,10 +72,11 @@ export default function ExploreScreen() {
               <View key={topic} style={{ gap: 10 }}>
                 <Txt v="h2">{topic}</Txt>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 20 }} style={{ marginHorizontal: -20 }}>
-                  {PACKS.filter((p) => p.topic === topic).map((p) => {
+                  {PACKS.filter((p) => p.topic === topic).map((p, _, all) => {
                     const c = TOPIC_COLOR[p.topic];
                     return (
-                      <Press key={p.id} style={[st.card, { backgroundColor: mix(c, t.surface, t.dark ? 0.2 : 0.14) }]} onPress={() => router.push({ pathname: '/pack/[id]', params: { id: p.id } })} accessibilityRole="button" accessibilityLabel={p.title}>
+                      // A lone pack spans the row instead of leaving half of it empty.
+                      <Press key={p.id} style={[st.card, all.length === 1 && { width: width - 40 }, { backgroundColor: mix(c, t.surface, t.dark ? 0.2 : 0.14) }]} onPress={() => router.push({ pathname: '/pack/[id]', params: { id: p.id } })} accessibilityRole="button" accessibilityLabel={p.title}>
                         <Icon name={p.items[0].icon} size={26} color={taskInk(c, t)} />
                         <Txt v="title" numberOfLines={2} style={{ marginTop: 'auto' }}>{p.title}</Txt>
                         <Txt v="caption">{p.days} ngày · {p.items.length} việc</Txt>
@@ -101,5 +103,5 @@ const useSt = makeStyles((t) => ({
   joinedHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   bar: { height: 8, borderRadius: 4, backgroundColor: t.bg, overflow: 'hidden' },
   barFill: { height: 8, borderRadius: 4 },
-  card: { width: 170, height: 150, borderRadius: R.card, padding: 14, gap: 4 },
+  card: { width: 170, height: 128, borderRadius: R.card, padding: 14, gap: 4 },
 }));

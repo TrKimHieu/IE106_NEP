@@ -55,7 +55,8 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
               <View style={st.barArea}>
                 {/* Every non-empty day carries its number; the selected one also labels zero or future. */}
                 {(selected || v > 0) && <Text style={[st.value, !selected && { color: t.sub }]}>{future ? '-' : v}</Text>}
-                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.text : t.sub }]} />}
+                {/* App accent, not grey: grey bars looked heavy against the green UI. */}
+                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accentStrong : t.accent }]} />}
                 {v === 0 && !future && <View style={[st.stub, { backgroundColor: t.faint }]} />}
               </View>
             </Press>

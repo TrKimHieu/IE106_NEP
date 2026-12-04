@@ -16,7 +16,7 @@ import { CheckCircle, IconBubble, Press, Txt } from './ui';
 const BUBBLE = 50;
 const LINE = 2;
 /** Swipe this far to commit (done to the right, delete to the left). */
-const SWIPE = 88;
+const SWIPE = 64;
 /** Dragging a held task: 6 px per 5 minutes, about an hour per thumb-length. */
 const PX_PER_STEP = 6;
 
@@ -88,7 +88,7 @@ export function Timeline({
   const nowAt = date === today ? tasks.filter((x) => (x.start ?? 0) <= now).length : -1;
 
   return (
-    <View style={{ paddingTop: 14, paddingBottom: 24 }}>
+    <View style={{ paddingTop: 14, paddingBottom: 100 /* room for the Nếp AI bubble */ }}>
       {nowAt === 0 && nowLine(tasks[0])}
       {tasks.map((task, i) => {
         const start = task.start ?? 0;
@@ -212,8 +212,9 @@ export function TaskRow({
 
   const swipe = usePanGesture({
     enabled: canSwipe,
-    activeOffsetX: [-14, 14],
-    failOffsetY: [-10, 10],
+    // Testers found swipe-to-delete too strict: a slightly diagonal thumb used to cancel it.
+    activeOffsetX: [-12, 12],
+    failOffsetY: [-24, 24],
     onActivate: () => {
       'worklet';
       swiping.value = true;
@@ -382,12 +383,14 @@ export function TaskRow({
                   else onOpen(task);
                 }}
                 style={st.contentPress}>
-                <View style={st.metaRow}>
+                {/* Zero-length tasks (Thức dậy, Đi ngủ) have nothing to say here: a lone repeat icon looked stray. */}
+                {(preview !== null || task.duration > 0) && <View style={st.metaRow}>
+                  {/* The rail on the left already shows start/end; repeat them only while dragging to a new time. */}
                   <Txt v="mono" color={preview !== null ? t.text : undefined}>
-                    {task.duration > 0 ? fmtRange(shownStart, task.duration) : fmtTime(shownStart)}
+                    {preview !== null ? (task.duration > 0 ? fmtRange(shownStart, task.duration) : fmtTime(shownStart)) : task.duration > 0 ? fmtDur(task.duration) : ''}
                   </Txt>
                   {task.repeat === 'daily' && <Icon name="repeat" size={13} color={t.sub} />}
-                </View>
+                </View>}
                 <Txt v="title" style={[st.title, done && st.titleDone]} numberOfLines={2}>
                   {task.title}
                 </Txt>

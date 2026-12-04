@@ -31,7 +31,7 @@ import type { Task } from '@/store/types';
 import { INLINE_MODE_SWITCH_W, useViewport } from '@/lib/responsive';
 import { EASE_OUT, SWITCH_DELAY, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, addDays, fmtDate, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
+import { WEEKDAYS_LONG, addDays, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
 type Mode = 'day' | 'week' | 'month';
 /** Width the day/week/month switch keeps in day mode; it grows to fill the row for week/month. */
@@ -286,12 +286,22 @@ export default function TimelineScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
       <View style={[st.header, compact && st.headerCompact]}>
-        <View style={{ flex: 1 }}>
+        {/* The title is the date picker: a separate "dd/mm ▾" chip repeated the same date and crowded the row. */}
+        <Press
+          onPress={() => mode !== 'week' && setCalendar(true)}
+          disabled={mode === 'week'}
+          style={{ flex: 1 }}
+          accessibilityRole={mode === 'week' ? 'header' : 'button'}
+          accessibilityLabel={mode === 'week' ? title : `Đang xem ${title}. Chọn ngày khác`}>
           {!compact && <Txt v="sub">{kicker}</Txt>}
-          <Txt v={compact ? 'h1' : 'display'} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
-            {title}
-          </Txt>
-        </View>
+          <View style={st.titleRow}>
+            {/* Fixed step down (not auto-shrink) when the "Hôm nay" chip also needs the row. */}
+            <Txt v={compact || !showsToday ? 'h1' : 'display'} numberOfLines={1} style={{ flexShrink: 1 }}>
+              {title}
+            </Txt>
+            {mode !== 'week' && <Icon name="chevronDown" size={compact || !showsToday ? 18 : 22} color={t.sub} />}
+          </View>
+        </Press>
         {inlineModes && <View style={st.modesInline}>{modes}</View>}
         {!showsToday && (
           <Press onPress={() => setDate(today)} style={[st.chipBtn, compact && st.chipBtnCompact]} accessibilityRole="button" accessibilityLabel="Về hôm nay">
@@ -301,12 +311,6 @@ export default function TimelineScreen() {
         <Press onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
           <Icon name="search" size={compact ? 20 : 22} color={t.text} />
         </Press>
-        {mode !== 'week' && (
-          <Press onPress={() => setCalendar(true)} style={[st.chipBtn, compact && st.chipBtnCompact, st.dateBtn]} accessibilityRole="button" accessibilityLabel={`Đang xem ${fmtDate(date)}. Chọn ngày khác`}>
-            <Txt v="label">{fmtDate(date).slice(0, 5)}</Txt>
-            <Icon name="chevronDown" size={16} color={t.text} />
-          </Press>
-        )}
       </View>
 
       {!inlineModes && (
@@ -405,7 +409,7 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   iconBtnCompact: { width: 40, height: 40 },
-  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   chipBtn: {
     height: 48,
     paddingHorizontal: 16,

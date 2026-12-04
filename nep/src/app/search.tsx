@@ -6,9 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { TaskSheet } from '@/components/TaskSheet';
 import { useTaskActions } from '@/components/Feedback';
-import { CheckCircle, IconBubble, Press, Selection, Txt } from '@/components/ui';
+import { Button, CheckCircle, IconBubble, Press, Selection, Txt } from '@/components/ui';
 import { occursOn, useStore } from '@/store';
-import { tagCounts } from '@/lib/tags';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
@@ -85,14 +84,12 @@ export default function SearchScreen() {
   const [focused, setFocused] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [tag, setTag] = useState<string | null>(null);
-  const tagChips = useMemo(() => tagCounts(tasks, settings.tags).filter((c) => c.count > 0), [tasks, settings.tags]);
   const [open, setOpen] = useState<{ id: string; date: string | null } | null>(null);
   const today = todayKey();
   const q = norm(query.trim());
 
-  const groups = useMemo(() => {
-    const hits = tasks.filter((x) => {
-      if (tag && x.tag !== tag) return false;
+  // Every filter except the tag: tag chips count from this, so "Nghỉ ngơi · 3" lists exactly 3.
+  const base = useMemo(() => tasks.filter((x) => {
       if (q) {
         const hay = norm([x.title, x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].join(' '));
         if (!hay.includes(q)) return false;
@@ -111,7 +108,14 @@ export default function SearchScreen() {
         default:
           return true;
       }
-    });
+    }), [tasks, q, filter, today]);
+  const tagChips = useMemo(
+    () => settings.tags.map((t) => ({ tag: t, count: base.filter((x) => x.tag === t).length })).filter((c) => c.count > 0 || c.tag === tag),
+    [base, settings.tags, tag],
+  );
+
+  const groups = useMemo(() => {
+    const hits = tag ? base.filter((x) => x.tag === tag) : base;
     const map = new Map<string, Task[]>();
     for (const x of hits) {
       // "Hôm nay" is one timeline: daily and dated tasks share one list sorted by time.
@@ -123,7 +127,7 @@ export default function SearchScreen() {
     return [...map.entries()]
       .sort(([a], [b]) => rank(a) - rank(b) || (rank(a) === 3 ? b.localeCompare(a) : a.localeCompare(b)))
       .map(([k, items]) => ({ key: k, items: items.sort((x, y) => (x.start ?? 1440) - (y.start ?? 1440)) }));
-  }, [tasks, q, filter, today, tag]);
+  }, [base, tag, filter, today]);
 
   const count = groups.reduce((n, g) => n + g.items.length, 0);
 
@@ -173,7 +177,7 @@ export default function SearchScreen() {
       </View>
 
       <View style={st.column}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={st.chips}>
           {FILTERS.map((f) => {
             const sel = f.key === filter;
             return (
@@ -185,13 +189,14 @@ export default function SearchScreen() {
           })}
         </ScrollView>
         {tagChips.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={st.chips}>
             {tagChips.map((c) => {
               const sel = c.tag === tag;
               return (
-                <Press key={c.tag} onPress={() => setTag(sel ? null : c.tag)} style={st.chip} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={`Nhãn ${c.tag}, ${c.count} việc`}>
+                <Press key={c.tag} onPress={() => setTag(sel ? null : c.tag)} style={[st.chip, sel && { borderColor: t.accentStrong }]} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={`Nhãn ${c.tag}, ${c.count} việc`}>
+                  {/* Soft fill alone vanished on dark chips: add an accent outline and accent text. */}
                   {sel && <Selection color={t.accentSoft} radius={R.full} />}
-                  <Text style={st.chipText}>{c.tag} · {c.count}</Text>
+                  <Text style={[st.chipText, sel && { color: t.accentText }]}>{c.tag} · {c.count}</Text>
                 </Press>
               );
             })}
@@ -202,7 +207,8 @@ export default function SearchScreen() {
       <ScrollView
         contentContainerStyle={[st.results, st.column]}
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag">
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}>
         {!!q && <Txt v="caption">{count} kết quả</Txt>}
         {count === 0 && (
           <View style={st.empty}>
@@ -212,6 +218,14 @@ export default function SearchScreen() {
             <Txt v="h2" style={{ textAlign: 'center' }}>
               {q ? `Không có kết quả cho “${query.trim()}”` : 'Không có tác vụ'}
             </Txt>
+            {(filter !== 'all' || tag || q) && (
+              <Txt v="sub" style={{ textAlign: 'center' }}>
+                {[FILTERS.find((f) => f.key === filter)?.label, tag && `nhãn ${tag}`].filter(Boolean).join(' · ')}
+              </Txt>
+            )}
+            {(filter !== 'all' || tag || q) && (
+              <Button label="Đặt lại bộ lọc" icon="reset" variant="surface" onPress={() => { setFilter('all'); setTag(null); setQuery(''); }} />
+            )}
           </View>
         )}
         {groups.map((g) => (
@@ -224,9 +238,10 @@ export default function SearchScreen() {
                 const noteHit = q && !norm(x.title).includes(q) ? [x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].find((s) => norm(s).includes(q)) : null;
                 const done = taskDone(x, today);
                 return (
+                  <View key={x.id} style={[st.row, i > 0 && st.rowLine]}>
+                  {/* Row and tick are siblings: a CheckCircle inside the row's Press nested a button in a button. */}
                   <Press
-                    key={x.id}
-                    style={[st.row, i > 0 && st.rowLine]}
+                    style={st.rowMain}
                     accessibilityRole="button"
                     onPress={() => setOpen({ id: x.id, date: x.date === null ? null : x.repeat === 'daily' ? today : x.date })}>
                     <View style={{ opacity: done ? 0.45 : 1 }}>
@@ -241,13 +256,13 @@ export default function SearchScreen() {
                         {noteHit ? `  “${noteHit}”` : ''}
                       </Txt>
                     </View>
-                    {x.date === null ? (
-                      <Icon name="chevronRight" size={18} color={t.sub} />
-                    ) : (
-                      <CheckCircle done={done} color={x.color} size={26} label={x.title}
-                        onPress={() => toggleDone(x, x.repeat === 'daily' ? today : x.date!)} />
-                    )}
+                    {x.date === null && <Icon name="chevronRight" size={18} color={t.sub} />}
                   </Press>
+                  {x.date !== null && (
+                    <CheckCircle done={done} color={x.color} size={26} label={x.title}
+                      onPress={() => toggleDone(x, x.repeat === 'daily' ? today : x.date!)} />
+                  )}
+                  </View>
                 );
               })}
             </View>
@@ -281,12 +296,13 @@ const useSt = makeStyles((t) => ({
   },
   input: { flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text },
   chips: { gap: 6, paddingHorizontal: 20, paddingVertical: 14 },
-  chip: { paddingHorizontal: 12, height: 38, borderRadius: R.full, backgroundColor: t.surface, justifyContent: 'center' },
+  chip: { paddingHorizontal: 12, height: 38, borderRadius: R.full, backgroundColor: t.surface, justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
   chipText: { fontFamily: F.semibold, fontSize: 14, color: t.text },
   results: { paddingHorizontal: 20, paddingBottom: 30 },
   group: { marginTop: 18, marginBottom: 8 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowLine: { borderTopWidth: 1, borderTopColor: t.line },
   done: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
   empty: { alignItems: 'center', paddingTop: 50, gap: 8, paddingHorizontal: 20 },

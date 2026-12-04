@@ -92,10 +92,13 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   return (
     <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, st.toastWrap, { paddingBottom: insets.bottom + vp.tabBarH + 12 }]}>
       <Animated.View style={[st.toast, anim]} accessibilityLiveRegion="polite" accessibilityRole="alert">
-        {toast.icon && <Icon name={toast.icon} size={20} color={toast.color ?? t.accent} />}
-        <Txt v="label" color={t.dark ? t.text : '#FFFFFF'} style={{ flex: 1 }} numberOfLines={2}>
-          {toast.message}
-        </Txt>
+        {/* Tap the message to dismiss: it can cover the row below it. */}
+        <Press onPress={onDone} style={st.toastBody} accessibilityRole="button" accessibilityHint="Chạm để ẩn thông báo">
+          {toast.icon && <Icon name={toast.icon} size={20} color={toast.color ?? t.accent} />}
+          <Txt v="label" color={t.dark ? t.text : '#FFFFFF'} style={{ flex: 1 }} numberOfLines={2}>
+            {toast.message}
+          </Txt>
+        </Press>
         {toast.action && (
           <Press
             onPress={() => {
@@ -269,6 +272,7 @@ export function useTaskActions() {
 
 const useSt = makeStyles((t) => ({
   toastWrap: { justifyContent: 'flex-end', paddingHorizontal: 16 },
+  toastBody: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   toast: {
     flexDirection: 'row',
     alignItems: 'center',

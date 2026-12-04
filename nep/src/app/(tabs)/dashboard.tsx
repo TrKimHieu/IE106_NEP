@@ -22,8 +22,8 @@ import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
-import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
-import { addDays, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
+import { R, makeStyles, mix, shade, taskInk, useTheme } from '@/lib/theme';
+import { addDays, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
@@ -184,9 +184,9 @@ export default function Dashboard() {
         </Animated.View>
 
         <Animated.View entering={enter(2)}>
-          <Press onPress={() => router.push('/wrapped')} style={[st.wrapped, { backgroundColor: t.accent }]} accessibilityRole="button">
+          <Press onPress={() => router.push('/wrapped')} style={[st.wrapped, { backgroundColor: t.dark ? shade(t.accent, 0.3) : t.accent }]} accessibilityRole="button">
             <Icon name="star" size={22} color={t.onAccent} />
-            <Txt v="title" color={t.onAccent} style={{ flex: 1 }}>Xem Nếp Wrapped tháng này</Txt>
+            <Txt v="title" color={t.onAccent} style={{ flex: 1 }} numberOfLines={1}>{`Nếp Wrapped tháng ${new Date().getMonth() + 1}`}</Txt>
             <Icon name="chevronRight" size={20} color={t.onAccent} />
           </Press>
         </Animated.View>
@@ -226,8 +226,9 @@ export default function Dashboard() {
               {list.map((x) => (
                 <View key={x.id} style={st.row}>
                   <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
-                    <Txt v="mono" style={{ width: 92 }}>
-                      {x.start === null ? 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
+                    {/* Start over end, stacked: "17:30 -" / "18:15" used to break mid-range in the narrow column. */}
+                    <Txt v="mono" style={{ width: 56, textAlign: 'center' }}>
+                      {x.start === null ? 'Chưa\ncó giờ' : x.duration ? `${fmtTime(x.start)}\n–\n${fmtTime(x.start + x.duration)}` : fmtTime(x.start)}
                     </Txt>
                     <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
                       {x.title}
@@ -245,12 +246,8 @@ export default function Dashboard() {
             <Txt v="h2">Hộp chờ · chưa xếp ngày</Txt>
             <Txt v="caption">{inbox.length ? `${inbox.length} việc chưa gắn ngày. Bấm "Xếp lịch" khi bạn sẵn sàng.` : 'Ghi nhanh việc cần làm, xếp ngày sau.'}</Txt>
           </View>
-          <Press onPress={() => router.push('/task')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Thêm việc cho hôm nay">
-            <Txt v="label" color={t.accentText}>
-              Thêm
-            </Txt>
-          </Press>
         </View>
+        {/* No separate "Thêm" here: the tab bar's + already adds tasks. */}
         {inbox.length === 0 ? (
           <Press onPress={() => router.push('/task')} style={st.inboxEmpty} accessibilityRole="button" accessibilityLabel="Thêm việc vào hộp chờ">
             <Icon name="plus" size={18} color={t.accentText} />
@@ -326,8 +323,10 @@ export default function Dashboard() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
-  scroll: { padding: 20, paddingBottom: 36, gap: 20 },
-  hero: { backgroundColor: t.accent, borderRadius: R.card, padding: 20 },
+  // Bottom room for the floating Nếp AI bubble.
+  scroll: { padding: 20, paddingBottom: 112, gap: 20 },
+  // Dimmed in dark mode: a full-strength lime block glared over the dark page.
+  hero: { backgroundColor: t.dark ? shade(t.accent, 0.3) : t.accent, borderRadius: R.card, padding: 20 },
   heroHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, marginBottom: 8 },
   streakBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 48, borderRadius: R.full, flexShrink: 1 },
   heroTop: { flexDirection: 'row', alignItems: 'center' },

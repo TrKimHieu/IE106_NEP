@@ -33,12 +33,24 @@ function Row({ icon, label, value, onPress, right, last }: { icon: IconName; lab
   const t = useTheme();
   const st = useSt();
   return (
-    <Press onPress={onPress} disabled={!onPress} style={[st.row, !last && st.rowLine]} accessibilityRole={onPress ? 'button' : undefined}>
-      <Icon name={icon} size={20} color={t.text} />
-      <Txt style={{ flex: 1 }}>{label}</Txt>
-      {value != null && <Txt v="mono">{value}</Txt>}
-      {right ?? (onPress && <Icon name="chevronRight" size={18} color={t.sub} />)}
-    </Press>
+    <>
+      {/* Rows with their own control (a switch) are plain views, not a disabled button around it. */}
+      {onPress ? (
+        <Press onPress={onPress} style={[st.row, !last && st.rowLine]} accessibilityRole="button">
+          <Icon name={icon} size={20} color={t.text} />
+          <Txt style={{ flex: 1 }}>{label}</Txt>
+          {value != null && <Txt v="mono">{value}</Txt>}
+          {right ?? <Icon name="chevronRight" size={18} color={t.sub} />}
+        </Press>
+      ) : (
+        <View style={[st.row, !last && st.rowLine]}>
+          <Icon name={icon} size={20} color={t.text} />
+          <Txt style={{ flex: 1 }}>{label}</Txt>
+          {value != null && <Txt v="mono">{value}</Txt>}
+          {right}
+        </View>
+      )}
+    </>
   );
 }
 
@@ -178,26 +190,32 @@ export default function ProfileScreen() {
               />
             }
           />
-          <View onLayout={(e) => { timeRowsY.current = e.nativeEvent.layout.y; }}>
-            <Row icon="alarm" label="Giờ thức dậy" value={fmtTime(settings.wake)} onPress={() => setEditingTime('wake')} />
-            <Row icon="moon" label="Giờ đi ngủ" value={fmtTime(settings.sleep)} onPress={() => setEditingTime('sleep')} />
-          </View>
-          {editingTime && (
-            <View
-              key={editingTime}
-              style={st.timeEditor}
-              onLayout={() => scrollRef.current?.scrollTo({ y: dayGroupY.current + timeRowsY.current, animated: true })}>
-              <TimeEditor
-                value={settings[editingTime]}
-                rows={vp.short ? 3 : 5}
-                onCancel={() => setEditingTime(null)}
-                onSave={(value) => {
-                  dispatch({ type: 'settings', patch: { [editingTime]: value } });
-                  setEditingTime(null);
-                }}
+          {/* Each wheel opens right under its own row: one shared editor below both read as editing bedtime. */}
+          {(['wake', 'sleep'] as const).map((k) => (
+            <View key={k} onLayout={(e) => { if (k === 'wake') timeRowsY.current = e.nativeEvent.layout.y; }}>
+              <Row
+                icon={k === 'wake' ? 'alarm' : 'moon'}
+                label={k === 'wake' ? 'Giờ thức dậy' : 'Giờ đi ngủ'}
+                value={fmtTime(settings[k])}
+                onPress={() => setEditingTime(editingTime === k ? null : k)}
               />
+              {editingTime === k && (
+                <View
+                  style={st.timeEditor}
+                  onLayout={() => scrollRef.current?.scrollTo({ y: dayGroupY.current + timeRowsY.current, animated: true })}>
+                  <TimeEditor
+                    value={settings[k]}
+                    rows={vp.short ? 3 : 5}
+                    onCancel={() => setEditingTime(null)}
+                    onSave={(value) => {
+                      dispatch({ type: 'settings', patch: { [k]: value } });
+                      setEditingTime(null);
+                    }}
+                  />
+                </View>
+              )}
             </View>
-          )}
+          ))}
           <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
           <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} />
           <Row icon="grid" label="Quản lý nhãn" value={String(settings.tags.length)} onPress={() => setSheet('tags')} last />

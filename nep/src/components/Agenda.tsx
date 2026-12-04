@@ -102,11 +102,18 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
       <View style={st.bars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {days.map((d, i) => {
           const min = d.items.reduce((m, x) => m + x.duration, 0);
+          // Counted by tasks, not minutes, so ticking a zero-length task still moves the bar.
+          const doneShare = d.items.length ? d.items.filter((x) => isDone(x, d.key)).length / d.items.length : 0;
           const isToday = d.key === today;
           return (
             <Press key={d.key} style={st.barCol} onPress={() => onDay(d.key)}>
               <View style={st.barTrack}>
-                {min > 0 && <View style={[st.barFill, { height: `${Math.max(8, (min / peak) * 100)}%`, backgroundColor: isToday ? t.accentStrong : t.faint }]} />}
+                {/* Planned load in a faint tone; the part already done fills it with the accent from the bottom. */}
+                {d.items.length > 0 && (
+                  <View style={[st.barFill, { height: `${Math.max(8, (Math.max(min, 1) / peak) * 100)}%`, backgroundColor: t.faint }]}>
+                    {doneShare > 0 && <View style={[st.barDone, { height: `${doneShare * 100}%`, backgroundColor: isToday ? t.accentStrong : t.accent }]} />}
+                  </View>
+                )}
               </View>
               <Text style={[st.barLabel, isToday && { color: t.text, fontFamily: F.bold }]}>{WEEKDAYS_SHORT[i]}</Text>
             </Press>
@@ -261,13 +268,14 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
 }
 
 const useSt = makeStyles((t) => ({
-  scroll: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 24 },
+  scroll: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 100 }, // room for the Nếp AI bubble
   summary: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },
 
   bars: { flexDirection: 'row', gap: 6, marginTop: 14, marginBottom: 6 },
   barCol: { flex: 1, alignItems: 'center', gap: 6 },
   barTrack: { width: '100%', height: 44, borderRadius: 8, backgroundColor: t.chip, justifyContent: 'flex-end', overflow: 'hidden' },
-  barFill: { width: '100%', borderRadius: 8 },
+  barFill: { width: '100%', borderRadius: 8, justifyContent: 'flex-end', overflow: 'hidden' },
+  barDone: { width: '100%', borderRadius: 8 },
   barLabel: { fontFamily: F.medium, fontSize: 12, color: t.sub },
 
   day: { marginTop: 14 },
