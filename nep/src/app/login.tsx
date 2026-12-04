@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Txt } from '@/components/ui';
+import { Button, Press, Txt } from '@/components/ui';
 import { R, makeStyles, useTheme } from '@/lib/theme';
 import { isEmail } from '@/lib/authForm';
 import { useStore } from '@/store';
@@ -16,7 +16,9 @@ export default function LoginScreen() {
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
-  const [email, setEmail] = useState('');
+  // Prefilled when coming back from the password reset.
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [email, setEmail] = useState(params.email ?? '');
   const [password, setPassword] = useState('');
   const valid = isEmail(email) && password.length > 0;
 
@@ -40,8 +42,14 @@ export default function LoginScreen() {
       <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="ban@vidu.com" placeholderTextColor={t.sub} style={st.input} accessibilityLabel="Email" />
       <Txt v="label" color={t.sub}>Mật khẩu</Txt>
       <TextInput value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" placeholder="••••••" placeholderTextColor={t.sub} style={st.input} accessibilityLabel="Mật khẩu" />
+      <Press onPress={() => router.push('/forgot')} hitSlop={8} style={{ alignSelf: 'flex-end' }} accessibilityRole="link">
+        <Txt v="label" color={t.accentText}>Quên mật khẩu?</Txt>
+      </Press>
 
       <Button label="Đăng nhập" disabled={!valid} style={{ marginTop: 8 }} onPress={() => { const e = email.trim(); enter({ email: e, name: e.split('@')[0] }); }} />
+      <Press onPress={() => router.push('/register')} style={{ alignSelf: 'center', paddingVertical: 10 }} accessibilityRole="link">
+        <Txt v="sub">Chưa có tài khoản? <Txt v="label" color={t.accentText}>Đăng ký</Txt></Txt>
+      </Press>
       <Button label="Dùng thử không cần tài khoản" variant="ghost" style={{ marginTop: 8 }} onPress={() => enter({ email: '', name: 'Khách' })} />
       <Txt v="caption" style={{ marginTop: 'auto', textAlign: 'center' }}>Bản demo: dữ liệu chỉ lưu trên máy này.</Txt>
     </KeyboardAvoidingView>
