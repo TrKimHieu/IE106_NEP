@@ -3,10 +3,12 @@ import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 
+import { useFeedback } from './Feedback';
 import { Icon } from './Icon';
 import { Button, Press, Sheet, Txt } from './ui';
 import { PACKS } from '@/content/packs';
 import { TOPIC_COLOR } from '@/lib/packColor';
+import { POST_PHOTO_OPTIONS, photoTooBig } from '@/lib/photo';
 import { R, makeStyles, mix, useTheme } from '@/lib/theme';
 import { useStore } from '@/store';
 import { uid } from '@/store/seed';
@@ -16,6 +18,7 @@ export function PostComposer({ visible, initialPackId, onClose }: { visible: boo
   const t = useTheme();
   const st = useSt();
   const { settings, dispatch } = useStore();
+  const { toast } = useFeedback();
   const [text, setText] = useState('');
   const [image, setImage] = useState<string | undefined>();
   // null = user removed the pack; undefined = fall back to the one passed in.
@@ -32,10 +35,13 @@ export function PostComposer({ visible, initialPackId, onClose }: { visible: boo
     onClose();
   };
   const pickImage = async () => {
-    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5, base64: true });
+    const res = await ImagePicker.launchImageLibraryAsync(POST_PHOTO_OPTIONS);
     const a = res.canceled ? null : res.assets[0];
+    if (!a) return;
     // Inline data: URI like the avatar, so the photo survives cache purges and works on web.
-    if (a) setImage(a.base64 ? `data:${a.mimeType ?? 'image/jpeg'};base64,${a.base64}` : a.uri);
+    const uri = a.base64 ? `data:${a.mimeType ?? 'image/jpeg'};base64,${a.base64}` : a.uri;
+    if (photoTooBig(uri)) toast({ message: 'Ảnh quá lớn, hãy chọn ảnh khác', icon: 'photo' });
+    else setImage(uri);
   };
   const post = () => {
     const author = settings.session?.name || settings.name;
