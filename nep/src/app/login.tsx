@@ -6,9 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Txt } from '@/components/ui';
 import { R, makeStyles, useTheme } from '@/lib/theme';
+import { isEmail } from '@/lib/authForm';
 import { useStore } from '@/store';
 
-const EMAIL = /^\S+@\S+\.\S+$/;
 
 /** Mock sign-in for the demo: any well-formed email works and the password is never stored. */
 export default function LoginScreen() {
@@ -18,7 +18,7 @@ export default function LoginScreen() {
   const st = useSt();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const valid = EMAIL.test(email.trim()) && password.length > 0;
+  const valid = isEmail(email) && password.length > 0;
 
   const enter = (session: { email: string; name: string }) => {
     dispatch({ type: 'login', session });
