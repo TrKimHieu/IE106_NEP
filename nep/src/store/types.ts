@@ -60,6 +60,8 @@ export type Settings = {
   session: { email: string; name: string } | null;
   /** Posts the user shared to Bảng tin (newest first). */
   posts?: Post[];
+  /** The user's likes and comments, by post id (sample posts live in code, so these sit here). */
+  postState?: Record<string, { liked?: boolean; comments?: Comment[] }>;
   /** Badge ids already announced with a toast. */
   seenBadges?: string[];
   /** Floating Nếp AI bubble; absent = on. */
@@ -68,6 +70,21 @@ export type Settings = {
   comebackSeen?: string;
 };
 
-export type Post = { id: string; author: string; at: string; text: string; card?: { title: string; lines: string[] } };
+export type Comment = { id: string; author: string; text: string };
+
+export type Post = {
+  id: string;
+  author: string;
+  at: string;
+  text: string;
+  card?: { title: string; lines: string[] };
+  /** data: or file URI of an attached photo. */
+  image?: string;
+  /** Attached habit pack, by id in PACKS. */
+  packId?: string;
+  /** Likes from others (seeded on sample posts). */
+  likes?: number;
+  comments?: Comment[];
+};
 
 export type State = { tasks: Task[]; settings: Settings };

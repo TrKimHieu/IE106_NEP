@@ -11,7 +11,7 @@ import { streakHistory } from '@/lib/streak';
 import { FALLBACK_TAG } from '@/lib/tags';
 import { todayKey } from '@/lib/time';
 
-import type { Post, Settings, State, Task } from './types';
+import type { Comment, Post, Settings, State, Task } from './types';
 
 const KEY = 'nep:v1';
 /** Quiet time after the last change before saving to disk. */
@@ -33,6 +33,8 @@ type Action =
   | { type: 'logout' }
   | { type: 'replaceTask'; id: string; tasks: Task[] }
   | { type: 'post'; post: Post }
+  | { type: 'likePost'; id: string }
+  | { type: 'commentPost'; id: string; comment: Comment }
   | { type: 'joinPack'; tasks: Task[] }
   | { type: 'leavePack'; packId: string }
   | { type: 'restartPack'; tasks: Task[] }
@@ -105,6 +107,18 @@ export function reducer(state: State, a: Action): State {
       return { ...state, settings: { ...state.settings, session: null } };
     case 'replaceTask':
       return { ...state, tasks: state.tasks.flatMap((t) => (t.id === a.id ? a.tasks : [t])) };
+    case 'likePost': {
+      const ps = state.settings.postState ?? {};
+      const cur = ps[a.id] ?? {};
+      return { ...state, settings: { ...state.settings, postState: { ...ps, [a.id]: { ...cur, liked: !cur.liked } } } };
+    }
+    case 'commentPost': {
+      if (!a.comment.text.trim()) return state;
+      const ps = state.settings.postState ?? {};
+      const cur = ps[a.id] ?? {};
+      const comment = { ...a.comment, text: a.comment.text.trim() };
+      return { ...state, settings: { ...state.settings, postState: { ...ps, [a.id]: { ...cur, comments: [...(cur.comments ?? []), comment] } } } };
+    }
     case 'post':
       return { ...state, settings: { ...state.settings, posts: [a.post, ...(state.settings.posts ?? [])] } };
     case 'joinPack':

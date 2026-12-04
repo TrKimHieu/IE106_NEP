@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useFeedback } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
+import { PostComposer } from '@/components/PostComposer';
 import { ShareSheet } from '@/components/ShareSheet';
 import { StartClock } from '@/components/task-editor/FormPickers';
 import { Button, Press, SectionTitle, Txt } from '@/components/ui';
@@ -35,6 +36,7 @@ export default function PackScreen() {
   const [preview, setPreview] = useState<Task[] | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [posting, setPosting] = useState(false);
   const progress = useMemo(() => packProgress(tasks, id ?? '', today), [tasks, id, today]);
 
   if (!pack) return null;
@@ -78,11 +80,17 @@ export default function PackScreen() {
               {ended ? `Đã xong lượt này · hoàn thành ${progress.pct}%` : `Cấp ${level + 1} · Ngày ${progress.day}/${progress.total} · hoàn thành ${progress.pct}% · chuỗi ${progress.streak}`}
             </Txt>
           )}
-          {joined && (
-            <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ alignSelf: 'flex-start', paddingVertical: 4 }}>
-              <Txt v="label" color={t.accentText}>Chia sẻ tiến độ</Txt>
+          <View style={{ flexDirection: 'row', gap: 20 }}>
+            {/* Anyone can recommend a pack; only a joined one has progress to share. */}
+            <Press onPress={() => setPosting(true)} accessibilityRole="button" style={{ paddingVertical: 4 }}>
+              <Txt v="label" color={t.accentText}>Chia sẻ gói</Txt>
             </Press>
-          )}
+            {joined && (
+              <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ paddingVertical: 4 }}>
+                <Txt v="label" color={t.accentText}>Chia sẻ tiến độ</Txt>
+              </Press>
+            )}
+          </View>
         </View>
 
         <SectionTitle>{preview ? 'Xem trước lịch' : joined ? 'Lịch của gói' : 'Mỗi ngày gồm'}</SectionTitle>
@@ -139,6 +147,7 @@ export default function PackScreen() {
           <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} onPress={startPreview} />
         )}
       </View>
+      <PostComposer visible={posting} initialPackId={pack.id} onClose={() => setPosting(false)} />
       <ShareSheet
         card={sharing ? { title: progress.day >= progress.total ? 'Hoàn thành gói nếp' : 'Đang theo gói nếp', lines: [pack.title, `Ngày ${progress.day}/${progress.total}`, `Chuỗi ${progress.streak} · hoàn thành ${progress.pct}%`] } : null}
         text={`Mình đang theo gói "${pack.title}" trên Nếp.`}

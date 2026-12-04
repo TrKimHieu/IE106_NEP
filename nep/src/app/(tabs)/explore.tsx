@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Platform, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Feed } from '@/components/Feed';
@@ -10,6 +10,7 @@ import { PACKS, TOPICS } from '@/content/packs';
 import { TOPIC_COLOR } from '@/lib/packColor';
 import { packLevel, packProgress } from '@/lib/packs';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
+import { useKeyboardHeight } from '@/lib/keyboard';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { todayKey } from '@/lib/time';
 import { useStore } from '@/store';
@@ -21,6 +22,7 @@ export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
   const vp = useViewport(true);
   const { width } = useWindowDimensions();
+  const kb = useKeyboardHeight();
   const t = useTheme();
   const st = useSt();
   const [tab, setTab] = useState<Tab>('packs');
@@ -29,7 +31,13 @@ export default function ExploreScreen() {
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
-      <ScrollView contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }]} showsVerticalScrollIndicator={false}>
+      {/* Comment fields live in this scroll: iOS insets it for the keyboard; Android (edge-to-edge) gets the same room as bottom padding. */}
+      <ScrollView
+        contentContainerStyle={[st.scroll, { maxWidth: CONTENT_MAX_WIDTH, width: '100%', alignSelf: 'center' }, Platform.OS === 'android' && kb > 0 && { paddingBottom: kb + 40 }]}
+        showsVerticalScrollIndicator={false}
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag">
         <Txt v="display" accessibilityRole="header">Khám phá</Txt>
         <Txt v="sub">Chọn một gói nếp, Nếp tự xếp vào lịch của bạn.</Txt>
 

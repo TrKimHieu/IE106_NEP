@@ -63,6 +63,8 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="login" options={{ gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen name="register" options={{ animation: 'fade' }} />
+        <Stack.Screen name="forgot" options={{ animation: 'fade' }} />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
         {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
         <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
