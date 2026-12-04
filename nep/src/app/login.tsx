@@ -1,9 +1,9 @@
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/Icon';
 import { Button, Txt } from '@/components/ui';
 import { R, makeStyles, useTheme } from '@/lib/theme';
 import { useStore } from '@/store';
@@ -27,8 +27,13 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[st.root, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
-      <View style={st.logo}><Icon name="leaf" size={36} color={t.onAccent} /></View>
-      <Txt v="display" accessibilityRole="header">Nếp</Txt>
+      <Image
+        source={t.dark ? require('../../assets/images/logo-horizontal-reverse.png') : require('../../assets/images/logo-horizontal-color.png')}
+        style={st.logo}
+        contentFit="contain"
+        accessibilityRole="header"
+        accessibilityLabel="Nếp – Sống có kế hoạch"
+      />
       <Txt v="sub" style={{ marginBottom: 28 }}>Xây nếp sống, mỗi ngày một chút.</Txt>
 
       <Txt v="label" color={t.sub}>Email</Txt>
@@ -45,6 +50,7 @@ export default function LoginScreen() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg, paddingHorizontal: 24, gap: 8 },
-  logo: { width: 64, height: 64, borderRadius: 20, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  // Brand file is 860x256; 56 tall keeps it above the 32 px minimum from the logo guide.
+  logo: { width: 188, height: 56, marginBottom: 12 },
   input: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: t.text, marginBottom: 8 },
 }));
