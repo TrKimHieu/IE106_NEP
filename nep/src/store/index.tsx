@@ -230,7 +230,7 @@ export function useAccent(): string {
   return useStore().settings.accent;
 }
 
-export { dayTasks, tasksOn, occursOn, unscheduledOn, countedOn } from '@/lib/taskSchedule';
+export { dayTasks, tasksOn, occursOn, unscheduledOn, countedOn, doneOn } from '@/lib/taskSchedule';
 
 export function inboxTasks(tasks: Task[]): Task[] {
   return tasks.filter((t) => t.date === null && !t.doneDates.length);
@@ -238,11 +238,6 @@ export function inboxTasks(tasks: Task[]): Task[] {
 
 export function isDone(t: Task, date: string): boolean {
   return t.doneDates.includes(date);
-}
-
-/** Tasks completed on `date` (daily tasks count once per day). */
-export function doneOn(tasks: Task[], date: string): number {
-  return tasks.filter((t) => t.doneDates.includes(date)).length;
 }
 
 /** Current streak: same rule as badges and stats (real scheduled tasks, earned rest days bridge misses). */

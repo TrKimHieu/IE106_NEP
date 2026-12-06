@@ -28,3 +28,8 @@ export function unscheduledOn(tasks: Task[], date: string): Task[] {
 export function countedOn(tasks: Task[], date: string): Task[] {
   return dayTasks(tasks, date);
 }
+
+/** Real scheduled tasks completed on `date`, matching stats and streaks (wake/sleep anchors excluded). */
+export function doneOn(tasks: Task[], date: string): number {
+  return tasks.filter((t) => !t.kind && occursOn(t, date) && t.doneDates.includes(date)).length;
+}
