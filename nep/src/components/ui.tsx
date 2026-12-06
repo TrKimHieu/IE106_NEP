@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import {
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,10 +15,6 @@ import {
   type ViewStyle,
 } from 'react-native';
 import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInDown,
-  SlideOutDown,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -27,7 +24,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useKeyboardHeight } from '@/lib/keyboard';
-import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import { EASE_OUT, TIMING } from '@/lib/motion';
 import { F, R, makeStyles, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 
 import { Icon, type IconName } from './Icon';
@@ -119,6 +116,82 @@ export function Button({
 // ---------- surfaces ----------
 
 /** Bottom sheet built on Modal; content slides up over a dimmed backdrop. */
+type SheetBodyProps = {
+  onClose: () => void;
+  children: ReactNode;
+  handleColor?: string;
+  style?: StyleProp<ViewStyle>;
+  scroll: boolean;
+};
+
+function SheetBody({ onClose, children, handleColor, style, scroll }: SheetBodyProps) {
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const t = useTheme();
+  const st = useSt();
+  const reduce = useReducedMotion();
+  const skip = reduce || Platform.OS === 'web';
+  // Lift the whole sheet above the keyboard. Reading the keyboard height beats
+  // KeyboardAvoidingView here too: the same value positions and caps the sheet.
+  // Both platforms pad: on Android a statusBarTranslucent Modal is its own window that
+  // the app's adjustResize does not shrink, so the keyboard covered the rename field.
+  const kb = useKeyboardHeight();
+
+  // Animate a relative translateY toward 0 instead of Reanimated SlideInDown: on Android
+  // Modal (statusBarTranslucent), WindowInsets can settle 1-2 frames after mount, so a
+  // layout-entering animation locks onto a stale Y coordinate and snaps back at the end.
+  const opacity = useSharedValue(skip ? 1 : 0);
+  const translateY = useSharedValue(skip ? 0 : height);
+  useEffect(() => {
+    if (skip) return;
+    opacity.value = withTiming(1, { duration: TIMING.fast.duration, easing: EASE_OUT });
+    translateY.value = withTiming(0, TIMING.base);
+  }, [opacity, skip, translateY]);
+
+  const backdropStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.value }] }));
+
+  return (
+    <View style={st.sheetRoot}>
+      <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]}>
+        <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
+      </Animated.View>
+      <Animated.View
+        style={[
+          st.sheet,
+          {
+            // The keyboard covers the home-indicator strip, so its inset is not
+            // needed while it is up; only a small gap above the keyboard edge.
+            paddingBottom: kb > 0 ? 16 : Math.max(insets.bottom, 16) + 8,
+            paddingLeft: Math.max(20, insets.left),
+            paddingRight: Math.max(20, insets.right),
+            // 92% of the window ignored the notch and the status bar; cap to the
+            // visible area instead, minus whatever the keyboard takes.
+            maxHeight: height - insets.top - 16 - kb,
+            // Lifts the sheet off the keyboard without padding the root, which
+            // would shrink the full-screen backdrop and leave an undimmed strip.
+            marginBottom: kb,
+          },
+          style,
+          sheetStyle,
+        ]}>
+        <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
+        {scroll ? (
+          <ScrollView
+            style={st.sheetBody}
+            contentContainerStyle={st.sheetBodyContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}>
+            {children}
+          </ScrollView>
+        ) : (
+          children
+        )}
+      </Animated.View>
+    </View>
+  );
+}
+
 export function Sheet({
   visible,
   onClose,
@@ -135,56 +208,12 @@ export function Sheet({
   /** Wrap the body in a ScrollView: needed when the content can outgrow a short viewport. */
   scroll?: boolean;
 }) {
-  const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
-  const t = useTheme();
-  const st = useSt();
-  // Lift the whole sheet above the keyboard. Reading the keyboard height beats
-  // KeyboardAvoidingView here too: the same value positions and caps the sheet.
-  // Both platforms pad: on Android a statusBarTranslucent Modal is its own window that
-  // the app's adjustResize does not shrink, so the keyboard covered the rename field.
-  const kb = useKeyboardHeight();
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       {visible && (
-        <View style={st.sheetRoot}>
-          <Animated.View entering={layoutAnim(FadeIn.duration(180))} exiting={layoutAnim(FadeOut.duration(150))} style={StyleSheet.absoluteFill}>
-            <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
-          </Animated.View>
-          <Animated.View
-            entering={layoutAnim(SlideInDown.duration(TIMING.base.duration).easing(EASE_OUT))}
-            exiting={layoutAnim(SlideOutDown.duration(200))}
-            style={[
-              st.sheet,
-              {
-                // The keyboard covers the home-indicator strip, so its inset is not
-                // needed while it is up; only a small gap above the keyboard edge.
-                paddingBottom: kb > 0 ? 16 : Math.max(insets.bottom, 16) + 8,
-                paddingLeft: Math.max(20, insets.left),
-                paddingRight: Math.max(20, insets.right),
-                // 92% of the window ignored the notch and the status bar; cap to the
-                // visible area instead, minus whatever the keyboard takes.
-                maxHeight: height - insets.top - 16 - kb,
-                // Lifts the sheet off the keyboard without padding the root, which
-                // would shrink the full-screen backdrop and leave an undimmed strip.
-                marginBottom: kb,
-              },
-              style,
-            ]}>
-            <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
-            {scroll ? (
-              <ScrollView
-                style={st.sheetBody}
-                contentContainerStyle={st.sheetBodyContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}>
-                {children}
-              </ScrollView>
-            ) : (
-              children
-            )}
-          </Animated.View>
-        </View>
+        <SheetBody onClose={onClose} handleColor={handleColor} style={style} scroll={scroll}>
+          {children}
+        </SheetBody>
       )}
     </Modal>
   );

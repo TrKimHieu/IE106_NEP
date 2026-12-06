@@ -20,19 +20,19 @@ export const EASE_OUT = Easing.bezier(0.22, 1, 0.36, 1);
 
 export const TIMING = {
   /** Small feedback: lifting a row, a tick. */
-  fast: { duration: 180, easing: EASE_OUT },
+  fast: { duration: 140, easing: EASE_OUT },
   /** Things entering: sheets, toasts, list rows, cards. */
-  base: { duration: 280, easing: EASE_OUT },
+  base: { duration: 200, easing: EASE_OUT },
   /** Changing what the screen shows: the day/week/month switch, page turns. */
-  screen: { duration: 320, easing: EASE_OUT },
+  screen: { duration: 220, easing: EASE_OUT },
 } as const;
 
 /**
  * Gap between the control starting to move and the new content arriving.
  * Long enough that the eye registers "the switch moved first", short enough
- * that the result is on screen well under half a second.
+ * that the result feels immediate.
  */
-export const SWITCH_DELAY = 60;
+export const SWITCH_DELAY = 20;
 
 const native = Platform.OS !== 'web';
 

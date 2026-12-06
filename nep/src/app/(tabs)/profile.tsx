@@ -74,7 +74,7 @@ export default function ProfileScreen() {
   const pick = async (source: 'library' | 'camera') => {
     setSheet(null);
     // iOS cannot present the picker while our sheet's Modal is still dismissing.
-    await new Promise((r) => setTimeout(r, 350));
+    if (Platform.OS === 'ios') await new Promise((r) => setTimeout(r, 200));
     const perm =
       source === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {

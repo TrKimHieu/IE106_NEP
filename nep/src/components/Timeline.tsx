@@ -102,7 +102,7 @@ export function Timeline({
 
         return (
           <Fragment key={task.id}>
-            <Animated.View entering={layoutAnim(FadeInDown.delay(Math.min(i, 8) * 40).duration(TIMING.base.duration).easing(EASE_OUT))}>
+            <Animated.View entering={layoutAnim(FadeInDown.delay(Math.min(i, 5) * 20).duration(TIMING.base.duration).easing(EASE_OUT))}>
               <TaskRow
                 task={task}
                 date={date}

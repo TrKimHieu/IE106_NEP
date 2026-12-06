@@ -25,7 +25,7 @@ import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, shade, taskInk, useTheme } from '@/lib/theme';
 import { addDays, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
-const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
+const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 30).duration(TIMING.base.duration).easing(EASE_OUT));
 
 export default function Dashboard() {
   const { tasks, settings, dispatch, ready } = useStore();

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 
 import { isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
@@ -34,7 +34,10 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
     setMenu(false);
     onClose();
     // Let the Modal finish dismissing before navigating (iOS refuses to present during a dismiss).
-    if (fn) setTimeout(fn, 280);
+    if (fn) {
+      if (Platform.OS === 'ios') setTimeout(fn, 180);
+      else fn();
+    }
   };
 
   const overflow: { icon: IconName; label: string; onPress: () => void; danger?: boolean; hidden?: boolean }[] = [
