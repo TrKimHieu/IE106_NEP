@@ -7,7 +7,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { isDone } from '@/store';
 import type { Layout, Task } from '@/store/types';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
-import { F, R, makeStyles, mix, onAccent, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, mix, onAccent, taskSurface, useTheme } from '@/lib/theme';
 import { fmtDur, fmtRange, fmtTime, moveStartMinute, nowMinutes, todayKey } from '@/lib/time';
 
 import { Icon } from './Icon';
@@ -323,6 +323,7 @@ export function TaskRow({
   }));
 
   const shownStart = preview ?? start;
+  const block = taskSurface(task.color, t, done);
   const label = `${task.title}, ${fmtTime(start)}${done ? ', đã xong' : ''}`;
 
   return (
@@ -365,7 +366,7 @@ export function TaskRow({
               </Animated.View>
             </>
           )}
-          <Animated.View style={[st.slide, preview !== null && { backgroundColor: t.raised }, slideAnim]}>
+          <Animated.View style={[st.slide, { backgroundColor: block.bg, borderColor: block.border }, preview !== null && { backgroundColor: t.raised, borderColor: task.color }, slideAnim]}>
             <View style={st.content}>
               <Press
                 onPress={open}
@@ -386,25 +387,25 @@ export function TaskRow({
                 {/* Zero-length tasks (Thức dậy, Đi ngủ) have nothing to say here: a lone repeat icon looked stray. */}
                 {(preview !== null || task.duration > 0) && <View style={st.metaRow}>
                   {/* The rail on the left already shows start/end; repeat them only while dragging to a new time. */}
-                  <Txt v="mono" color={preview !== null ? t.text : undefined}>
+                  <Txt v="mono" color={preview !== null ? t.text : block.meta}>
                     {preview !== null ? (task.duration > 0 ? fmtRange(shownStart, task.duration) : fmtTime(shownStart)) : task.duration > 0 ? fmtDur(task.duration) : ''}
                   </Txt>
-                  {task.repeat === 'daily' && <Icon name="repeat" size={13} color={t.sub} />}
+                  {task.repeat === 'daily' && <Icon name="repeat" size={13} color={block.meta} />}
                 </View>}
-                <Txt v="title" style={[st.title, done && st.titleDone]} numberOfLines={2}>
+                <Txt v="title" style={[st.title, done && [st.titleDone, { color: block.meta }]]} numberOfLines={2}>
                   {task.title}
                 </Txt>
                 {(subCount > 0 || !!task.notes) && layout === 'full' && (
                   <View style={st.metaRow}>
                     {subCount > 0 && (
                       <>
-                        <Icon name="checklist" size={14} color={t.sub} />
-                        <Txt v="caption" style={{ marginRight: 8 }}>
+                        <Icon name="checklist" size={14} color={block.meta} />
+                        <Txt v="caption" color={block.meta} style={{ marginRight: 8 }}>
                           {subDone}/{subCount}
                         </Txt>
                       </>
                     )}
-                    {!!task.notes && <Icon name="notes" size={14} color={t.sub} />}
+                    {!!task.notes && <Icon name="notes" size={14} color={block.meta} />}
                   </View>
                 )}
               </Press>
@@ -449,7 +450,7 @@ const useSt = makeStyles((t) => ({
   rail: { alignItems: 'center', alignSelf: 'stretch', marginVertical: -6 },
   line: { position: 'absolute', width: LINE },
   // Clip the sliding card so a left swipe never covers the icon rail.
-  swipeArea: { flex: 1, alignSelf: 'stretch', overflow: 'hidden', borderRadius: R.control },
+  swipeArea: { flex: 1, alignSelf: 'stretch', overflow: 'hidden', borderRadius: R.control, marginLeft: 6 },
   action: {
     ...StyleSheet.absoluteFill,
     borderRadius: R.control,
@@ -457,8 +458,8 @@ const useSt = makeStyles((t) => ({
     alignItems: 'center',
     paddingHorizontal: 20,
   },
-  slide: { flex: 1, flexDirection: 'row', alignItems: 'flex-start', backgroundColor: t.surface },
-  content: { flex: 1, paddingLeft: 4, paddingTop: 2, minHeight: BUBBLE, justifyContent: 'center', gap: 6 },
+  slide: { flex: 1, flexDirection: 'row', alignItems: 'flex-start', borderRadius: R.control, borderWidth: 1, paddingLeft: 12, paddingVertical: 4 },
+  content: { flex: 1, paddingTop: 2, paddingBottom: 2, minHeight: BUBBLE, justifyContent: 'center', gap: 6 },
   contentPress: { gap: 2, minHeight: BUBBLE - 4, justifyContent: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   title: { fontSize: 18, lineHeight: 23 },

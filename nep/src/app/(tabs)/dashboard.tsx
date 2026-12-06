@@ -22,7 +22,7 @@ import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
-import { R, makeStyles, mix, shade, taskInk, useTheme } from '@/lib/theme';
+import { R, makeStyles, mix, shade, taskInk, taskSurface, useTheme } from '@/lib/theme';
 import { addDays, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
@@ -223,20 +223,25 @@ export default function Dashboard() {
                 )}
               </View>
               {li === 0 && latePast > 0 && <Txt v="sub">{latePast} việc trễ từ những ngày trước</Txt>}
-              {list.map((x) => (
-                <View key={x.id} style={st.row}>
-                  <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
-                    {/* Start over end, stacked: "17:30 -" / "18:15" used to break mid-range in the narrow column. */}
-                    <Txt v="mono" style={{ width: 56, textAlign: 'center' }}>
-                      {x.start === null ? 'Chưa\ncó giờ' : x.duration ? `${fmtTime(x.start)}\n–\n${fmtTime(x.start + x.duration)}` : fmtTime(x.start)}
-                    </Txt>
-                    <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
-                      {x.title}
-                    </Txt>
-                  </Press>
-                  <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, today)} size={26} label={x.title} />
-                </View>
-              ))}
+              <View style={{ gap: 10 }}>
+                {list.map((x) => {
+                  const block = taskSurface(x.color, t);
+                  return (
+                    <View key={x.id} style={[st.taskRow, { backgroundColor: block.bg, borderColor: block.border }]}>
+                      <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
+                        {/* Start over end, stacked: "17:30 -" / "18:15" used to break mid-range in the narrow column. */}
+                        <Txt v="mono" color={block.meta} style={{ width: 56, textAlign: 'center' }}>
+                          {x.start === null ? 'Chưa\ncó giờ' : x.duration ? `${fmtTime(x.start)}\n–\n${fmtTime(x.start + x.duration)}` : fmtTime(x.start)}
+                        </Txt>
+                        <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
+                          {x.title}
+                        </Txt>
+                      </Press>
+                      <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, today)} size={26} label={x.title} />
+                    </View>
+                  );
+                })}
+              </View>
             </View>
           ),
         )}
@@ -336,6 +341,7 @@ const useSt = makeStyles((t) => ({
   streakClose: { minHeight: 48, justifyContent: 'center', alignItems: 'center' },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  taskRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: R.control, borderWidth: 1, paddingHorizontal: 12 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   inboxCard: { height: 150, borderRadius: R.card, padding: 16 },
   inboxFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },

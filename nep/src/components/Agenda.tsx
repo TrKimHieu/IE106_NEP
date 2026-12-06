@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { countedOn, isDone } from '@/store';
 import type { Task } from '@/store/types';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, taskSurface, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, dateKey, durationSummary, fmtDateLong, fmtDur, fmtTime, parseKey, todayKey, weekdayIndex } from '@/lib/time';
 
 import { Icon } from './Icon';
@@ -26,33 +26,34 @@ type Handlers = {
 };
 
 /** One compact row: time, icon, title, done toggle. */
-export function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task; date: string; first: boolean } & Omit<Handlers, 'onDay'>) {
+export function AgendaRow({ task, date, onOpen, onToggle }: { task: Task; date: string; first?: boolean } & Omit<Handlers, 'onDay'>) {
   const t = useTheme();
   const st = useSt();
   const done = isDone(task, date);
   const start = task.start ?? 0;
   const when = task.start === null ? 'Chưa có giờ' : fmtTime(start);
+  const block = taskSurface(task.color, t, done);
   return (
-    <View style={[st.row, !first && st.rowLine]}>
+    <View style={[st.row, { backgroundColor: block.bg, borderColor: block.border }]}>
       <Press
         style={st.rowMain}
         onPress={() => onOpen(task, date)}
         accessibilityRole="button"
         accessibilityLabel={`${task.title}, ${when}${task.duration ? `, ${fmtDur(task.duration)}` : ''}${done ? ', đã xong' : ''}`}>
-        <Txt v="mono" style={st.time}>
+        <Txt v="mono" color={block.meta} style={st.time}>
           {when}
         </Txt>
         <View style={{ opacity: done ? 0.45 : 1 }}>
           <IconBubble icon={task.icon} color={task.color} filled size={34} />
         </View>
         <View style={{ flex: 1 }}>
-          <Txt v="label" numberOfLines={1} style={done && st.done}>
+          <Txt v="label" numberOfLines={1} style={done && [st.done, { color: block.meta }]}>
             {task.title}
           </Txt>
           {(task.duration > 0 || task.repeat === 'daily') && (
             <View style={st.meta}>
-              {task.duration > 0 && <Txt v="caption">{fmtDur(task.duration)}</Txt>}
-              {task.repeat === 'daily' && <Icon name="repeat" size={12} color={t.sub} />}
+              {task.duration > 0 && <Txt v="caption" color={block.meta}>{fmtDur(task.duration)}</Txt>}
+              {task.repeat === 'daily' && <Icon name="repeat" size={12} color={block.meta} />}
             </View>
           )}
         </View>
@@ -285,9 +286,8 @@ const useSt = makeStyles((t) => ({
   numToday: { borderWidth: 1.5, borderColor: t.text },
   numText: { fontFamily: F.bold, fontSize: 16, color: t.text, fontVariant: ['tabular-nums'] },
 
-  list: { marginTop: 6, marginLeft: 52, backgroundColor: t.bg, borderRadius: R.control + 4, paddingHorizontal: 12 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
-  rowLine: { borderTopWidth: 1, borderTopColor: t.line },
+  list: { marginTop: 8, marginLeft: 52, gap: 8 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 12, borderRadius: R.control, borderWidth: 1 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40 },
   time: { width: 42 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },

@@ -185,3 +185,10 @@ export function makeStyles<S extends StyleMap>(
 export function taskInk(color: string, t: Theme): string {
   return readable(color, t.surface);
 }
+
+/** Tinted background, border, and accessible secondary text color for a task block. */
+export function taskSurface(color: string, t: Theme, done = false) {
+  const bg = mix(color, t.surface, done ? (t.dark ? 0.11 : 0.08) : t.dark ? 0.24 : 0.18);
+  const border = mix(color, t.surface, done ? (t.dark ? 0.24 : 0.18) : t.dark ? 0.44 : 0.36);
+  return { bg, border, meta: readable(t.sub, bg) };
+}
