@@ -1,7 +1,10 @@
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, ScrollView, Text, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { ICON_GROUPS, Icon, type IconName } from '@/components/Icon';
 import { useFeedback } from '@/components/Feedback';
@@ -170,9 +173,24 @@ export default function TaskEditor() {
   const isQuick = settings.quickTasks.some((q) => q.title === title.trim());
   const saveQuick = () => dispatch({ type: 'settings', patch: { quickTasks: [...settings.quickTasks, { title: title.trim(), icon, duration, color, tag }] } });
 
+  // Swipe down on the header closes the form; only the header, so picker wheels keep their own drags.
+  const pulled = useSharedValue(false);
+  const pullDown = usePanGesture({
+    activeOffsetY: 12,
+    failOffsetX: [-24, 24],
+    onActivate: () => { 'worklet'; pulled.value = false; scheduleOnRN(Keyboard.dismiss); },
+    onUpdate: (e) => {
+      'worklet';
+      if (!pulled.value && e.translationY > 80) { pulled.value = true; scheduleOnRN(leave); }
+    },
+  });
+
   return (
-    <View style={[st.root, { paddingTop: topPad }]}>
+    // Taps that no control takes (empty space, labels) put the keyboard away.
+    <View style={[st.root, { paddingTop: topPad }]} onStartShouldSetResponder={() => { Keyboard.dismiss(); return false; }}>
+      <GestureDetector gesture={pullDown}>
       <View style={st.top}>
+        <View style={[st.grabber, { backgroundColor: t.line }]} />
         <Press onPress={leave} hitSlop={12} accessibilityRole="button" accessibilityLabel="Đóng form">
           <Icon name="close" size={26} color={t.text} />
         </Press>
@@ -180,6 +198,7 @@ export default function TaskEditor() {
           {header[0]} <Text style={{ color: ink }}>{header[1]}</Text>
         </Text>
       </View>
+      </GestureDetector>
 
       {/* The title stays put above the scrolling form, so scrolling never cuts it in half. */}
       <View style={st.titleWrap}>
@@ -208,7 +227,7 @@ export default function TaskEditor() {
         )}
       </View>
 
-      <ScrollView ref={scrollRef} contentContainerStyle={[st.scroll, { paddingBottom: 40 + kb }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} contentContainerStyle={[st.scroll, { paddingBottom: 40 + kb }]} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
 
         {step === 'what' ? (
           <View style={{ marginTop: 8, gap: 14 }}>
@@ -424,7 +443,8 @@ export default function TaskEditor() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 20, paddingVertical: 8 },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 8 },
+  grabber: { position: 'absolute', top: 4, left: '50%', marginLeft: -18, width: 36, height: 5, borderRadius: 3 },
   heading: { fontSize: 30, fontFamily: F.black, color: t.text },
   scroll: { paddingHorizontal: 20 },
   titleWrap: { paddingHorizontal: 20, paddingBottom: 8, backgroundColor: t.bg },

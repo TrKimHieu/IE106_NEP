@@ -2,13 +2,13 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Press, Txt } from '@/components/ui';
-import { BADGES, type Badge } from '@/lib/badges';
+import { BADGES, type Badge, type BadgeState } from '@/lib/badges';
 import { R, makeStyles, mix, useTheme } from '@/lib/theme';
 import { todayKey } from '@/lib/time';
 import type { Task } from '@/store/types';
 
 /** Unlocked badges in colour; locked ones faded with their progress. */
-export function BadgeGrid({ tasks, onOpen }: { tasks: Task[]; onOpen: (badge: Badge) => void }) {
+export function BadgeGrid({ tasks, onOpen }: { tasks: Task[]; onOpen: (badge: Badge, state: BadgeState) => void }) {
   const st = useSt();
   const t = useTheme();
   const today = todayKey();
@@ -17,8 +17,8 @@ export function BadgeGrid({ tasks, onOpen }: { tasks: Task[]; onOpen: (badge: Ba
       {BADGES.map((b) => {
         const s = b.check(tasks, today);
         return (
-          <Press key={b.id} disabled={!s.done} onPress={() => onOpen(b)} style={st.cell}
-            accessibilityRole="button" accessibilityLabel={`${b.title}: ${b.note}. ${s.done ? 'Đã mở, bấm để chia sẻ' : `Tiến độ ${s.have} trên ${s.goal}`}`}>
+          <Press key={b.id} onPress={() => onOpen(b, s)} style={st.cell}
+            accessibilityRole="button" accessibilityLabel={`${b.title}: ${b.note}. ${s.done ? 'Đã mở, bấm để chia sẻ' : `Tiến độ ${s.have} trên ${s.goal}, bấm để xem cách mở`}`}>
             {/* Only the medal fades when locked; fading the label too pushed it below readable contrast. */}
             <View style={[st.medal, { backgroundColor: s.done ? t.accent : mix(t.sub, t.surface, 0.25) }, !s.done && { opacity: 0.55 }]}>
               <Icon name={b.icon} size={22} color={s.done ? t.onAccent : t.sub} />

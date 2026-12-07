@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { TaskSheet } from '@/components/TaskSheet';
 import { useTaskActions } from '@/components/Feedback';
-import { Button, CheckCircle, IconBubble, Press, Selection, Txt } from '@/components/ui';
+import { Button, CheckCircle, IconBubble, Press, Selection, Sheet, Txt } from '@/components/ui';
 import { occursOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
@@ -84,6 +84,7 @@ export default function SearchScreen() {
   const [focused, setFocused] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [tag, setTag] = useState<string | null>(null);
+  const [tagSheet, setTagSheet] = useState(false);
   const [open, setOpen] = useState<{ id: string; date: string | null } | null>(null);
   const today = todayKey();
   const q = norm(query.trim());
@@ -151,7 +152,14 @@ export default function SearchScreen() {
         <Press onPress={() => backOrReplace('/')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={26} color={t.text} />
         </Press>
-        <Txt v="display" accessibilityRole="header">Tìm kiếm</Txt>
+        <Txt v="display" accessibilityRole="header" style={{ flex: 1 }}>Tìm kiếm</Txt>
+        {/* Tags live behind one icon: a second chip row crowded the screen. The dot says a tag is on. */}
+        {(tagChips.length > 0 || tag) && (
+          <Press onPress={() => setTagSheet(true)} hitSlop={12} style={st.filterBtn} accessibilityRole="button" accessibilityLabel={tag ? `Lọc theo nhãn: ${tag}` : 'Lọc theo nhãn'}>
+            <Icon name="filter" size={24} color={tag ? t.accentText : t.text} />
+            {tag && <View style={[st.filterDot, { backgroundColor: t.accentStrong }]} />}
+          </Press>
+        )}
       </View>
       <View style={[st.column, st.chrome]}>
         <View style={[st.search, focused && { borderColor: t.text }]}>
@@ -177,31 +185,18 @@ export default function SearchScreen() {
       </View>
 
       <View style={st.column}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={st.chips}>
+        {/* One segmented track instead of loose chips, like Khám phá's switch. */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={st.segWrap} contentContainerStyle={st.seg}>
           {FILTERS.map((f) => {
             const sel = f.key === filter;
             return (
-              <Press key={f.key} onPress={() => setFilter(f.key)} style={st.chip} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="button" accessibilityState={{ selected: sel }}>
+              <Press key={f.key} onPress={() => setFilter(f.key)} style={st.segBtn} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="tab" accessibilityState={{ selected: sel }}>
                 {sel && <Selection color={t.accent} radius={R.full} />}
                 <Text style={[st.chipText, sel && { color: t.onAccent }]}>{f.label}</Text>
               </Press>
             );
           })}
         </ScrollView>
-        {tagChips.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={st.chips}>
-            {tagChips.map((c) => {
-              const sel = c.tag === tag;
-              return (
-                <Press key={c.tag} onPress={() => setTag(sel ? null : c.tag)} style={[st.chip, sel && { borderColor: t.accentStrong }]} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={`Nhãn ${c.tag}, ${c.count} việc`}>
-                  {/* Soft fill alone vanished on dark chips: add an accent outline and accent text. */}
-                  {sel && <Selection color={t.accentSoft} radius={R.full} />}
-                  <Text style={[st.chipText, sel && { color: t.accentText }]}>{c.tag} · {c.count}</Text>
-                </Press>
-              );
-            })}
-          </ScrollView>
-        )}
       </View>
 
       <ScrollView
@@ -270,6 +265,22 @@ export default function SearchScreen() {
         ))}
       </ScrollView>
 
+      <Sheet visible={tagSheet} onClose={() => setTagSheet(false)}>
+        <Txt v="h1">Lọc theo nhãn</Txt>
+        <View style={st.tagList}>
+          {tagChips.map((c) => {
+            const sel = c.tag === tag;
+            return (
+              <Press key={c.tag} onPress={() => { setTag(sel ? null : c.tag); setTagSheet(false); }} style={[st.chip, sel && { borderColor: t.accentStrong }]} accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={`Nhãn ${c.tag}, ${c.count} việc`}>
+                {/* Soft fill alone vanished on dark chips: add an accent outline and accent text. */}
+                {sel && <Selection color={t.accentSoft} radius={R.full} />}
+                <Text style={[st.chipText, sel && { color: t.accentText }]}>{c.tag} · {c.count}</Text>
+              </Press>
+            );
+          })}
+        </View>
+        {tag && <Button label="Bỏ lọc nhãn" icon="reset" variant="surface" onPress={() => { setTag(null); setTagSheet(false); }} />}
+      </Sheet>
       <TaskSheet task={tasks.find((x) => x.id === open?.id) ?? null} date={open?.date ?? null} onClose={() => setOpen(null)} />
     </View>
   );
@@ -295,8 +306,13 @@ const useSt = makeStyles((t) => ({
     height: 54,
   },
   input: { flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text },
-  chips: { gap: 6, paddingHorizontal: 20, paddingVertical: 14 },
-  chip: { paddingHorizontal: 12, height: 38, borderRadius: R.full, backgroundColor: t.surface, justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
+  segWrap: { flexGrow: 0, marginHorizontal: 20, marginVertical: 14, borderRadius: R.full, backgroundColor: t.surface },
+  seg: { padding: 4, gap: 2 },
+  segBtn: { paddingHorizontal: 14, height: 36, borderRadius: R.full, justifyContent: 'center' },
+  filterBtn: { padding: 4 },
+  filterDot: { position: 'absolute', top: 2, right: 2, width: 9, height: 9, borderRadius: 5 },
+  tagList: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 16 },
+  chip: { paddingHorizontal: 14, height: 40, borderRadius: R.full, backgroundColor: t.bg, justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
   chipText: { fontFamily: F.semibold, fontSize: 14, color: t.text },
   results: { paddingHorizontal: 20, paddingBottom: 30 },
   group: { marginTop: 18, marginBottom: 8 },

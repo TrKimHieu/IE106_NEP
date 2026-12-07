@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, PanResponder, Platform, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useFeedback } from './Feedback';
+import { useFeedback, useToastSpace } from './Feedback';
 import { Icon } from './Icon';
 import { TimeWheel } from './TimeWheel';
 import { Button, CheckCircle, IconBubble, Press, Sheet, Txt } from './ui';
@@ -18,8 +18,6 @@ import type { Task } from '@/store/types';
 const SHOW_ON = ['/', '/dashboard', '/explore'];
 const SIZE = 54;
 const EDGE = 16;
-/** Height of the undo toast above the tab bar (2 lines + gap). */
-const TOAST_BAND = 76;
 const REPLY_MS = 1200;
 const LISTEN_MS = 2200;
 
@@ -45,10 +43,22 @@ function Bubble({ onPress }: { onPress: () => void }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const minY = insets.top + EDGE;
-  // Stays above the band where the undo toast pops up, so the toast never hides it.
-  const maxY = height - insets.bottom - TAB_BAR_HEIGHT - TOAST_BAND - SIZE - EDGE;
+  // Testers wanted it lower: it may now sit just above the tab bar, where an undo toast can briefly cover it.
+  const maxY = height - insets.bottom - TAB_BAR_HEIGHT - SIZE - 8;
   // Starts on the left, over the time column: the right edge is where the tick circles sit.
   const [pos] = useState(() => new Animated.ValueXY({ x: EDGE, y: maxY }));
+  // When the undo toast slides up, lift the bubble just enough to clear it; it drops back as the toast leaves.
+  const space = useToastSpace();
+  const [lift] = useState(() => new Animated.Value(0));
+  const restY = useRef(maxY);
+  useEffect(() => {
+    const id = pos.y.addListener(({ value }) => { restY.current = value; });
+    return () => pos.y.removeListener(id);
+  }, [pos]);
+  useEffect(() => {
+    const overlap = space ? Math.max(0, restY.current - (maxY - space)) : 0;
+    Animated.spring(lift, { toValue: -overlap, useNativeDriver: false, friction: 8 }).start();
+  }, [space, lift, maxY]);
   const pan = useMemo(
     () =>
       PanResponder.create({
@@ -79,7 +89,7 @@ function Bubble({ onPress }: { onPress: () => void }) {
   return (
     <Animated.View
       {...pan.panHandlers}
-      style={[st.bubble, { backgroundColor: t.accent, transform: pos.getTranslateTransform() }]}
+      style={[st.bubble, { backgroundColor: t.accent, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}
       accessibilityRole="button"
       accessibilityLabel="Mở Nếp AI">
       <Icon name="sparkles" size={26} color={onAccent(t.accent)} />
