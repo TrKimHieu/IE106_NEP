@@ -161,7 +161,7 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
 // ---------- month ----------
 
 /** Month grid with each day's task colors; the picked day's tasks list underneath. */
-export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }: { selected: string; onSelect: (key: string) => void; tasks: Task[] } & Handlers) {
+export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, birthday }: { selected: string; onSelect: (key: string) => void; tasks: Task[]; birthday?: string } & Handlers) {
   const t = useTheme();
   const st = useSt();
   const today = todayKey();
@@ -215,6 +215,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
               const isSel = k === selected;
               const isToday = k === today;
               const allDone = xs.length > 0 && xs.every((x) => isDone(x, k));
+              const isBirthday = !!birthday && k.slice(5) === birthday;
               return (
                 <Press
                   key={k}
@@ -223,9 +224,10 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay }
                   accessibilityRole="button"
                   accessibilityState={{ selected: isSel }}
                   accessibilityHint={isSel ? 'Mở dòng thời gian của ngày này' : undefined}
-                  accessibilityLabel={`Ngày ${parseKey(k).getDate()}${isToday ? ', hôm nay' : ''}, ${xs.length} việc${allDone ? ', đã xong hết' : ''}`}>
-                  <View style={[st.cellDay, isToday && !isSel && st.numToday]}>
+                  accessibilityLabel={`Ngày ${parseKey(k).getDate()}${isToday ? ', hôm nay' : ''}, ${xs.length} việc${allDone ? ', đã xong hết' : ''}${isBirthday ? ', sinh nhật của bạn' : ''}`}>
+                  <View style={[st.cellDay, isToday && !isSel && st.numToday, isBirthday && !isSel && { backgroundColor: t.accentSoft }]}>
                     {isSel && <Selection color={t.accent} radius={R.full} />}
+                    {isBirthday && <Text style={st.cake} accessible={false}>🎂</Text>}
                     <Text style={[st.cellText, isSel && { color: t.onAccent }]}>{parseKey(k).getDate()}</Text>
                   </View>
                   <View style={st.dots}>
@@ -300,6 +302,7 @@ const useSt = makeStyles((t) => ({
   dow: { flex: 1, textAlign: 'center', color: t.sub, fontFamily: F.semibold, fontSize: 12, marginBottom: 6 },
   cell: { flex: 1, alignItems: 'center', height: 56, paddingTop: 2 },
   cellDay: { width: 38, height: 38, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
+  cake: { position: 'absolute', top: -10, right: -8, fontSize: 16 },
   cellText: { fontFamily: F.semibold, fontSize: 16, color: t.text, fontVariant: ['tabular-nums'] },
   dots: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 10, marginTop: 3 },
   dot: { width: 5, height: 5, borderRadius: 3 },

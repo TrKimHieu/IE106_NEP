@@ -43,7 +43,8 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
       style={[
         st.wrap,
         {
-          paddingBottom: Math.max(insets.bottom, compact ? 6 : 10),
+          // The full home-indicator inset left the bar floating high; it sits a bit into it, as system bars do.
+          paddingBottom: Math.max(insets.bottom - 16, compact ? 6 : 10),
           paddingLeft: Math.max(12, insets.left),
           paddingRight: Math.max(12, insets.right),
         },

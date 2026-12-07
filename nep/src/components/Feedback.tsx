@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { countedOn, isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
@@ -31,6 +32,9 @@ type Feedback = {
 };
 
 const Ctx = createContext<Feedback | null>(null);
+/** Space the toast takes above the tab bar (0 when none), so floating buttons can move out of its way. */
+const ToastSpace = createContext(0);
+export const useToastSpace = () => useContext(ToastSpace);
 
 const TOAST_MS = 4500;
 
@@ -41,6 +45,7 @@ const TOAST_MS = 4500;
 export function FeedbackProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<Toast | null>(null);
   const [party, setParty] = useState<Celebration | null>(null);
+  const [space, setSpace] = useState(0);
   const seq = useRef(0);
 
   const value = useMemo<Feedback>(
@@ -56,8 +61,8 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={value}>
-      {children}
-      {toast && <ToastView key={toast.id} toast={toast} onDone={() => setToast((cur) => (cur?.id === toast.id ? null : cur))} />}
+      <ToastSpace.Provider value={toast ? space : 0}>{children}</ToastSpace.Provider>
+      {toast && <ToastView key={toast.id} toast={toast} onSpace={setSpace} onDone={() => setToast((cur) => (cur?.id === toast.id ? null : cur))} />}
       {party && <CelebrationView party={party} onClose={() => setParty(null)} />}
     </Ctx.Provider>
   );
@@ -71,7 +76,7 @@ export function useFeedback(): Feedback {
 
 // ---------- toast ----------
 
-function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
+function ToastView({ toast, onDone, onSpace }: { toast: Toast; onDone: () => void; onSpace: (h: number) => void }) {
   const t = useTheme();
   const st = useSt();
   const insets = useSafeAreaInsets();
@@ -80,20 +85,28 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   const y = useSharedValue(reduce ? 0 : 24);
   const o = useSharedValue(reduce ? 1 : 0);
 
+  // Slide back down before unmounting, and free the space at the same moment so the AI bubble drops with it.
+  const close = useCallback(() => {
+    onSpace(0);
+    if (reduce) return onDone();
+    o.set(withTiming(0, { duration: 180 }));
+    y.set(withTiming(24, { duration: 180 }, () => scheduleOnRN(onDone)));
+  }, [onDone, onSpace, o, y, reduce]);
+
   useEffect(() => {
-    y.value = withTiming(0, TIMING.base);
-    o.value = withTiming(1, { duration: 160 });
-    const id = setTimeout(onDone, toast.ms ?? TOAST_MS);
+    y.set(withTiming(0, TIMING.base));
+    o.set(withTiming(1, { duration: 160 }));
+    const id = setTimeout(close, toast.ms ?? TOAST_MS);
     return () => clearTimeout(id);
-  }, [onDone, o, y, toast.ms]);
+  }, [close, o, y, toast.ms]);
 
   const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ translateY: y.value }] }));
 
   return (
     <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, st.toastWrap, { paddingBottom: insets.bottom + vp.tabBarH + 12 }]}>
-      <Animated.View style={[st.toast, anim]} accessibilityLiveRegion="polite" accessibilityRole="alert">
+      <Animated.View style={[st.toast, anim]} onLayout={(e) => onSpace(e.nativeEvent.layout.height + 12)} accessibilityLiveRegion="polite" accessibilityRole="alert">
         {/* Tap the message to dismiss: it can cover the row below it. */}
-        <Press onPress={onDone} style={st.toastBody} accessibilityRole="button" accessibilityHint="Chạm để ẩn thông báo">
+        <Press onPress={close} style={st.toastBody} accessibilityRole="button" accessibilityHint="Chạm để ẩn thông báo">
           {toast.icon && <Icon name={toast.icon} size={20} color={toast.color ?? t.accent} />}
           <Txt v="label" color={t.dark ? t.text : '#FFFFFF'} style={{ flex: 1 }} numberOfLines={2}>
             {toast.message}
@@ -104,7 +117,7 @@ function ToastView({ toast, onDone }: { toast: Toast; onDone: () => void }) {
             onPress={() => {
               toast.action!.run();
               haptic.tick();
-              onDone();
+              close();
             }}
             hitSlop={10}
             style={st.toastAction}

@@ -159,10 +159,10 @@ export default function PackScreen() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
-  top: { paddingHorizontal: 16, paddingVertical: 8 },
+  top: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 },
   scroll: { paddingHorizontal: 20, paddingBottom: 120 },
-  hero: { borderRadius: R.card, padding: 18, gap: 6 },
-  item: { backgroundColor: t.surface, borderRadius: 16, padding: 14, marginBottom: 8, gap: 10 },
+  hero: { borderRadius: R.card, padding: 20, gap: 8 },
+  item: { backgroundColor: t.surface, borderRadius: 16, padding: 16, marginBottom: 10, gap: 10 },
   itemRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   time: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: R.full, backgroundColor: t.bg },
   foot: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: t.bg },

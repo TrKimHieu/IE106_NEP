@@ -22,7 +22,7 @@ import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
-import { R, makeStyles, mix, shade, taskInk, useTheme } from '@/lib/theme';
+import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
 import { addDays, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
@@ -184,7 +184,7 @@ export default function Dashboard() {
         </Animated.View>
 
         <Animated.View entering={enter(2)}>
-          <Press onPress={() => router.push('/wrapped')} style={[st.wrapped, { backgroundColor: t.dark ? shade(t.accent, 0.3) : t.accent }]} accessibilityRole="button">
+          <Press onPress={() => router.push('/wrapped')} style={[st.wrapped, { backgroundColor: t.accent }]} accessibilityRole="button">
             <Icon name="star" size={22} color={t.onAccent} />
             <Txt v="title" color={t.onAccent} style={{ flex: 1 }} numberOfLines={1}>{`Nếp Wrapped tháng ${new Date().getMonth() + 1}`}</Txt>
             <Icon name="chevronRight" size={20} color={t.onAccent} />
@@ -326,7 +326,7 @@ const useSt = makeStyles((t) => ({
   // Bottom room for the floating Nếp AI bubble.
   scroll: { padding: 20, paddingBottom: 112, gap: 20 },
   // Dimmed in dark mode: a full-strength lime block glared over the dark page.
-  hero: { backgroundColor: t.dark ? shade(t.accent, 0.3) : t.accent, borderRadius: R.card, padding: 20 },
+  hero: { backgroundColor: t.accent, borderRadius: R.card, padding: 20 },
   heroHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, marginBottom: 8 },
   streakBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 48, borderRadius: R.full, flexShrink: 1 },
   heroTop: { flexDirection: 'row', alignItems: 'center' },

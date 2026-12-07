@@ -38,8 +38,8 @@ export default function ExploreScreen() {
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag">
-        <Txt v="display" accessibilityRole="header">Khám phá</Txt>
-        <Txt v="sub">Chọn một gói nếp, Nếp tự xếp vào lịch của bạn.</Txt>
+        {/* No page title: the tab bar already names this screen. */}
+        <Txt v="sub" accessibilityRole="header">Chọn một gói nếp, Nếp tự xếp vào lịch của bạn.</Txt>
 
         <View style={st.seg}>
           {([['packs', 'Gói nếp'], ['feed', 'Bảng tin']] as const).map(([k, label]) => {

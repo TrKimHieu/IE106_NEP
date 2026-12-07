@@ -21,6 +21,7 @@ const MAP = {
   notes: ['text.alignleft', 'notes'],
   checklist: ['checklist', 'checklist'],
   search: ['magnifyingglass', 'search'],
+  filter: ['line.3.horizontal.decrease', 'filter_list'],
   lock: ['lock.fill', 'lock'],
   chevronRight: ['chevron.right', 'chevron_right'],
   chevronLeft: ['chevron.left', 'chevron_left'],

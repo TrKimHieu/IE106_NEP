@@ -54,14 +54,26 @@ function Row({ icon, label, value, onPress, right, last }: { icon: IconName; lab
   );
 }
 
+/** 'dd/mm' -> 'MM-DD', or null when it is not a real day (29/02 allowed). */
+function parseBirthday(text: string): string | null {
+  const m = /^(\d{1,2})\/(\d{1,2})$/.exec(text.trim());
+  if (!m) return null;
+  const d = +m[1], mo = +m[2];
+  if (mo < 1 || mo > 12 || d < 1 || d > new Date(2024, mo, 0).getDate()) return null;
+  return `${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
 export default function ProfileScreen() {
   const { tasks, settings, dispatch } = useStore();
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
   const vp = useViewport(true);
-  const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'tags'>(null);
+  const [sheet, setSheet] = useState<null | 'photo' | 'name' | 'tags' | 'birthday'>(null);
   const [badgeShare, setBadgeShare] = useState<Badge | null>(null);
+  // Locked badges open a description instead of the share card.
+  const [badgeInfo, setBadgeInfo] = useState<{ badge: Badge; have: number; goal: number } | null>(null);
+  const [draftBirthday, setDraftBirthday] = useState('');
   const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const dayGroupY = useRef(0);
@@ -139,7 +151,7 @@ export default function ProfileScreen() {
         <Txt v="label" color={t.sub} style={st.groupTitle}>
           Huy hiệu · {unlocked(tasks, todayKey()).length}/{BADGES.length}
         </Txt>
-        <BadgeGrid tasks={tasks} onOpen={(b) => setBadgeShare(b)} />
+        <BadgeGrid tasks={tasks} onOpen={(b, s) => (s.done ? setBadgeShare(b) : setBadgeInfo({ badge: b, have: s.have, goal: s.goal }))} />
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
           Giao diện
@@ -216,6 +228,12 @@ export default function ProfileScreen() {
               )}
             </View>
           ))}
+          <Row
+            icon="cake"
+            label="Sinh nhật"
+            value={settings.birthday ? settings.birthday.split('-').reverse().join('/') : 'Chưa đặt'}
+            onPress={() => { setDraftBirthday(settings.birthday ? settings.birthday.split('-').reverse().join('/') : ''); setSheet('birthday'); }}
+          />
           <Row icon="palette" label="Màu nhấn và bố cục" onPress={() => router.push('/customization')} />
           <Row icon="bolt" label="Tác vụ nhanh" onPress={() => router.push('/quick-tasks')} />
           <Row icon="grid" label="Quản lý nhãn" value={String(settings.tags.length)} onPress={() => setSheet('tags')} last />
@@ -301,6 +319,40 @@ export default function ProfileScreen() {
             setSheet(null);
           }}
         />
+      </Sheet>
+
+      <Sheet visible={badgeInfo !== null} onClose={() => setBadgeInfo(null)}>
+        {badgeInfo && (
+          <>
+            <Txt v="h1" style={st.sheetTitle}>{badgeInfo.badge.title}</Txt>
+            <Txt v="body">Cách mở: {badgeInfo.badge.note}.</Txt>
+            {badgeInfo.goal > 1 && <Txt v="sub" style={{ marginTop: 8 }}>Tiến độ: {badgeInfo.have}/{badgeInfo.goal}</Txt>}
+            <Button label="Đã hiểu" variant="surface" style={{ marginTop: 20 }} onPress={() => setBadgeInfo(null)} />
+          </>
+        )}
+      </Sheet>
+      <Sheet visible={sheet === 'birthday'} onClose={() => setSheet(null)}>
+        <Txt v="h1" style={st.sheetTitle}>Sinh nhật</Txt>
+        <Txt v="caption" style={{ marginBottom: 8 }}>Ngày này sẽ có dấu bánh kem trên lịch tháng. Không cần năm sinh.</Txt>
+        <TextInput
+          value={draftBirthday}
+          onChangeText={setDraftBirthday}
+          placeholder="dd/mm"
+          placeholderTextColor={t.sub}
+          style={st.nameInput}
+          keyboardType="numbers-and-punctuation"
+          maxLength={5}
+          accessibilityLabel="Ngày sinh, dạng ngày trên tháng"
+        />
+        <Button
+          label="Lưu"
+          disabled={!parseBirthday(draftBirthday)}
+          style={{ marginTop: 16 }}
+          onPress={() => { dispatch({ type: 'settings', patch: { birthday: parseBirthday(draftBirthday)! } }); setSheet(null); }}
+        />
+        {settings.birthday && (
+          <Button label="Xoá sinh nhật" variant="surface" style={{ marginTop: 10 }} onPress={() => { dispatch({ type: 'settings', patch: { birthday: undefined } }); setSheet(null); }} />
+        )}
       </Sheet>
 
       <ShareSheet

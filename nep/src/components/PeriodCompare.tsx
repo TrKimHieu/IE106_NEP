@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import { Press, Selection, Txt } from '@/components/ui';
 import { periodSummary, type Period } from '@/lib/stats';
 import { R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, fmtDate, fmtDur, todayKey, weekdayIndex } from '@/lib/time';
+import { WEEKDAYS_SHORT, fmtDate, fmtDur, todayKey, weekdayIndex } from '@/lib/time';
 import type { Task } from '@/store/types';
 
 const PERIODS: { key: Period; label: string; prev: string }[] = [
@@ -55,7 +55,7 @@ export function PeriodCompare({ tasks, onShare }: { tasks: Task[]; onShare?: (pe
       <View style={st.tiles}>
         <Tile label="Việc xong" value={String(s.doneCount)} />
         <Tile label="Tỉ lệ xong" value={`${s.doneRate}%`} />
-        <Tile label="Ngày tốt nhất" value={s.bestDay ? WEEKDAYS_LONG[weekdayIndex(s.bestDay)].replace('Thứ ', 'T.') + ' ' + fmtDate(s.bestDay).slice(0, 5) : '—'} />
+        <Tile label="Ngày tốt nhất" value={s.bestDay ? WEEKDAYS_SHORT[weekdayIndex(s.bestDay)] + ' ' + fmtDate(s.bestDay).slice(0, 5) : '—'} />
         <Tile label="Chuỗi dài nhất" value={`${s.longestStreak} ngày`} />
       </View>
 

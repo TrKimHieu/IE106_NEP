@@ -49,6 +49,8 @@ export type Settings = {
   sleep: number;
   notifications: boolean;
   name: string;
+  /** Birthday as 'MM-DD' (no year needed); marks that day on the month calendar. */
+  birthday?: string;
   /** data: URI of the profile photo (kept inline so it survives cache purges and works on web). */
   avatar: string | null;
   theme: ThemeMode;

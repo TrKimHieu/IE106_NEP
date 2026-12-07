@@ -299,7 +299,8 @@ export default function TimelineScreen() {
             <Txt v={compact || !showsToday ? 'h1' : 'display'} numberOfLines={1} style={{ flexShrink: 1 }}>
               {title}
             </Txt>
-            {mode !== 'week' && <Icon name="chevronDown" size={compact || !showsToday ? 18 : 22} color={t.sub} />}
+            {/* A calendar glyph says "tap for the month" better than a bare chevron. */}
+            {mode !== 'week' && <Icon name="calendar" size={compact || !showsToday ? 20 : 24} color={t.sub} />}
           </View>
         </Press>
         {inlineModes && <View style={st.modesInline}>{modes}</View>}
@@ -342,7 +343,7 @@ export default function TimelineScreen() {
           exiting={layoutAnim(FadeOut.duration(140))}>
           {mode === 'week' && <WeekView monday={monday} tasks={tasks} onOpen={openOn} onToggle={toggleDone} onDay={showDay} />}
           {mode === 'month' && (
-            <MonthView selected={date} onSelect={setDate} tasks={tasks} onOpen={openOn} onToggle={toggleDone} onDay={showDay} />
+            <MonthView selected={date} onSelect={setDate} tasks={tasks} birthday={settings.birthday} onOpen={openOn} onToggle={toggleDone} onDay={showDay} />
           )}
           {mode === 'day' && (
             <>
