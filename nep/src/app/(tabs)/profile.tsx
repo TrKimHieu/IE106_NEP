@@ -74,6 +74,7 @@ export default function ProfileScreen() {
   // Locked badges open a description instead of the share card.
   const [badgeInfo, setBadgeInfo] = useState<{ badge: Badge; have: number; goal: number } | null>(null);
   const [draftBirthday, setDraftBirthday] = useState('');
+  const [newTag, setNewTag] = useState('');
   const [editingTime, setEditingTime] = useState<null | 'wake' | 'sleep'>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const dayGroupY = useRef(0);
@@ -365,21 +366,46 @@ export default function ProfileScreen() {
         <Txt v="caption" style={{ marginBottom: 8 }}>Sửa tên trực tiếp. Xoá một nhãn sẽ chuyển các việc của nó sang {`"${FALLBACK_TAG}"`}.</Txt>
         {tagCounts(tasks, settings.tags).map(({ tag, count }) => (
           <View key={tag} style={st.tagRow}>
-            <TextInput
-              defaultValue={tag}
-              editable={tag !== FALLBACK_TAG}
-              onEndEditing={(e) => { const to = e.nativeEvent.text.trim(); if (to && to !== tag) dispatch({ type: 'renameTag', from: tag, to }); }}
-              style={[st.nameInput, { flex: 1 }]}
-              accessibilityLabel={`Tên nhãn ${tag}`}
-            />
+            {/* The fallback tag cannot be renamed: plain text, not a field that ignores typing. */}
+            {tag === FALLBACK_TAG ? (
+              <View style={[st.tagFixed, { flex: 1 }]}>
+                <Txt v="title">{tag}</Txt>
+                <Txt v="caption">Nhãn mặc định</Txt>
+              </View>
+            ) : (
+              <TextInput
+                defaultValue={tag}
+                onEndEditing={(e) => { const to = e.nativeEvent.text.trim(); if (to && to !== tag) dispatch({ type: 'renameTag', from: tag, to }); }}
+                style={[st.nameInput, { flex: 1 }]}
+                accessibilityLabel={`Tên nhãn ${tag}`}
+              />
+            )}
             <Txt v="mono">{count}</Txt>
             {tag !== FALLBACK_TAG && (
-              <Press hitSlop={10} onPress={() => dispatch({ type: 'deleteTag', name: tag })} accessibilityRole="button" accessibilityLabel={`Xoá nhãn ${tag}`}>
+              <Press hitSlop={10} onPress={() => confirmBase(`Xoá nhãn "${tag}"?`, count ? `${count} việc của nhãn này sẽ chuyển sang "${FALLBACK_TAG}".` : 'Nhãn này chưa có việc nào.', () => dispatch({ type: 'deleteTag', name: tag }), 'Xoá')} accessibilityRole="button" accessibilityLabel={`Xoá nhãn ${tag}`}>
                 <Icon name="trash" size={20} color={t.danger} />
               </Press>
             )}
           </View>
         ))}
+        <View style={st.tagRow}>
+          <TextInput
+            value={newTag}
+            onChangeText={setNewTag}
+            placeholder="Tên nhãn mới"
+            placeholderTextColor={t.sub}
+            style={[st.nameInput, { flex: 1 }]}
+            maxLength={24}
+            returnKeyType="done"
+            accessibilityLabel="Tên nhãn mới"
+          />
+          <Button
+            label="Thêm"
+            icon="plus"
+            disabled={!newTag.trim() || settings.tags.includes(newTag.trim())}
+            onPress={() => { dispatch({ type: 'addTag', name: newTag.trim() }); setNewTag(''); }}
+          />
+        </View>
       </Sheet>
     </View>
   );
@@ -437,6 +463,7 @@ const useSt = makeStyles((t) => ({
   group: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
   tagRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
+  tagFixed: { height: 54, justifyContent: 'center', paddingHorizontal: 16, borderRadius: R.control, backgroundColor: t.bg },
   rowLine: { borderBottomWidth: 1, borderBottomColor: t.line },
   timeEditor: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: t.line },
   timeActions: { flexDirection: 'row', gap: 8, marginTop: 12 },

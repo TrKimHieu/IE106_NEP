@@ -23,7 +23,7 @@ import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, mix, taskInk, useTheme } from '@/lib/theme';
-import { addDays, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
+import { addDays, fmtDate, fmtDur, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 
 const enter = (i: number) => layoutAnim(FadeInDown.delay(i * 60).duration(TIMING.base.duration).easing(EASE_OUT));
 
@@ -74,7 +74,10 @@ export default function Dashboard() {
   const remainingList = remaining.filter((x) => !x.kind && x.id !== next?.id && !isOverdue(x));
   // Late one-off tasks, including earlier days that the Quá hạn list itself does not show.
   const late = overdueTasks(tasks, today, now);
-  const latePast = late.filter((x) => x.date! < today).length;
+  // Earlier days' late tasks are listed by name too (a bare "1 việc trễ" left testers guessing which one).
+  const overdueAll = [...late.filter((x) => x.date! < today), ...overdueList];
+  const [showAllLate, setShowAllLate] = useState(false);
+  const OVERDUE_SHOWN = 3;
   const replanLate = () => {
     const tomorrow = addDays(today, 1);
     const moves = replan(tasks, today, nowMinutes(), settings.wake, settings.sleep);
@@ -204,8 +207,8 @@ export default function Dashboard() {
           }} />
         </Animated.View>
 
-        {([['Quá hạn', overdueList], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
-          (list.length > 0 || (li === 0 && late.length > 0)) && (
+        {([['Quá hạn', overdueAll], ['Còn lại hôm nay', remainingList]] as const).map(([heading, list], li) =>
+          list.length > 0 && (
             <View key={heading} style={{ gap: 20 }}>
               <View style={st.sectionHead}>
                 <Txt v="h2" color={li === 0 ? t.danger : undefined}>{heading}</Txt>
@@ -222,21 +225,29 @@ export default function Dashboard() {
                   </Press>
                 )}
               </View>
-              {li === 0 && latePast > 0 && <Txt v="sub">{latePast} việc trễ từ những ngày trước</Txt>}
-              {list.map((x) => (
+              {(li === 0 && !showAllLate ? list.slice(0, OVERDUE_SHOWN) : list).map((x) => {
+                const on = x.repeat === 'none' && x.date ? x.date : today;
+                return (
                 <View key={x.id} style={st.row}>
-                  <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: today })} accessibilityRole="button">
+                  <Press style={st.rowMain} onPress={() => setOpenId({ id: x.id, date: on })} accessibilityRole="button">
                     {/* Start over end, stacked: "17:30 -" / "18:15" used to break mid-range in the narrow column. */}
                     <Txt v="mono" style={{ width: 56, textAlign: 'center' }}>
                       {x.start === null ? 'Chưa\ncó giờ' : x.duration ? `${fmtTime(x.start)}\n–\n${fmtTime(x.start + x.duration)}` : fmtTime(x.start)}
                     </Txt>
-                    <Txt v="title" style={{ flex: 1 }} numberOfLines={1}>
-                      {x.title}
-                    </Txt>
+                    <View style={{ flex: 1 }}>
+                      <Txt v="title" numberOfLines={1}>{x.title}</Txt>
+                      {on !== today && <Txt v="caption" color={t.danger}>Từ {fmtDate(on).slice(0, 5)}</Txt>}
+                    </View>
                   </Press>
-                  <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, today)} size={26} label={x.title} />
+                  <CheckCircle done={false} color={x.color} onPress={() => toggleDone(x, on)} size={26} label={x.title} />
                 </View>
-              ))}
+                );
+              })}
+              {li === 0 && list.length > OVERDUE_SHOWN && (
+                <Press onPress={() => setShowAllLate((v) => !v)} style={st.moreLate} accessibilityRole="button">
+                  <Txt v="label" color={t.accentText}>{showAllLate ? 'Thu gọn' : `+${list.length - OVERDUE_SHOWN} việc quá hạn khác`}</Txt>
+                </Press>
+              )}
             </View>
           ),
         )}
@@ -322,6 +333,7 @@ export default function Dashboard() {
 }
 
 const useSt = makeStyles((t) => ({
+  moreLate: { alignSelf: 'flex-start', paddingVertical: 4 },
   root: { flex: 1, backgroundColor: t.bg },
   // Bottom room for the floating Nếp AI bubble.
   scroll: { padding: 20, paddingBottom: 112, gap: 20 },

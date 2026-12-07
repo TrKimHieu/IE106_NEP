@@ -4,7 +4,7 @@ import { FlatList, Text, View } from 'react-native';
 import { dayTasks } from '@/store';
 import type { Task } from '@/store/types';
 import { useViewport } from '@/lib/responsive';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, mix, useTheme } from '@/lib/theme';
 import { WEEKDAYS_SHORT, addDays, parseKey, todayKey, weekStart } from '@/lib/time';
 
 import { Press, Selection } from './ui';
@@ -120,8 +120,9 @@ const useSt = makeStyles((t) => ({
   slot: { flex: 1, alignItems: 'center' },
   // Fills its slot up to 48: never overflows on 320dp, stays a capsule on wide screens.
   capsule: { width: '100%', maxWidth: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  // Soft tint, not an outline: a ring next to the selected day read as a second selection.
-  today: { backgroundColor: t.accentSoft },
+  // Tint, not an outline: a ring next to the selected day read as a second selection.
+  // Testers found the 20-45% wash too faint to spot today; 60% reads clearly but stays below the selected fill.
+  today: { backgroundColor: mix(t.accent, t.surface, 0.6) },
   dow: { fontFamily: F.medium, fontSize: 12, lineHeight: 15 },
   num: { fontFamily: F.bold, fontSize: 18, lineHeight: 22, fontVariant: ['tabular-nums'] },
   numCompact: { fontSize: 17, lineHeight: 21 },

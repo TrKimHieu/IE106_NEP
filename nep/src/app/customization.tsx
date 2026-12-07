@@ -13,7 +13,7 @@ import { ACCENTS, F, PALETTE, R, makeStyles, onAccent, useTheme } from '@/lib/th
 
 const LAYOUTS: { key: Layout; label: string; hint?: string }[] = [
   { key: 'full', label: 'Đầy đủ' },
-  { key: 'simplified', label: 'Đơn giản', hint: 'Ẩn việc con và ghi chú' },
+  { key: 'simplified', label: 'Cơ bản', hint: 'Ẩn việc con và ghi chú' },
   { key: 'minimal', label: 'Tối giản', hint: 'Ẩn thêm cột giờ' },
 ];
 

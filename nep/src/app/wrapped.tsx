@@ -1,6 +1,6 @@
 import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useRef, useState } from 'react';
-import { ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { Pressable, ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/Icon';
@@ -40,6 +40,7 @@ export default function WrappedScreen() {
     },
   ] : [{ icon: 'leaf', kicker: w.monthLabel, big: 'Chưa có gì', line: 'Hoàn thành vài việc trong tháng này để Nếp tổng kết cho bạn.' }];
   const last = page >= pages.length - 1;
+  const go = (to: number) => ref.current?.scrollTo({ x: Math.max(0, Math.min(pages.length - 1, to)) * width, animated: true });
 
   return (
     <View style={[st.root, { backgroundColor: t.accent, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>
@@ -59,20 +60,23 @@ export default function WrappedScreen() {
         showsHorizontalScrollIndicator={false}
         onScroll={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
         scrollEventThrottle={64}>
+        {/* Story-style taps: left third goes back, the rest goes forward. Swiping still works. */}
         {pages.map((p) => (
-          <View key={p.kicker} style={[st.page, { width }]}>
+          <Pressable key={p.kicker} style={[st.page, { width }]}
+            onPress={(e) => go(e.nativeEvent.locationX < width / 3 ? page - 1 : page + 1)}
+            accessibilityHint="Chạm bên phải để sang trang sau, bên trái để quay lại">
             <Icon name={p.icon} size={40} color={t.onAccent} />
             <Txt v="label" color={t.onAccent}>{p.kicker}</Txt>
             <Txt v="number" color={t.onAccent} style={st.big} adjustsFontSizeToFit numberOfLines={1}>{p.big}</Txt>
             <Txt v="title" color={t.onAccent} style={{ textAlign: 'center' }}>{p.line}</Txt>
-          </View>
+          </Pressable>
         ))}
       </ScrollView>
       <View style={{ paddingHorizontal: 24 }}>
         {last && w.hasData ? (
           <Button label="Chia sẻ tổng kết tháng" color={t.onAccent} onPress={() => setSharing(true)} />
         ) : (
-          <Button label={last ? 'Đóng' : 'Tiếp'} color={t.onAccent} onPress={() => (last ? backOrReplace('/dashboard') : ref.current?.scrollTo({ x: (page + 1) * width, animated: true }))} />
+          <Button label={last ? 'Đóng' : 'Tiếp'} color={t.onAccent} onPress={() => (last ? backOrReplace('/dashboard') : go(page + 1))} />
         )}
       </View>
       <ShareSheet

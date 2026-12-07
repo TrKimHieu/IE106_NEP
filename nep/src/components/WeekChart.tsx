@@ -1,12 +1,14 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { doneOn } from '@/store';
+import { countedOn, doneOn } from '@/store';
 import type { Task } from '@/store/types';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, todayKey, weekStart } from '@/lib/time';
+import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
-import { Press, Txt } from './ui';
+import { Icon } from './Icon';
+import { Button, Press, Sheet, Txt } from './ui';
 
 const PLOT_H = 104;
 const BAR_W = 22; // dataviz spec: <= 24px, never fill the slot
@@ -25,6 +27,7 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
   const max = Math.max(1, ...values);
   const total = values.reduce((a, b) => a + b, 0);
   const [sel, setSel] = useState(Math.max(0, days.indexOf(today)));
+  const [detail, setDetail] = useState<string | null>(null);
 
   return (
     <View style={st.card}>
@@ -48,9 +51,12 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
             <Press
               key={d}
               style={st.slot}
-              onPress={() => setSel(i)}
+              // Hold a bar for that day's summary; an empty day has no bar to hold, so a tap opens it.
+              onPress={() => { setSel(i); if (!v) setDetail(d); }}
+              onLongPress={() => { setSel(i); setDetail(d); }}
               accessibilityRole="button"
               accessibilityState={{ selected }}
+              accessibilityHint="Giữ để xem tóm tắt ngày"
               accessibilityLabel={`${WEEKDAYS_LONG[i]}: ${future ? 'chưa tới' : `${v} việc đã xong`}`}>
               <View style={st.barArea}>
                 {/* Every non-empty day carries its number; the selected one also labels zero or future. */}
@@ -72,7 +78,63 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
           </Text>
         ))}
       </View>
+      <Txt v="caption" style={{ marginTop: 10 }}>Giữ một cột để xem tóm tắt ngày đó.</Txt>
+      <DaySummary tasks={tasks} date={detail} onClose={() => setDetail(null)} />
     </View>
+  );
+}
+
+/** Days in a row the task was done, counting back from `date`. */
+function runUntil(task: Task, date: string): number {
+  let n = 0;
+  for (let d = date; task.doneDates.includes(d); d = addDays(d, -1)) n++;
+  return n;
+}
+
+function DaySummary({ tasks, date, onClose }: { tasks: Task[]; date: string | null; onClose: () => void }) {
+  const t = useTheme();
+  const today = todayKey();
+  const all = date ? countedOn(tasks, date) : [];
+  const done = all.filter((x) => date && x.doneDates.includes(date));
+  const future = !!date && date > today;
+  const title = date ? `${WEEKDAYS_LONG[weekdayIndex(date)]}, ${fmtDate(date).slice(0, 5)}` : '';
+  const addHere = () => { onClose(); router.push({ pathname: '/task', params: { date: date! } }); };
+  return (
+    <Sheet visible={date !== null} onClose={onClose}>
+      <Txt v="h1" style={{ marginBottom: 12 }}>{title}</Txt>
+      {all.length === 0 ? (
+        <>
+          <Txt v="body">{future ? 'Ngày này chưa có việc nào.' : 'Ngày này đang trống.'} Bạn có muốn thêm một hoạt động không?</Txt>
+          <Button label="Thêm việc cho ngày này" icon="plus" style={{ marginTop: 16 }} onPress={addHere} />
+        </>
+      ) : done.length === 0 ? (
+        <>
+          <Txt v="body">{future ? `Có ${all.length} việc đang chờ ngày này.` : `Hôm đó bạn chưa hoàn thành việc nào trong ${all.length} việc. Không sao, ngày mai làm lại nhé.`}</Txt>
+          <Button label="Thêm việc cho ngày này" icon="plus" variant="surface" style={{ marginTop: 16 }} onPress={addHere} />
+        </>
+      ) : (
+        <>
+          <Txt v="title">Hoàn thành {done.length}/{all.length} việc</Txt>
+          <View style={{ gap: 8, marginTop: 12 }}>
+            {done.map((x) => {
+              const run = x.repeat !== 'none' ? runUntil(x, date!) : 0;
+              return (
+                <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Icon name="checkCircle" size={18} color={x.color} />
+                  <Txt v="label" style={{ flex: 1 }} numberOfLines={1}>{x.title}</Txt>
+                  {run > 1 && (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                      <Icon name="flame" size={14} color={t.accentText} />
+                      <Txt v="caption" color={t.accentText}>{run} ngày liền</Txt>
+                    </View>
+                  )}
+                </View>
+              );
+            })}
+          </View>
+        </>
+      )}
+    </Sheet>
   );
 }
 

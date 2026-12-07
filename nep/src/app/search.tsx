@@ -1,6 +1,7 @@
 import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
@@ -10,7 +11,8 @@ import { Button, CheckCircle, IconBubble, Press, Selection, Sheet, Txt } from '@
 import { occursOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import { F, R, makeStyles, mix, useTheme } from '@/lib/theme';
 import { addDays, fmtDateLong, fmtRange, fmtTime, repeatLabel, todayKey } from '@/lib/time';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'past' | 'inbox' | 'done';
@@ -91,6 +93,8 @@ export default function SearchScreen() {
 
   // Every filter except the tag: tag chips count from this, so "Nghỉ ngơi · 3" lists exactly 3.
   const base = useMemo(() => tasks.filter((x) => {
+      // Wake/sleep are day markers, not tasks: the week/month views hide them too.
+      if (x.kind) return false;
       if (q) {
         const hay = norm([x.title, x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].join(' '));
         if (!hay.includes(q)) return false;
@@ -140,7 +144,7 @@ export default function SearchScreen() {
     return (
       <>
         {text.slice(0, index)}
-        <Text style={{ backgroundColor: t.accentSoft, fontFamily: F.bold }}>{text.slice(index, index + length)}</Text>
+        <Text style={{ backgroundColor: mix(t.accent, t.surface, t.dark ? 0.5 : 0.45), fontFamily: F.bold, textDecorationLine: 'underline', textDecorationColor: t.accentStrong }}>{text.slice(index, index + length)}</Text>
         {text.slice(index + length)}
       </>
     );
@@ -148,20 +152,11 @@ export default function SearchScreen() {
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
-      <View style={[st.h1, st.column, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
-        <Press onPress={() => backOrReplace('/')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
-          <Icon name="chevronLeft" size={26} color={t.text} />
-        </Press>
-        <Txt v="display" accessibilityRole="header" style={{ flex: 1 }}>Tìm kiếm</Txt>
-        {/* Tags live behind one icon: a second chip row crowded the screen. The dot says a tag is on. */}
-        {(tagChips.length > 0 || tag) && (
-          <Press onPress={() => setTagSheet(true)} hitSlop={12} style={st.filterBtn} accessibilityRole="button" accessibilityLabel={tag ? `Lọc theo nhãn: ${tag}` : 'Lọc theo nhãn'}>
-            <Icon name="filter" size={24} color={tag ? t.accentText : t.text} />
-            {tag && <View style={[st.filterDot, { backgroundColor: t.accentStrong }]} />}
-          </Press>
-        )}
-      </View>
+      {/* One row: round back button, search field, tag filter. The big "Tìm kiếm" title only repeated the field. */}
       <View style={[st.column, st.chrome]}>
+        <Press onPress={() => backOrReplace('/')} style={st.roundBtn} accessibilityRole="button" accessibilityLabel="Quay lại">
+          <Icon name="chevronLeft" size={22} color={t.text} />
+        </Press>
         <View style={[st.search, focused && { borderColor: t.text }]}>
           <Icon name="search" size={20} color={t.sub} />
           <TextInput
@@ -177,11 +172,20 @@ export default function SearchScreen() {
             accessibilityLabel="Tìm tác vụ"
           />
           {!!query && (
-            <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
-              <Icon name="close" size={18} color={t.sub} />
-            </Press>
+            <Animated.View entering={layoutAnim(FadeIn.duration(150))} exiting={layoutAnim(FadeOut.duration(150))}>
+              <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
+                <Icon name="close" size={18} color={t.sub} />
+              </Press>
+            </Animated.View>
           )}
         </View>
+        {/* Tags live behind one icon: a second chip row crowded the screen. The dot says a tag is on. */}
+        {(tagChips.length > 0 || tag) && (
+          <Press onPress={() => setTagSheet(true)} style={st.roundBtn} accessibilityRole="button" accessibilityLabel={tag ? `Lọc theo nhãn: ${tag}` : 'Lọc theo nhãn'}>
+            <Icon name="filter" size={22} color={tag ? t.accentText : t.text} />
+            {tag && <View style={[st.filterDot, { backgroundColor: t.accentStrong }]} />}
+          </Press>
+        )}
       </View>
 
       <View style={st.column}>
@@ -204,7 +208,8 @@ export default function SearchScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}>
-        {!!q && <Txt v="caption">{count} kết quả</Txt>}
+        {/* Always takes its line, so the first keystroke does not push the list down. */}
+        <Txt v="caption" style={st.countLine}>{q ? `${count} kết quả` : ' '}</Txt>
         {count === 0 && (
           <View style={st.empty}>
             <View style={st.emptyMark}>
@@ -228,12 +233,14 @@ export default function SearchScreen() {
             <Txt v="label" color={t.sub} style={st.group}>
               {groupLabel(g.key)}
             </Txt>
-            <View style={st.card}>
+            <Animated.View style={st.card} layout={layoutAnim(LinearTransition.duration(TIMING.fast.duration).easing(EASE_OUT))}>
               {g.items.map((x, i) => {
                 const noteHit = q && !norm(x.title).includes(q) ? [x.notes, ...x.subtasks.flatMap((s) => [s.title, s.notes ?? ''])].find((s) => norm(s).includes(q)) : null;
                 const done = taskDone(x, today);
                 return (
-                  <View key={x.id} style={[st.row, i > 0 && st.rowLine]}>
+                  <Animated.View key={x.id} style={[st.row, i > 0 && st.rowLine]}
+                    exiting={layoutAnim(FadeOut.duration(TIMING.fast.duration))}
+                    layout={layoutAnim(LinearTransition.duration(TIMING.fast.duration).easing(EASE_OUT))}>
                   {/* Row and tick are siblings: a CheckCircle inside the row's Press nested a button in a button. */}
                   <Press
                     style={st.rowMain}
@@ -246,10 +253,24 @@ export default function SearchScreen() {
                       <Txt v="title" style={done && st.done} numberOfLines={1}>
                         {highlight(x.title)}
                       </Txt>
-                      <Txt v="mono" numberOfLines={1}>
-                        {x.start === null ? x.date === null ? 'Chưa gán ngày' : 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
-                        {noteHit ? `  “${noteHit}”` : ''}
-                      </Txt>
+                      <View style={st.meta}>
+                        <Txt v="mono" numberOfLines={1} style={{ flexShrink: 1 }}>
+                          {x.start === null ? x.date === null ? 'Chưa gán ngày' : 'Chưa có giờ' : x.duration ? fmtRange(x.start, x.duration) : fmtTime(x.start)}
+                        </Txt>
+                        {x.repeat !== 'none' && <Icon name="repeat" size={14} color={t.sub} />}
+                        {!!x.tag && (
+                          <View style={st.tagPill}>
+                            <Txt v="caption" numberOfLines={1}>{x.tag}</Txt>
+                          </View>
+                        )}
+                      </View>
+                      {/* The match in a note or subtask gets its own line, highlighted, instead of trailing the time. */}
+                      {!!noteHit && (
+                        <View style={st.noteHit}>
+                          <Icon name="notes" size={14} color={t.sub} />
+                          <Txt v="sub" numberOfLines={2} style={{ flex: 1 }}>{highlight(noteHit)}</Txt>
+                        </View>
+                      )}
                     </View>
                     {x.date === null && <Icon name="chevronRight" size={18} color={t.sub} />}
                   </Press>
@@ -257,10 +278,10 @@ export default function SearchScreen() {
                     <CheckCircle done={done} color={x.color} size={26} label={x.title}
                       onPress={() => toggleDone(x, x.repeat === 'daily' ? today : x.date!)} />
                   )}
-                  </View>
+                  </Animated.View>
                 );
               })}
-            </View>
+            </Animated.View>
           </View>
         ))}
       </ScrollView>
@@ -291,9 +312,10 @@ const useSt = makeStyles((t) => ({
   // Header, search field, filter chips and results share one reading column on
   // wide screens; on a phone the max width never binds.
   column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
-  chrome: { paddingHorizontal: 20 },
-  h1: { paddingHorizontal: 20, paddingTop: 14 },
+  chrome: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 20, paddingTop: 12 },
+  roundBtn: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   search: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -301,20 +323,22 @@ const useSt = makeStyles((t) => ({
     borderRadius: R.control,
     borderWidth: 1.5,
     borderColor: t.line,
-    marginTop: 14,
     paddingHorizontal: 14,
-    height: 54,
+    height: 48,
   },
   input: { flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text },
-  segWrap: { flexGrow: 0, marginHorizontal: 20, marginVertical: 14, borderRadius: R.full, backgroundColor: t.surface },
+  segWrap: { flexGrow: 0, marginHorizontal: 20, marginTop: 12, marginBottom: 4, borderRadius: R.full, backgroundColor: t.surface },
   seg: { padding: 4, gap: 2 },
   segBtn: { paddingHorizontal: 14, height: 36, borderRadius: R.full, justifyContent: 'center' },
-  filterBtn: { padding: 4 },
-  filterDot: { position: 'absolute', top: 2, right: 2, width: 9, height: 9, borderRadius: 5 },
+  filterDot: { position: 'absolute', top: 9, right: 9, width: 9, height: 9, borderRadius: 5 },
   tagList: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 16 },
   chip: { paddingHorizontal: 14, height: 40, borderRadius: R.full, backgroundColor: t.bg, justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
   chipText: { fontFamily: F.semibold, fontSize: 14, color: t.text },
   results: { paddingHorizontal: 20, paddingBottom: 30 },
+  countLine: { marginTop: 6 },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  tagPill: { paddingHorizontal: 8, paddingVertical: 1, borderRadius: R.full, backgroundColor: t.bg, flexShrink: 1 },
+  noteHit: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 },
   group: { marginTop: 18, marginBottom: 8 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },

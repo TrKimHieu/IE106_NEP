@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   Modal,
   Pressable,
@@ -217,8 +217,15 @@ export function CheckCircle({
   const t = useTheme();
   const reduce = useReducedMotion();
   const scale = useSharedValue(1);
+  // Animate changes only, not the first render: a list of done rows should not all bounce on open.
+  const first = useRef(true);
   useEffect(() => {
-    if (done && !reduce) scale.value = withSequence(withTiming(0.8, { duration: 0 }), withTiming(1, TIMING.base));
+    if (first.current) { first.current = false; return; }
+    if (reduce) return;
+    // Ticking grows into place; unticking gives a small shrink so it registers too.
+    scale.set(done
+      ? withSequence(withTiming(0.8, { duration: 0 }), withTiming(1, TIMING.base))
+      : withSequence(withTiming(0.85, TIMING.fast), withTiming(1, TIMING.fast)));
   }, [done, reduce, scale]);
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   const ring = taskInk(color, t);

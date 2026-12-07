@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { countedOn as countedOnDay } from '@/lib/taskSchedule';
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
@@ -240,9 +241,9 @@ export function isDone(t: Task, date: string): boolean {
   return t.doneDates.includes(date);
 }
 
-/** Tasks completed on `date` (daily tasks count once per day). */
+/** Tasks completed on `date`: the same set the day's "x/y việc xong" counts, so the week chart matches the Hôm nay card. */
 export function doneOn(tasks: Task[], date: string): number {
-  return tasks.filter((t) => t.doneDates.includes(date)).length;
+  return countedOnDay(tasks, date).filter((t) => t.doneDates.includes(date)).length;
 }
 
 /** Current streak: same rule as badges and stats (real scheduled tasks, earned rest days bridge misses). */
