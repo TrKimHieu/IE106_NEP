@@ -246,9 +246,7 @@ export default function SearchScreen() {
                     style={st.rowMain}
                     accessibilityRole="button"
                     onPress={() => setOpen({ id: x.id, date: x.date === null ? null : x.repeat === 'daily' ? today : x.date })}>
-                    <View style={{ opacity: done ? 0.45 : 1 }}>
-                      <IconBubble icon={x.icon} color={x.color} filled size={40} />
-                    </View>
+                    <IconBubble icon={x.icon} color={x.color} filled={!done} size={40} />
                     <View style={{ flex: 1 }}>
                       <Txt v="title" style={done && st.done} numberOfLines={1}>
                         {highlight(x.title)}

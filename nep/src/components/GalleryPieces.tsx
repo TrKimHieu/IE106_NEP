@@ -202,9 +202,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
       return (
         <View style={{ backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 }}>
-            <View style={{ opacity: done ? 0.45 : 1 }}>
-              <IconBubble icon="school" color={blue} filled size={40} />
-            </View>
+            <IconBubble icon="school" color={blue} filled={!done} size={40} />
             <View style={{ flex: 1 }}>
               <Txt v="title" style={done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }}>
                 Học IE106

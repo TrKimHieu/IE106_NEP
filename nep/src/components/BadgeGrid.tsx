@@ -19,8 +19,8 @@ export function BadgeGrid({ tasks, onOpen }: { tasks: Task[]; onOpen: (badge: Ba
         return (
           <Press key={b.id} onPress={() => onOpen(b, s)} style={st.cell}
             accessibilityRole="button" accessibilityLabel={`${b.title}: ${b.note}. ${s.done ? 'Đã mở, bấm để chia sẻ' : `Tiến độ ${s.have} trên ${s.goal}, bấm để xem cách mở`}`}>
-            {/* Only the medal fades when locked; fading the label too pushed it below readable contrast. */}
-            <View style={[st.medal, { backgroundColor: s.done ? t.accent : mix(t.sub, t.surface, 0.25) }, !s.done && { opacity: 0.55 }]}>
+            {/* Locked = grey medal, no opacity: faded, its icon dropped below 3:1 on dark. */}
+            <View style={[st.medal, { backgroundColor: s.done ? t.accent : mix(t.sub, t.surface, 0.18) }]}>
               <Icon name={b.icon} size={22} color={s.done ? t.onAccent : t.sub} />
             </View>
             <Txt v="caption" numberOfLines={2} color={s.done ? t.text : t.sub} style={{ textAlign: 'center' }}>{b.title}</Txt>

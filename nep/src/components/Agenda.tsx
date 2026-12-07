@@ -42,9 +42,8 @@ export function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task;
         <Txt v="mono" style={st.time}>
           {when}
         </Txt>
-        <View style={{ opacity: done ? 0.45 : 1 }}>
-          <IconBubble icon={task.icon} color={task.color} filled size={34} />
-        </View>
+        {/* Done = soft tint with readable ink; opacity made the icon unreadable on dark. */}
+        <IconBubble icon={task.icon} color={task.color} filled={!done} size={34} />
         <View style={{ flex: 1 }}>
           <Txt v="label" numberOfLines={1} style={done && st.done}>
             {task.title}

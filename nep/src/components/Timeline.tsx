@@ -344,8 +344,9 @@ export function TaskRow({
           />
           {/* Opaque backing: a faded (done) bubble must hide the rail behind it, not let it cut through. */}
           <View style={{ backgroundColor: t.surface, borderRadius: BUBBLE / 2 }}>
-            <Press onPress={open} accessible={false} style={{ opacity: done ? 0.45 : 1 }}>
-              <IconBubble icon={task.icon} color={task.color} filled={started} size={BUBBLE} height={h} />
+            {/* Done = the soft tint with readable ink, not 45% opacity: faded, the icon fell to ~2:1 on dark. */}
+            <Press onPress={open} accessible={false}>
+              <IconBubble icon={task.icon} color={task.color} filled={started && !done} size={BUBBLE} height={h} />
             </Press>
           </View>
         </View>
