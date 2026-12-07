@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { GestureDetector, ScrollView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   FadeIn,
@@ -245,12 +245,24 @@ export default function TimelineScreen() {
             <ModeTab key={m.key} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
           ))}
         </View>
-        <Press onPress={() => setCalendar(true)} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel={`Đang xem ${title}. Mở lịch tháng`}>
-          <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
-        </Press>
-        {!showsToday && (
-          <Press onPress={() => { setDir(date < today ? 1 : -1); setDate(today); }} style={[st.chipBtn, compact && st.chipBtnCompact]} accessibilityRole="button" accessibilityLabel="Về hôm nay">
-            <Txt v="label">Hôm nay</Txt>
+        {/* One button, two jobs. Away from today it shows today's date and jumps back;
+            on today it is the month calendar. Month mode is already a calendar, so it only
+            appears there to come back to this month. */}
+        {(!showsToday || mode !== 'month') && (
+          <Press
+            onPress={() => (showsToday ? setCalendar(true) : (setDir(date < today ? 1 : -1), setDate(today)))}
+            style={[st.iconBtn, compact && st.iconBtnCompact, !showsToday && { backgroundColor: t.accent }]}
+            accessibilityRole="button"
+            accessibilityLabel={showsToday ? `Đang xem ${title}. Mở lịch tháng` : `Về hôm nay, ngày ${parseKey(today).getDate()}`}>
+            {showsToday ? (
+              <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
+            ) : (
+              // A drawn page, not the system glyph: its grid lines would run through the number.
+              <View style={[st.todayPage, { borderColor: t.onAccent }]}>
+                <View style={[st.todayBar, { backgroundColor: t.onAccent }]} />
+                <Text style={[st.todayNum, { color: t.onAccent }]}>{parseKey(today).getDate()}</Text>
+              </View>
+            )}
           </Press>
         )}
         <Press onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
@@ -365,14 +377,9 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   iconBtnCompact: { width: 40, height: 40 },
-  chipBtn: {
-    height: 48,
-    paddingHorizontal: 16,
-    borderRadius: R.full,
-    backgroundColor: t.surface,
-    justifyContent: 'center',
-  },
-  chipBtnCompact: { height: 40, paddingHorizontal: 12 },
+  todayPage: { width: 24, height: 24, borderWidth: 2, borderRadius: 6, alignItems: 'center', overflow: 'hidden' },
+  todayBar: { alignSelf: 'stretch', height: 5 },
+  todayNum: { fontFamily: F.bold, fontSize: 11, lineHeight: 14, fontVariant: ['tabular-nums'] },
   segment: { flex: 1, maxWidth: SEG_DAY + 40, flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.full, padding: 4 },
   period: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingBottom: 4 },
   // The selected slot, drawn behind the labels and animated as one piece so it
