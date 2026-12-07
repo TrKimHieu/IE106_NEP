@@ -11,8 +11,6 @@ export const TAB_BAR_HEIGHT_COMPACT = 50;
 
 /** Chrome-free height below which screens switch to their short (landscape / split-screen) layout. */
 const SHORT_H = 520;
-/** Width from which the timeline's day/week/month switch can share the title row. */
-export const INLINE_MODE_SWITCH_W = 540;
 /** Comfortable reading column on wide screens. */
 export const CONTENT_MAX_WIDTH = 720;
 

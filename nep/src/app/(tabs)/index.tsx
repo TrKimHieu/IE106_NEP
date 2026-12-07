@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { GestureDetector, ScrollView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   FadeIn,
   FadeInLeft,
@@ -16,6 +16,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { MonthView, WeekView } from '@/components/Agenda';
 import { DayBacklog } from '@/components/DayBacklog';
@@ -28,16 +29,14 @@ import { Press, Sheet, Txt } from '@/components/ui';
 import { WeekStrip, weekStripHeight } from '@/components/WeekStrip';
 import { countedOn, isDone, tasksOn, unscheduledOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
-import { INLINE_MODE_SWITCH_W, useViewport } from '@/lib/responsive';
+import { useViewport } from '@/lib/responsive';
 import { EASE_OUT, SWITCH_DELAY, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, addDays, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
 type Mode = 'day' | 'week' | 'month';
-/** Width the day/week/month switch keeps in day mode; it grows to fill the row for week/month. */
+/** Comfortable width for the day/week/month switch; it may shrink on narrow phones. */
 const SEG_DAY = 264;
-/** Width the switch keeps on a short-and-wide screen, where it sits in the title row. */
-const SEG_INLINE = 216;
 const MODES: { key: Mode; label: string }[] = [
   { key: 'day', label: 'Ngày' },
   { key: 'week', label: 'Tuần' },
@@ -174,7 +173,23 @@ export default function TimelineScreen() {
   const title = mode === 'day' ? `${d.getDate()} tháng ${d.getMonth() + 1}` : mode === 'week' ? fmtWeekRange(monday) : `Tháng ${d.getMonth() + 1}`;
 
   // Functional update: quick repeated taps each step from the latest date, never a stale one.
-  const shift = (n: number) => setDate((cur) => (mode === 'week' ? addDays(cur, n * 7) : addMonths(cur, n)));
+  const shift = (n: number) => {
+    setDir(n);
+    haptic.tick();
+    setDate((cur) => (mode === 'week' ? addDays(cur, n * 7) : addMonths(cur, n)));
+  };
+  // Week/month page by swiping the content sideways; vertical drags still scroll the list.
+  const swipe = usePanGesture({
+    enabled: mode !== 'day',
+    activeOffsetX: [-20, 20],
+    failOffsetY: [-15, 15],
+    onDeactivate: (e) => {
+      'worklet';
+      if (Math.abs(e.translationX) > 60) scheduleOnRN(shift, e.translationX < 0 ? 1 : -1);
+    },
+  });
+  // Which period is on screen: the key that makes the content slide in on a change.
+  const periodKey = mode === 'week' ? monday : mode === 'month' ? date.slice(0, 7) : 'day';
   const openOn = (x: Task, k: string) => setOpen({ id: x.id, date: k });
   const showDay = (k: string) => {
     setDate(k);
@@ -182,41 +197,21 @@ export default function TimelineScreen() {
   };
 
   const vp = useViewport(true);
-  // Landscape phones are short but wide: drop the kicker, shrink the chrome and
-  // keep the mode switch on the title row so the timeline keeps real height.
+  // Short screens (landscape) shrink the chrome so the timeline keeps real height.
   const compact = vp.short;
-  // A 568×320 landscape phone is short enough to need the inline switch too, so
-  // this is driven by width rather than the tablet-ish `wide` breakpoint.
-  const inlineModes = compact && vp.width >= INLINE_MODE_SWITCH_W;
 
-  const arrowW = compact ? 96 : 112;
-  // Day mode has nothing to page through, so the switch keeps its own width and
-  // sits centred; week/month slide it left as the period arrows grow out of the
-  // right edge, instead of the switch sitting off-centre behind two invisible
-  // 48dp buttons that still held space.
-  const [rowW, setRowW] = useState(0);
-  const narrowW = Math.min(rowW > 0 ? rowW : SEG_DAY, SEG_DAY);
-  const wideW = rowW > 0 ? rowW - arrowW : narrowW;
   // Reduce Motion keeps the change but drops the travel, so nothing slides.
   const reduce = useReducedMotion();
   const dur = reduce ? 0 : TIMING.screen.duration;
+  // The switch fills what the row leaves; the pill's width follows its measured size.
+  const [segW, setSegW] = useState(SEG_DAY);
 
-  const expand = useSharedValue(mode === 'day' ? 0 : 1);
-  useEffect(() => {
-    expand.value = withTiming(mode === 'day' ? 0 : 1, { duration: dur, easing: EASE_OUT });
-  }, [mode, dur, expand]);
-  const segStyle = useAnimatedStyle(() => ({ width: narrowW + (wideW - narrowW) * expand.value }));
-  const arrowStyle = useAnimatedStyle(() => ({ width: arrowW * expand.value, opacity: expand.value }));
-
-  // The selected-slot pill glides between slots on the same clock as the switch.
-  // Its width comes from the switch's own formula ((width - 8) / 3 for the three
-  // equal slots) so it stays aligned even while the switch is growing.
+  // The selected-slot pill glides between slots ((width - 8) / 3 for the three equal slots).
   const tab = useSharedValue(modeIndex);
   useEffect(() => {
     tab.value = withTiming(modeIndex, { duration: dur, easing: EASE_OUT });
   }, [modeIndex, dur, tab]);
   const pillStyle = useAnimatedStyle(() => {
-    const segW = inlineModes ? SEG_INLINE : narrowW + (wideW - narrowW) * expand.value;
     const w = (segW - 8) / 3;
     return { width: w, transform: [{ translateX: tab.value * w }] };
   });
@@ -240,72 +235,21 @@ export default function TimelineScreen() {
     ? FadeIn.duration(160)
     : (dir > 0 ? FadeInRight : FadeInLeft).duration(TIMING.screen.duration).delay(SWITCH_DELAY).easing(EASE_OUT);
 
-  // Day / Week / Month switch, plus the period arrows when not in day mode.
-  // Rendered inside the title row on wide-short screens and in its own row otherwise.
-  const modes = (
-    <>
-      <Animated.View style={[st.segment, inlineModes ? st.segmentInline : segStyle]} accessibilityRole="tablist">
-        <Animated.View style={[st.pill, { backgroundColor: t.accent }, pillStyle]} />
-        {MODES.map((m, i) => (
-          <ModeTab
-            key={m.key}
-            label={m.label}
-            index={i}
-            progress={tab}
-            selected={m.key === mode}
-            compact={compact}
-            onPress={() => go(m.key)}
-          />
-        ))}
-      </Animated.View>
-      <Animated.View
-        style={[st.arrows, arrowStyle]}
-        pointerEvents={mode === 'day' ? 'none' : 'auto'}
-        accessibilityElementsHidden={mode === 'day'}
-        importantForAccessibility={mode === 'day' ? 'no-hide-descendants' : 'auto'}>
-        <Press
-          onPress={() => shift(-1)}
-          disabled={mode === 'day'}
-          style={[st.iconBtn, compact && st.iconBtnCompact]}
-          accessibilityRole="button"
-          accessibilityLabel={mode === 'week' ? 'Tuần trước' : 'Tháng trước'}>
-          <Icon name="chevronLeft" size={20} color={t.text} />
-        </Press>
-        <Press
-          onPress={() => shift(1)}
-          disabled={mode === 'day'}
-          style={[st.iconBtn, compact && st.iconBtnCompact]}
-          accessibilityRole="button"
-          accessibilityLabel={mode === 'week' ? 'Tuần sau' : 'Tháng sau'}>
-          <Icon name="chevronRight" size={20} color={t.text} />
-        </Press>
-      </Animated.View>
-    </>
-  );
-
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
+      {/* No date title: the switch takes the top row, with the month calendar and "Hôm nay" beside it. */}
       <View style={[st.header, compact && st.headerCompact]}>
-        {/* The title is the date picker: a separate "dd/mm ▾" chip repeated the same date and crowded the row. */}
-        <Press
-          onPress={() => mode !== 'week' && setCalendar(true)}
-          disabled={mode === 'week'}
-          style={{ flex: 1 }}
-          accessibilityRole={mode === 'week' ? 'header' : 'button'}
-          accessibilityLabel={mode === 'week' ? title : `Đang xem ${title}. Chọn ngày khác`}>
-          {!compact && <Txt v="sub">{kicker}</Txt>}
-          <View style={st.titleRow}>
-            {/* Fixed step down (not auto-shrink) when the "Hôm nay" chip also needs the row. */}
-            <Txt v={compact || !showsToday ? 'h1' : 'display'} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {title}
-            </Txt>
-            {/* A calendar glyph says "tap for the month" better than a bare chevron. */}
-            {mode !== 'week' && <Icon name="calendar" size={compact || !showsToday ? 20 : 24} color={t.sub} />}
-          </View>
+        <View style={st.segment} accessibilityRole="tablist" onLayout={(e) => setSegW(e.nativeEvent.layout.width)}>
+          <Animated.View style={[st.pill, { backgroundColor: t.accent }, pillStyle]} />
+          {MODES.map((m, i) => (
+            <ModeTab key={m.key} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
+          ))}
+        </View>
+        <Press onPress={() => setCalendar(true)} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel={`Đang xem ${title}. Mở lịch tháng`}>
+          <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
         </Press>
-        {inlineModes && <View style={st.modesInline}>{modes}</View>}
         {!showsToday && (
-          <Press onPress={() => setDate(today)} style={[st.chipBtn, compact && st.chipBtnCompact]} accessibilityRole="button" accessibilityLabel="Về hôm nay">
+          <Press onPress={() => { setDir(date < today ? 1 : -1); setDate(today); }} style={[st.chipBtn, compact && st.chipBtnCompact]} accessibilityRole="button" accessibilityLabel="Về hôm nay">
             <Txt v="label">Hôm nay</Txt>
           </Press>
         )}
@@ -314,11 +258,20 @@ export default function TimelineScreen() {
         </Press>
       </View>
 
-      {!inlineModes && (
+      {/* Week/month name their range here (the title row is gone); swipe the content to page. */}
+      {mode !== 'day' && (
         <View
-          style={[st.modeRow, compact && st.modeRowCompact]}
-          onLayout={(e) => setRowW(e.nativeEvent.layout.width - 40)}>
-          {modes}
+          style={st.period}
+          accessible
+          accessibilityRole="adjustable"
+          accessibilityLabel={`${kicker}, ${title}`}
+          accessibilityHint="Vuốt lên hoặc xuống để đổi kỳ"
+          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+          onAccessibilityAction={(e) => shift(e.nativeEvent.actionName === 'increment' ? 1 : -1)}>
+          <Icon name="chevronLeft" size={14} color={t.sub} />
+          <Txt v="label">{title}</Txt>
+          <Txt v="sub">· {kicker}</Txt>
+          <Icon name="chevronRight" size={14} color={t.sub} />
         </View>
       )}
 
@@ -336,8 +289,9 @@ export default function TimelineScreen() {
         {/* Keyed by mode: the old view leaves while the new one arrives a beat
             later from the side the switch moved towards, so a mode change reads
             as one morph instead of a hard cut. */}
+        <GestureDetector gesture={swipe}>
         <Animated.View
-          key={mode}
+          key={`${mode}:${periodKey}`}
           style={{ flex: 1 }}
           entering={layoutAnim(enter)}
           exiting={layoutAnim(FadeOut.duration(140))}>
@@ -379,6 +333,7 @@ export default function TimelineScreen() {
             </>
           )}
         </Animated.View>
+        </GestureDetector>
       </View>
 
       <TaskSheet task={openTask} date={open?.date ?? date} onClose={() => setOpen(null)} />
@@ -410,7 +365,6 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   iconBtnCompact: { width: 40, height: 40 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   chipBtn: {
     height: 48,
     paddingHorizontal: 16,
@@ -419,13 +373,8 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   chipBtnCompact: { height: 40, paddingHorizontal: 12 },
-  modesInline: { flexDirection: 'row', alignItems: 'center' },
-  modeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 12 },
-  modeRowCompact: { paddingBottom: 8 },
-  // Width is driven by the mode (see segStyle); `flex: 1` would override it.
-  segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.full, padding: 4 },
-  // Inside the title row the switch keeps a fixed width so the date keeps its space.
-  segmentInline: { flex: 0, width: SEG_INLINE },
+  segment: { flex: 1, maxWidth: SEG_DAY + 40, flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.full, padding: 4 },
+  period: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingBottom: 4 },
   // The selected slot, drawn behind the labels and animated as one piece so it
   // glides between slots. Absolute children sit against the padding box, so
   // `0` here already clears the switch's own `padding: 4`.
@@ -433,9 +382,6 @@ const useSt = makeStyles((t) => ({
   // Height is animated (see stripStyle); clipping lets the week capsules retreat
   // behind the edge instead of spilling over the week/month view.
   strip: { overflow: 'hidden' },
-  // Grows from 0 to two 48dp buttons as the mode leaves day; clipped so the
-  // buttons slide out from behind the switch instead of popping into place.
-  arrows: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 8, overflow: 'hidden' },
   segItem: { flex: 1, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   segItemCompact: { height: 34 },
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
