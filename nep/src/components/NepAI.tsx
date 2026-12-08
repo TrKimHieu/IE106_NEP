@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useFeedback, useToastSpace } from './Feedback';
 import { Icon } from './Icon';
-import { Mascot } from './mascot';
+import { MASCOT_BG, Mascot } from './mascot';
 import { TimeWheel } from './TimeWheel';
 import { Button, CheckCircle, IconBubble, Press, Sheet, Txt } from './ui';
 import { PROMPTS, VOICE_SAMPLE, dayLabel, freeMinutes, clashes, intentOf, lateTasks, mockPlan, replyFor, retime, type Intent, type PlanItem } from '@/lib/aiMock';
@@ -39,7 +39,6 @@ export function NepAI() {
 }
 
 function Bubble({ onPress }: { onPress: () => void }) {
-  const t = useTheme();
   const st = useSt();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -90,11 +89,11 @@ function Bubble({ onPress }: { onPress: () => void }) {
   return (
     <Animated.View
       {...pan.panHandlers}
-      style={[st.bubble, { backgroundColor: t.accent, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}
+      style={[st.bubble, { backgroundColor: MASCOT_BG, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}
       accessibilityRole="button"
       accessibilityLabel="Mở Nếp AI">
       {/* The LEARN mascot's face on the accent bubble: body and bubble share the accent, so only the face shows. */}
-      <Mascot state="idle" size={SIZE} />
+      <Mascot state="idle" size={SIZE * 0.82} />
     </Animated.View>
   );
 }
@@ -216,8 +215,8 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
     <Sheet visible={open} onClose={onClose} style={{ height: height * 0.85 }}>
       <View style={st.head}>
         {/* The mascot reacts: listens while you talk, thinks while it answers. */}
-        <View style={[st.headMascot, { backgroundColor: t.accent }]}>
-          <Mascot state={listening ? 'listening' : typing ? 'thinking' : 'happy'} size={40} />
+        <View style={[st.headMascot, { backgroundColor: MASCOT_BG }]}>
+          <Mascot state={listening ? 'listening' : typing ? 'thinking' : 'happy'} size={33} />
         </View>
         <View style={{ flex: 1 }}>
           <Txt v="title">Nếp AI</Txt>
@@ -411,7 +410,7 @@ const useSt = makeStyles((t) => ({
   bubble: {
     position: 'absolute', left: 0, top: 0, width: SIZE, height: SIZE, borderRadius: SIZE / 2, alignItems: 'center', justifyContent: 'center',
     shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8,
-    // Ring in the page colour: the accent bubble used to melt into accent cards under it.
+    // Ring in the page colour: keeps the bubble apart from cards under it.
     borderWidth: 3, borderColor: t.bg,
   },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 8 },

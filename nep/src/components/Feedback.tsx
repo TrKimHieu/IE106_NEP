@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Mascot } from './mascot';
+import { MASCOT_BG, Mascot } from './mascot';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -167,7 +167,7 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
       <View pointerEvents="box-none" style={st.partyCenter}>
         <Animated.View style={[st.partyCard, scrim]}>
           <Animated.View style={[st.partyBadge, badge]}>
-            <Mascot state="celebrate" size={110} />
+            <Mascot state="celebrate" size={80} />
           </Animated.View>
           <Txt v="h1" style={{ textAlign: 'center' }} accessibilityRole="header">
             Xong hết rồi!
@@ -310,7 +310,7 @@ const useSt = makeStyles((t) => ({
     width: 96,
     height: 96,
     borderRadius: R.full,
-    backgroundColor: t.accent,
+    backgroundColor: MASCOT_BG,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { R, makeStyles, useTheme } from '@/lib/theme';
+import { R, makeStyles } from '@/lib/theme';
 
 import { Txt } from '../ui';
-import { Mascot, type MascotState } from './index';
+import { MASCOT_BG, Mascot, type MascotState } from './index';
 
 /**
  * The mascot saying one thing: the same piece for the guide tour, popups and reminders
@@ -23,12 +23,11 @@ export function MascotSay({
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
-  const t = useTheme();
   const st = useSt();
   return (
     <View style={[stack ? st.stack : st.row, style]}>
-      <View style={[st.disc, { width: size, height: size, borderRadius: size / 2, backgroundColor: t.accent }]}>
-        <Mascot state={state} size={size} />
+      <View style={[st.disc, { width: size, height: size, borderRadius: size / 2, backgroundColor: MASCOT_BG }]}>
+        <Mascot state={state} size={size * 0.82} />
       </View>
       <View style={[st.bubble, stack ? st.bubbleStack : st.bubbleRow]}>
         {typeof children === 'string' ? <Txt v="body">{children}</Txt> : children}

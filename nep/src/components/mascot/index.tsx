@@ -1,44 +1,14 @@
-/* eslint-disable react-hooks/refs -- Animated.Value kept in useRef().current is the standard React Native Animated pattern (ported as-is from LEARN). */
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
-import Svg, { Circle, Path } from 'react-native-svg';
-
-import { onAccent, useTheme } from '@/lib/theme';
-import {
-  BLINK,
-  BODY_R,
-  DEFAULT_GAZE,
-  EXPRESSIONS,
-  EXPR_CADENCE,
-  GAZE,
-  GAZE_TRAVEL,
-  LOOK_AROUND,
-  MOTION,
-  MOUTHS,
-  MOUTH_STROKE,
-  POOLS,
-  VIEW_BOX,
-  mouthFrame,
-  mouthPath,
-  ringCentre,
-  toPath,
-  type CircleState,
-  type Ring,
-} from './circle-data';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 /**
- * Mascot Circle — bản mobile, dựng trên CHÍNH dữ liệu của bản web (`circle-data.ts` sinh từ vendor
- * Blob Studio): 25 hình mắt, miệng treo theo mắt, bộ biểu cảm xoay vòng theo trạng thái, nhịp chớp
- * mắt và chuyển động thân (`MOTION`). Bỏ phần hiệu ứng (sao chổi, pháo giấy quanh mascot) — web
- * cũng tắt (`effects={false}`) vì chúng phá luật đơn sắc.
- *
- * Cùng giới hạn vị trí HANDBOOK §13.1 `[SPEC]`: empty state, tiến độ AI Job, lỗi, `celebrate` khi
- * qua bài. Union hẹp như web — state ngoài phạm vi hỏng typecheck. Màu: thân là màu nút chính,
- * mặt là màu panel (ADR 001 của app — không cặp đen tuyền/trắng).
+ * Hạt Nếp: the app's own mascot, a white rice grain held in its brown husk.
+ * Drawn here (no vendor data). Lively the way animated mascots are: it blinks,
+ * glances around, and each mood has its own eyes, mouth and body motion.
  */
-export type MascotState = Extract<
-  CircleState,
+export type MascotState =
   | 'sleeping'
   | 'idle'
   | 'bored'
@@ -53,208 +23,183 @@ export type MascotState = Extract<
   | 'sad'
   | 'confused'
   | 'listening'
-  | 'excited'
->;
+  | 'excited';
 
-const MORPH_MS = 380;
-const BLINK_MS = 320;
-const GX = DEFAULT_GAZE.x * GAZE_TRAVEL.x;
-const GY = DEFAULT_GAZE.y * GAZE_TRAVEL.y;
+// Fixed colours: the mascot reads as a rice grain in every theme and accent.
+const GRAIN = '#FFFFFF';
+const HUSK = '#B97A56';
+const INK = '#1E1E1E';
+const VIEW_BOX = '-11 0 122 122';
+/** Eye line, as a fraction of the box height: blinking squashes around it. */
+const EYE_ORIGIN = '50% 37%';
 
-type Pose = { rings: Ring[]; mouth: number[]; gaze: [number, number] };
+const GRAIN_PATH = 'M53 4 C 68 16, 86 42, 86 66 C 86 90, 70 104, 50 104 C 30 104, 14 90, 14 66 C 14 42, 36 16, 53 4 Z';
+const HUSK_PATH = 'M6 40 C 30 42, 46 60, 54 86 C 62 74, 76 68, 92 66 C 94 96, 74 116, 52 116 C 28 116, 10 98, 6 40 Z';
 
-const poseOf = (i: number): Pose => ({ rings: EXPRESSIONS[i]!, mouth: MOUTHS[i]!, gaze: GAZE[i]! });
+type Eyes = 'open' | 'happy' | 'closed' | 'wide' | 'sad' | 'half';
+type Mouth = 'none' | 'smile' | 'frown' | 'o';
+type Motion = { bob: number; period: number; tilt: number; pulse: number; jitter?: boolean };
 
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const MOOD: Record<MascotState, { eyes: Eyes; mouth: Mouth; gaze?: [number, number]; lean?: number; motion: Motion }> = {
+  idle: { eyes: 'open', mouth: 'none', motion: { bob: 2, period: 2400, tilt: 0, pulse: 0 } },
+  listening: { eyes: 'open', mouth: 'none', lean: 6, motion: { bob: 1.5, period: 1800, tilt: 3, pulse: 0 } },
+  thinking: { eyes: 'open', mouth: 'none', gaze: [3, -3], motion: { bob: 1, period: 2600, tilt: 4, pulse: 0 } },
+  working: { eyes: 'open', mouth: 'none', gaze: [0, 2], motion: { bob: 2, period: 800, tilt: 0, pulse: 0 } },
+  progress: { eyes: 'open', mouth: 'none', gaze: [0, 2], motion: { bob: 2, period: 800, tilt: 0, pulse: 0 } },
+  uploading: { eyes: 'open', mouth: 'none', gaze: [0, -3], motion: { bob: 3, period: 900, tilt: 0, pulse: 0 } },
+  happy: { eyes: 'happy', mouth: 'smile', motion: { bob: 3, period: 1200, tilt: 2, pulse: 0 } },
+  proud: { eyes: 'happy', mouth: 'smile', lean: -4, motion: { bob: 1.5, period: 2000, tilt: 0, pulse: 0.03 } },
+  celebrate: { eyes: 'happy', mouth: 'o', motion: { bob: 9, period: 620, tilt: 5, pulse: 0.05 } },
+  excited: { eyes: 'wide', mouth: 'o', motion: { bob: 6, period: 520, tilt: 0, pulse: 0.04 } },
+  alerting: { eyes: 'wide', mouth: 'none', motion: { bob: 0, period: 140, tilt: 0, pulse: 0, jitter: true } },
+  sad: { eyes: 'sad', mouth: 'frown', gaze: [0, 3], motion: { bob: 1, period: 3200, tilt: 0, pulse: 0 } },
+  bored: { eyes: 'half', mouth: 'none', gaze: [-2, 1], motion: { bob: 1, period: 3600, tilt: 3, pulse: 0 } },
+  confused: { eyes: 'open', mouth: 'none', lean: -8, gaze: [2, -1], motion: { bob: 1, period: 2200, tilt: 2, pulse: 0 } },
+  sleeping: { eyes: 'closed', mouth: 'none', motion: { bob: 0, period: 3200, tilt: 0, pulse: 0.025 } },
+};
 
-function mix(a: Pose, b: Pose, t: number): Pose {
-  return {
-    rings: a.rings.map((ring, r) => ring.map((p, k) => {
-      const q = b.rings[r]?.[k] ?? p;
-      return [lerp(p[0], q[0], t), lerp(p[1], q[1], t)] as [number, number];
-    })),
-    mouth: a.mouth.map((v, k) => lerp(v, b.mouth[k] ?? v, t)),
-    gaze: [lerp(a.gaze[0], b.gaze[0], t), lerp(a.gaze[1], b.gaze[1], t)],
-  };
+function EyeShapes({ eyes }: { eyes: Eyes }) {
+  const arc = (d: string, w = 5) => <Path d={d} stroke={INK} strokeWidth={w} fill="none" strokeLinecap="round" />;
+  switch (eyes) {
+    case 'happy':
+      return <>{arc('M35 44 Q41 34 47 44')}{arc('M57 46 Q63 36 69 46')}</>;
+    case 'closed':
+      return <>{arc('M35 42 Q41 47 47 42', 4)}{arc('M57 44 Q63 49 69 44', 4)}</>;
+    case 'wide':
+      return <><Circle cx={41} cy={41} r={8} fill={INK} /><Circle cx={63} cy={43} r={8} fill={INK} /></>;
+    case 'sad':
+      return (
+        <>
+          <Rect x={37} y={36} width={9} height={16} rx={4.5} fill={INK} transform="rotate(-14 41 44)" />
+          <Rect x={59} y={38} width={9} height={16} rx={4.5} fill={INK} transform="rotate(14 63 46)" />
+        </>
+      );
+    case 'half':
+      return (
+        <>
+          <Rect x={36} y={40} width={10} height={9} rx={4} fill={INK} />
+          <Rect x={58} y={42} width={10} height={9} rx={4} fill={INK} />
+        </>
+      );
+    default:
+      // The sketch's eyes: two tall capsules, the left one leaning with the grain's tip.
+      return (
+        <>
+          <Rect x={36} y={30} width={10} height={22} rx={5} fill={INK} transform="rotate(8 41 41)" />
+          <Rect x={58} y={32} width={10} height={22} rx={5} fill={INK} transform="rotate(-4 63 43)" />
+        </>
+      );
+  }
 }
 
-/** Nhắm nhanh, mở chậm — như `blinkScale` của vendor. */
-function blinkScale(t: number) {
-  return Math.max(t < 0.42 ? 1 - t / 0.42 : (t - 0.42) / 0.58, 0.04);
+function MouthShape({ mouth }: { mouth: Mouth }) {
+  if (mouth === 'smile') return <Path d="M45 60 Q52 67 59 60" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />;
+  if (mouth === 'frown') return <Path d="M46 65 Q52 60 58 65" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />;
+  if (mouth === 'o') return <Circle cx={52} cy={63} r={4.5} fill={INK} />;
+  return null;
 }
 
-const between = ([min, max]: [number, number]) => min + Math.random() * (max - min);
-
-/** Bộ máy mặt: đổi biểu cảm theo nhịp của trạng thái, nội suy hình mắt/miệng, chớp mắt. */
-function useFace(state: MascotState, still: boolean) {
-  const pool = POOLS[state];
-  const [frame, setFrame] = useState<{ pose: Pose; blink: number }>(() => ({ pose: poseOf(pool[0]!), blink: 1 }));
-  const shown = useRef(frame.pose);
-  const morph = useRef<{ from: Pose; to: Pose; start: number } | null>(null);
-  const blinkStart = useRef<number | null>(null);
-  const raf = useRef<number | null>(null);
-
+/** A loop that runs while mounted and not reduced; restarts when its inputs change. */
+function useLoop(make: () => Animated.CompositeAnimation | null, deps: unknown[]) {
   useEffect(() => {
-    let alive = true;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-
-    const tick = () => {
-      const now = Date.now();
-      let pose = shown.current;
-      const m = morph.current;
-      if (m) {
-        const t = Math.min(1, (now - m.start) / MORPH_MS);
-        pose = mix(m.from, m.to, 1 - Math.pow(1 - t, 3));
-        if (t >= 1) morph.current = null;
-      }
-      let blink = 1;
-      if (blinkStart.current !== null) {
-        const t = (now - blinkStart.current) / BLINK_MS;
-        if (t >= 1) blinkStart.current = null;
-        else blink = blinkScale(t);
-      }
-      shown.current = pose;
-      if (alive) setFrame({ pose, blink });
-      raf.current = morph.current || blinkStart.current !== null ? requestAnimationFrame(tick) : null;
-    };
-    const kick = () => {
-      if (raf.current === null) raf.current = requestAnimationFrame(tick);
-    };
-    const goTo = (index: number) => {
-      morph.current = { from: shown.current, to: poseOf(index), start: Date.now() };
-      kick();
-    };
-
-    // Vào trạng thái mới: về mặt nghỉ của nó.
-    let current = pool[0]!;
-    if (still) {
-      shown.current = poseOf(current);
-      setFrame({ pose: shown.current, blink: 1 });
-    } else {
-      goTo(current);
-    }
-
-    if (!still && pool.length > 1) {
-      const cycle = () => {
-        timers.push(
-          setTimeout(() => {
-            const choices = pool.filter((i) => i !== current);
-            current = choices[Math.floor(Math.random() * choices.length)] ?? current;
-            goTo(current);
-            cycle();
-          }, between(EXPR_CADENCE[state])),
-        );
-      };
-      cycle();
-    }
-    const blinkEvery = BLINK[state];
-    if (!still && blinkEvery) {
-      const blinkLoop = () => {
-        timers.push(
-          setTimeout(() => {
-            blinkStart.current = Date.now();
-            kick();
-            blinkLoop();
-          }, between(blinkEvery)),
-        );
-      };
-      blinkLoop();
-    }
-
-    return () => {
-      alive = false;
-      timers.forEach(clearTimeout);
-      if (raf.current !== null) cancelAnimationFrame(raf.current);
-      raf.current = null;
-    };
-    // `pool` suy ra từ `state`.
+    const anim = make();
+    anim?.start();
+    return () => anim?.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+export function Mascot({ state, size = 96 }: { state: MascotState; size?: number }) {
+  const still = useReducedMotion();
+  const mood = MOOD[state];
+  const unit = size / 122; // view-box unit -> points
+
+  const [phase] = useState(() => new Animated.Value(0));
+  const [blink] = useState(() => new Animated.Value(1));
+  const [look] = useState(() => new Animated.ValueXY({ x: 0, y: 0 }));
+  const [pop] = useState(() => new Animated.Value(1));
+
+  // Body: one 0..1 phase drives bob, tilt and pulse so they stay in step.
+  useLoop(() => {
+    phase.setValue(0);
+    if (still) return null;
+    const m = mood.motion;
+    return Animated.loop(
+      Animated.timing(phase, { toValue: 1, duration: m.period, easing: m.jitter ? Easing.linear : Easing.inOut(Easing.sin), useNativeDriver: true }),
+    );
   }, [state, still]);
 
-  return frame;
-}
-
-/** Chuyển động thân theo `MOTION[state]` — bob/sway/pulse/jitter/tilt/scale của vendor. */
-function useBodyMotion(state: MascotState, still: boolean, size: number) {
-  const t = useRef(new Animated.Value(0)).current;
-  const jitter = useRef(new Animated.Value(0)).current;
-  const m = MOTION[state];
-  const unit = size / (BODY_R * 2 + 30); // đơn vị mặt → điểm ảnh
-
-  const period = m.bob?.[1] ?? m.sway?.[1] ?? m.pulse?.[1] ?? 0;
-
+  // A small pop on every mood change, so a new face registers.
+  const first = useRef(true);
   useEffect(() => {
-    t.setValue(0);
-    jitter.setValue(0);
+    if (first.current) { first.current = false; return; }
     if (still) return;
-    const anims: Animated.CompositeAnimation[] = [];
-    if (period > 0) {
-      const half = Math.abs(period) / 2;
-      anims.push(
-        Animated.loop(
-          Animated.sequence([
-            Animated.timing(t, { toValue: 1, duration: half, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-            Animated.timing(t, { toValue: 0, duration: half, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-          ]),
-        ),
-      );
-    }
-    if (m.jitter) {
-      const step = Math.max(40, m.jitter[1] / 2);
-      anims.push(
-        Animated.loop(
-          Animated.sequence([
-            Animated.timing(jitter, { toValue: 1, duration: step, useNativeDriver: true }),
-            Animated.timing(jitter, { toValue: -1, duration: step * 2, useNativeDriver: true }),
-            Animated.timing(jitter, { toValue: 0, duration: step, useNativeDriver: true }),
-          ]),
-        ),
-      );
-    }
-    anims.forEach((a) => a.start());
-    return () => anims.forEach((a) => a.stop());
-  }, [state, still, period, m.jitter, t, jitter]);
+    pop.setValue(0.9);
+    Animated.spring(pop, { toValue: 1, friction: 4, useNativeDriver: true }).start();
+  }, [state, still, pop]);
 
-  return useMemo(() => {
-    const transform: ({ translateX: Animated.AnimatedInterpolation<number> } | { translateY: Animated.AnimatedInterpolation<number> } | { rotate: Animated.AnimatedInterpolation<string> | string } | { scale: Animated.AnimatedInterpolation<number> | number })[] = [];
-    if (m.bob) transform.push({ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, -m.bob[0] * unit] }) });
-    if (m.jitter) transform.push({ translateX: jitter.interpolate({ inputRange: [-1, 1], outputRange: [-m.jitter[0] * unit, m.jitter[0] * unit] }) });
-    if (m.sway) transform.push({ rotate: t.interpolate({ inputRange: [0, 1], outputRange: [`${-m.sway[0]}deg`, `${m.sway[0]}deg`] }) });
-    if (m.tilt) transform.push({ rotate: `${m.tilt}deg` });
-    if (m.pulse) transform.push({ scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 1 + m.pulse[0]] }) });
-    if (m.scale) transform.push({ scale: m.scale });
-    return transform;
-  }, [m, t, jitter, unit]);
-}
+  // Blink every few seconds, only for eyes that are open.
+  const canBlink = mood.eyes === 'open' || mood.eyes === 'wide' || mood.eyes === 'sad' || mood.eyes === 'half';
+  useEffect(() => {
+    if (still || !canBlink) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      timer = setTimeout(() => {
+        Animated.sequence([
+          Animated.timing(blink, { toValue: 0.1, duration: 70, useNativeDriver: true }),
+          Animated.timing(blink, { toValue: 1, duration: 90, useNativeDriver: true }),
+        ]).start(next);
+      }, 2200 + Math.random() * 2800);
+    };
+    next();
+    return () => clearTimeout(timer);
+  }, [still, canBlink, blink]);
 
-// Nếp: chép từ LEARN (apps/mobile/src/components/mascot). Thân là màu nhấn, mặt là màu chữ đọc được trên nó.
-export function Mascot({ state, size = 96 }: { state: MascotState; size?: number }) {
-  const t = useTheme();
-  const face = onAccent(t.accent);
-  const still = useReducedMotion();
-  const { pose, blink } = useFace(state, still);
-  const transform = useBodyMotion(state, still, size);
+  // Gaze: a mood's fixed look, or (idle) glancing around now and then.
+  useEffect(() => {
+    const go = (x: number, y: number) => Animated.spring(look, { toValue: { x: x * unit, y: y * unit }, friction: 6, useNativeDriver: true }).start();
+    const [gx, gy] = mood.gaze ?? [0, 0];
+    go(gx, gy);
+    if (still || state !== 'idle') return;
+    const id = setInterval(() => go((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 4), 2600);
+    return () => clearInterval(id);
+  }, [state, still, unit, look, mood.gaze]);
 
-  // Đặt mắt: hướng nhìn riêng của biểu cảm (một phần) + hướng nhìn mặc định; chớp = co theo Y.
-  const ox = pose.gaze[0] * LOOK_AROUND;
-  const oy = pose.gaze[1] * LOOK_AROUND;
-  const rings = pose.rings.map((ring) => ring.map((q) => [q[0] + ox, q[1] + oy] as [number, number]));
-  const eyes = rings.map((ring) => {
-    const c = ringCentre(ring);
-    return toPath(ring.map((q) => [q[0] + GX, c[1] + (q[1] - c[1]) * blink + GY] as [number, number]));
-  });
-  const frame = mouthFrame(rings, pose.mouth);
-  const mouth = mouthPath({ x: frame.x + GX, y: frame.y + GY, angle: frame.angle }, pose.mouth);
+  const m = mood.motion;
+  const wave = (a: number) => phase.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, a, 0] });
+  const body = [
+    { translateY: Animated.multiply(wave(m.bob * unit), -1) },
+    {
+      rotate: m.jitter
+        ? phase.interpolate({ inputRange: [0, 0.25, 0.75, 1], outputRange: ['0deg', '-5deg', '5deg', '0deg'] })
+        : phase.interpolate({ inputRange: [0, 0.5, 1], outputRange: [`${(mood.lean ?? 0) - m.tilt}deg`, `${(mood.lean ?? 0) + m.tilt}deg`, `${(mood.lean ?? 0) - m.tilt}deg`] }),
+    },
+    { scale: Animated.multiply(pop, Animated.add(1, wave(m.pulse))) },
+  ];
 
   return (
-    <Animated.View aria-hidden style={{ width: size, height: size, transform }}>
-      <Svg width={size} height={size} viewBox={VIEW_BOX}>
-        <Circle cx={BODY_R} cy={BODY_R} r={BODY_R} fill={t.accent} />
-        {eyes.map((d, i) => (
-          <Path key={i} d={d} fill={face} />
-        ))}
-        <Path d={mouth} fill="none" stroke={face} strokeWidth={MOUTH_STROKE} strokeLinecap="round" />
+    <Animated.View aria-hidden style={{ width: size, height: size, transform: body, transformOrigin: '50% 92%' }}>
+      <Svg width={size} height={size} viewBox={VIEW_BOX} style={StyleSheet.absoluteFill}>
+        <Path d={GRAIN_PATH} fill={GRAIN} />
+        <MouthShape mouth={mood.mouth} />
       </Svg>
+      <Animated.View style={[StyleSheet.absoluteFill, { transform: [...look.getTranslateTransform(), { scaleY: blink }], transformOrigin: EYE_ORIGIN }]}>
+        <Svg width={size} height={size} viewBox={VIEW_BOX}>
+          <EyeShapes eyes={mood.eyes} />
+        </Svg>
+      </Animated.View>
+      {/* The husk sits in front of the face, so eyes glancing down tuck behind it like in the sketch. */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width={size} height={size} viewBox={VIEW_BOX}>
+          <Path d={HUSK_PATH} fill={HUSK} />
+        </Svg>
+      </View>
     </Animated.View>
   );
 }
+
+/** Disc behind the mascot (logo green): a white grain would vanish on a pastel accent. */
+export const MASCOT_BG = '#1B5E3F';
+
+/** Same shapes for static uses (logo): grain, husk, resting eyes. */
+export const GRAIN_SHAPES = { GRAIN_PATH, HUSK_PATH, GRAIN, HUSK, INK };
