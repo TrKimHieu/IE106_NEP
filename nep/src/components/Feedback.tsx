@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Mascot } from './mascot';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -166,7 +167,7 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
       <View pointerEvents="box-none" style={st.partyCenter}>
         <Animated.View style={[st.partyCard, scrim]}>
           <Animated.View style={[st.partyBadge, badge]}>
-            <Icon name="check" size={52} color={t.onAccent} weight={{ ios: 'bold' } as never} />
+            <Mascot state="celebrate" size={110} />
           </Animated.View>
           <Txt v="h1" style={{ textAlign: 'center' }} accessibilityRole="header">
             Xong hết rồi!

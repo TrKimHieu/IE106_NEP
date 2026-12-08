@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { MascotSay } from './mascot/MascotSay';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -104,12 +105,12 @@ function DaySummary({ tasks, date, onClose }: { tasks: Task[]; date: string | nu
       <Txt v="h1" style={{ marginBottom: 12 }}>{title}</Txt>
       {all.length === 0 ? (
         <>
-          <Txt v="body">{future ? 'Ngày này chưa có việc nào.' : 'Ngày này đang trống.'} Bạn có muốn thêm một hoạt động không?</Txt>
+          <MascotSay state="bored">{`${future ? 'Ngày này chưa có việc nào.' : 'Ngày này đang trống.'} Bạn có muốn thêm một hoạt động không?`}</MascotSay>
           <Button label="Thêm việc cho ngày này" icon="plus" style={{ marginTop: 16 }} onPress={addHere} />
         </>
       ) : done.length === 0 ? (
         <>
-          <Txt v="body">{future ? `Có ${all.length} việc đang chờ ngày này.` : `Hôm đó bạn chưa hoàn thành việc nào trong ${all.length} việc. Không sao, ngày mai làm lại nhé.`}</Txt>
+          <MascotSay state={future ? 'idle' : 'sad'}>{future ? `Có ${all.length} việc đang chờ ngày này.` : `Hôm đó bạn chưa hoàn thành việc nào trong ${all.length} việc. Không sao, ngày mai làm lại nhé.`}</MascotSay>
           <Button label="Thêm việc cho ngày này" icon="plus" variant="surface" style={{ marginTop: 16 }} onPress={addHere} />
         </>
       ) : (

@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { MascotSay } from '@/components/mascot/MascotSay';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -320,7 +321,7 @@ export default function Dashboard() {
       <Sheet visible={showWelcome} onClose={closeWelcome} scroll>
         <View style={st.streakInfo}>
           <Txt v="h2" accessibilityRole="header">Chào mừng bạn quay lại</Txt>
-          <Txt>Bạn đã nghỉ {away?.days} ngày. Không sao cả, quay lại hôm nay đã là một bước.</Txt>
+          <MascotSay state="happy">{`Bạn đã nghỉ ${away?.days} ngày. Không sao cả, quay lại hôm nay đã là một bước.`}</MascotSay>
           <Txt v="sub">Hoàn thành một việc hôm nay để mở huy hiệu “Quay lại”.</Txt>
           {restartable && <Button label={`Chạy lại "${restartable.title}" từ hôm nay`} onPress={restart} />}
           <Press style={st.streakClose} onPress={closeWelcome} accessibilityRole="button">

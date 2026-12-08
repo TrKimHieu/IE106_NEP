@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+import type { MascotState } from '@/components/mascot';
+import { MascotSay } from '@/components/mascot/MascotSay';
 import { useState } from 'react';
 import { View } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
@@ -13,11 +15,12 @@ import { layoutAnim } from '@/lib/motion';
 import { useViewport, CONTENT_MAX_WIDTH } from '@/lib/responsive';
 import { R, makeStyles, useTheme } from '@/lib/theme';
 
-const STEPS = [
-  { title: 'Giờ thức dậy', note: 'Mốc đầu ngày trên lịch trình.' },
-  { title: 'Giờ đi ngủ', note: 'Mốc cuối ngày trên lịch trình.' },
-  { title: 'Nhắc nhở', note: 'Thông báo khi tác vụ sắp bắt đầu.' },
-] as const;
+// The mascot asks each question; the title and note stay for scanning.
+const STEPS: { title: string; note: string; mood: MascotState; say: string }[] = [
+  { title: 'Giờ thức dậy', note: 'Mốc đầu ngày trên lịch trình.', mood: 'happy', say: 'Chào bạn! Bạn hay thức dậy lúc mấy giờ?' },
+  { title: 'Giờ đi ngủ', note: 'Mốc cuối ngày trên lịch trình.', mood: 'sleeping', say: 'Còn đi ngủ thì sao? Mình sẽ không xếp việc sau giờ này.' },
+  { title: 'Nhắc nhở', note: 'Thông báo khi tác vụ sắp bắt đầu.', mood: 'alerting', say: 'Cho mình nhắc bạn khi việc sắp bắt đầu nhé?' },
+];
 
 /** First-run setup: the two daily anchors and reminders. Everything here is editable later in Hồ sơ. */
 export default function Onboarding() {
@@ -75,13 +78,12 @@ export default function Onboarding() {
         <Txt v="sub" style={{ marginTop: compact ? 4 : 8 }}>
           {STEPS[step].note}
         </Txt>
+        {step < 2 && <MascotSay state={STEPS[step].mood} size={compact ? 40 : 52} style={{ marginTop: compact ? 8 : 20 }}>{STEPS[step].say}</MascotSay>}
         <View style={{ flex: 1, justifyContent: 'center', alignItems: step === 2 ? 'center' : 'stretch' }}>
           {step === 0 && <TimeWheel value={wake} onChange={setWake} color={t.accent} rows={compact ? 3 : 5} />}
           {step === 1 && <TimeWheel value={sleep} onChange={setSleep} color={t.accent} rows={compact ? 3 : 5} />}
           {step === 2 && (
-            <View style={[st.bell, compact && st.bellCompact]}>
-              <Icon name="bell" size={compact ? 32 : 56} color={t.onAccent} />
-            </View>
+            <MascotSay state={STEPS[2].mood} size={compact ? 72 : 128} stack>{STEPS[2].say}</MascotSay>
           )}
         </View>
       </Animated.View>
@@ -112,8 +114,6 @@ const useSt = makeStyles((t) => ({
   seg: { flex: 1, height: 4, borderRadius: 2 },
   body: { flex: 1, paddingHorizontal: 24, paddingTop: 28 },
   bodyCompact: { paddingTop: 8 },
-  bell: { width: 128, height: 128, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
-  bellCompact: { width: 72, height: 72 },
   footer: { paddingHorizontal: 20, paddingTop: 10 },
   footerCompact: { paddingTop: 6 },
   btnCompact: { height: 48 },

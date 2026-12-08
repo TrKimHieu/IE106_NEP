@@ -215,7 +215,10 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Sheet visible={open} onClose={onClose} style={{ height: height * 0.85 }}>
       <View style={st.head}>
-        <IconBubble icon="sparkles" color={t.accent} filled size={36} />
+        {/* The mascot reacts: listens while you talk, thinks while it answers. */}
+        <View style={[st.headMascot, { backgroundColor: t.accent }]}>
+          <Mascot state={listening ? 'listening' : typing ? 'thinking' : 'happy'} size={40} />
+        </View>
         <View style={{ flex: 1 }}>
           <Txt v="title">Nếp AI</Txt>
           <Txt v="caption" color={t.sub}>{`${dayLabel(date)}${date === today ? ` ${fmtDate(date).slice(0, 5)}` : ''} · còn trống ${fmtDur(free) || '0p'}`}</Txt>
@@ -404,6 +407,7 @@ function PlanCard({ msg, tasks, onRetime, onApply }: { msg: Msg; tasks: Task[]; 
 const WEB_NO_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 
 const useSt = makeStyles((t) => ({
+  headMascot: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bubble: {
     position: 'absolute', left: 0, top: 0, width: SIZE, height: SIZE, borderRadius: SIZE / 2, alignItems: 'center', justifyContent: 'center',
     shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8,

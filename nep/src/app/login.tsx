@@ -1,7 +1,7 @@
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
+import { NepLogo } from '@/components/mascot/NepLogo';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, TextInput } from 'react-native';
+import { KeyboardAvoidingView, Platform, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Press, Txt } from '@/components/ui';
@@ -29,13 +29,9 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[st.root, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
-      <Image
-        source={t.dark ? require('../../assets/images/logo-horizontal-reverse.png') : require('../../assets/images/logo-horizontal-color.png')}
-        style={st.logo}
-        contentFit="contain"
-        accessibilityRole="header"
-        accessibilityLabel="Nếp – Sống có kế hoạch"
-      />
+      <View style={st.logo} accessibilityRole="header" accessibilityLabel="Nếp – Sống có kế hoạch">
+        <NepLogo size={112} />
+      </View>
       <Txt v="sub" style={{ marginBottom: 28 }}>Xây nếp sống, mỗi ngày một chút.</Txt>
 
       <Txt v="label" color={t.sub}>Email</Txt>
@@ -58,7 +54,6 @@ export default function LoginScreen() {
 
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg, paddingHorizontal: 24, gap: 8 },
-  // Brand file is 860x256; 56 tall keeps it above the 32 px minimum from the logo guide.
-  logo: { width: 188, height: 56, marginBottom: 12 },
+  logo: { marginBottom: 16 },
   input: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: t.text, marginBottom: 8 },
 }));
