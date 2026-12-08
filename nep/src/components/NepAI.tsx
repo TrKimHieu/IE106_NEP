@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useFeedback, useToastSpace } from './Feedback';
 import { Icon } from './Icon';
+import { Mascot } from './mascot';
 import { TimeWheel } from './TimeWheel';
 import { Button, CheckCircle, IconBubble, Press, Sheet, Txt } from './ui';
 import { PROMPTS, VOICE_SAMPLE, dayLabel, freeMinutes, clashes, intentOf, lateTasks, mockPlan, replyFor, retime, type Intent, type PlanItem } from '@/lib/aiMock';
@@ -92,7 +93,8 @@ function Bubble({ onPress }: { onPress: () => void }) {
       style={[st.bubble, { backgroundColor: t.accent, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}
       accessibilityRole="button"
       accessibilityLabel="Mở Nếp AI">
-      <Icon name="sparkles" size={26} color={onAccent(t.accent)} />
+      {/* The LEARN mascot's face on the accent bubble: body and bubble share the accent, so only the face shows. */}
+      <Mascot state="idle" size={SIZE} />
     </Animated.View>
   );
 }
