@@ -1,3 +1,5 @@
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -51,7 +53,9 @@ export function MonthCalendar({
   // Always six weeks, so the sheet keeps one height from month to month.
   while (cells.length < 42) cells.push(null);
 
-  const shift = (n: number) => setCursor((c) => new Date(c.getFullYear(), c.getMonth() + n, 1));
+  const [dir, setDir] = useState(0);
+  const shift = (n: number) => { setDir(n); setCursor((c) => new Date(c.getFullYear(), c.getMonth() + n, 1)); };
+  const enter = dir ? layoutAnim((dir > 0 ? FadeInRight : FadeInLeft).duration(TIMING.base.duration).easing(EASE_OUT)) : undefined;
   const [picking, setPicking] = useState(false);
   const selectedRow = week && cells.indexOf(value) >= 0 ? Math.floor(cells.indexOf(value) / 7) : -1;
   const inWeek = (row: number) => row === selectedRow;
@@ -95,7 +99,8 @@ export function MonthCalendar({
           </Text>
         ))}
       </View>}
-      {!picking && Array.from({ length: cells.length / 7 }, (_, r) => (
+      {!picking && <Animated.View key={`${cursor.getFullYear()}-${cursor.getMonth()}`} entering={enter}>
+      {Array.from({ length: cells.length / 7 }, (_, r) => (
         <View key={r} style={st.row}>
           {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill }]} />}
           {cells.slice(r * 7, r * 7 + 7).map((k, i) => {
@@ -123,6 +128,7 @@ export function MonthCalendar({
           })}
         </View>
       ))}
+      </Animated.View>}
     </View>
   );
 }

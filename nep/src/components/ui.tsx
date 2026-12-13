@@ -13,17 +13,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInDown,
-  SlideOutDown,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming, ZoomIn } from 'react-native-reanimated';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -268,22 +258,40 @@ export function Sheet({
  * Android (new architecture): the background drawable is created without it.
  * A freshly mounted View gets both props at once, so it stays rounded.
  */
-export function Selection({ color, radius }: { color: string; radius: number }) {
-  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
+export function Selection({ color, radius, still }: { color: string; radius: number; still?: boolean }) {
+  return <Animated.View pointerEvents="none" entering={still ? undefined : layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))}
+    style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
+}
+
+/** Scale bounce when something is ticked or unticked, but not on first render: a list of done rows should not all bounce on open. */
+function useTickScale(done: boolean) {
+  const reduce = useReducedMotion();
+  const scale = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (reduce) return;
+    // Ticking grows into place; unticking gives a small shrink so it registers too.
+    scale.set(done
+      ? withSequence(withTiming(0.8, { duration: 0 }), withTiming(1, TIMING.base))
+      : withSequence(withTiming(0.85, TIMING.fast), withTiming(1, TIMING.fast)));
+  }, [done, reduce, scale]);
+  return useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 }
 
 /** The parent owns the checkbox interaction; both states use the same rounded square. */
 export function SubtaskMark({ done, color }: { done: boolean; color: string }) {
   const t = useTheme();
+  const anim = useTickScale(done);
   return (
-    <View pointerEvents="none" style={{
+    <Animated.View pointerEvents="none" style={[{
       width: 24, height: 24, borderRadius: 7,
       borderWidth: done ? 0 : 2, borderColor: markColor(color, t.surface),
       alignItems: 'center', justifyContent: 'center',
-    }}>
-      {done && <Selection color={color} radius={7} />}
+    }, anim]}>
+      {done && <Selection still color={color} radius={7} />}
       {done && <Icon name="check" size={14} color={onAccent(color)} />}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -304,19 +312,7 @@ export function CheckCircle({
   tourTarget?: TourTargetId;
 }) {
   const t = useTheme();
-  const reduce = useReducedMotion();
-  const scale = useSharedValue(1);
-  // Animate changes only, not the first render: a list of done rows should not all bounce on open.
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (reduce) return;
-    // Ticking grows into place; unticking gives a small shrink so it registers too.
-    scale.set(done
-      ? withSequence(withTiming(0.8, { duration: 0 }), withTiming(1, TIMING.base))
-      : withSequence(withTiming(0.85, TIMING.fast), withTiming(1, TIMING.fast)));
-  }, [done, reduce, scale]);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const anim = useTickScale(done);
   return (
     <Press
       onPress={onPress}
@@ -335,7 +331,7 @@ export function CheckCircle({
           },
           anim,
         ]}>
-        {done && <Selection color={color} radius={size / 2} />}
+        {done && <Selection still color={color} radius={size / 2} />}
         {done && <Icon name="check" size={size * 0.55} color={onAccent(color)} weight={{ ios: 'bold' } as never} />}
       </Animated.View>
     </Press>

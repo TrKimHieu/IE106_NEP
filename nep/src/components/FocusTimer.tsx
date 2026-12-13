@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { haptic } from '@/lib/motion';
+import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { useViewport } from '@/lib/responsive';
 import { R, makeStyles, useTheme } from '@/lib/theme';
 import { nowMinutes, todayKey } from '@/lib/time';
@@ -154,7 +155,7 @@ function DraggableFocusDock({ task, session, left, insideTabs }: { task: Task; s
   }, [pos, minX, maxX, minY, maxY, dockPosition]);
 
   return (
-    <View style={st.layer} pointerEvents="box-none" onLayout={(event) => {
+    <Reanimated.View entering={layoutAnim(FadeInDown.duration(TIMING.base.duration).easing(EASE_OUT))} style={st.layer} pointerEvents="box-none" onLayout={(event) => {
       const { width, height } = event.nativeEvent.layout;
       setFrame((current) => current?.width === width && current.height === height ? current : { width, height });
     }}>
@@ -171,7 +172,7 @@ function DraggableFocusDock({ task, session, left, insideTabs }: { task: Task; s
           <Icon name={session.endAt === null ? 'play' : 'pause'} size={20} color={theme.text} />
         </Press>}
       </Animated.View>
-    </View>
+    </Reanimated.View>
   );
 }
 

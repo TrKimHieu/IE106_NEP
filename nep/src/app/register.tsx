@@ -28,8 +28,7 @@ export default function RegisterScreen() {
     <AuthShell
       onBack={() => router.replace('/welcome')}
       title="Tạo tài khoản"
-      sub="Bắt đầu xây nếp sống của bạn."
-      terms="Bản demo. Dữ liệu chỉ lưu trên thiết bị này.">
+      sub="Bắt đầu xây nếp sống của bạn.">
       <AuthField label="Tên" value={form.name} onChangeText={set('name')} placeholder="Tên hiển thị" autoComplete="name" error={errors.name} />
       <AuthField
         label="Email"
@@ -54,7 +53,7 @@ export default function RegisterScreen() {
         label="Nhập lại mật khẩu"
         value={form.confirm}
         onChangeText={set('confirm')}
-        placeholder="••••••"
+        placeholder="Nhập lại mật khẩu"
         secureTextEntry
         autoComplete="new-password"
         error={errors.confirm}

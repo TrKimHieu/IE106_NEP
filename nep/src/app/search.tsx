@@ -6,7 +6,7 @@ import { STEPS } from '@/components/tour/steps';
 import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { Keyboard, ScrollView, Text, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeOut, LinearTransition, ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
@@ -134,7 +134,7 @@ export default function SearchScreen() {
             accessibilityLabel="Tìm tác vụ"
           />
           {!!query && (
-            <Animated.View entering={layoutAnim(FadeIn.duration(150))} exiting={layoutAnim(FadeOut.duration(150))}>
+            <Animated.View entering={layoutAnim(ZoomIn.duration(150))} exiting={layoutAnim(ZoomOut.duration(150))}>
               <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
                 <Icon name="close" size={18} color={t.sub} />
               </Press>

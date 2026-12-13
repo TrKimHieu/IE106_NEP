@@ -1,12 +1,14 @@
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import Animated, { FadeInRight } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { AuthField } from '@/components/auth/AuthField';
 import { AuthShell } from '@/components/auth/AuthShell';
 import { useFeedback } from '@/components/Feedback';
-import { Button, Txt } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { DEMO_CODE, isCode, isEmail, resetErrors } from '@/lib/authForm';
-import { makeStyles, useTheme } from '@/lib/theme';
+import { makeStyles } from '@/lib/theme';
 
 type Step = 'email' | 'code' | 'reset';
 const ORDER: Step[] = ['email', 'code', 'reset'];
@@ -17,9 +19,14 @@ const TITLE: Record<Step, string> = {
   reset: 'Mật khẩu mới',
 };
 
+const SUB: Record<Step, string> = {
+  email: 'Nhập email để thử quy trình đặt lại mật khẩu.',
+  code: `Nhập mã demo ${DEMO_CODE} để tiếp tục.`,
+  reset: 'Thử đặt mật khẩu mới. Mật khẩu này không được lưu.',
+};
+
 /** Mock password reset in three steps; nothing is sent or changed. */
 export default function ForgotScreen() {
-  const t = useTheme();
   const st = useSt();
   const { toast } = useFeedback();
   const [step, setStep] = useState<Step>('email');
@@ -29,7 +36,10 @@ export default function ForgotScreen() {
   const [tried, setTried] = useState(false);
   const pwErrors = tried ? resetErrors(pw) : {};
 
-  const back = () => (step === 'email' ? router.replace('/login') : setStep(ORDER[ORDER.indexOf(step) - 1]));
+  const go = (next: Step) => { setTried(false); setStep(next); };
+  const back = () => (step === 'email' ? router.replace('/login') : go(ORDER[ORDER.indexOf(step) - 1]));
+  const sendEmail = () => (isEmail(email) ? go('code') : setTried(true));
+  const checkCode = () => (isCode(code) ? go('reset') : setTried(true));
   const finish = () => {
     setTried(true);
     if (Object.keys(resetErrors(pw)).length) return;
@@ -38,43 +48,35 @@ export default function ForgotScreen() {
   };
 
   return (
-    <AuthShell onBack={back} eyebrow={`Bước ${ORDER.indexOf(step) + 1}/${ORDER.length}`} title={TITLE[step]}>
+    <AuthShell onBack={back} eyebrow={`Bước ${ORDER.indexOf(step) + 1}/${ORDER.length}`} title={TITLE[step]} sub={SUB[step]}>
+      <Animated.View key={step} entering={layoutAnim(FadeInRight.duration(TIMING.base.duration).easing(EASE_OUT))}>
       {step === 'email' && (
         <>
-          <Txt v="sub" style={st.lead}>
-            Nhập email để thử quy trình đặt lại mật khẩu.
-          </Txt>
-          <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-          <Button label="Xem mã demo" disabled={!isEmail(email)} style={st.submit} onPress={() => setStep('code')} />
+          <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email"
+            error={tried && !isEmail(email) ? 'Email chưa đúng' : undefined} onSubmitEditing={sendEmail} />
+          <Button label="Xem mã demo" style={st.submit} onPress={sendEmail} />
         </>
       )}
 
       {step === 'code' && (
         <>
-          <Txt v="sub" style={st.lead}>
-            Dùng mã demo bên dưới để tiếp tục.
-          </Txt>
           <AuthField
             label="Mã 6 số"
             value={code}
             onChangeText={(v) => setCode(v.replace(/\D/g, ''))}
-            placeholder="••••••"
+            placeholder="6 chữ số"
             keyboardType="number-pad"
             maxLength={6}
             autoComplete="one-time-code"
+            error={tried && !isCode(code) ? 'Mã gồm 6 chữ số' : undefined}
+            onSubmitEditing={checkCode}
           />
-          <Txt v="caption" color={t.sub} style={st.hint}>
-            Mã demo: {DEMO_CODE}
-          </Txt>
-          <Button label="Tiếp tục" disabled={!isCode(code)} style={st.submit} onPress={() => setStep('reset')} />
+          <Button label="Tiếp tục" style={st.submit} onPress={checkCode} />
         </>
       )}
 
       {step === 'reset' && (
         <>
-          <Txt v="sub" style={st.lead}>
-            Thử đặt mật khẩu mới. Mật khẩu này không được lưu.
-          </Txt>
           <AuthField
             label="Mật khẩu mới"
             value={pw.password}
@@ -88,7 +90,7 @@ export default function ForgotScreen() {
             label="Nhập lại mật khẩu"
             value={pw.confirm}
             onChangeText={(v) => setPw((p) => ({ ...p, confirm: v }))}
-            placeholder="••••••"
+            placeholder="Nhập lại mật khẩu"
             secureTextEntry
             autoComplete="new-password"
             error={pwErrors.confirm}
@@ -97,12 +99,11 @@ export default function ForgotScreen() {
           <Button label="Hoàn tất" style={st.submit} onPress={finish} />
         </>
       )}
+      </Animated.View>
     </AuthShell>
   );
 }
 
 const useSt = makeStyles(() => ({
-  lead: { marginTop: 2, marginBottom: 20 },
-  hint: { marginBottom: 12 },
   submit: { marginTop: 8, marginBottom: 8 },
 }));

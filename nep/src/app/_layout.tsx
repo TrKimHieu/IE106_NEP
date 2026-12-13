@@ -65,22 +65,22 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
       <TourProvider>
         <FeedbackProvider>
           <FocusProvider>
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
+          <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="welcome" options={{ gestureEnabled: false, animation: 'fade' }} />
-            <Stack.Screen name="login" options={{ animation: 'fade' }} />
-            <Stack.Screen name="register" options={{ animation: 'fade' }} />
-            <Stack.Screen name="forgot" options={{ animation: 'fade' }} />
-            <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
+            <Stack.Screen name="login" />
+            <Stack.Screen name="register" />
+            <Stack.Screen name="forgot" />
+            <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
             {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
-            <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
+            <Stack.Screen name="task" options={{ presentation: 'modal', animation: 'slide_from_bottom', gestureEnabled: false }} />
             <Stack.Screen name="customization" />
             <Stack.Screen name="search" />
-            <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
-            <Stack.Screen name="guide" options={{ animation: 'fade' }} />
+            <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="guide" />
             <Stack.Screen name="pack/[id]" />
-            <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />
+            <Stack.Screen name="quick-tasks" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom', gestureEnabled: false }} />
           </Stack>
           </FocusProvider>
         </FeedbackProvider>

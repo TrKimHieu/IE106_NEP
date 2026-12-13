@@ -223,7 +223,8 @@ export default function TimelineScreen() {
     },
   });
   // Which period is on screen: the key that makes the content slide in on a change.
-  const periodKey = mode === 'week' ? monday : mode === 'month' ? date.slice(0, 7) : 'day';
+  const periodKey = mode === 'week' ? monday : mode === 'month' ? date.slice(0, 7) : date;
+  const pickDay = (k: string) => { if (k !== date) setDir(k > date ? 1 : -1); setDate(k); };
   const openOn = (x: Task, k: string) => setOpen({ id: x.id, date: k });
   const showDay = (k: string) => {
     setDate(k);
@@ -322,7 +323,7 @@ export default function TimelineScreen() {
         pointerEvents={mode === 'day' ? 'auto' : 'none'}
         accessibilityElementsHidden={mode !== 'day'}
         importantForAccessibility={mode === 'day' ? 'auto' : 'no-hide-descendants'}>
-        <WeekStrip selected={date} onSelect={setDate} tasks={tasks} showDots={settings.layout === 'full'} />
+        <WeekStrip selected={date} onSelect={pickDay} tasks={tasks} showDots={settings.layout === 'full'} />
       </Animated.View>
 
       <View style={[st.sheet, compact && st.sheetCompact]}>
@@ -390,7 +391,7 @@ export default function TimelineScreen() {
             tourPractice={target === 'calendar.pickDate'}
             excludeDate={target === 'calendar.pickDate' ? today : undefined}
             onPick={(k) => {
-              setDate(k);
+              pickDay(k);
               setCalendar(false);
               tour?.advance('calendar.pickDate');
             }}

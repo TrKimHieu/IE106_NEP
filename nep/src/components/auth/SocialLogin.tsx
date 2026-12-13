@@ -16,7 +16,7 @@ type ProviderInfo = { label: string; email: string; name: string; /** Button fil
 
 /** Each provider stands for a made-up account: the demo only needs the look of the flow. */
 const PROVIDERS: Record<Provider, ProviderInfo> = {
-  apple: { label: 'Apple', email: 'an.nguyen@icloud.com', name: 'An Nguyễn', fill: '#15171C' },
+  apple: { label: 'Apple', email: 'an.nguyen@icloud.com', name: 'An Nguyễn' },
   google: { label: 'Gmail', email: 'an.nguyen@gmail.com', name: 'An Nguyễn' },
   facebook: { label: 'Facebook', email: 'an.nguyen@facebook.com', name: 'An Nguyễn', fill: '#0A45A1' },
 };
@@ -42,7 +42,10 @@ export function SocialLogin({ onSignedIn }: { onSignedIn: (session: { email: str
     <>
       <View style={st.list}>
         {ORDER.map((id) => {
-          const { label, fill } = PROVIDERS[id];
+          const { label } = PROVIDERS[id];
+          // Apple's button is black on light screens and white on dark ones, so it never melts into the background.
+          const fill = id === 'apple' ? (t.dark ? '#FFFFFF' : '#15171C') : PROVIDERS[id].fill;
+          const ink = id === 'apple' && t.dark ? '#15171C' : fill ? '#FFFFFF' : t.text;
           return (
             <Press
               key={id}
@@ -50,8 +53,8 @@ export function SocialLogin({ onSignedIn }: { onSignedIn: (session: { email: str
               accessibilityRole="button"
               accessibilityLabel={`Đăng nhập bằng ${label}`}
               style={[st.btn, fill ? { backgroundColor: fill } : { backgroundColor: t.surface }]}>
-              <Brand id={id} size={22} mono={fill ? '#FFFFFF' : undefined} />
-              <Txt v="label" style={[st.btnText, { color: fill ? '#FFFFFF' : t.text }]} numberOfLines={1}>
+              <Brand id={id} size={22} mono={fill ? ink : undefined} />
+              <Txt v="label" style={[st.btnText, { color: ink }]} numberOfLines={1}>
                 Đăng nhập bằng {label}
               </Txt>
             </Press>

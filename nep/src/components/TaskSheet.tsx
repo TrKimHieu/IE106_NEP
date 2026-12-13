@@ -1,3 +1,5 @@
+import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useFocusTimer } from './FocusTimer';
 import { useTour } from './tour/session';
 import { Spotlight } from './tour/Spotlight';
@@ -136,7 +138,7 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
       {menu && (
         <View style={st.popup} pointerEvents="box-none">
           <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(false)} accessibilityRole="button" accessibilityLabel="Đóng menu tác vụ" />
-          <View style={[st.menu, { right: Math.max(20, right) }]} accessibilityViewIsModal>
+          <Animated.View entering={layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))} style={[st.menu, { right: Math.max(20, right) }]} accessibilityViewIsModal>
             {overflow.filter((action) => !action.hidden).map((action, index) => (
               <Press key={action.label} style={[st.menuItem, index > 0 && st.menuLine]} onPress={action.onPress}
                 accessibilityRole="button" accessibilityLabel={`${action.label} tác vụ`}>
@@ -144,7 +146,7 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
                 <Txt v="label" color={action.danger ? t.danger : t.text}>{action.label}</Txt>
               </Press>
             ))}
-          </View>
+          </Animated.View>
         </View>
       )}
     </Sheet>

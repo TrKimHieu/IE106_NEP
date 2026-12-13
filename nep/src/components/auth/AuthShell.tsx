@@ -9,7 +9,7 @@ import { R, makeStyles, useTheme } from '@/lib/theme';
 
 /**
  * Frame for the screens before the app: sign in, sign up, password reset.
- * One reading column, one hero slot (mascot), a back row, and a small terms line.
+ * One reading column, one hero slot (mascot) and a back row.
  */
 export function AuthShell({
   hero,
@@ -18,21 +18,16 @@ export function AuthShell({
   eyebrow,
   onBack,
   children,
-  terms,
-  fill = true,
 }: {
   /** Mascot above the title. */
   hero?: ReactNode;
-  title: string;
+  /** Left out on the welcome screen, where the mascot does the talking and the content sits mid-screen. */
+  title?: string;
   sub?: string;
   /** Small line above the title, e.g. "Bước 1/3". */
   eyebrow?: string;
   onBack?: () => void;
   children: ReactNode;
-  /** One line at the bottom of the screen, about terms or the demo. */
-  terms?: string;
-  /** true = keep the terms line at the screen bottom; false = let it follow the content. */
-  fill?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const t = useTheme();
@@ -43,7 +38,7 @@ export function AuthShell({
         contentContainerStyle={[st.scroll, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <View style={st.column}>
+        <View style={[st.column, !title && st.centered]}>
           {(onBack || eyebrow) && (
             <View style={st.top}>
               {onBack ? (
@@ -63,9 +58,11 @@ export function AuthShell({
 
           {hero && <View style={st.hero}>{hero}</View>}
 
-          <Txt v="display" accessibilityRole="header">
-            {title}
-          </Txt>
+          {title && (
+            <Txt v="display" accessibilityRole="header">
+              {title}
+            </Txt>
+          )}
           {sub && (
             <Txt v="sub" style={st.sub}>
               {sub}
@@ -73,13 +70,6 @@ export function AuthShell({
           )}
 
           {children}
-
-          <View style={fill ? st.spacer : st.gap} />
-          {terms && (
-            <Txt v="caption" style={st.terms}>
-              {terms}
-            </Txt>
-          )}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -108,10 +98,8 @@ const useSt = makeStyles((t) => ({
   column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', flexGrow: 1 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginBottom: 8 },
   back: { width: 44, height: 44, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', marginLeft: -10 },
+  centered: { justifyContent: 'center' },
   hero: { alignItems: 'center', paddingTop: 4, paddingBottom: 22 },
   sub: { marginTop: 6, marginBottom: 22 },
-  spacer: { flexGrow: 1, minHeight: 20 },
-  gap: { height: 28 },
-  terms: { textAlign: 'center', marginTop: 8 },
   alt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10 },
 }));

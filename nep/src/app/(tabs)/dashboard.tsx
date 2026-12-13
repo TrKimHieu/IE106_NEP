@@ -1,3 +1,4 @@
+import Animated, { FadeInUp } from 'react-native-reanimated';
 import { useFocusTimer } from '@/components/FocusTimer';
 import { useTour, useTourTarget } from '@/components/tour/session';
 import { useIsFocused, router } from 'expo-router';
@@ -22,7 +23,7 @@ import { PACKS } from '@/content/packs';
 import { activePack, restartPlan } from '@/lib/packs';
 import { WeekChart } from '@/components/WeekChart';
 import { countedOn, inboxTasks, isDone, tasksOn, useStore } from '@/store';
-import { haptic } from '@/lib/motion';
+import { haptic, layoutAnim, EASE_OUT, TIMING } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, useTheme } from '@/lib/theme';
@@ -131,7 +132,7 @@ export default function Dashboard() {
         <Txt v="mono">{inbox.length} việc chưa xếp ngày</Txt>
         <Icon name={showInbox ? 'chevronUp' : 'chevronDown'} size={18} color={t.sub} />
       </Press>
-      {showInbox && <View style={st.card}>
+      {showInbox && <Animated.View entering={layoutAnim(FadeInUp.duration(TIMING.base.duration).easing(EASE_OUT))} style={st.card}>
         {(showAllInbox ? inbox : inbox.slice(0, PREVIEW_COUNT)).map((task) => (
           <View key={task.id} style={st.row}>
             <Press style={st.rowMain} onPress={() => setOpenId({ id: task.id, date: null })} accessibilityRole="button">
@@ -148,7 +149,7 @@ export default function Dashboard() {
             <Txt v="label" color={t.accentText}>{showAllInbox ? 'Thu gọn' : `Xem thêm ${inbox.length - PREVIEW_COUNT} việc trong Hộp chờ`}</Txt>
           </Press>
         )}
-      </View>}
+      </Animated.View>}
     </View>
   );
 

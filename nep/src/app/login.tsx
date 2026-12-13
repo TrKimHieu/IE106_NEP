@@ -17,14 +17,20 @@ export default function LoginScreen() {
   const params = useLocalSearchParams<{ email?: string }>();
   const [email, setEmail] = useState(params.email ?? '');
   const [password, setPassword] = useState('');
-  const valid = isEmail(email) && password.length > 0;
+  // Errors show only after the first submit, as on sign-up.
+  const [tried, setTried] = useState(false);
+  const submit = () => {
+    setTried(true);
+    const e = email.trim();
+    if (!isEmail(e) || !password) return;
+    enterApp({ email: e, name: e.split('@')[0] });
+  };
 
   return (
     <AuthShell
       onBack={() => router.replace('/welcome')}
       title="Đăng nhập"
-      sub="Nhập email và mật khẩu của bạn."
-      terms="Bản demo: dữ liệu chỉ lưu trên máy này.">
+      sub="Nhập email và mật khẩu của bạn.">
       <AuthField
         label="Email"
         value={email}
@@ -33,6 +39,7 @@ export default function LoginScreen() {
         keyboardType="email-address"
         autoComplete="email"
         placeholder="ban@vidu.com"
+        error={tried && !isEmail(email) ? 'Email chưa đúng' : undefined}
       />
       <AuthField
         label="Mật khẩu"
@@ -40,7 +47,9 @@ export default function LoginScreen() {
         onChangeText={setPassword}
         secureTextEntry
         autoComplete="password"
-        placeholder="••••••"
+        placeholder="Nhập mật khẩu"
+        error={tried && !password ? 'Nhập mật khẩu' : undefined}
+        onSubmitEditing={submit}
       />
       <Press onPress={() => router.push('/forgot')} hitSlop={8} style={st.forgot} accessibilityRole="link">
         <Txt v="label" color={t.accentText}>
@@ -48,15 +57,7 @@ export default function LoginScreen() {
         </Txt>
       </Press>
 
-      <Button
-        label="Đăng nhập"
-        disabled={!valid}
-        style={st.submit}
-        onPress={() => {
-          const e = email.trim();
-          enterApp({ email: e, name: e.split('@')[0] });
-        }}
-      />
+      <Button label="Đăng nhập" style={st.submit} onPress={submit} />
 
       <AuthAlt text="Chưa có tài khoản?" action="Đăng ký" onPress={() => router.push('/register')} />
 

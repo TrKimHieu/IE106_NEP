@@ -16,7 +16,7 @@ export default function TabsLayout() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+      <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, animation: 'shift' }}>
         <Tabs.Screen name="dashboard" />
         <Tabs.Screen name="index" />
         <Tabs.Screen name="explore" />

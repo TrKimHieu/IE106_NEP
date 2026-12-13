@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Modal, Platform, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { GestureDetector, useTapGesture } from 'react-native-gesture-handler';
-import Animated, { LinearTransition, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { LinearTransition, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Avatar } from '@/components/Avatar';
@@ -17,7 +17,7 @@ import { ShareCard } from '@/components/ShareCard';
 import { Button, Press, Sheet, Txt } from '@/components/ui';
 import { feedPosts, type FeedPost } from '@/lib/feed';
 import { TOPIC_COLOR } from '@/lib/packColor';
-import { haptic, layoutAnim, TIMING } from '@/lib/motion';
+import { EASE_OUT, haptic, layoutAnim, TIMING } from '@/lib/motion';
 import { F, R, PALETTE, makeStyles, mix, readable, useTheme } from '@/lib/theme';
 import { useStore } from '@/store';
 import { uid } from '@/store/seed';
@@ -203,16 +203,16 @@ function PostCard({ p, onEdit }: { p: FeedPost; onEdit: (post: Post) => void }) 
           </View>
         </Reveal>
       )}
-      {menu && <Modal transparent statusBarTranslucent navigationBarTranslucent visible animationType="fade" onRequestClose={() => setMenu(null)}>
+      {menu && <Modal transparent statusBarTranslucent navigationBarTranslucent visible animationType="none" onRequestClose={() => setMenu(null)}>
         <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityRole="button" accessibilityLabel="Đóng menu bài viết" />
-        <View style={[st.popup, menu]} accessibilityViewIsModal>
+        <Animated.View entering={layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))} style={[st.popup, menu]} accessibilityViewIsModal>
           <Press style={st.menuItem} accessibilityRole="button" onPress={() => { setMenu(null); onEdit(p); }}>
             <Icon name="pencil" size={20} color={t.text} /><Txt v="label">Sửa bài</Txt>
           </Press>
           <Press style={[st.menuItem, st.menuLine]} accessibilityRole="button" onPress={() => { setMenu(null); setDeleting(true); }}>
             <Icon name="trash" size={20} color={t.danger} /><Txt v="label" color={t.danger}>Xóa bài</Txt>
           </Press>
-        </View>
+        </Animated.View>
       </Modal>}
       {p.own && deleting && <Sheet visible onClose={() => setDeleting(false)}>
         <Txt v="h2" accessibilityRole="header">Xóa bài viết?</Txt>
