@@ -16,43 +16,53 @@ const svg = (tag, attrs) => {
 };
 const applyView = () => { $('#board').style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; };
 
-/** Columns are steps away from the first screen of each group, so arrows mostly read left to right. */
+const COLS = 12;
+const NAMES = {
+  auth: 'Màn chào', 'auth-login': 'Đăng nhập', 'auth-forgot': 'Quên mật khẩu', 'auth-register': 'Đăng ký', onboard: 'Thiết lập ban đầu', tour: 'Hướng dẫn từng bước',
+  day: 'Lịch ngày', calendar: 'Chọn ngày', week: 'Tuần', month: 'Tháng', task: 'Chi tiết việc', create: 'Tạo việc', focus: 'Tập trung', dashboard: 'Tổng quan',
+  search: 'Tìm kiếm', explore: 'Khám phá', pack: 'Gói nếp', feed: 'Bảng tin', profile: 'Hồ sơ', quick: 'Tác vụ nhanh', custom: 'Tùy biến', layout: 'Ba bố cục', ai: 'Nếp AI',
+};
+
+/** Screens of one feature sit in one block, named after that feature. */
+function family(id) {
+  const [a, b] = id.split('-');
+  if (a === 'auth') return ['login', 'forgot', 'register'].includes(b) ? `auth-${b}` : 'auth';
+  if (['basic', 'minimal', 'full'].includes(b)) return 'layout';
+  if (a === 'dash' || a === 'wrapped') return 'dashboard';
+  if (id.startsWith('day-calendar')) return 'calendar';
+  return a;
+}
+
+/** Each group is a band of feature blocks, placed left to right and wrapped at COLS screens. */
 function layout() {
-  let top = 0, right = 0;
+  const cw = W + 70, rh = H + 70;
+  let top = 0;
   const heads = [];
   for (const group of [...new Set(data.screens.map((s) => s.group))]) {
-    const ids = data.screens.filter((s) => s.group === group).map((s) => s.id);
-    const depth = new Map();
-    const queue = [];
-    for (const start of ids) {
-      if (depth.has(start)) continue;
-      depth.set(start, 0);
-      queue.push(start);
-      while (queue.length) {
-        const from = queue.shift();
-        for (const l of outOf(from)) {
-          if (ids.includes(l.to) && !depth.has(l.to)) { depth.set(l.to, depth.get(from) + 1); queue.push(l.to); }
-        }
-      }
+    const blocks = new Map(); // not Map.groupBy: older Safari lacks it
+    for (const s of data.screens.filter((s) => s.group === group)) blocks.set(family(s.id), [...(blocks.get(family(s.id)) ?? []), s]);
+    heads.push(['h2', data.groups?.[group] ?? group, 0, top]);
+    top += 80;
+    let col = 0, rows = 0;
+    for (const [key, screens] of blocks) {
+      const width = Math.min(screens.length, COLS);
+      if (col && col + width > COLS) { top += rows * rh + 40; col = 0; rows = 0; }
+      const x = col * cw + (col ? 40 : 0);
+      heads.push(['h3', NAMES[key] ?? key, x, top]);
+      screens.forEach((s, i) => pos.set(s.id, [x + (i % COLS) * cw, top + 40 + Math.floor(i / COLS) * rh]));
+      rows = Math.max(rows, Math.ceil(screens.length / COLS));
+      col += width + 1;
     }
-    heads.push([data.groups?.[group] ?? group, top]);
-    const rows = new Map();
-    for (const id of ids) {
-      const column = depth.get(id), row = rows.get(column) ?? 0;
-      rows.set(column, row + 1);
-      pos.set(id, [column * (W + GX), top + 70 + row * (H + GY)]);
-      right = Math.max(right, column * (W + GX) + W);
-    }
-    top += 70 + Math.max(...rows.values()) * (H + GY) + 100;
+    top += rows * rh + 160;
   }
-  size = [right, top];
+  size = [COLS * cw + 40, top];
   return heads;
 }
 
 function build() {
   const board = $('#board');
-  board.querySelectorAll('figure, h2').forEach((n) => n.remove());
-  for (const [name, top] of layout()) board.append(Object.assign(el('h2', { textContent: name }), { style: `top:${top}px` }));
+  board.querySelectorAll('figure, h2, h3').forEach((n) => n.remove());
+  for (const [tag, name, x, y] of layout()) board.append(Object.assign(el(tag, { textContent: name }), { style: `left:${x}px;top:${y}px` }));
   const [w, h] = data.size;
   for (const screen of data.screens) {
     const [x, y] = pos.get(screen.id);
@@ -107,6 +117,8 @@ function wire() {
     const path = svg('path', { d: `M${x1} ${y1} C${c1} ${y1} ${c2} ${y2} ${x2} ${y2}` });
     path.dataset.from = link.from;
     path.dataset.to = link.to;
+    // Arrows between features stay hidden until one of their screens is picked, to keep the overview clean.
+    path.classList.toggle('far', family(link.from) !== family(link.to));
     wires.append(path);
   }
 }
