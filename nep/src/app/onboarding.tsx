@@ -33,6 +33,9 @@ export default function Onboarding() {
   // copy tightens up rather than overflowing the footer.
   const compact = vp.short;
   const [step, setStep] = useState(0);
+  // Animate step changes only: an entering animation started during the screen transition can leave the step invisible.
+  const [moved, setMoved] = useState(false);
+  const go = (next: number) => { setMoved(true); setStep(next); };
   const [wake, setWake] = useState(settings.wake);
   const [sleep, setSleep] = useState(settings.sleep);
 
@@ -55,7 +58,7 @@ export default function Onboarding() {
         {step === 0 ? (
           <View style={{ width: compact ? 40 : 48 }} />
         ) : (
-          <Press onPress={() => setStep(step - 1)} style={[st.back, compact && st.backCompact]} accessibilityRole="button" accessibilityLabel="Quay lại">
+          <Press onPress={() => go(step - 1)} style={[st.back, compact && st.backCompact]} accessibilityRole="button" accessibilityLabel="Quay lại">
             <Icon name="chevronLeft" size={compact ? 20 : 22} color={t.text} />
           </Press>
         )}
@@ -72,7 +75,7 @@ export default function Onboarding() {
         </Press>
       </View>
 
-      <Animated.View key={step} entering={layoutAnim(FadeInRight.duration(240))} style={[st.body, st.column, compact && st.bodyCompact]}>
+      <Animated.View key={step} entering={moved ? layoutAnim(FadeInRight.duration(240)) : undefined} style={[st.body, st.column, compact && st.bodyCompact]}>
         <Txt v={compact ? 'h1' : 'display'} accessibilityRole="header">
           {STEPS[step].title}
         </Txt>
@@ -91,7 +94,7 @@ export default function Onboarding() {
 
       <View style={[st.footer, st.column, compact && st.footerCompact]}>
         {step < STEPS.length - 1 ? (
-          <Button label="Tiếp tục" onPress={() => setStep(step + 1)} style={compact ? st.btnCompact : undefined} />
+          <Button label="Tiếp tục" onPress={() => go(step + 1)} style={compact ? st.btnCompact : undefined} />
         ) : (
           <View style={{ gap: 8 }}>
             <Button label="Bật nhắc nhở" icon="bell" onPress={() => finish(true)} style={compact ? st.btnCompact : undefined} />
