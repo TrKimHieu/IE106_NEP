@@ -20,7 +20,7 @@ const COLS = 12;
 const NAMES = {
   auth: 'Màn chào', 'auth-login': 'Đăng nhập', 'auth-forgot': 'Quên mật khẩu', 'auth-register': 'Đăng ký', onboard: 'Thiết lập ban đầu', tour: 'Hướng dẫn từng bước',
   day: 'Lịch ngày', calendar: 'Chọn ngày', week: 'Tuần', month: 'Tháng', task: 'Chi tiết việc', create: 'Tạo việc', focus: 'Tập trung', dashboard: 'Tổng quan',
-  search: 'Tìm kiếm', explore: 'Khám phá', pack: 'Gói nếp', feed: 'Bảng tin', profile: 'Hồ sơ', quick: 'Tác vụ nhanh', custom: 'Tùy biến', layout: 'Ba bố cục', ai: 'Nếp AI',
+  search: 'Tìm kiếm', explore: 'Khám phá', pack: 'Gói nếp', feed: 'Bảng tin', profile: 'Hồ sơ', quick: 'Tác vụ nhanh', custom: 'Tùy biến', layout: 'Ba bố cục', accent: '6 màu nhấn', ai: 'Nếp AI',
 };
 
 /** Screens of one feature sit in one block, named after that feature. */
@@ -30,6 +30,7 @@ function family(id) {
   if (['basic', 'minimal', 'full'].includes(b)) return 'layout';
   if (a === 'dash' || a === 'wrapped') return 'dashboard';
   if (a === 'ai') return 'ai';
+  if (b === 'accent') return 'accent';
   if (id.startsWith('day-calendar')) return 'calendar';
   return a;
 }
