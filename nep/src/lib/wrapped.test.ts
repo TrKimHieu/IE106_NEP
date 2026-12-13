@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 
 import { mk } from './taskSchedule.test';
 import { wrappedData } from './wrapped';
+import { addDays } from './time';
 
 const TODAY = '2026-11-26';
 
@@ -29,4 +30,11 @@ test('totals and top tag', () => {
 test('top tag compares with last month', () => {
   const hoc = mk({ tag: 'Học', date: '2026-10-01', duration: 60, doneDates: ['2026-10-05', '2026-11-02', '2026-11-03'] });
   assert.equal(wrappedData([hoc], TODAY).topTag?.pct, 100);
+});
+
+test('Wrapped mentions only the highest streak milestone newly reached in the month', () => {
+  const doneDates = Array.from({ length: 7 }, (_, i) => addDays(TODAY, -i));
+  const w = wrappedData([mk({ date: '2026-11-01', doneDates })], TODAY);
+  assert.ok(w.badgesThisMonth.includes('Một tuần trọn'));
+  assert.ok(!w.badgesThisMonth.includes('3 ngày liền'));
 });

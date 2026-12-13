@@ -63,7 +63,7 @@ export function PeriodCompare({ tasks, onShare }: { tasks: Task[]; onShare?: (pe
               )}
             </View>
             <View style={[st.track, { backgroundColor: t.bg }]}>
-              {r.pct > 0 && <View style={[st.fill, { width: `${r.pct}%`, backgroundColor: t.accentStrong }]} />}
+              {r.pct > 0 && <View style={[st.fill, st.currentFill, { width: `${r.pct}%` }]} />}
             </View>
           </View>
         );
@@ -98,7 +98,7 @@ function CompareDetail({ tasks, period, visible, onClose }: { tasks: Task[]; per
   const names = period === 'week' ? ['kỳ này', 'tuần trước'] : ['kỳ này', 'tháng trước'];
   const slotLabels = period === 'week' ? WEEKDAYS_SHORT : ['T1', 'T2', 'T3', 'T4', 'T5'];
   const max = Math.max(1, ...cur.slots, ...prev.slots);
-  const prevColor = mix(t.sub, t.surface, 0.45);
+  const prevColor = t.sub;
   const signed = (n: number, unit: string) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n)}${unit}`;
   const rows = [
     { label: 'Tỉ lệ hoàn thành', cur: `${cur.rate}%`, prev: `${prev.rate}%`, delta: signed(d.rate, ' điểm'), up: d.rate },
@@ -133,7 +133,7 @@ function CompareDetail({ tasks, period, visible, onClose }: { tasks: Task[]; per
           <View key={label} style={st.pairSlot} accessible accessibilityLabel={`${label}: ${names[1]} ${prev.slots[i]}, ${names[0]} ${cur.slots[i]} việc`}>
             <View style={st.pairBars}>
               <View style={[st.pairBar, { height: Math.max(2, (prev.slots[i] / max) * 90), backgroundColor: prevColor }]} />
-              <View style={[st.pairBar, { height: Math.max(2, (cur.slots[i] / max) * 90), backgroundColor: t.accentStrong }]} />
+              <View style={[st.pairBar, st.currentFill, { height: Math.max(2, (cur.slots[i] / max) * 90) }]} />
             </View>
             <Text style={[st.pairLabel, { color: t.sub }]}>{label}</Text>
           </View>
@@ -141,7 +141,7 @@ function CompareDetail({ tasks, period, visible, onClose }: { tasks: Task[]; per
       </View>
       <View style={st.legend}>
         <View style={[st.legendDot, { backgroundColor: prevColor }]} /><Txt v="caption">{names[1]}</Txt>
-        <View style={[st.legendDot, { backgroundColor: t.accentStrong, marginLeft: 12 }]} /><Txt v="caption">{names[0]}</Txt>
+        <View style={[st.legendDot, st.currentFill, { marginLeft: 12 }]} /><Txt v="caption">{names[0]}</Txt>
       </View>
       {cur.days < (period === 'week' ? 7 : 28) && <Txt v="caption">Kỳ này mới qua {cur.days} ngày; các số sẽ thay đổi đến hết kỳ.</Txt>}
     </Sheet>
@@ -160,6 +160,7 @@ function Tile({ label, value }: { label: string; value: string }) {
 
 const useSt = makeStyles((t) => ({
   card: { backgroundColor: t.surface, borderRadius: R.card, padding: 16, gap: 10 },
+  currentFill: { backgroundColor: t.accent },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   seg: { flexDirection: 'row', backgroundColor: t.bg, borderRadius: R.full, padding: 3 },
   segBtn: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: R.full },

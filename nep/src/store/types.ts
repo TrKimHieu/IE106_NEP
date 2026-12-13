@@ -7,7 +7,7 @@ export type Task = {
   title: string;
   icon: IconName;
   color: string;
-  /** Assigned day; null only for legacy undated Inbox tasks. New tasks default to today. */
+  /** Assigned day. Null puts the task in the Inbox; new tasks default to today. */
   date: string | null;
   /** Minutes since midnight; null = not timed yet (may still belong to a day). */
   start: number | null;
@@ -72,12 +72,13 @@ export type Settings = {
   comebackSeen?: string;
 };
 
-export type Comment = { id: string; author: string; text: string };
+export type Comment = { id: string; author: string; text: string; createdAt?: number; at?: string };
 
 export type Post = {
   id: string;
   author: string;
   at: string;
+  createdAt?: number;
   text: string;
   card?: { title: string; lines: string[] };
   /** data: or file URI of an attached photo. */

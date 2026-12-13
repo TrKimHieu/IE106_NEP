@@ -1,5 +1,6 @@
+import { Input } from '@/components/Input';
 import type { ReactNode } from 'react';
-import { Image, Switch, Text, TextInput, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
 
 import { ACCENTS, F, PALETTE, R, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
 import { addDays, fmtRange, fmtTime, todayKey } from '@/lib/time';
@@ -8,6 +9,7 @@ import type { Task } from '@/store/types';
 import { AgendaRow } from './Agenda';
 import { Avatar } from './Avatar';
 import { Icon, type IconName } from './Icon';
+import { NepLogo } from './mascot/NepLogo';
 import { MonthCalendar } from './MonthCalendar';
 import { TimeWheel } from './TimeWheel';
 import { CheckCircle, IconBubble, Pill, SectionTitle, Selection, Txt } from './ui';
@@ -115,9 +117,9 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
 
     case 'searchfield':
       return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.surface, borderRadius: R.control, borderWidth: 1.5, borderColor: v === 'focused' ? t.text : t.line, paddingHorizontal: 14, height: 54 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: v === 'focused' ? t.accentSoft : t.chip, borderRadius: R.control, paddingHorizontal: 14, height: 54 }}>
           <Icon name="search" size={20} color={t.sub} />
-          <TextInput
+          <Input
             defaultValue={v === 'filled' ? 'IE106' : ''}
             placeholder="Tên việc, ghi chú, việc con"
             placeholderTextColor={t.sub}
@@ -132,7 +134,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
         const sel = v === 'accent-selected';
         return (
           <View style={[hug, { alignItems: 'center', gap: 6, width: 52 }]}>
-            <View style={{ width: 46, height: 46, borderRadius: R.full, borderWidth: 2.5, borderColor: sel ? t.text : 'transparent', backgroundColor: ACCENTS[0], alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 46, height: 46, borderRadius: R.full, backgroundColor: ACCENTS[0], alignItems: 'center', justifyContent: 'center' }}>
               {sel && <Icon name="check" size={18} color={onAccent(ACCENTS[0])} />}
             </View>
             <Txt v="caption" color={sel ? t.text : t.sub}>
@@ -142,8 +144,10 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
         );
       }
       return (
-        <View style={[hug, { width: 38, height: 38, borderRadius: 19, borderWidth: 2.5, borderColor: v === 'task-selected' ? blue : 'transparent', alignItems: 'center', justifyContent: 'center' }]}>
-          <View style={{ width: 28, height: 28, borderRadius: R.control, backgroundColor: blue }} />
+        <View style={[hug, { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' }]}>
+          <View style={{ width: 28, height: 28, borderRadius: R.control, backgroundColor: blue, alignItems: 'center', justifyContent: 'center' }}>
+            {v === 'task-selected' && <Icon name="check" size={14} color={onAccent(blue)} />}
+          </View>
         </View>
       );
     }
@@ -161,7 +165,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
     case 'checkbox': {
       const on = v === 'done';
       return (
-        <View style={[hug, { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: on ? blue : taskInk(blue, t), alignItems: 'center', justifyContent: 'center' }]}>
+        <View style={[hug, { width: 24, height: 24, borderRadius: 7, backgroundColor: on ? blue : t.faint, alignItems: 'center', justifyContent: 'center' }]}>
           {on && <Selection color={blue} radius={7} />}
           {on && <Icon name="check" size={14} color={onAccent(blue)} />}
         </View>
@@ -237,7 +241,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
       const sel = v.startsWith('selected');
       const dots = v.endsWith('dots');
       return (
-        <View style={[hug, { width: 48, height: dots ? 80 : 68, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', gap: 2 }, v === 'today' && { borderWidth: 1.5, borderColor: t.text }]}>
+        <View style={[hug, { width: 48, height: dots ? 80 : 68, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', gap: 2 }, v === 'today' && { backgroundColor: t.accentSoft }]}>
           {sel && <Selection color={t.accent} radius={R.full} />}
           <Text style={{ fontFamily: F.medium, fontSize: 12, lineHeight: 15, color: sel ? t.onAccent : t.sub }}>T6</Text>
           <Text style={{ fontFamily: F.bold, fontSize: 18, lineHeight: 22, color: sel ? t.onAccent : t.text }}>6</Text>
@@ -256,7 +260,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
       const sel = v === 'selected';
       return (
         <View style={[hug, { width: 50, height: 50, alignItems: 'center' }]}>
-          <View style={[{ width: 40, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' }, v === 'today' && { borderWidth: 1.5, borderColor: t.text }]}>
+          <View style={[{ width: 40, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' }, v === 'today' && { backgroundColor: t.accentSoft }]}>
             {sel && <Selection color={t.accent} radius={R.full} />}
             <Text style={{ fontFamily: F.semibold, fontSize: 16, color: sel ? t.onAccent : t.text }}>6</Text>
           </View>
@@ -298,7 +302,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
             <Txt v="h1" style={{ marginBottom: 16 }}>
               Tiêu đề sheet
             </Txt>
-            <View style={{ height: 96, borderRadius: R.control, borderWidth: 1, borderColor: t.faint, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ height: 96, borderRadius: R.control, backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' }}>
               <Txt v="sub">Nội dung</Txt>
             </View>
           </View>
@@ -328,7 +332,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
     }
 
     case 'avatar':
-      if (v === 'photo') return <Image source={require('../../assets/images/icon.png')} style={{ width: 96, height: 96, borderRadius: 48 }} />;
+      if (v === 'photo') return <View style={{ width: 96, height: 96, borderRadius: 48, overflow: 'hidden' }}><NepLogo size={96} withName={false} /></View>;
       return (
         <View style={hug}>
           <Avatar size={v === 'initials-48' ? 48 : 96} />

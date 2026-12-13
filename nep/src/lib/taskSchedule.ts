@@ -24,7 +24,13 @@ export function unscheduledOn(tasks: Task[], date: string): Task[] {
   return dayTasks(tasks, date).filter((task) => task.start === null && !task.kind);
 }
 
-/** Everything the day's "x/y việc xong" counts, wake and sleep included, since both can be ticked. */
+/** Tasks that affect progress. The wake and sleep anchors stay on the timeline. */
 export function countedOn(tasks: Task[], date: string): Task[] {
-  return dayTasks(tasks, date);
+  return dayTasks(tasks, date).filter((task) => !task.kind);
+}
+
+export function completionProgress(items: Task[], date: string) {
+  const total = items.length;
+  const done = items.filter((task) => task.doneDates.includes(date)).length;
+  return { done, total, ratio: total ? done / total : 0, complete: total > 0 && done === total };
 }

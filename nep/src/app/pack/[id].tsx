@@ -1,3 +1,5 @@
+import { useTourTarget } from '@/components/tour/session';
+import { Spotlight } from '@/components/tour/Spotlight';
 import * as WebBrowser from 'expo-web-browser';
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -23,6 +25,7 @@ import type { Task } from '@/store/types';
 const weekdaysLabel = (days?: number[]) => (days?.length ? days.map((d) => WEEKDAYS_SHORT[d]).join(', ') : 'Mỗi ngày');
 
 export default function PackScreen() {
+  const suggestedTime = useTourTarget('pack.suggestedTime');
   const { id } = useLocalSearchParams<{ id: string }>();
   const pack = PACKS.find((p) => p.id === id);
   const { tasks, settings, dispatch } = useStore();
@@ -66,11 +69,11 @@ export default function PackScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }]}>
       <View style={st.top}>
-        <Press onPress={() => backOrReplace('/explore')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press tourTarget="pack.back" onPress={() => backOrReplace('/explore')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={26} color={t.text} />
         </Press>
       </View>
-      <ScrollView contentContainerStyle={st.scroll}>
+      <ScrollView style={st.scroller} contentContainerStyle={st.scroll}>
         <View style={[st.hero, { backgroundColor: mix(color, t.surface, t.dark ? 0.24 : 0.18) }]}>
           <Txt v="caption" color={ink}>{pack.topic} · {pack.days} ngày</Txt>
           <Txt v="h1">{pack.title}</Txt>
@@ -94,8 +97,8 @@ export default function PackScreen() {
         </View>
 
         <SectionTitle>{preview ? 'Xem trước lịch' : joined ? 'Lịch của gói' : 'Mỗi ngày gồm'}</SectionTitle>
-        {(preview || joined ? rows : pack.items.map((it, i) => ({ id: String(i), title: it.title, icon: it.icon, duration: it.duration, days: it.weekdays, start: null }) as unknown as Task)).map((row) => (
-          <View key={row.id} style={st.item}>
+        {(preview || joined ? rows : pack.items.map((it, i) => ({ id: String(i), title: it.title, icon: it.icon, duration: it.duration, days: it.weekdays, start: null }) as unknown as Task)).map((row, index) => (
+          <View key={row.id} ref={preview && index === 0 ? suggestedTime : undefined} collapsable={false} style={st.item}>
             <View style={st.itemRow}>
               <Icon name={row.icon} size={22} color={ink} />
               <View style={{ flex: 1 }}>
@@ -103,7 +106,8 @@ export default function PackScreen() {
                 <Txt v="caption">{fmtDur(row.duration)} · {weekdaysLabel(row.days)}</Txt>
               </View>
               {(preview || joined) && (
-                <Press onPress={() => setEditing(editing === row.id ? null : row.id)} style={st.time} accessibilityRole="button" accessibilityLabel={`Đổi giờ ${row.title}`}>
+                <Press onPress={() => setEditing(editing === row.id ? null : row.id)} style={st.time} accessibilityRole="button" accessibilityLabel={`Đổi giờ ${row.title}`} accessibilityHint="Mở bánh xe chọn giờ" accessibilityState={{ expanded: editing === row.id }}>
+                  <Icon name="clock" size={16} color={t.text} />
                   <Txt v="mono">{row.start === null ? 'Chưa có giờ' : fmtTime(row.start)}</Txt>
                 </Press>
               )}
@@ -113,7 +117,7 @@ export default function PackScreen() {
             )}
           </View>
         ))}
-        {preview && <Txt v="caption">Nếp đã chọn giờ trống trong ngày của bạn. Bấm vào giờ để đổi.</Txt>}
+        {preview && <Txt v="caption">Chạm giờ của từng việc để chỉnh.</Txt>}
 
         <SectionTitle>Tài liệu gợi ý</SectionTitle>
         {pack.resources.map((r) => (
@@ -132,21 +136,32 @@ export default function PackScreen() {
 
       <View style={[st.foot, { paddingBottom: insets.bottom + 12 }]}>
         {preview ? (
-          <Button label="Xác nhận và thêm vào lịch" color={color} onPress={() => {
-            dispatch({ type: 'joinPack', tasks: preview });
-            setPreview(null);
-            setEditing(null);
-            toast({ message: `Đã bắt đầu "${pack.title}"`, icon: 'checkCircle', color });
-          }} />
+          <View style={st.previewActions}>
+            <Button label="Hủy" variant="surface" onPress={() => { setPreview(null); setEditing(null); }} />
+            <Button label="Xác nhận và thêm vào lịch" style={{ flexGrow: 1 }} color={color} onPress={() => {
+              dispatch({ type: 'joinPack', tasks: preview });
+              setPreview(null);
+              setEditing(null);
+              toast({ message: `Đã bắt đầu "${pack.title}"`, icon: 'checkCircle', color });
+            }} />
+          </View>
         ) : joined ? (
           <View style={{ gap: 10 }}>
             {ended && <Button label={passed ? `Chạy lại ở Cấp ${level + 1}` : 'Chạy lại'} color={color} onPress={rerun} />}
-            <Button label="Rời gói" variant="surface" onPress={() => confirm('Rời gói?', 'Các việc của gói sẽ bị xoá khỏi lịch.', () => dispatch({ type: 'leavePack', packId: pack.id }), 'Rời gói')} />
+            <Button label="Rời gói" variant="danger" onPress={() => confirm(`Rời gói “${pack.title}”?`, 'Các việc sắp tới của gói sẽ được gỡ khỏi lịch.', () => {
+              dispatch({ type: 'leavePack', packId: pack.id });
+              setEditing(null);
+              toast({ message: 'Đã rời gói', icon: 'checkCircle' });
+            }, 'Rời gói')} />
           </View>
         ) : (
-          <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} onPress={startPreview} />
+          <>
+            <Txt v="caption">Nếp gợi ý giờ trống. Bạn có thể chỉnh giờ trước khi thêm vào lịch.</Txt>
+            <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} tourTarget="pack.preview" onPress={startPreview} />
+          </>
         )}
       </View>
+      <Spotlight surface="/pack/[id]" />
       <PostComposer visible={posting} initialPackId={pack.id} onClose={() => setPosting(false)} />
       <ShareSheet
         card={sharing ? { title: progress.day >= progress.total ? 'Hoàn thành gói nếp' : 'Đang theo gói nếp', lines: [pack.title, `Ngày ${progress.day}/${progress.total}`, `Chuỗi ${progress.streak} · hoàn thành ${progress.pct}%`] } : null}
@@ -160,10 +175,12 @@ export default function PackScreen() {
 const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
   top: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 },
-  scroll: { paddingHorizontal: 20, paddingBottom: 120 },
+  scroller: { flex: 1 },
+  scroll: { paddingHorizontal: 20, paddingBottom: 12 },
   hero: { borderRadius: R.card, padding: 20, gap: 8 },
   item: { backgroundColor: t.surface, borderRadius: 16, padding: 16, marginBottom: 10, gap: 10 },
   itemRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  time: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: R.full, backgroundColor: t.bg },
-  foot: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: t.bg },
+  previewActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  time: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: R.full, backgroundColor: t.bg },
+  foot: { paddingHorizontal: 20, paddingTop: 12, gap: 8, backgroundColor: t.bg },
 }));

@@ -1,19 +1,24 @@
+import { Input } from '@/components/Input';
+import { SAMPLE_POSTS } from '@/content/posts';
+import type { Post } from '@/store/types';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Platform, Share, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { Modal, Platform, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { GestureDetector, useTapGesture } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { LinearTransition, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { Avatar } from '@/components/Avatar';
+import { useFeedback } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { PostComposer } from '@/components/PostComposer';
 import { ShareCard } from '@/components/ShareCard';
-import { Press, Txt } from '@/components/ui';
+import { Button, Press, Sheet, Txt } from '@/components/ui';
 import { feedPosts, type FeedPost } from '@/lib/feed';
 import { TOPIC_COLOR } from '@/lib/packColor';
-import { haptic } from '@/lib/motion';
-import { R, makeStyles, mix, useTheme } from '@/lib/theme';
+import { haptic, layoutAnim, TIMING } from '@/lib/motion';
+import { F, R, PALETTE, makeStyles, mix, readable, useTheme } from '@/lib/theme';
 import { useStore } from '@/store';
 import { uid } from '@/store/seed';
 
@@ -23,29 +28,84 @@ export function Feed() {
   const st = useSt();
   const t = useTheme();
   const [composing, setComposing] = useState(false);
+  const [editing, setEditing] = useState<Post | null>(null);
   return (
     <View style={{ gap: 12 }}>
       <Press onPress={() => setComposing(true)} style={st.compose} accessibilityRole="button" accessibilityLabel="Đăng bài mới">
-        <View style={st.avatar}><Txt v="label" color={t.onAccent}>{(settings.session?.name || settings.name)[0]}</Txt></View>
-        <Txt color={t.sub} style={{ flex: 1 }}>Bạn đang nghĩ gì…</Txt>
+        <Avatar size={36} />
+        <Txt v="label" style={st.grow}>Đăng bài mới</Txt>
         <Icon name="photo" size={20} color={t.sub} />
       </Press>
-      {feedPosts(settings).map((p) => <PostCard key={p.id} p={p} />)}
+      {feedPosts(settings).map((p) => <PostCard key={p.id} p={p} onEdit={setEditing} />)}
       <PostComposer visible={composing} onClose={() => setComposing(false)} />
+      {editing && <PostComposer key={editing.id} visible editing={editing} onClose={() => setEditing(null)} />}
     </View>
   );
 }
 
-function PostCard({ p }: { p: FeedPost }) {
+const authorColors = new Map(SAMPLE_POSTS.map((post, i) => [post.author, PALETTE[i % PALETTE.length]]));
+const stamp = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+const timeLabel = (createdAt?: number, fallback?: string) => createdAt && Number.isFinite(createdAt) ? stamp.format(createdAt) : fallback;
+const rowMotion = layoutAnim(LinearTransition.duration(TIMING.base.duration).reduceMotion(ReduceMotion.System));
+
+function Reveal({ children }: { children: ReactNode }) {
+  const progress = useSharedValue(0);
+  useEffect(() => { progress.set(withTiming(1, { ...TIMING.fast, reduceMotion: ReduceMotion.System })); }, [progress]);
+  const style = useAnimatedStyle(() => ({ opacity: progress.value, transform: [{ translateY: (1 - progress.value) * -6 }] }));
+  return <Animated.View style={[{ gap: 8 }, style]}>{children}</Animated.View>;
+}
+
+function PostCard({ p, onEdit }: { p: FeedPost; onEdit: (post: Post) => void }) {
   const { tasks, settings, dispatch } = useStore();
   const st = useSt();
   const t = useTheme();
   const [open, setOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  // Window position of the kebab while its popup is open.
+  const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
+  const kebab = useRef<ComponentRef<typeof View>>(null);
+  const window = useWindowDimensions();
+  const openMenu = () => kebab.current?.measureInWindow((x, y, width, height) =>
+    setMenu({ top: Math.min(y + height, window.height - 130), right: Math.max(12, window.width - x - width) }));
   const [draft, setDraft] = useState('');
-  const following = !!p.pack && tasks.some((x) => x.packId === p.pack!.id);
+  const reducedMotion = useReducedMotion();
+  const { toast } = useFeedback();
+  const displayAuthor = p.own ? settings.name : p.author;
+  const pack = p.pack;
+  const following = !!pack && tasks.some((x) => x.packId === pack.id);
+  const comment = draft.trim();
   const send = () => {
-    dispatch({ type: 'commentPost', id: p.id, comment: { id: uid(), author: settings.session?.name || settings.name, text: draft } });
+    if (!comment) return;
+    dispatch({ type: 'commentPost', id: p.id, comment: { id: uid(), author: settings.name, text: comment, createdAt: Date.now() } });
+    haptic.tick();
     setDraft('');
+  };
+  const remove = () => {
+    const index = (settings.posts ?? []).findIndex((post) => post.id === p.id);
+    const post = settings.posts?.[index];
+    if (!post) return;
+    const interactions = settings.postState?.[p.id];
+    setDeleting(false);
+    dispatch({ type: 'deletePost', id: p.id });
+    toast({ message: 'Đã xóa bài viết', icon: 'trash', color: t.danger,
+      action: { label: 'Hoàn tác', run: () => dispatch({ type: 'restorePost', post, index, interactions }) } });
+  };
+  const share = async () => {
+    const message = [`${displayAuthor} trên Nếp`, p.text, p.card?.title, ...(p.card?.lines ?? []), pack?.title].filter(Boolean).join('\n');
+    try {
+      if (Platform.OS !== 'web') await Share.share({ message });
+      else if (navigator.share) await navigator.share({ text: message });
+      else {
+        await navigator.clipboard.writeText(message);
+        toast({ message: 'Đã sao chép nội dung bài', icon: 'copy' });
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+      toast({ message: 'Không thể chia sẻ bài viết', icon: 'share' });
+    }
+  };
+  const openPack = () => {
+    if (pack) router.push({ pathname: '/pack/[id]', params: { id: pack.id } });
   };
   // Double-tap the post body to like, as in photo apps. Only likes, never unlikes: a second double-tap keeps the heart.
   const pop = useSharedValue(0);
@@ -53,86 +113,116 @@ function PostCard({ p }: { p: FeedPost }) {
   const likeByTap = () => {
     if (!p.liked) dispatch({ type: 'likePost', id: p.id });
     haptic.tick();
-    pop.set(withSequence(withSpring(1, { damping: 12 }), withTiming(0, { duration: 300 })));
+    if (!reducedMotion) pop.set(withSequence(withSpring(1, { damping: 12 }), withTiming(0, { duration: 300 })));
   };
   const doubleTap = useTapGesture({
     numberOfTaps: 2,
     onActivate: () => { 'worklet'; scheduleOnRN(likeByTap); },
   });
   return (
-    <View style={st.post}>
+    <Animated.View layout={rowMotion} style={st.post}>
       <View style={st.head}>
-        <View style={st.avatar}><Txt v="label" color={t.onAccent}>{p.author[0]}</Txt></View>
-        <View style={{ flex: 1 }}>
-          <Txt v="label">{p.author}</Txt>
-          <Txt v="caption">{p.at}</Txt>
+        <Avatar size={36} name={p.own ? undefined : p.author} color={p.own ? undefined : authorColors.get(p.author)} />
+        <View style={st.grow}>
+          <Txt v="label">{displayAuthor}</Txt>
+          <Txt v="caption">{timeLabel(p.createdAt, p.at)}</Txt>
         </View>
+        {p.own && <View ref={kebab} collapsable={false}>
+          <Press style={st.more} onPress={openMenu} accessibilityRole="button" accessibilityLabel="Tùy chọn bài viết" accessibilityState={{ expanded: !!menu }}>
+            <Icon name="more" size={22} color={t.sub} />
+          </Press>
+        </View>}
       </View>
       <GestureDetector gesture={doubleTap}>
         <View style={st.body}>
           {!!p.text && <Txt>{p.text}</Txt>}
-          {p.image && <Image source={{ uri: p.image }} style={st.photo} contentFit="cover" accessibilityLabel="Ảnh trong bài" />}
-          {p.card && <ShareCard card={p.card} />}
+          {p.image && <Image source={{ uri: p.image }} style={st.photo} contentFit="cover" alt="Ảnh trong bài" />}
+          {p.card && <ShareCard card={p.card} footer={pack && (
+            <Press style={st.packFooter} onPress={openPack} accessibilityRole="button" accessibilityLabel={`Xem gói ${pack.title}`}>
+              <Icon name="leaf" size={18} color={t.onAccent} />
+              <Txt v="label" color={t.onAccent}>{following ? 'Xem gói đang theo' : 'Xem gói này'}</Txt>
+            </Press>
+          )} />}
           <Animated.View pointerEvents="none" style={[st.bigHeart, heart]}>
             <Icon name="heart" size={84} color={t.danger} />
           </Animated.View>
         </View>
       </GestureDetector>
-      {p.pack && (
-        <View style={[st.pack, { backgroundColor: mix(TOPIC_COLOR[p.pack.topic], t.surface, t.dark ? 0.22 : 0.16) }]}>
+      {pack && !p.card && (
+        <Press
+          style={[st.pack, { backgroundColor: mix(TOPIC_COLOR[pack.topic], t.surface, t.dark ? 0.22 : 0.16) }]}
+          onPress={openPack}
+          accessibilityRole="button"
+          accessibilityLabel={`Xem gói ${pack.title}. ${pack.days} ngày, ${pack.items.length} việc${following ? '. Đang theo' : ''}`}>
           <Icon name="leaf" size={22} color={t.text} />
-          <View style={{ flex: 1 }}>
-            <Txt v="label" numberOfLines={1}>{p.pack.title}</Txt>
-            <Txt v="caption">{p.pack.days} ngày · {p.pack.items.length} việc</Txt>
+          <View style={st.grow}>
+            <Txt v="label">{pack.title}</Txt>
+            <Txt v="sub" color={t.text}>{pack.days} ngày · {pack.items.length} việc{following ? ' · Đang theo' : ''}</Txt>
           </View>
-          <Press
-            onPress={() => router.push({ pathname: '/pack/[id]', params: { id: p.pack!.id } })}
-            hitSlop={8}
-            style={[st.addBtn, { backgroundColor: following ? 'transparent' : t.accent }]}
-            accessibilityRole="button">
-            <Txt v="label" color={following ? t.sub : t.onAccent}>{following ? 'Đang theo' : 'Thêm gói này'}</Txt>
-          </Press>
-        </View>
+          <Icon name="chevronRight" size={18} color={t.text} />
+        </Press>
       )}
       <View style={st.actions}>
-        <Press onPress={() => dispatch({ type: 'likePost', id: p.id })} hitSlop={8} style={st.action} accessibilityRole="button" accessibilityState={{ selected: p.liked }} accessibilityLabel={`Thích, ${p.likeCount} lượt`}>
+        <Press onPress={() => { haptic.tick(); dispatch({ type: 'likePost', id: p.id }); }} style={st.action} accessibilityRole="button" accessibilityState={{ selected: p.liked }} accessibilityLabel={`${p.liked ? 'Bỏ thích' : 'Thích'}, ${p.likeCount} lượt`}>
           <Icon name={p.liked ? 'heart' : 'heartOutline'} size={20} color={p.liked ? t.danger : t.sub} />
-          <Txt v="sub" color={p.liked ? t.danger : t.sub}>{p.likeCount}</Txt>
+          <Txt v="sub" color={p.liked ? readable(t.danger, t.surface) : t.sub}>{p.likeCount}</Txt>
         </Press>
-        <Press onPress={() => setOpen((o) => !o)} hitSlop={8} style={st.action} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`Bình luận, ${p.allComments.length}`}>
+        <Press onPress={() => setOpen((o) => !o)} style={st.action} accessibilityRole="button" aria-expanded={open} accessibilityLabel={`Bình luận, ${p.allComments.length}`}>
           <Icon name="comment" size={20} color={t.sub} />
           <Txt v="sub" color={t.sub}>{p.allComments.length}</Txt>
         </Press>
-        <Press onPress={() => Share.share({ message: `${p.author} trên Nếp: ${p.text}${p.pack ? `\nGói: ${p.pack.title}` : ''}` }).catch(() => {})} hitSlop={8} style={st.action} accessibilityRole="button" accessibilityLabel="Chia sẻ">
+        <Press onPress={share} style={st.action} accessibilityRole="button" accessibilityLabel="Chia sẻ">
           <Icon name="share" size={20} color={t.sub} />
         </Press>
       </View>
       {open && (
-        <View style={{ gap: 8 }}>
+        <Reveal>
           {p.allComments.map((c) => (
             <View key={c.id} style={st.comment}>
-              <Txt v="label">{c.author}</Txt>
+              <View style={st.commentHead}>
+                <Txt v="label">{c.author}</Txt>
+                {!!timeLabel(c.createdAt, c.at) && <Txt v="caption">{timeLabel(c.createdAt, c.at)}</Txt>}
+              </View>
               <Txt v="sub">{c.text}</Txt>
             </View>
           ))}
           <View style={st.inputRow}>
-            <TextInput
+            <Input
               value={draft}
               onChangeText={setDraft}
               onSubmitEditing={send}
               placeholder="Viết bình luận…"
-              placeholderTextColor={t.sub}
+              placeholderTextColor={readable(t.sub, t.chip)}
               returnKeyType="send"
-              style={[st.input, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
+              style={st.input}
               accessibilityLabel="Viết bình luận"
             />
-            <Press onPress={send} disabled={!draft.trim()} hitSlop={8} style={[st.sendBtn, { backgroundColor: draft.trim() ? t.accent : t.chip }]} accessibilityRole="button" accessibilityLabel="Gửi bình luận">
-              <Icon name="send" size={18} color={draft.trim() ? t.onAccent : t.sub} />
+            <Press onPress={send} disabled={!comment} style={[st.sendBtn, { backgroundColor: comment ? t.accent : t.chip }]} accessibilityRole="button" aria-disabled={!comment} accessibilityLabel="Gửi bình luận">
+              <Icon name="send" size={18} color={comment ? t.onAccent : t.sub} />
             </Press>
           </View>
-        </View>
+        </Reveal>
       )}
-    </View>
+      {menu && <Modal transparent statusBarTranslucent navigationBarTranslucent visible animationType="fade" onRequestClose={() => setMenu(null)}>
+        <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityRole="button" accessibilityLabel="Đóng menu bài viết" />
+        <View style={[st.popup, menu]} accessibilityViewIsModal>
+          <Press style={st.menuItem} accessibilityRole="button" onPress={() => { setMenu(null); onEdit(p); }}>
+            <Icon name="pencil" size={20} color={t.text} /><Txt v="label">Sửa bài</Txt>
+          </Press>
+          <Press style={[st.menuItem, st.menuLine]} accessibilityRole="button" onPress={() => { setMenu(null); setDeleting(true); }}>
+            <Icon name="trash" size={20} color={t.danger} /><Txt v="label" color={t.danger}>Xóa bài</Txt>
+          </Press>
+        </View>
+      </Modal>}
+      {p.own && deleting && <Sheet visible onClose={() => setDeleting(false)}>
+        <Txt v="h2" accessibilityRole="header">Xóa bài viết?</Txt>
+        <Txt v="sub" style={st.deleteSummary} numberOfLines={2}>{p.text || pack?.title || p.card?.title || 'Bài có ảnh đính kèm'}</Txt>
+        <View style={st.menu}>
+          <Button label="Giữ bài" variant="ghost" style={st.grow} onPress={() => setDeleting(false)} />
+          <Button label="Xóa bài" variant="danger" style={st.grow} onPress={remove} />
+        </View>
+      </Sheet>}
+    </Animated.View>
   );
 }
 
@@ -140,16 +230,23 @@ const useSt = makeStyles((t) => ({
   body: { gap: 10 },
   bigHeart: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   compose: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.surface, borderRadius: R.card, padding: 14 },
+  grow: { flex: 1, minWidth: 0 },
   post: { backgroundColor: t.surface, borderRadius: R.card, padding: 14, gap: 10 },
-  avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
+  more: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  menu: { flexDirection: 'row', gap: 8, backgroundColor: t.chip, borderRadius: R.control },
+  popup: { position: 'absolute', minWidth: 164, backgroundColor: t.raised, borderRadius: R.control, paddingHorizontal: 14, elevation: 6, boxShadow: '0 5px 20px #0003' },
+  menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 },
+  menuLine: { borderTopWidth: 1, borderTopColor: t.line },
+  deleteSummary: { marginTop: 8, marginBottom: 14 },
+  packFooter: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 4, minHeight: 48 },
+  commentHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   photo: { width: '100%', aspectRatio: 16 / 9, borderRadius: R.control },
   pack: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: R.control },
-  addBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.full },
-  actions: { flexDirection: 'row', gap: 20, borderTopWidth: 1, borderTopColor: t.line, paddingTop: 8 },
-  action: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36 },
+  actions: { flexDirection: 'row', gap: 8, borderTopWidth: 1, borderTopColor: t.line, paddingTop: 8 },
+  action: { flex: 1, minHeight: 48, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: R.control },
   comment: { backgroundColor: t.chip, borderRadius: R.control, paddingHorizontal: 12, paddingVertical: 8 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  input: { flex: 1, backgroundColor: t.chip, borderRadius: R.full, paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, color: t.text },
-  sendBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  input: { flex: 1, minWidth: 0, minHeight: 48, backgroundColor: t.chip, borderRadius: R.control, paddingHorizontal: 12, paddingVertical: 8, fontFamily: F.regular, fontSize: 16, color: t.text },
+  sendBtn: { width: 48, height: 48, borderRadius: R.control, alignItems: 'center', justifyContent: 'center' },
 }));

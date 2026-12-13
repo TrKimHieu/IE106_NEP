@@ -69,7 +69,7 @@ export default function Customization() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: sel }}
                 accessibilityLabel={`Màu nhấn ${ACCENT_NAMES[i]}`}>
-                <View style={[st.swatch, { backgroundColor: c, width: swatch, height: swatch, borderRadius: swatch / 2 }, sel && { borderColor: t.text }]}>
+                <View style={[st.swatch, { backgroundColor: c, width: swatch, height: swatch, borderRadius: swatch / 2 }]}>
                   {sel && <Icon name="check" size={swatch * 0.4} color={onAccent(c)} />}
                 </View>
                 <Txt v="caption" color={sel ? t.text : t.sub} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center' }}>
@@ -114,7 +114,7 @@ const useSt = makeStyles((t) => ({
   label: { marginTop: 28, marginBottom: 12, marginLeft: 4 },
   accents: { flexDirection: 'row', justifyContent: 'space-between', gap: 6 },
   accentItem: { flex: 1, alignItems: 'center', gap: 6 },
-  swatch: { borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  swatch: { alignItems: 'center', justifyContent: 'center' },
   hint: { marginTop: 12 },
   segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.control, padding: 4, gap: 4 },
   segItem: { flex: 1, height: 42, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },

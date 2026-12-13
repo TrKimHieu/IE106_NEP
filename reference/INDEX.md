@@ -1,5 +1,7 @@
 # Structured: Lịch & công việc — reference captures
 
+This archive contains captures of Structured for design reference. See [the Nếp product guide](../docs/gioi-thieu-app.md) for the current app.
+
 Source: Android 15 emulator (Pixel 7, 1080x2400), app `io.unorderly.structured` v3.9.6, free tier, date 2026-10-20.
 Each folder: `screen.png` (screenshot), `ui.xml` (raw uiautomator), `nodes.json` (text/icon/bounds). Regenerate with `tools/capture.ps1`.
 

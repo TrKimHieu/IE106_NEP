@@ -5,7 +5,7 @@ import { Text, View } from 'react-native';
 
 import { countedOn, doneOn } from '@/store';
 import type { Task } from '@/store/types';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, markColor, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
 import { Icon } from './Icon';
@@ -17,7 +17,7 @@ const BAR_W = 22; // dataviz spec: <= 24px, never fill the slot
 /**
  * Single-series column chart: tasks completed per day this week.
  * The title names the series, so no legend. Bars are ink (>= 3:1 in both
- * modes); the selected day is full ink with its value labelled. Tap to inspect.
+ * modes); the selected day uses the accent fill and a value label. Tap to inspect.
  */
 export function WeekChart({ tasks }: { tasks: Task[] }) {
   const t = useTheme();
@@ -52,19 +52,16 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
             <Press
               key={d}
               style={st.slot}
-              // Hold a bar for that day's summary; an empty day has no bar to hold, so a tap opens it.
-              onPress={() => { setSel(i); if (!v) setDetail(d); }}
-              onLongPress={() => { setSel(i); setDetail(d); }}
+              onPress={() => { setSel(i); setDetail(d); }}
               accessibilityRole="button"
               accessibilityState={{ selected }}
-              accessibilityHint="Giữ để xem tóm tắt ngày"
+              accessibilityHint="Mở tóm tắt ngày"
               accessibilityLabel={`${WEEKDAYS_LONG[i]}: ${future ? 'chưa tới' : `${v} việc đã xong`}`}>
               <View style={st.barArea}>
                 {/* Every non-empty day carries its number; the selected one also labels zero or future. */}
                 {(selected || v > 0) && <Text style={[st.value, !selected && { color: t.sub }]}>{future ? '-' : v}</Text>}
-                {/* App accent, not grey: grey bars looked heavy against the green UI. */}
-                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accentStrong : t.accent }]} />}
-                {v === 0 && !future && <View style={[st.stub, { backgroundColor: t.faint }]} />}
+                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accent : t.accentSoft }]} />}
+                {v === 0 && !future && <View style={[st.stub, { backgroundColor: markColor(t.faint, t.surface) }]} />}
               </View>
             </Press>
           );
@@ -79,7 +76,6 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
           </Text>
         ))}
       </View>
-      <Txt v="caption" style={{ marginTop: 10 }}>Giữ một cột để xem tóm tắt ngày đó.</Txt>
       <DaySummary tasks={tasks} date={detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -144,7 +140,7 @@ const useSt = makeStyles((t) => ({
   head: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   plot: { flexDirection: 'row', height: PLOT_H + 24, marginTop: 12, paddingLeft: 20, alignItems: 'flex-end' },
   grid: { position: 'absolute', left: 20, right: 0, height: 1, backgroundColor: t.line, top: 24 },
-  baseline: { top: undefined, bottom: 0, backgroundColor: t.faint },
+  baseline: { top: undefined, bottom: 0, backgroundColor: markColor(t.faint, t.surface) },
   gridLabel: { position: 'absolute', left: 0, top: 16, fontFamily: F.mono, fontSize: 11, color: t.sub },
   slot: { flex: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-end' },
   barArea: { alignItems: 'center', justifyContent: 'flex-end', height: PLOT_H + 24 },

@@ -1,60 +1,31 @@
-# Nếp: mã nguồn
+# Mã nguồn Nếp
 
-Ứng dụng Expo (SDK 58, React Native 0.88, TypeScript). Tổng quan dự án và tính năng: [../README.md](../README.md).
+Nếp chạy trên Expo SDK 58, React Native 0.88 và TypeScript. Xem [tổng quan dự án](../README.md) và [quy ước Expo](AGENTS.md).
 
-## Lệnh
+## Phát triển
 
-```bash
-npm install          # cài thư viện
-npx expo start       # chạy dev server, mở bằng Expo Go
-npx tsc --noEmit     # kiểm tra kiểu
-npx expo lint        # kiểm tra lint
-npx expo install <gói>   # thêm thư viện đúng phiên bản SDK
-```
+| Lệnh chạy từ `nep/` | Mục đích |
+|---|---|
+| `npm ci` | Cài đúng phiên bản trong lockfile |
+| `npm start` | Mở Metro |
+| `npm run web` | Chạy bản web |
+| `npm run android` | Biên dịch và chạy trên thiết bị hoặc giả lập Android có SDK |
+| `npm run ios` | Biên dịch và chạy trên macOS có Xcode |
+| `npm run lint` và `npx tsc --noEmit` | Kiểm tra lint và kiểu dữ liệu |
+| `npm test` | Chạy unit test TypeScript |
+| `npx tsx --test tests/*.test.cjs` | Chạy bộ kiểm thử bổ sung |
 
-## Cấu trúc `src/`
+Cài thư viện Expo bằng `npx expo install <gói>`.
 
-```
-src/
-├── app/                    màn hình (Expo Router: mỗi file là một route)
-│   ├── _layout.tsx         nạp font, theme, giữ splash tới khi dữ liệu sẵn sàng
-│   ├── (tabs)/
-│   │   ├── _layout.tsx     4 tab + nút Thêm, chuyển tới thiết lập lần đầu nếu cần
-│   │   ├── dashboard.tsx   Tổng quan
-│   │   ├── index.tsx       Lịch trình
-│   │   ├── search.tsx      Tìm kiếm
-│   │   └── profile.tsx     Hồ sơ
-│   ├── task.tsx            tạo / sửa / xếp lịch task (modal)
-│   ├── focus.tsx           chế độ tập trung: đếm ngược cho một task
-│   ├── onboarding.tsx      thiết lập lần đầu
-│   └── customization.tsx   màu nhấn, bố cục lịch trình
-├── components/
-│   ├── ui.tsx              Txt (thang chữ), Button, Sheet, CheckCircle, IconBubble, Selection
-│   ├── TabBar.tsx          thanh điều hướng
-│   ├── Timeline.tsx        dòng thời gian trong ngày; vuốt xong / xóa, nhấn giữ kéo đổi giờ
-│   ├── Feedback.tsx        thông báo Hoàn tác, màn hình chúc mừng, useTaskActions()
-│   ├── WeekStrip.tsx       dải tuần vuốt ngang
-│   ├── Agenda.tsx          xem theo tuần (WeekView) và theo tháng (MonthView)
-│   ├── TimeWheel.tsx       bánh xe chọn giờ (bước 5 phút)
-│   ├── TaskSheet.tsx       chi tiết task
-│   ├── WeekChart.tsx, ProgressRing.tsx, MonthCalendar.tsx, IconPicker.tsx, Avatar.tsx
-│   └── Icon.tsx            bảng icon: SF Symbols (iOS), Material Symbols (Android, web)
-├── lib/
-│   ├── theme.ts            bảng màu sáng/tối, font, bo góc, useTheme(), makeStyles()
-│   ├── palette.ts          màu nhấn, màu task
-│   ├── motion.ts           rung phản hồi, tắt hiệu ứng xuất hiện trên web
-│   └── time.ts             ngày (YYYY-MM-DD), phút trong ngày, định dạng giờ
-└── store/
-    ├── index.tsx           state + AsyncStorage, chuyển đổi dữ liệu cũ khi tải
-    ├── seed.ts             dữ liệu mẫu (luôn tính theo ngày hiện tại)
-    └── types.ts            Task, Settings
-```
+## Build và nhận diện
 
-## Quy ước giao diện
+Icon hệ thống, adaptive icon Android, favicon và splash dùng PNG tại [assets/brand/app/](assets/brand/app/), khai báo trong [app.json](app.json). Logo xuất ngoài ứng dụng nằm tại [assets/brand/logo/](assets/brand/logo/). Thành phần logo và mascot vẽ bằng vector trong [src/components/mascot/](src/components/mascot/).
 
-- Màu lấy từ `useTheme()`; style viết bằng `makeStyles((t) => ({ ... }))` để tự đổi theo Sáng/Tối.
-- Chữ dùng `<Txt v="...">` với các cỡ: `display`, `h1`, `h2`, `title`, `label`, `body`, `sub`, `caption`, `mono`, `number`.
-- Bo góc: thẻ 22, nút và ô nhập 14, chip và vòng tròn bo tròn hoàn toàn (`R` trong `theme.ts`).
-- Màu nhấn dùng làm nền; khi dùng làm chữ hoặc nét mảnh thì lấy `accentText` / `accentStrong` (đã đảm bảo tương phản).
-- Nền được chọn (tab, ngày, chip) dùng `<Selection>` thay vì đổi `backgroundColor`: Android (kiến trúc mới) làm mất bo góc khi đổi màu nền của view có sẵn.
-- Vùng chạm tối thiểu 48dp.
+Expo sinh thư mục `android/` và `ios/` từ cấu hình. Khi đổi nhận diện, nếu thư mục native đã được sinh, sao lưu tùy chỉnh cục bộ rồi sinh lại bằng `npx expo prebuild --clean --platform android` hoặc lệnh tương ứng với `ios`. Để kiểm tra launcher và splash, cài bản preview mới. Có thể tạo APK nội bộ bằng `npx eas-cli@latest build --platform android --profile preview`.
+
+## Cấu trúc
+
+- `src/app/` chứa route. `(tabs)/` có bốn tab `dashboard`, `index`, `explore`, `profile`. `/search`, `/task`, `/focus`, `/pack/[id]` và `/guide` là các màn hoặc điểm vào riêng.
+- `src/components/` chứa UI dùng chung. `tour/` điều phối tour thực hành, `task-editor/` chứa bộ chọn của form và `mascot/` chứa Hạt Nếp.
+- `src/lib/` chứa lịch, thông báo, thống kê và theme. `src/store/` quản lý state, seed và AsyncStorage. `src/content/` chứa Gói nếp và bài mẫu.
+- Dùng `Txt`, `useTheme()` và `makeStyles()` để giữ chung kiểu chữ và giao diện sáng/tối. Dùng `Icon` cho biểu tượng và `Selection` cho nền trạng thái chọn.

@@ -1,6 +1,12 @@
+import { useFocusTimer } from '@/components/FocusTimer';
+import { Spotlight } from '@/components/tour/Spotlight';
+import { useTour, useTourTarget } from '@/components/tour/session';
+import { STEPS } from '@/components/tour/steps';
+import type { TourTargetId } from '@/components/tour/steps';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { GestureDetector, ScrollView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   FadeIn,
@@ -60,14 +66,14 @@ function ModeTab({
   progress,
   selected,
   compact,
-  onPress,
+  onPress, tourTarget,
 }: {
   label: string;
   index: number;
   progress: SharedValue<number>;
   selected: boolean;
   compact: boolean;
-  onPress: () => void;
+  tourTarget: TourTargetId; onPress: () => void;
 }) {
   const t = useTheme();
   const st = useSt();
@@ -77,7 +83,7 @@ function ModeTab({
     color: interpolateColor(clamp(1 - Math.abs(progress.value - index), 0, 1), [0, 1], [t.text, t.onAccent]),
   }));
   return (
-    <Pressable
+    <Press pressEffect={false} tourTarget={tourTarget}
       onPress={onPress}
       onPressIn={() => {
         down.value = withTiming(1, { duration: 100 });
@@ -87,6 +93,7 @@ function ModeTab({
       }}
       style={[st.segItem, compact && st.segItemCompact]}
       accessibilityRole="tab"
+      aria-selected={selected}
       accessibilityState={{ selected }}
       accessibilityLabel={`Xem theo ${label.toLowerCase()}`}>
       {!selected && (
@@ -96,14 +103,41 @@ function ModeTab({
         />
       )}
       <Animated.Text style={[st.segText, compact && st.segTextCompact, ink]}>{label}</Animated.Text>
-    </Pressable>
+    </Press>
+  );
+}
+
+function ScheduleCalendarIcon({ size, color, day }: { size: number; color: string; day?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+        fill="none"
+        stroke={color}
+        strokeWidth={2}
+      />
+      {day === undefined ? (
+        [13, 18].flatMap(y =>
+          [7, 12, 17].map(x => <Circle key={`${x}-${y}`} cx={x} cy={y} r={1} fill={color} />),
+        )
+      ) : (
+        <SvgText x={12} y={19} fill={color} fontSize={10} fontWeight="700" textAnchor="middle">
+          {String(day)}
+        </SvgText>
+      )}
+    </Svg>
   );
 }
 
 export default function TimelineScreen() {
+  const tour = useTour();
+  const target = tour?.run && STEPS[tour.run.index].target[0];
+  const calendarPicker = useTourTarget('calendar.pickDate');
+
   // viewDate is shared with the tab bar so its centre "+" adds to the day being viewed.
   const { tasks, settings, viewDate: date, setViewDate: setDate } = useStore();
   const { toggleDone, remove, move } = useTaskActions();
+  const focus = useFocusTimer();
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
@@ -180,7 +214,7 @@ export default function TimelineScreen() {
   };
   // Week/month page by swiping the content sideways; vertical drags still scroll the list.
   const swipe = usePanGesture({
-    enabled: mode !== 'day',
+    enabled: mode !== 'day' && !tour?.run,
     activeOffsetX: [-20, 20],
     failOffsetY: [-15, 15],
     onDeactivate: (e) => {
@@ -242,7 +276,7 @@ export default function TimelineScreen() {
         <View style={st.segment} accessibilityRole="tablist" onLayout={(e) => setSegW(e.nativeEvent.layout.width)}>
           <Animated.View style={[st.pill, { backgroundColor: t.accent }, pillStyle]} />
           {MODES.map((m, i) => (
-            <ModeTab key={m.key} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
+            <ModeTab key={m.key} tourTarget={`calendar.${m.key}`} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
           ))}
         </View>
         {/* One button, two jobs. Away from today it shows today's date and jumps back;
@@ -250,40 +284,34 @@ export default function TimelineScreen() {
             appears there to come back to this month. */}
         {(!showsToday || mode !== 'month') && (
           <Press
+            tourTarget={showsToday ? 'calendar.openPicker' : target === 'calendar.returnFromPicker' ? 'calendar.returnFromPicker' : 'calendar.today'}
             onPress={() => (showsToday ? setCalendar(true) : (setDir(date < today ? 1 : -1), setDate(today)))}
             style={[st.iconBtn, compact && st.iconBtnCompact, !showsToday && { backgroundColor: t.accent }]}
             accessibilityRole="button"
-            accessibilityLabel={showsToday ? `Đang xem ${title}. Mở lịch tháng` : `Về hôm nay, ngày ${parseKey(today).getDate()}`}>
-            {showsToday ? (
-              <Icon name="calendar" size={compact ? 20 : 22} color={t.text} />
-            ) : (
-              // A drawn page, not the system glyph: its grid lines would run through the number.
-              <View style={[st.todayPage, { borderColor: t.onAccent }]}>
-                <View style={[st.todayBar, { backgroundColor: t.onAccent }]} />
-                <Text style={[st.todayNum, { color: t.onAccent }]}>{parseKey(today).getDate()}</Text>
-              </View>
-            )}
+            accessibilityLabel={showsToday ? `Đang xem ${title}. Mở lịch tháng` : 'Về hôm nay'}>
+            <ScheduleCalendarIcon
+              size={compact ? 20 : 22}
+              color={showsToday ? t.text : t.onAccent}
+              day={showsToday ? undefined : parseKey(today).getDate()}
+            />
           </Press>
         )}
-        <Press onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
+        <Press tourTarget="calendar.search" onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
           <Icon name="search" size={compact ? 20 : 22} color={t.text} />
         </Press>
       </View>
 
       {/* Week/month name their range here (the title row is gone); swipe the content to page. */}
       {mode !== 'day' && (
-        <View
-          style={st.period}
-          accessible
-          accessibilityRole="adjustable"
-          accessibilityLabel={`${kicker}, ${title}`}
-          accessibilityHint="Vuốt lên hoặc xuống để đổi kỳ"
-          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-          onAccessibilityAction={(e) => shift(e.nativeEvent.actionName === 'increment' ? 1 : -1)}>
-          <Icon name="chevronLeft" size={14} color={t.sub} />
+        <View style={st.period}>
+          <Press onPress={() => shift(-1)} style={st.periodBtn} accessibilityRole="button" accessibilityLabel={mode === 'week' ? 'Tuần trước' : 'Tháng trước'}>
+            <Icon name="chevronLeft" size={18} color={t.sub} />
+          </Press>
           <Txt v="label">{title}</Txt>
           <Txt v="sub">· {kicker}</Txt>
-          <Icon name="chevronRight" size={14} color={t.sub} />
+          <Press onPress={() => shift(1)} style={st.periodBtn} accessibilityRole="button" accessibilityLabel={mode === 'week' ? 'Tuần sau' : 'Tháng sau'}>
+            <Icon name="chevronRight" size={18} color={t.sub} />
+          </Press>
         </View>
       )}
 
@@ -325,11 +353,11 @@ export default function TimelineScreen() {
                 )}
                 <DayBacklog tasks={untimed} date={date} onOpen={(x) => openOn(x, date)} onToggle={(x) => toggleDone(x, date)}
                   onSchedule={(x) => router.push({ pathname: '/task', params: { id: x.id, date, schedule: '1' } })} />
-                {(day.length > 0 || untimed.length === 0) ? <View onLayout={(e) => { timelineY.current = e.nativeEvent.layout.y; }}><Timeline
+                {(day.length > 0 || untimed.length === 0) && <View onLayout={(e) => { timelineY.current = e.nativeEvent.layout.y; }}><Timeline
                   date={date}
                   onNowY={(y) => {
                     // Once per opened day: bring the now-line into view, leaving earlier context above it.
-                    if (scrolledFor.current === `${date}:${reset}`) return;
+                    if (tour?.run || scrolledFor.current === `${date}:${reset}`) return;
                     scrolledFor.current = `${date}:${reset}`;
                     setTimeout(() => dayScroll.current?.scrollTo({ y: Math.max(0, timelineY.current + y - 160), animated: true }), 50);
                   }}
@@ -339,8 +367,8 @@ export default function TimelineScreen() {
                   onToggle={(x) => toggleDone(x, date)}
                   onDelete={remove}
                   onMove={move}
-                  onFocus={(x) => router.push({ pathname: '/focus', params: { id: x.id, date } })}
-                /></View> : <Txt v="sub" style={{ padding: 20 }}>Chọn “Đặt giờ” để đưa việc vào dòng thời gian.</Txt>}
+                  onFocus={(x) => focus.start(x, date)}
+                /></View>}
               </ScrollView>
             </>
           )}
@@ -350,15 +378,24 @@ export default function TimelineScreen() {
 
       <TaskSheet task={openTask} date={open?.date ?? date} onClose={() => setOpen(null)} />
 
-      <Sheet visible={calendar} onClose={() => setCalendar(false)} scroll>
-        <MonthCalendar
-          value={date}
-          dots={dated}
-          onPick={(k) => {
-            setDate(k);
-            setCalendar(false);
-          }}
-        />
+      <Sheet visible={calendar}
+        onClose={() => { setCalendar(false); if (target === 'calendar.pickDate') tour?.finish(); }}
+        lockDismiss={target === 'calendar.pickDate'}
+        overlay={<Spotlight surface="calendarPicker" onSkip={() => setCalendar(false)} />} scroll>
+        <View ref={calendarPicker} collapsable={false}>
+          <MonthCalendar
+            value={date}
+            week={mode === 'week'}
+            dots={dated}
+            tourPractice={target === 'calendar.pickDate'}
+            excludeDate={target === 'calendar.pickDate' ? today : undefined}
+            onPick={(k) => {
+              setDate(k);
+              setCalendar(false);
+              tour?.advance('calendar.pickDate');
+            }}
+          />
+        </View>
       </Sheet>
     </View>
   );
@@ -377,11 +414,9 @@ const useSt = makeStyles((t) => ({
     justifyContent: 'center',
   },
   iconBtnCompact: { width: 40, height: 40 },
-  todayPage: { width: 24, height: 24, borderWidth: 2, borderRadius: 6, alignItems: 'center', overflow: 'hidden' },
-  todayBar: { alignSelf: 'stretch', height: 5 },
-  todayNum: { fontFamily: F.bold, fontSize: 11, lineHeight: 14, fontVariant: ['tabular-nums'] },
   segment: { flex: 1, maxWidth: SEG_DAY + 40, flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.full, padding: 4 },
-  period: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingBottom: 4 },
+  period: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  periodBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   // The selected slot, drawn behind the labels and animated as one piece so it
   // glides between slots. Absolute children sit against the padding box, so
   // `0` here already clears the switch's own `padding: 4`.

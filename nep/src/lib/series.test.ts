@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { editFuture, editOccurrence } from './series';
 import { occursOn } from './taskSchedule';
 import { mk } from './taskSchedule.test';
+import { reducer } from '../store';
+import { DEFAULT_SETTINGS } from '../store/seed';
 
 const base = () => mk({ id: 's', date: '2026-11-01', until: '2026-11-30', packId: 'p', doneDates: ['2026-11-05', '2026-11-10', '2026-11-20'] });
 
@@ -45,4 +47,17 @@ test('editFuture on first day edits in place', () => {
 test('editFuture keeps packId', () => {
   const [, next] = editFuture(base(), '2026-11-10', { start: 600 });
   assert.equal(next.packId, 'p');
+});
+
+test('undo replaces a split edit with the original task without touching unrelated work', () => {
+  const before = base();
+  const other = mk({ id: 'other' });
+  const state = { tasks: [before, other], settings: DEFAULT_SETTINGS };
+  for (const after of [editOccurrence(before, '2026-11-10', { duration: 30 }), editFuture(before, '2026-11-10', { duration: 30 }), [{ ...before, title: 'Đã sửa' }]]) {
+    const edited = reducer(state, { type: 'replaceTask', id: before.id, tasks: after });
+    const undo = { type: 'undoTaskEdit' as const, before, after };
+    assert.deepEqual(reducer(edited, undo).tasks, [before, other]);
+    const changed = reducer(edited, { type: 'update', id: before.id, patch: { notes: 'Mới hơn' } });
+    assert.equal(reducer(changed, undo), changed);
+  }
 });

@@ -1,21 +1,24 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AuthField } from '@/components/AuthField';
+import { AuthField } from '@/components/auth/AuthField';
+import { AuthShell } from '@/components/auth/AuthShell';
 import { useFeedback } from '@/components/Feedback';
-import { Icon } from '@/components/Icon';
-import { Button, Press, Txt } from '@/components/ui';
+import { Button, Txt } from '@/components/ui';
 import { DEMO_CODE, isCode, isEmail, resetErrors } from '@/lib/authForm';
 import { makeStyles, useTheme } from '@/lib/theme';
 
 type Step = 'email' | 'code' | 'reset';
 const ORDER: Step[] = ['email', 'code', 'reset'];
 
+const TITLE: Record<Step, string> = {
+  email: 'Quên mật khẩu',
+  code: 'Nhập mã xác nhận',
+  reset: 'Mật khẩu mới',
+};
+
 /** Mock password reset in three steps; nothing is sent or changed. */
 export default function ForgotScreen() {
-  const insets = useSafeAreaInsets();
   const t = useTheme();
   const st = useSt();
   const { toast } = useFeedback();
@@ -30,56 +33,76 @@ export default function ForgotScreen() {
   const finish = () => {
     setTried(true);
     if (Object.keys(resetErrors(pw)).length) return;
-    toast({ message: 'Đã đổi mật khẩu', icon: 'checkCircle' });
+    toast({ message: 'Đã hoàn tất thử đổi mật khẩu', icon: 'checkCircle' });
     router.replace({ pathname: '/login', params: { email: email.trim() } });
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={st.root}>
-      <ScrollView contentContainerStyle={[st.scroll, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]} keyboardShouldPersistTaps="handled">
-        <Press onPress={back} hitSlop={12} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
-          <Icon name="chevronLeft" size={24} color={t.text} />
-        </Press>
-        <Txt v="caption" color={t.sub}>Bước {ORDER.indexOf(step) + 1}/3</Txt>
-        <Txt v="display" accessibilityRole="header">{step === 'reset' ? 'Mật khẩu mới' : 'Quên mật khẩu'}</Txt>
+    <AuthShell onBack={back} eyebrow={`Bước ${ORDER.indexOf(step) + 1}/${ORDER.length}`} title={TITLE[step]}>
+      {step === 'email' && (
+        <>
+          <Txt v="sub" style={st.lead}>
+            Nhập email để thử quy trình đặt lại mật khẩu.
+          </Txt>
+          <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+          <Button label="Xem mã demo" disabled={!isEmail(email)} style={st.submit} onPress={() => setStep('code')} />
+        </>
+      )}
 
-        {step === 'email' && (
-          <>
-            <Txt v="sub" style={st.lead}>Nhập email bạn đã đăng ký, Nếp sẽ gửi mã xác nhận.</Txt>
-            <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-            <Button label="Gửi mã" disabled={!isEmail(email)} onPress={() => setStep('code')} />
-          </>
-        )}
+      {step === 'code' && (
+        <>
+          <Txt v="sub" style={st.lead}>
+            Dùng mã demo bên dưới để tiếp tục.
+          </Txt>
+          <AuthField
+            label="Mã 6 số"
+            value={code}
+            onChangeText={(v) => setCode(v.replace(/\D/g, ''))}
+            placeholder="••••••"
+            keyboardType="number-pad"
+            maxLength={6}
+            autoComplete="one-time-code"
+          />
+          <Txt v="caption" color={t.sub} style={st.hint}>
+            Mã demo: {DEMO_CODE}
+          </Txt>
+          <Button label="Tiếp tục" disabled={!isCode(code)} style={st.submit} onPress={() => setStep('reset')} />
+        </>
+      )}
 
-        {step === 'code' && (
-          <>
-            <Txt v="sub" style={st.lead}>Đã gửi mã tới {email.trim()}</Txt>
-            <AuthField label="Mã 6 số" value={code} onChangeText={(v) => setCode(v.replace(/\D/g, ''))} placeholder="••••••" keyboardType="number-pad" maxLength={6} autoComplete="one-time-code" />
-            <Txt v="caption" color={t.sub} style={{ marginBottom: 12 }}>Mã demo: {DEMO_CODE}</Txt>
-            <Button label="Tiếp tục" disabled={!isCode(code)} onPress={() => setStep('reset')} />
-            <Press onPress={() => toast({ message: 'Đã gửi lại mã', icon: 'mail' })} style={st.link} accessibilityRole="button">
-              <Txt v="label" color={t.accentText}>Gửi lại mã</Txt>
-            </Press>
-          </>
-        )}
-
-        {step === 'reset' && (
-          <>
-            <Txt v="sub" style={st.lead}>Đặt mật khẩu mới cho {email.trim()}.</Txt>
-            <AuthField label="Mật khẩu mới" value={pw.password} onChangeText={(v) => setPw((p) => ({ ...p, password: v }))} placeholder="Từ 6 ký tự" secureTextEntry autoComplete="new-password" error={pwErrors.password} />
-            <AuthField label="Nhập lại mật khẩu" value={pw.confirm} onChangeText={(v) => setPw((p) => ({ ...p, confirm: v }))} placeholder="••••••" secureTextEntry autoComplete="new-password" error={pwErrors.confirm} onSubmitEditing={finish} />
-            <Button label="Đổi mật khẩu" style={{ marginTop: 8 }} onPress={finish} />
-          </>
-        )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+      {step === 'reset' && (
+        <>
+          <Txt v="sub" style={st.lead}>
+            Thử đặt mật khẩu mới. Mật khẩu này không được lưu.
+          </Txt>
+          <AuthField
+            label="Mật khẩu mới"
+            value={pw.password}
+            onChangeText={(v) => setPw((p) => ({ ...p, password: v }))}
+            placeholder="Từ 6 ký tự"
+            secureTextEntry
+            autoComplete="new-password"
+            error={pwErrors.password}
+          />
+          <AuthField
+            label="Nhập lại mật khẩu"
+            value={pw.confirm}
+            onChangeText={(v) => setPw((p) => ({ ...p, confirm: v }))}
+            placeholder="••••••"
+            secureTextEntry
+            autoComplete="new-password"
+            error={pwErrors.confirm}
+            onSubmitEditing={finish}
+          />
+          <Button label="Hoàn tất" style={st.submit} onPress={finish} />
+        </>
+      )}
+    </AuthShell>
   );
 }
 
-const useSt = makeStyles((t) => ({
-  root: { flex: 1, backgroundColor: t.bg },
-  scroll: { paddingHorizontal: 24, gap: 4 },
-  back: { width: 44, height: 44, justifyContent: 'center', marginLeft: -8, marginBottom: 8 },
-  lead: { marginTop: 4, marginBottom: 20 },
-  link: { alignSelf: 'center', paddingVertical: 14 },
+const useSt = makeStyles(() => ({
+  lead: { marginTop: 2, marginBottom: 20 },
+  hint: { marginBottom: 12 },
+  submit: { marginTop: 8, marginBottom: 8 },
 }));

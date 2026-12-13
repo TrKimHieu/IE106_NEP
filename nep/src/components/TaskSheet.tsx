@@ -1,22 +1,29 @@
+import { useFocusTimer } from './FocusTimer';
+import { useTour } from './tour/session';
+import { Spotlight } from './tour/Spotlight';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDone, useStore } from '@/store';
 import type { Task } from '@/store/types';
-import { R, makeStyles, onAccent, taskInk, useTheme } from '@/lib/theme';
+import { R, makeStyles, useTheme } from '@/lib/theme';
 import { fmtDate, fmtDur, fmtRange, repeatLabel, todayKey } from '@/lib/time';
 
 import { useTaskActions } from './Feedback';
 import { Icon, type IconName } from './Icon';
-import { Button, IconBubble, Pill, Press, Selection, Sheet, Txt } from './ui';
+import { Button, IconBubble, Pill, Press, Selection, Sheet, SubtaskMark, Txt } from './ui';
 
 /** Detail sheet shown when tapping a task anywhere in the app. */
-export function TaskSheet({ task, date, onClose }: { task: Task | null; date: string | null; onClose: () => void }) {
+export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | null; date: string | null; onClose: () => void; tourDetails?: boolean }) {
   const { dispatch } = useStore();
   const { toggleDone, remove } = useTaskActions();
+  const focus = useFocusTimer();
+  const tour = useTour();
   const t = useTheme();
   const st = useSt();
+  const { right } = useSafeAreaInsets();
   // Tertiary and destructive actions live behind the kebab (Hick's law), top corner (out of the thumb's easy reach).
   const [menu, setMenu] = useState(false);
   if (!task) return <Sheet visible={false} onClose={onClose}>{null}</Sheet>;
@@ -28,7 +35,6 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
     ? `Hộp chờ${task.duration ? `, ${fmtDur(task.duration)}` : ''}`
     : `${task.repeat === 'daily' ? repeatLabel(task) : fmtDate(task.date!)}, ${task.start === null ? 'Chưa có giờ' : fmtRange(start, task.duration)}`;
   const subDone = task.subtasks.filter((s) => s.done).length;
-  const ink = taskInk(task.color, t);
 
   const close = (fn?: () => void) => {
     setMenu(false);
@@ -43,7 +49,11 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
   ];
 
   return (
-    <Sheet visible onClose={() => close()} handleColor={task.color}>
+    <Sheet lockDismiss={tourDetails} overlay={tourDetails && <Spotlight surface="detail" onSkip={onClose} />} visible onClose={() => {
+      if (menu) setMenu(false);
+      else if (tourDetails) { onClose(); tour?.finish(); }
+      else close();
+    }} handleColor={task.color}>
       <ScrollView bounces={false} style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
         <View style={st.head}>
           <IconBubble icon={task.icon} color={task.color} filled size={56} />
@@ -69,21 +79,6 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
           </Press>
         </View>
 
-        {menu && (
-          <View style={st.menu}>
-            {overflow
-              .filter((a) => !a.hidden)
-              .map((a, i) => (
-                <Press key={a.label} style={[st.menuItem, i > 0 && st.menuLine]} onPress={a.onPress} accessibilityRole="button" accessibilityLabel={`${a.label} tác vụ`}>
-                  <Icon name={a.icon} size={20} color={a.danger ? t.danger : t.text} />
-                  <Txt v="label" color={a.danger ? t.danger : t.text}>
-                    {a.label}
-                  </Txt>
-                </Press>
-              ))}
-          </View>
-        )}
-
         {!!task.notes && <Txt style={st.notes}>{task.notes}</Txt>}
 
         {task.subtasks.length > 0 && (
@@ -98,10 +93,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
                 onPress={() => dispatch({ type: 'toggleSubtask', id: task.id, subId: s.id })}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: s.done }}>
-                <View style={[st.box, { borderColor: s.done ? task.color : ink }]}>
-                  {s.done && <Selection color={task.color} radius={7} />}
-                  {s.done && <Icon name="check" size={14} color={onAccent(task.color)} />}
-                </View>
+                <SubtaskMark done={s.done} color={task.color} />
                 <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }]}>{s.title}</Txt>
               </Press>
               {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
@@ -118,7 +110,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
             icon="timer"
             variant="surface"
             style={{ marginTop: 22 }}
-            onPress={() => close(() => router.push({ pathname: '/focus', params: { id: task.id, date: date ?? todayKey() } }))}
+            onPress={() => close(() => focus.start(task, date ?? todayKey()))}
           />
         )}
         <Button
@@ -139,11 +131,22 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
               : close(() => toggleDone(task, date ?? todayKey()))
           }
         />
-        {/* Visible, not only in the kebab menu or behind a swipe: testers could not find how to delete. */}
-        {!task.kind && (
-          <Button label="Xóa việc" icon="trash" variant="ghost" style={{ marginTop: 4 }} onPress={() => close(() => remove(task))} />
-        )}
       </ScrollView>
+      {tourDetails && <Button tourTarget="search.closeDetail" label="Đóng chi tiết" onPress={onClose} />}
+      {menu && (
+        <View style={st.popup} pointerEvents="box-none">
+          <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(false)} accessibilityRole="button" accessibilityLabel="Đóng menu tác vụ" />
+          <View style={[st.menu, { right: Math.max(20, right) }]} accessibilityViewIsModal>
+            {overflow.filter((action) => !action.hidden).map((action, index) => (
+              <Press key={action.label} style={[st.menuItem, index > 0 && st.menuLine]} onPress={action.onPress}
+                accessibilityRole="button" accessibilityLabel={`${action.label} tác vụ`}>
+                <Icon name={action.icon} size={20} color={action.danger ? t.danger : t.text} />
+                <Txt v="label" color={action.danger ? t.danger : t.text}>{action.label}</Txt>
+              </Press>
+            ))}
+          </View>
+        </View>
+      )}
     </Sheet>
   );
 }
@@ -153,9 +156,9 @@ const useSt = makeStyles((t) => ({
   notes: { marginTop: 16 },
   subs: { marginTop: 18, backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 12 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
-  box: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   kebab: { width: 48, height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', marginTop: -6 },
-  menu: { marginTop: 10, backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
+  popup: { ...StyleSheet.absoluteFill, zIndex: 10 },
+  menu: { position: 'absolute', top: 57, minWidth: 164, maxWidth: '80%', backgroundColor: t.raised, borderRadius: R.control, paddingHorizontal: 14, elevation: 6, boxShadow: '0 5px 20px #0003' },
   menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 },
   menuLine: { borderTopWidth: 1, borderTopColor: t.line },
 }));

@@ -24,13 +24,17 @@ import Animated, {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { useKeyboardHeight } from '@/lib/keyboard';
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
-import { F, R, makeStyles, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, markColor, mix, onAccent, taskInk, textFill, useTheme } from '@/lib/theme';
 
 import { Icon, type IconName } from './Icon';
+import { useTour, useTourTarget } from './tour/session';
+import { STEPS, type TourTargetId } from './tour/steps';
 
 // ---------- type scale ----------
 
@@ -64,9 +68,22 @@ export function Txt({
 // ---------- interaction ----------
 
 /** Pressable with a small physical push. */
-export function Press({ style, children, ...rest }: PressableProps & { style?: StyleProp<ViewStyle>; children?: ReactNode }) {
+export function Press({ style, children, pressEffect = true, tourTarget, tourManual, tourControl, onPress, ...rest }: PressableProps & {
+  style?: StyleProp<ViewStyle>; children?: ReactNode; pressEffect?: boolean; tourTarget?: TourTargetId; tourManual?: boolean; tourControl?: boolean;
+}) {
+  const tour = useTour();
+  const ref = useTourTarget(tourTarget);
+  const step = tour?.run && STEPS[tour.run.index];
+  const blocked = !!step && !tourControl && (!tourTarget || !(step.target as readonly string[]).includes(tourTarget));
   return (
-    <Pressable {...rest} style={({ pressed }) => [style, pressed && { opacity: 0.75, transform: [{ scale: 0.97 }] }]}>
+    <Pressable {...rest} ref={tourTarget ? ref : undefined} collapsable={tourTarget ? false : undefined}
+      {...(blocked ? { importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true, focusable: false, tabIndex: -1 } : {})}
+      onPress={onPress && !blocked ? (event) => {
+        if (!tourControl && tour && !tour.allows(tourTarget)) return;
+        onPress(event);
+        if (tourTarget && !tourManual) tour?.advance(tourTarget);
+      } : undefined}
+      style={({ pressed }) => [style, pressed && pressEffect && !blocked && { opacity: 0.75, transform: [{ scale: 0.97 }] }]}>
       {children}
     </Pressable>
   );
@@ -80,20 +97,27 @@ export function Button({
   icon,
   style,
   disabled,
+  tourTarget,
+  tourManual,
+  tourControl,
 }: {
   label: string;
   onPress: () => void;
   /** Fill for `solid`; defaults to the app accent. */
   color?: string;
-  variant?: 'solid' | 'ghost' | 'surface';
+  variant?: 'solid' | 'ghost' | 'surface' | 'danger';
   icon?: IconName;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
+  tourTarget?: TourTargetId;
+  tourManual?: boolean;
+  tourControl?: boolean;
 }) {
   const t = useTheme();
   const st = useSt();
-  const fill = color ?? t.accent;
-  const fg = variant === 'solid' ? onAccent(fill) : variant === 'surface' ? t.text : t.sub;
+  const solid = variant === 'solid';
+  const solidFill = textFill(color ?? t.accent);
+  const fg = solid ? onAccent(solidFill) : variant === 'danger' ? t.danger : variant === 'surface' ? t.text : t.sub;
   return (
     <Press
       onPress={onPress}
@@ -101,9 +125,12 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
+      tourTarget={tourTarget}
+      tourManual={tourManual}
+      tourControl={tourControl}
       style={[
         st.btn,
-        variant === 'solid' && { backgroundColor: fill },
+        solid && { backgroundColor: solidFill },
         variant === 'surface' && { backgroundColor: t.surface },
         disabled && { opacity: 0.4 },
         style,
@@ -118,7 +145,10 @@ export function Button({
 
 // ---------- surfaces ----------
 
-/** Bottom sheet built on Modal; content slides up over a dimmed backdrop. */
+/**
+ * Bottom sheet built on Modal; content slides up over a dimmed backdrop.
+ * Drag the strip at the top down to close it, like a native sheet.
+ */
 export function Sheet({
   visible,
   onClose,
@@ -126,6 +156,8 @@ export function Sheet({
   handleColor,
   style,
   scroll = false,
+  overlay,
+  lockDismiss,
 }: {
   visible: boolean;
   onClose: () => void;
@@ -134,6 +166,8 @@ export function Sheet({
   style?: StyleProp<ViewStyle>;
   /** Wrap the body in a ScrollView: needed when the content can outgrow a short viewport. */
   scroll?: boolean;
+  overlay?: ReactNode;
+  lockDismiss?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -144,46 +178,84 @@ export function Sheet({
   // Both platforms pad: on Android a statusBarTranslucent Modal is its own window that
   // the app's adjustResize does not shrink, so the keyboard covered the rename field.
   const kb = useKeyboardHeight();
+
+  // Drag down from the top strip to close. The card follows the finger, then either
+  // snaps back or slides away before the parent hides the sheet.
+  const y = useSharedValue(0);
+  const close = () => {
+    y.value = 0;
+    onClose();
+  };
+  const pan = usePanGesture({
+    enabled: !lockDismiss,
+    activeOffsetY: 8,
+    failOffsetX: [-24, 24],
+    onUpdate: (e) => {
+      'worklet';
+      y.value = Math.max(0, e.translationY);
+    },
+    onDeactivate: (e) => {
+      'worklet';
+      if (e.translationY > 110) {
+        y.value = withTiming(height, { duration: 180, easing: EASE_OUT }, (done) => {
+          if (done) scheduleOnRN(close);
+        });
+      } else {
+        y.value = withTiming(0, TIMING.fast);
+      }
+    },
+  });
+  const dragStyle = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
+
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       {visible && (
         <View style={st.sheetRoot}>
           <Animated.View entering={layoutAnim(FadeIn.duration(180))} exiting={layoutAnim(FadeOut.duration(150))} style={StyleSheet.absoluteFill}>
-            <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
+            <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={lockDismiss ? undefined : onClose} accessibilityLabel="Đóng" accessible={!lockDismiss} />
           </Animated.View>
+          {/* The drag sits on an inner view: the slide-in animation owns the outer transform. */}
           <Animated.View
             entering={layoutAnim(SlideInDown.duration(TIMING.base.duration).easing(EASE_OUT))}
-            exiting={layoutAnim(SlideOutDown.duration(200))}
-            style={[
-              st.sheet,
-              {
-                // The keyboard covers the home-indicator strip, so its inset is not
-                // needed while it is up; only a small gap above the keyboard edge.
-                paddingBottom: kb > 0 ? 16 : Math.max(insets.bottom, 16) + 8,
-                paddingLeft: Math.max(20, insets.left),
-                paddingRight: Math.max(20, insets.right),
-                // 92% of the window ignored the notch and the status bar; cap to the
-                // visible area instead, minus whatever the keyboard takes.
-                maxHeight: height - insets.top - 16 - kb,
-                // Lifts the sheet off the keyboard without padding the root, which
-                // would shrink the full-screen backdrop and leave an undimmed strip.
-                marginBottom: kb,
-              },
-              style,
-            ]}>
-            <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
-            {scroll ? (
-              <ScrollView
-                style={st.sheetBody}
-                contentContainerStyle={st.sheetBodyContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}>
-                {children}
-              </ScrollView>
-            ) : (
-              children
-            )}
+            exiting={layoutAnim(SlideOutDown.duration(200))}>
+            <Animated.View
+              style={[
+                st.sheet,
+                dragStyle,
+                {
+                  // The keyboard covers the home-indicator strip, so its inset is not
+                  // needed while it is up; only a small gap above the keyboard edge.
+                  paddingBottom: kb > 0 ? 16 : Math.max(insets.bottom, 16) + 8,
+                  paddingLeft: Math.max(20, insets.left),
+                  paddingRight: Math.max(20, insets.right),
+                  // 92% of the window ignored the notch and the status bar; cap to the
+                  // visible area instead, minus whatever the keyboard takes.
+                  maxHeight: height - insets.top - 16 - kb,
+                  // Lifts the sheet off the keyboard without padding the root, which
+                  // would shrink the full-screen backdrop and leave an undimmed strip.
+                  marginBottom: kb,
+                },
+                style,
+              ]}>
+              <GestureDetector gesture={pan}>
+                <View style={st.grip}>
+                  <View style={[st.handle, { backgroundColor: handleColor ?? t.faint }]} />
+                </View>
+              </GestureDetector>
+              {scroll ? (
+                <ScrollView
+                  style={st.sheetBody}
+                  contentContainerStyle={st.sheetBodyContent}
+                  keyboardShouldPersistTaps="handled"
+                  showsVerticalScrollIndicator={false}>
+                  {children}
+                </ScrollView>
+              ) : (
+                children
+              )}
+            </Animated.View>
           </Animated.View>
+          {overlay}
         </View>
       )}
     </Modal>
@@ -200,6 +272,21 @@ export function Selection({ color, radius }: { color: string; radius: number }) 
   return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
 }
 
+/** The parent owns the checkbox interaction; both states use the same rounded square. */
+export function SubtaskMark({ done, color }: { done: boolean; color: string }) {
+  const t = useTheme();
+  return (
+    <View pointerEvents="none" style={{
+      width: 24, height: 24, borderRadius: 7,
+      borderWidth: done ? 0 : 2, borderColor: markColor(color, t.surface),
+      alignItems: 'center', justifyContent: 'center',
+    }}>
+      {done && <Selection color={color} radius={7} />}
+      {done && <Icon name="check" size={14} color={onAccent(color)} />}
+    </View>
+  );
+}
+
 /** Round completion toggle. Grows into place when ticked so the action registers. */
 export function CheckCircle({
   done,
@@ -207,12 +294,14 @@ export function CheckCircle({
   onPress,
   size = 30,
   label,
+  tourTarget,
 }: {
   done: boolean;
   color: string;
   onPress: () => void;
   size?: number;
   label?: string;
+  tourTarget?: TourTargetId;
 }) {
   const t = useTheme();
   const reduce = useReducedMotion();
@@ -228,17 +317,22 @@ export function CheckCircle({
       : withSequence(withTiming(0.85, TIMING.fast), withTiming(1, TIMING.fast)));
   }, [done, reduce, scale]);
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
-  const ring = taskInk(color, t);
   return (
     <Press
       onPress={onPress}
       hitSlop={12}
       accessibilityRole="checkbox"
       accessibilityLabel={label ? `Hoàn thành: ${label}` : 'Hoàn thành'}
+      tourTarget={tourTarget}
+      tourManual
       accessibilityState={{ checked: done }}>
       <Animated.View
         style={[
-          { width: size, height: size, borderRadius: size / 2, borderWidth: 2, borderColor: done ? color : ring, alignItems: 'center', justifyContent: 'center' },
+          {
+            width: size, height: size, borderRadius: size / 2,
+            borderWidth: done ? 0 : 2, borderColor: markColor(color, t.surface),
+            alignItems: 'center', justifyContent: 'center',
+          },
           anim,
         ]}>
         {done && <Selection color={color} radius={size / 2} />}
@@ -326,4 +420,6 @@ const useSt = makeStyles((t) => ({
   sheetBody: { flexGrow: 0, flexShrink: 1 },
   sheetBodyContent: { paddingBottom: 4 },
   handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: 18 },
+  // Hit area for the drag, without moving the handle: the padding is cancelled by the margins.
+  grip: { alignSelf: 'stretch', alignItems: 'center', paddingTop: 6, marginTop: -6, paddingBottom: 10, marginBottom: -10 },
 }));

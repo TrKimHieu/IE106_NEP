@@ -1,22 +1,17 @@
-import { useMemo } from 'react';
+import { useTour, useTourTarget } from './tour/session';
+import { STEPS } from './tour/steps';
+import { useEffect, useMemo, useRef } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Text, View } from 'react-native';
+import { Platform, Text, View, type ScrollViewInstance } from 'react-native';
 
 import { countedOn, isDone } from '@/store';
+import { completionProgress } from '@/lib/taskSchedule';
 import type { Task } from '@/store/types';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, markColor, onAccent, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, dateKey, durationSummary, fmtDateLong, fmtDur, fmtTime, parseKey, todayKey, weekdayIndex } from '@/lib/time';
 
 import { Icon } from './Icon';
 import { CheckCircle, IconBubble, Press, Selection, Txt } from './ui';
-
-/**
- * Tasks a week or month overview lists for a day. The wake/sleep anchors sit
- * on every day, so in an overview they would only repeat; the day timeline keeps them.
- */
-export function agendaOn(tasks: Task[], key: string): Task[] {
-  return countedOn(tasks, key);
-}
 
 type Handlers = {
   onOpen: (task: Task, date: string) => void;
@@ -62,12 +57,12 @@ export function AgendaRow({ task, date, first, onOpen, onToggle }: { task: Task;
 }
 
 function DayTotals({ items, date }: { items: Task[]; date: string }) {
-  const done = items.filter((x) => isDone(x, date)).length;
+  const { done, total } = completionProgress(items, date);
   const estimate = durationSummary(items);
   if (!items.length) return <Txt v="caption">Trống</Txt>;
   return (
     <Txt v="caption">
-      {done}/{items.length} xong{estimate ? ` · ${estimate}` : ''}
+      {done}/{total} xong{estimate ? ` · ${estimate}` : ''}
     </Txt>
   );
 }
@@ -80,17 +75,37 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
   const st = useSt();
   const today = todayKey();
   const days = useMemo(
-    () => Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((key) => ({ key, items: agendaOn(tasks, key) })),
+    () => Array.from({ length: 7 }, (_, i) => {
+      const key = addDays(monday, i);
+      const items = countedOn(tasks, key);
+      return { key, items, ...completionProgress(items, key) };
+    }),
     [monday, tasks],
   );
-  const total = days.reduce((n, d) => n + d.items.length, 0);
-  const done = days.reduce((n, d) => n + d.items.filter((x) => isDone(x, d.key)).length, 0);
+  const tour = useTour();
+  const target = tour?.run && STEPS[tour.run.index].target[0];
+  const barsTarget = useTourTarget('calendar.weekProgress');
+  const tasksTarget = useTourTarget('calendar.weekTasks');
+  const scroll = useRef<ScrollViewInstance>(null);
+  const taskGroupY = useRef(0);
+  const getTourTarget = tour?.getTarget;
+  useEffect(() => {
+    if (target !== 'calendar.weekTasks') return;
+    const reveal = () => {
+      const node = Platform.OS === 'web' ? getTourTarget?.('calendar.weekTasks') as unknown as HTMLElement | undefined : undefined;
+      if (node?.scrollIntoView) node.scrollIntoView({ block: 'center', inline: 'nearest' });
+      else scroll.current?.scrollTo({ y: taskGroupY.current, animated: false });
+    };
+    const frame = requestAnimationFrame(reveal);
+    const settle = setTimeout(reveal, 180);
+    return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
+  }, [getTourTarget, target]);
+  const total = days.reduce((n, d) => n + d.total, 0);
+  const done = days.reduce((n, d) => n + d.done, 0);
   const estimate = durationSummary(days.flatMap((d) => d.items));
-  // Bars share one scale so the busiest day reads at a glance.
-  const peak = Math.max(60, ...days.map((d) => d.items.reduce((m, x) => m + x.duration, 0)));
 
   return (
-    <ScrollView contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView ref={scroll} contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
       <View style={st.summary}>
         <Txt v="sub">
           {done}/{total} việc xong
@@ -98,23 +113,19 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
         {!!estimate && <Txt v="sub">{estimate}</Txt>}
       </View>
 
-      <View style={st.bars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View ref={barsTarget} collapsable={false} style={st.bars}>
         {days.map((d, i) => {
-          const min = d.items.reduce((m, x) => m + x.duration, 0);
-          // Counted by tasks, not minutes, so ticking a zero-length task still moves the bar.
-          const doneShare = d.items.length ? d.items.filter((x) => isDone(x, d.key)).length / d.items.length : 0;
           const isToday = d.key === today;
           return (
-            <Press key={d.key} style={st.barCol} onPress={() => onDay(d.key)}>
-              <View style={st.barTrack}>
-                {/* Planned load in a faint tone; the part already done fills it with the accent from the bottom. */}
-                {d.items.length > 0 && (
-                  <View style={[st.barFill, { height: `${Math.max(8, (Math.max(min, 1) / peak) * 100)}%`, backgroundColor: t.faint }]}>
-                    {doneShare > 0 && <View style={[st.barDone, { height: `${doneShare * 100}%`, backgroundColor: isToday ? t.accentStrong : t.accent }]} />}
-                  </View>
-                )}
+            <Press key={d.key} style={st.barCol} onPress={() => onDay(d.key)} accessibilityRole="button"
+              accessibilityLabel={`${WEEKDAYS_LONG[i]}, ${d.total ? `đã xong ${d.done} trên ${d.total} việc` : 'không có việc'}`}>
+              <View style={[st.barTrack, d.total > 0 && st.barTrackActive]}>
+                {d.ratio > 0 && <View style={[st.barDone, { height: `${d.ratio * 100}%`, backgroundColor: t.accent }]}>
+                  {d.complete && <Icon name="check" size={16} color={onAccent(t.accent)} />}
+                </View>}
               </View>
               <Text style={[st.barLabel, isToday && { color: t.text, fontFamily: F.bold }]}>{WEEKDAYS_SHORT[i]}</Text>
+              <Txt v="caption" style={st.barCount}>{d.total ? `${d.done}/${d.total}` : '—'}</Txt>
             </Press>
           );
         })}
@@ -124,7 +135,8 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
         const date = parseKey(d.key);
         const isToday = d.key === today;
         return (
-          <View key={d.key} style={st.day}>
+          <View key={d.key} ref={isToday ? tasksTarget : undefined} collapsable={false} style={st.day}
+            onLayout={isToday ? (event) => { taskGroupY.current = event.nativeEvent.layout.y; } : undefined}>
             <Press
               style={st.dayHead}
               onPress={() => onDay(d.key)}
@@ -164,6 +176,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
   const t = useTheme();
   const st = useSt();
   const today = todayKey();
+  const monthTarget = useTourTarget('calendar.monthGrid');
   const sel = parseKey(selected);
   const year = sel.getFullYear();
   const month = sel.getMonth();
@@ -175,7 +188,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
     const cells: (string | null)[] = [...Array.from({ length: lead }, () => null), ...keys];
     // Always six weeks, so the list below never jumps up and down between months.
     while (cells.length < 42) cells.push(null);
-    return { cells, byDay: new Map(keys.map((k) => [k, agendaOn(tasks, k)])) };
+    return { cells, byDay: new Map(keys.map((k) => [k, countedOn(tasks, k)])) };
   }, [year, month, tasks]);
 
   const all = [...byDay.entries()];
@@ -198,7 +211,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
         </Txt>
       </View>
 
-      <View style={st.grid}>
+      <View ref={monthTarget} collapsable={false} style={st.grid}>
         <View style={st.gridRow}>
           {WEEKDAYS_SHORT.map((d) => (
             <Text key={d} style={st.dow}>
@@ -226,14 +239,17 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
                   accessibilityLabel={`Ngày ${parseKey(k).getDate()}${isToday ? ', hôm nay' : ''}, ${xs.length} việc${allDone ? ', đã xong hết' : ''}${isBirthday ? ', sinh nhật của bạn' : ''}`}>
                   <View style={[st.cellDay, isToday && !isSel && st.numToday, isBirthday && !isSel && { backgroundColor: t.accentSoft }]}>
                     {isSel && <Selection color={t.accent} radius={R.full} />}
-                    {isBirthday && <Text style={st.cake} accessible={false}>🎂</Text>}
                     <Text style={[st.cellText, isSel && { color: t.onAccent }]}>{parseKey(k).getDate()}</Text>
                   </View>
-                  <View style={st.dots}>
-                    {allDone ? (
+                  <View style={st.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                    {isBirthday ? (
+                      <Icon name="cake" size={14} color={t.accentText} />
+                    ) : allDone ? (
                       <Icon name="check" size={10} color={t.sub} />
                     ) : (
-                      xs.slice(0, 3).map((x) => <View key={x.id} style={[st.dot, { backgroundColor: x.color }]} />)
+                      xs.slice(0, 3).map((task) => (
+                        <View key={task.id} style={[st.dot, { backgroundColor: markColor(task.color, t.bg) }]} />
+                      ))
                     )}
                   </View>
                 </Press>
@@ -275,15 +291,16 @@ const useSt = makeStyles((t) => ({
   bars: { flexDirection: 'row', gap: 6, marginTop: 14, marginBottom: 6 },
   barCol: { flex: 1, alignItems: 'center', gap: 6 },
   barTrack: { width: '100%', height: 44, borderRadius: 8, backgroundColor: t.chip, justifyContent: 'flex-end', overflow: 'hidden' },
-  barFill: { width: '100%', borderRadius: 8, justifyContent: 'flex-end', overflow: 'hidden' },
-  barDone: { width: '100%', borderRadius: 8 },
+  barTrackActive: { backgroundColor: t.accentSoft },
+  barDone: { width: '100%', alignItems: 'center', justifyContent: 'center' },
+  barCount: { textAlign: 'center', fontVariant: ['tabular-nums'] },
   barLabel: { fontFamily: F.medium, fontSize: 12, color: t.sub },
 
   day: { marginTop: 14 },
   dayHead: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
   pickedHead: { marginTop: 20 },
   num: { width: 40, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', backgroundColor: t.chip },
-  numToday: { borderWidth: 1.5, borderColor: t.text },
+  numToday: { backgroundColor: t.accentSoft },
   numText: { fontFamily: F.bold, fontSize: 16, color: t.text, fontVariant: ['tabular-nums'] },
 
   list: { marginTop: 6, marginLeft: 52, backgroundColor: t.bg, borderRadius: R.control + 4, paddingHorizontal: 12 },
@@ -301,8 +318,7 @@ const useSt = makeStyles((t) => ({
   dow: { flex: 1, textAlign: 'center', color: t.sub, fontFamily: F.semibold, fontSize: 12, marginBottom: 6 },
   cell: { flex: 1, alignItems: 'center', height: 56, paddingTop: 2 },
   cellDay: { width: 38, height: 38, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
-  cake: { position: 'absolute', top: -10, right: -8, fontSize: 16 },
   cellText: { fontFamily: F.semibold, fontSize: 16, color: t.text, fontVariant: ['tabular-nums'] },
-  dots: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 10, marginTop: 3 },
-  dot: { width: 5, height: 5, borderRadius: 3 },
+  dots: { flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 16, marginTop: 3 },
+  dot: { width: 5, height: 5, borderRadius: 2.5 },
 }));

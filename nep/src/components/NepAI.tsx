@@ -1,8 +1,10 @@
+import { Input } from '@/components/Input';
 import { router, usePathname } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, PanResponder, Platform, ScrollView, TextInput, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { createBubbleDrag, settleBubble, type BubbleSide } from './bubbleDrag';
 import { useFeedback, useToastSpace } from './Feedback';
 import { Icon } from './Icon';
 import { MASCOT_BG, Mascot } from './mascot';
@@ -22,6 +24,7 @@ const EDGE = 16;
 const REPLY_MS = 1200;
 const LISTEN_MS = 2200;
 
+
 /** AI messages keep intent + lead so the text can be rebuilt when the card's times change. */
 type Msg = { id: number; from: 'ai' | 'me'; text: string; plan?: PlanItem[]; date?: string; applied?: boolean; intent?: Intent; lead?: string };
 
@@ -29,28 +32,32 @@ type Msg = { id: number; from: 'ai' | 'me'; text: string; plan?: PlanItem[]; dat
 export function NepAI() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const openChat = useCallback(() => setOpen(true), []);
+  const closeChat = useCallback(() => setOpen(false), []);
   // Chat stays mounted on every screen so its history survives leaving the tab.
   return (
     <>
-      {SHOW_ON.includes(path) && <Bubble onPress={() => setOpen(true)} />}
-      <Chat open={open} onClose={() => setOpen(false)} />
+      <Bubble visible={SHOW_ON.includes(path)} onPress={openChat} />
+      <Chat open={open} onClose={closeChat} />
     </>
   );
 }
 
-function Bubble({ onPress }: { onPress: () => void }) {
+function Bubble({ visible, onPress }: { visible: boolean; onPress: () => void }) {
   const st = useSt();
+  const t = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
+  const minX = insets.left + EDGE;
+  const maxX = Math.max(minX, width - insets.right - SIZE - EDGE);
   const minY = insets.top + EDGE;
-  // Testers wanted it lower: it may now sit just above the tab bar, where an undo toast can briefly cover it.
-  const maxY = height - insets.bottom - TAB_BAR_HEIGHT - SIZE - 8;
-  // Starts on the left, over the time column: the right edge is where the tick circles sit.
-  const [pos] = useState(() => new Animated.ValueXY({ x: EDGE, y: maxY }));
+  const maxY = Math.max(minY, height - insets.bottom - TAB_BAR_HEIGHT - SIZE - 8);
+  const [pos] = useState(() => new Animated.ValueXY({ x: minX, y: maxY }));
   // When the undo toast slides up, lift the bubble just enough to clear it; it drops back as the toast leaves.
   const space = useToastSpace();
   const [lift] = useState(() => new Animated.Value(0));
   const restY = useRef(maxY);
+  const [side, setSide] = useState<BubbleSide>('left');
   useEffect(() => {
     const id = pos.y.addListener(({ value }) => { restY.current = value; });
     return () => pos.y.removeListener(id);
@@ -59,52 +66,24 @@ function Bubble({ onPress }: { onPress: () => void }) {
     const overlap = space ? Math.max(0, restY.current - (maxY - space)) : 0;
     Animated.spring(lift, { toValue: -overlap, useNativeDriver: false, friction: 8 }).start();
   }, [space, lift, maxY]);
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        // Keep the gesture from parents (the timeline's day swipe) once it starts here.
-        onPanResponderTerminationRequest: () => false,
-        // Drag relative to where the bubble rests: offset = resting spot, value = finger delta.
-        onPanResponderGrant: () => pos.extractOffset(),
-        onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: g.dy }),
-        onPanResponderRelease: (_, g) => {
-          pos.flattenOffset();
-          if (Math.abs(g.dx) < 6 && Math.abs(g.dy) < 6) {
-            snap(pos, width, minY, maxY);
-            onPress();
-          } else snap(pos, width, minY, maxY);
-        },
-        // Interrupted (call, system gesture): settle back on screen instead of staying mid-drag.
-        onPanResponderTerminate: () => {
-          pos.flattenOffset();
-          snap(pos, width, minY, maxY);
-        },
-      }),
-    [pos, width, minY, maxY, onPress],
+  const drag = useMemo(
+    () => createBubbleDrag(pos, minX, maxX, minY, maxY, onPress, setSide),
+    [pos, minX, maxX, minY, maxY, onPress],
   );
-  // Screen size or safe area changed (rotation, keyboard, insets arriving late): pull it back inside.
-  useEffect(() => snap(pos, width, minY, maxY), [pos, width, minY, maxY]);
+  // Keep the chosen side after rotation or other changes to the safe area.
+  useEffect(() => settleBubble(pos, minX, maxX, minY, maxY, side), [pos, minX, maxX, minY, maxY, side]);
+
+  if (!visible) return null;
 
   return (
     <Animated.View
-      {...pan.panHandlers}
-      style={[st.bubble, { backgroundColor: MASCOT_BG, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}
-      accessibilityRole="button"
-      accessibilityLabel="Mở Nếp AI">
-      {/* The LEARN mascot's face on the accent bubble: body and bubble share the accent, so only the face shows. */}
-      <Mascot state="idle" size={SIZE * 0.82} />
+      {...drag.handlers}
+      style={[st.bubble, { backgroundColor: t.dark ? t.raised : MASCOT_BG, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}>
+      <Press style={st.bubblePress} onPress={drag.press} accessibilityRole="button" accessibilityLabel="Mở Nếp AI">
+        <Mascot state="idle" size={SIZE * 0.82} />
+      </Press>
     </Animated.View>
   );
-}
-
-/** Settle the bubble on the nearer side edge, clamped inside [minY, maxY], so it can never end up off screen. */
-function snap(pos: Animated.ValueXY, width: number, minY: number, maxY: number) {
-  pos.stopAnimation(({ x, y }) => {
-    const toX = x + SIZE / 2 < width / 2 ? EDGE : width - SIZE - EDGE;
-    const toY = Math.min(Math.max(minY, maxY), Math.max(minY, y));
-    Animated.spring(pos, { toValue: { x: toX, y: toY }, useNativeDriver: false, friction: 7 }).start();
-  });
 }
 
 function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -277,13 +256,13 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
         </View>
       ) : (
         <View style={[st.inputRow, { backgroundColor: t.surface }]}>
-          <TextInput
+          <Input
             value={text}
             onChangeText={setText}
             onSubmitEditing={() => send(text)}
             placeholder="Nhắn kế hoạch bạn muốn xếp..."
             placeholderTextColor={t.sub}
-            style={[st.input, { color: t.text }, WEB_NO_OUTLINE]}
+            style={[st.input, { color: t.text }]}
             returnKeyType="send"
           />
           {text.trim() ? (
@@ -348,14 +327,14 @@ function PlanCard({ msg, tasks, onRetime, onApply }: { msg: Msg; tasks: Task[]; 
   const clash = clashes(picked, tasks, msg.date!);
   const total = picked.reduce((n, p) => n + p.task.duration, 0);
   return (
-    <View style={[st.card, { backgroundColor: t.surface, borderColor: t.line }]}>
+    <View style={[st.card, { backgroundColor: t.surface }]}>
       <Txt v="caption" color={t.sub}>{`Lịch đề xuất · ${fmtDate(msg.date!).slice(0, 5)}${total ? ` · ${fmtDur(total)}` : ''}`}</Txt>
       {plan.map((p) => {
         const on = !off.has(p.task.id);
         const bad = on && clash.has(p.task.id);
         return (
           <View key={p.task.id} style={{ gap: 8 }}>
-            <View style={[st.row, { gap: 10, opacity: on ? 1 : 0.45 }]}>
+            <View style={[st.row, { gap: 10 }]}>
               <CheckCircle
                 done={on}
                 color={p.task.color}
@@ -376,7 +355,7 @@ function PlanCard({ msg, tasks, onRetime, onApply }: { msg: Msg; tasks: Task[]; 
                 onPress={() => setEditing(editing === p.task.id ? null : p.task.id)}
                 disabled={msg.applied}
                 hitSlop={10}
-                style={[st.time, { backgroundColor: msg.applied ? 'transparent' : t.chip }, bad && { borderColor: t.danger }]}
+                style={[st.time, { backgroundColor: msg.applied ? 'transparent' : t.chip }, bad && { backgroundColor: mix(t.danger, t.chip, 0.12) }]}
                 accessibilityRole="button"
                 accessibilityLabel={`Đổi giờ ${p.task.title}`}>
                 <Txt v="mono" color={bad ? t.danger : t.sub}>{fmtRange(p.task.start!, p.task.duration)}</Txt>
@@ -403,25 +382,24 @@ function PlanCard({ msg, tasks, onRetime, onApply }: { msg: Msg; tasks: Task[]; 
 }
 
 /** react-native-web draws a square focus ring that cut across the rounded input. */
-const WEB_NO_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
+
 
 const useSt = makeStyles((t) => ({
   headMascot: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bubble: {
-    position: 'absolute', left: 0, top: 0, width: SIZE, height: SIZE, borderRadius: SIZE / 2, alignItems: 'center', justifyContent: 'center',
+    position: 'absolute', left: 0, top: 0, width: SIZE, height: SIZE, borderRadius: SIZE / 2,
     shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 8,
-    // Ring in the page colour: keeps the bubble apart from cards under it.
-    borderWidth: 3, borderColor: t.bg,
   },
+  bubblePress: { flex: 1, borderRadius: SIZE / 2, alignItems: 'center', justifyContent: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 8 },
   iconBtn: { padding: 6 },
   row: { flexDirection: 'row', alignItems: 'center' },
   chipBar: { flexGrow: 0, marginTop: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999 },
   msg: { maxWidth: '85%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18 },
-  card: { borderRadius: 18, borderWidth: 1, padding: 14, gap: 12 },
+  card: { borderRadius: 18, padding: 14, gap: 12 },
   tag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
-  time: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: 'transparent' },
+  time: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 8 },
   wheel: { borderRadius: 14, padding: 8, gap: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cell: { width: '48%', flexGrow: 1, gap: 6, padding: 12, borderRadius: 14 },

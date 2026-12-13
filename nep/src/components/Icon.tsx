@@ -8,6 +8,7 @@ const MAP = {
   close: ['xmark', 'close'],
   check: ['checkmark', 'check'],
   calendar: ['calendar', 'calendar_month'],
+  compass: ['safari', 'explore'],
   calendarEdit: ['calendar.badge.plus', 'edit_calendar'],
   trash: ['trash.fill', 'delete'],
   copy: ['doc.on.doc.fill', 'content_copy'],
@@ -45,6 +46,10 @@ const MAP = {
   settings: ['gearshape.fill', 'settings'],
   flame: ['flame.fill', 'local_fire_department'],
   clock: ['clock', 'schedule'],
+  flag: ['flag.fill', 'flag'],
+  finishFlag: ['flag.checkered', 'sports_score'],
+  medal: ['medal.fill', 'military_tech'],
+  trophy: ['trophy.fill', 'emoji_events'],
   photo: ['photo.on.rectangle', 'photo_library'],
   // task icons
   alarm: ['alarm.fill', 'alarm'],

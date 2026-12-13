@@ -1,5 +1,5 @@
 import { DEFAULT_ACCENT, PALETTE } from '@/lib/palette';
-import { addDays, todayKey } from '@/lib/time';
+import { addDays, nowMinutes, todayKey, weekdayIndex } from '@/lib/time';
 
 import type { Settings, State, Task } from './types';
 
@@ -54,58 +54,60 @@ export const DEFAULT_SETTINGS: Settings = {
   ],
 };
 
-/** Demo data, always relative to today so the timeline never looks stale. */
+/** A starter week with everyday commitments and short gaps for trying scheduling. */
 export function seedState(settings: Settings = DEFAULT_SETTINGS): State {
-  const t = todayKey();
-  const tasks: Task[] = [
-    task({ title: 'Thức dậy', tag: 'Nghỉ ngơi', icon: 'alarm', color: amber, date: ANCHOR_DATE, start: settings.wake, duration: 0, repeat: 'daily', kind: 'wake' }),
-    task({ title: 'Đi ngủ', tag: 'Nghỉ ngơi', icon: 'moon', color: indigo, date: ANCHOR_DATE, start: settings.sleep, duration: 0, repeat: 'daily', kind: 'sleep' }),
-    task({ title: 'Cà phê & lên kế hoạch', tag: 'Cá nhân', icon: 'coffee', color: violet, date: t, start: settings.wake + 30, duration: 15 }),
-    task({
-      title: 'Học IE106', tag: 'Học',
-      icon: 'book',
-      color: blue,
-      date: t,
-      start: 9 * 60,
-      duration: 90,
-      notes: 'Ôn chương 4 và làm bài tập nhóm.',
-      subtasks: [
-        { id: uid(), title: 'Đọc slide chương 4', done: true },
-        { id: uid(), title: 'Làm bài tập 4.1 đến 4.3', done: false },
-        { id: uid(), title: 'Gửi câu hỏi cho giảng viên', done: false },
-      ],
-    }),
-    task({ title: 'Ăn trưa', tag: 'Cá nhân', icon: 'food', color: amber, date: t, start: 12 * 60, duration: 45 }),
-    task({
-      title: 'Họp nhóm đồ án', tag: 'Học',
-      icon: 'people',
-      color: teal,
-      date: t,
-      start: 14 * 60,
-      duration: 60,
-      notes: 'Link họp: meet.example.com/ie106',
-      subtasks: [
-        { id: uid(), title: 'Chốt giao diện prototype', done: false },
-        { id: uid(), title: 'Phân công quay video demo', done: false },
-      ],
-    }),
-    task({ title: 'Chạy bộ', tag: 'Tập luyện', icon: 'run', color: green, date: t, start: 17 * 60 + 30, duration: 45 }),
-    task({ title: 'Xem phim', tag: 'Nghỉ ngơi', icon: 'tv', color: indigo, date: t, start: 20 * 60, duration: 90 }),
+  const today = todayKey();
+  const yesterday = addDays(today, -1);
+  const historyStart = addDays(today, -34);
+  const now = nowMinutes();
+  const weekdays = [0, 1, 2, 3, 4];
+  const weekend = [5, 6];
 
-    task({ title: 'Nộp báo cáo tuần', tag: 'Công việc', icon: 'at', color: tomato, date: addDays(t, 1), start: 10 * 60, duration: 30 }),
-    task({ title: 'Tập gym', tag: 'Tập luyện', icon: 'gym', color: green, date: addDays(t, 1), start: 18 * 60, duration: 60 }),
-    task({ title: 'Sinh nhật Lan', tag: 'Cá nhân', icon: 'cake', color: amber, date: addDays(t, 3), start: 19 * 60, duration: 120 }),
-    task({ title: 'Dọn phòng', tag: 'Cá nhân', icon: 'clean', color: slate, date: addDays(t, -1), start: 16 * 60, duration: 30, doneDates: [addDays(t, -1)] }),
+  function routine(entry: Pick<Task, 'title' | 'icon' | 'color' | 'duration' | 'tag' | 'days'> & { start: number }, completeToday = false): Task {
+    const occurs = (date: string) => !entry.days || entry.days.includes(weekdayIndex(date));
+    const doneDates = pastDays(today, 34, (i) =>
+      i % 11 !== 3 && (i + entry.start / 5) % 5 !== 0 && occurs(addDays(today, -i)));
+    if (completeToday && entry.start + entry.duration <= now && occurs(today)) {
+      doneDates.push(today);
+    }
+    return task({ ...entry, date: historyStart, repeat: 'daily', doneDates });
+  }
 
-    task({ title: 'Mua sữa', tag: 'Cá nhân', icon: 'cart', color: rose, duration: 15 }),
-    task({ title: 'Gọi điện cho mẹ', tag: 'Cá nhân', icon: 'phone', color: green, duration: 10 }),
-    task({ title: 'Đọc sách “Atomic Habits”', tag: 'Học', icon: 'book', color: violet, duration: 30 }),
+  return {
+    settings,
+    tasks: [
+      task({ title: 'Thức dậy', tag: 'Nghỉ ngơi', icon: 'alarm', color: amber, date: ANCHOR_DATE, start: settings.wake, duration: 0, repeat: 'daily', kind: 'wake' }),
+      task({ title: 'Đi ngủ', tag: 'Nghỉ ngơi', icon: 'moon', color: indigo, date: ANCHOR_DATE, start: settings.sleep, duration: 0, repeat: 'daily', kind: 'sleep' }),
 
-    // History so Tổng quan has something to compare: more English this week, fewer gym sessions.
-    task({ title: 'Học tiếng Anh', tag: 'Học', icon: 'school', color: teal, date: addDays(t, -34), start: 21 * 60, duration: 30, repeat: 'daily',
-      doneDates: pastDays(t, 34, (i) => (i <= 7 ? i !== 3 : i % 3 !== 0)) }),
-    task({ title: 'Tập gym buổi sáng', tag: 'Tập luyện', icon: 'gym', color: green, date: addDays(t, -34), start: 6 * 60 + 15, duration: 45, repeat: 'daily', days: [0, 2, 4],
-      doneDates: pastDays(t, 34, (i) => (i <= 7 ? i % 4 === 0 : true)) }),
-  ];
-  return { tasks, settings };
+      routine({ title: 'Ăn sáng và chuẩn bị đi làm', tag: 'Cá nhân', icon: 'coffee', color: amber, days: weekdays, start: 7 * 60 + 10, duration: 50 }, true),
+      routine({ title: 'Đi làm', tag: 'Công việc', icon: 'car', color: slate, days: weekdays, start: 8 * 60, duration: 50 }, true),
+      routine({ title: 'Làm việc buổi sáng', tag: 'Công việc', icon: 'laptop', color: blue, days: weekdays, start: 9 * 60, duration: 180 }, true),
+      routine({ title: 'Làm việc buổi chiều', tag: 'Công việc', icon: 'laptop', color: blue, days: weekdays, start: 13 * 60, duration: 240 }),
+      routine({ title: 'Đi về nhà', tag: 'Cá nhân', icon: 'car', color: slate, days: weekdays, start: 17 * 60, duration: 45 }),
+
+      routine({ title: 'Ăn sáng thong thả', tag: 'Cá nhân', icon: 'coffee', color: amber, days: weekend, start: 7 * 60 + 30, duration: 60 }, true),
+      routine({ title: 'Đi chợ và dọn nhà', tag: 'Cá nhân', icon: 'clean', color: teal, days: weekend, start: 8 * 60 + 45, duration: 195 }, true),
+      routine({ title: 'Dành thời gian cho gia đình', tag: 'Cá nhân', icon: 'people', color: violet, days: weekend, start: 13 * 60 + 10, duration: 260 }),
+
+      routine({ title: 'Ăn trưa và nghỉ', tag: 'Nghỉ ngơi', icon: 'food', color: amber, start: 12 * 60, duration: 55 }, true),
+      routine({ title: 'Đi bộ hoặc tập thể dục', tag: 'Tập luyện', icon: 'run', color: green, start: 18 * 60 + 30, duration: 30 }),
+      routine({ title: 'Nấu và ăn tối', tag: 'Cá nhân', icon: 'food', color: tomato, start: 19 * 60, duration: 60 }),
+      routine({ title: 'Nghỉ ngơi sau bữa tối', tag: 'Nghỉ ngơi', icon: 'tv', color: indigo, start: 20 * 60 + 15, duration: 45 }),
+      routine({ title: 'Học tiếng Anh', tag: 'Học', icon: 'school', color: teal, start: 21 * 60, duration: 30 }),
+      routine({ title: 'Chuẩn bị cho ngày mai', tag: 'Cá nhân', icon: 'checklist', color: violet, start: 21 * 60 + 45, duration: 35 }),
+
+      task({ title: 'Thanh toán hóa đơn điện', tag: 'Cá nhân', icon: 'notes', color: tomato, date: yesterday, start: 20 * 60, duration: 10 }),
+      task({ title: 'Gọi điện cho mẹ', tag: 'Cá nhân', icon: 'phone', color: green, date: today, duration: 10 }),
+      task({
+        title: 'Chuẩn bị bữa trưa mang theo', tag: 'Cá nhân', icon: 'food', color: amber,
+        date: addDays(today, 1), start: 20 * 60, duration: 15,
+        subtasks: [
+          { id: uid(), title: 'Chuẩn bị hộp đựng', done: false },
+          { id: uid(), title: 'Chia sẵn phần ăn', done: false },
+        ],
+      }),
+      task({ title: 'Mua thêm kem đánh răng', tag: 'Cá nhân', icon: 'cart', color: rose, duration: 10 }),
+      task({ title: 'Đọc một chương sách', tag: 'Nghỉ ngơi', icon: 'book', color: violet, duration: 15 }),
+    ],
+  };
 }

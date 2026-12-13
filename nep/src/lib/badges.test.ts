@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { PACKS } from '../content/packs';
-import { BADGES, unlocked } from './badges';
+import { BADGES, badgeProgress, highestBadges, unlocked } from './badges';
 import { planPack, retire } from './packs';
 import { occursOn } from './taskSchedule';
 import { addDays } from './time';
@@ -37,6 +37,28 @@ test('streak badges use consecutive days', () => {
   const s30 = get('streak30').check([t], TODAY);
   assert.equal(s30.done, false);
   assert.deepEqual([s30.have, s30.goal], [7, 30]);
+});
+
+test('achievement tiles show the highest earned level without losing earlier milestones', () => {
+  const streak = (n: number) => badgeProgress([mk({ date: '2026-10-01', doneDates: days(n) })], TODAY)
+    .filter(({ current }) => current.badge.track === 'streak');
+  assert.equal(streak(0)[0].current.badge.id, 'streak3');
+  assert.equal(streak(3)[0].current.badge.id, 'streak3');
+  assert.equal(streak(7).length, 1);
+  assert.equal(streak(7)[0].current.badge.id, 'streak7');
+  assert.deepEqual(streak(7)[0].levels.map(({ state }) => state.done), [true, true, false]);
+  assert.equal(streak(30)[0].current.badge.id, 'streak30');
+});
+
+test('summaries keep the highest eligible level in each track', () => {
+  assert.deepEqual(highestBadges(['streak3', 'streak7', 'tasks50', 'tasks200', 'packJoin']).map((b) => b.id),
+    ['streak7', 'tasks200', 'packJoin']);
+});
+
+test('future dated completions do not unlock completion or time badges early', () => {
+  const task = mk({ start: 22 * 60, doneDates: [addDays(TODAY, 1)] });
+  assert.equal(get('first').check([task], TODAY).done, false);
+  assert.equal(get('owl').check([task], TODAY).done, false);
 });
 
 test('task count badge progress', () => {

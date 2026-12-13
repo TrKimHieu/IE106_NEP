@@ -2,43 +2,80 @@ import Svg, { ClipPath, Defs, G, Path, Rect, Text, TextPath } from 'react-native
 
 import { F } from '@/lib/theme';
 
-import { GRAIN_SHAPES } from './index';
-
-/** Brand colours, fixed in both themes. Kept in step with assets/logo/nep-*.svg. */
-const TILE = '#1B5E3F';
-const NAME = '#E6F2DA';
-const { GRAIN_PATH, HUSK_PATH, GRAIN, HUSK, INK } = GRAIN_SHAPES;
+import { GRAIN, HUSK_LEAVES, INK } from './blob/art';
+import { GRAIN_PATH } from './blob/data';
 
 /**
- * NẾP logo in the LEARN layout: a rounded tile, the Hạt Nếp mascot rising from the
- * bottom-right corner, and "NẾP" running along its curve. `withName={false}` for small sizes.
+ * Brand colours, fixed in both themes. Kept in step with the A2 design in
+ * docs/superpowers/specs/2026-12-12-nep-logo-mascot-design.md.
+ */
+const TILE = '#15171C';
+const NAME = '#F7F8F4';
+
+/**
+ * The arc the wordmark rides: a circle concentric with the tile, opening over the grain's
+ * left shoulder. Copied from the A2 design — change it there first.
+ */
+const ARC_PATH = 'M 236 552 A 476 476 0 0 1 612 222';
+const WORDMARK = { size: 158, tracking: 11, offset: '50%' };
+
+/**
+ * The mascot, big and tilted, running off the bottom-right corner: it is the part of the mark
+ * that reads at 32px. Every number here is the A2 design's own transform.
+ */
+const MASCOT = { transform: 'translate(656 714) rotate(22) scale(4.42) translate(-114.27 -136)' };
+/** Mark layout (`withName={false}`): the same grain, upright and centred, no wordmark. */
+const MARK = { transform: 'translate(512 524) rotate(12) scale(3.15) translate(-114.27 -130)' };
+
+/** The logo's still face: two ink eyes, no mouth. */
+const EYES = [
+  { x: 76, y: 78 },
+  { x: 125, y: 78 },
+];
+
+/**
+ * NẾP logo: a near-black rounded tile, the wordmark following a circle concentric with it,
+ * and the Hạt Nếp mascot standing under the arc, tilted off the bottom-right corner.
+ * `withName={false}` drops the wordmark for square sizes, where only the mascot is drawn.
  * Static on purpose: a logo should not blink.
  */
 export function NepLogo({ size = 96, withName = true }: { size?: number; withName?: boolean }) {
+  const mascot = withName ? MASCOT : MARK;
+
   return (
     <Svg width={size} height={size} viewBox="0 0 1024 1024" accessibilityLabel="Nếp" accessibilityRole="image">
       <Defs>
         <ClipPath id="nep-tile">
-          <Rect x={32} y={32} width={960} height={960} rx={210} />
+          <Rect width={1024} height={1024} rx={228} />
         </ClipPath>
-        <Path id="nep-arc" d="M 150 760 A 600 600 0 0 1 560 190" />
+        <Path id="nep-arc" d={ARC_PATH} />
       </Defs>
-      <Rect x={32} y={32} width={960} height={960} rx={210} fill={TILE} />
+      <Rect width={1024} height={1024} rx={228} fill={TILE} />
       <G clipPath="url(#nep-tile)">
-        <G transform="translate(360 300) scale(7.5)">
+        {withName && (
+          <Text
+            fontFamily={F.black}
+            fontSize={WORDMARK.size}
+            letterSpacing={WORDMARK.tracking}
+            fill={NAME}
+            textAnchor="middle">
+            <TextPath href="#nep-arc" startOffset={WORDMARK.offset}>
+              NẾP
+            </TextPath>
+          </Text>
+        )}
+        <G transform={mascot.transform}>
           <Path d={GRAIN_PATH} fill={GRAIN} />
-          <Rect x={36} y={30} width={10} height={22} rx={5} fill={INK} transform="rotate(8 41 41)" />
-          <Rect x={58} y={32} width={10} height={22} rx={5} fill={INK} transform="rotate(-4 63 43)" />
-          <Path d={HUSK_PATH} fill={HUSK} />
+          <G transform="translate(-5 -3)">
+            {EYES.map(eye => (
+              <Rect key={eye.x} x={eye.x} y={eye.y} width={23} height={51} rx={11.5} fill={INK} />
+            ))}
+          </G>
+          {HUSK_LEAVES.map(leaf => (
+            <Path key={leaf.fill} d={leaf.d} fill={leaf.fill} />
+          ))}
         </G>
       </G>
-      {withName && (
-        <Text fontFamily={F.black} fontSize={190} letterSpacing={24} fill={NAME} textAnchor="middle">
-          <TextPath href="#nep-arc" startOffset="50%">
-            NẾP
-          </TextPath>
-        </Text>
-      )}
     </Svg>
   );
 }

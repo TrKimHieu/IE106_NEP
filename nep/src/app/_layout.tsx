@@ -1,3 +1,5 @@
+import { FocusProvider } from '@/components/FocusTimer';
+import { TourProvider } from '@/components/tour/session';
 import {
   BeVietnamPro_400Regular,
   BeVietnamPro_500Medium,
@@ -60,22 +62,29 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
       <StatusBar style={t.dark ? 'light' : 'dark'} />
       {/* Android: also set per screen, else native-stack screens (modals above all) keep the style they opened with.
           iOS: per-screen style needs UIViewControllerBasedStatusBarAppearance=YES, which Expo Go lacks (red-box error); <StatusBar> above covers it. */}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="login" options={{ gestureEnabled: false, animation: 'fade' }} />
-        <Stack.Screen name="register" options={{ animation: 'fade' }} />
-        <Stack.Screen name="forgot" options={{ animation: 'fade' }} />
-        <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
-        {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
-        <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
-        <Stack.Screen name="customization" />
-        <Stack.Screen name="search" />
-        <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
-        <Stack.Screen name="guide" options={{ animation: 'fade' }} />
-        <Stack.Screen name="pack/[id]" />
-        <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />
-      </Stack>
+      <TourProvider>
+        <FeedbackProvider>
+          <FocusProvider>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="welcome" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="login" options={{ animation: 'fade' }} />
+            <Stack.Screen name="register" options={{ animation: 'fade' }} />
+            <Stack.Screen name="forgot" options={{ animation: 'fade' }} />
+            <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
+            {/* The form handle owns dismissal so picker wheels keep their own gestures. */}
+            <Stack.Screen name="task" options={{ presentation: 'modal', gestureEnabled: false }} />
+            <Stack.Screen name="customization" />
+            <Stack.Screen name="search" />
+            <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+            <Stack.Screen name="guide" options={{ animation: 'fade' }} />
+            <Stack.Screen name="pack/[id]" />
+            <Stack.Screen name="quick-tasks" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom', gestureEnabled: false }} />
+          </Stack>
+          </FocusProvider>
+        </FeedbackProvider>
+      </TourProvider>
     </>
   );
 }
@@ -93,10 +102,8 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StoreProvider>
-        <FeedbackProvider>
-          {/* If fonts fail to load, carry on with system fonts rather than a blank app. */}
-          <Root fontsReady={fontsLoaded || !!fontError} />
-        </FeedbackProvider>
+        {/* If fonts fail to load, carry on with system fonts rather than a blank app. */}
+        <Root fontsReady={fontsLoaded || !!fontError} />
       </StoreProvider>
     </GestureHandlerRootView>
   );

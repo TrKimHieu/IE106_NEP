@@ -40,7 +40,7 @@ const useSt = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   stack: { alignItems: 'center', gap: 14 },
   disc: { alignItems: 'center', justifyContent: 'center' },
-  bubble: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1, borderColor: t.line },
+  bubble: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 12,  },
   // Flat corner on the side facing the mascot reads as a speech tail without extra shapes.
   bubbleRow: { flex: 1, borderBottomLeftRadius: 6 },
   bubbleStack: { alignSelf: 'stretch' },

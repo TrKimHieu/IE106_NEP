@@ -60,6 +60,7 @@ export default function Onboarding() {
           </Press>
         )}
         <View style={st.progress} accessibilityLabel={`Bước ${step + 1} trên ${STEPS.length}`}>
+          <Txt v="label">{step + 1}/{STEPS.length}</Txt>
           {STEPS.map((s, i) => (
             <View key={s.title} style={[st.seg, { backgroundColor: i <= step ? t.accentStrong : t.faint }]} />
           ))}

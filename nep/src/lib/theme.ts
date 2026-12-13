@@ -7,7 +7,7 @@ import { useStore } from '@/store';
  * "Ink + highlighter" design system.
  * A cool neutral page, ink-dark text, and one highlighter accent (lime by
  * default) used as a FILL: selection, the now-line, primary buttons.
- * Accent used as TEXT goes through `accentText`, derived to pass 4.5:1.
+ * Accent used as TEXT goes through `accentText`, derived to pass 7:1.
  *
  * Shape lock: cards 22 · controls (buttons, inputs, chips) 14 · pills/circles full.
  */
@@ -28,20 +28,20 @@ export type Palette = {
   scrim: string;
 };
 
-// Softer than pure ink/white: text ~11:1, secondary ~5:1, hairlines barely there.
+// Text tokens are tuned for the page, card and chip backgrounds.
 const LIGHT: Palette = {
   dark: false,
   bg: '#F1F2EE',
   surface: '#FFFFFF',
   raised: '#FFFFFF',
   text: '#2B2F35',
-  sub: '#6A7078', // 4.9:1 on bg
+  sub: '#484D54',
   faint: '#CDD0D4', // decorative only, never text
   line: '#E8E9E5',
   chip: '#EEEFEB',
-  danger: '#C2564C',
+  danger: '#842F29',
   bar: '#FFFFFF',
-  barIcon: '#6A7078',
+  barIcon: '#484D54',
   scrim: 'rgba(30,32,36,0.32)',
 };
 
@@ -51,13 +51,13 @@ const DARK: Palette = {
   surface: '#1C1E22',
   raised: '#24272C',
   text: '#E4E5E1',
-  sub: '#9DA2A9', // 6.6:1 on bg
+  sub: '#B8BEC6',
   faint: '#3B3F45',
   line: '#2A2D32',
   chip: '#272A2F',
-  danger: '#EE8277',
+  danger: '#FFAAA2',
   bar: '#1C1E22',
-  barIcon: '#9DA2A9',
+  barIcon: '#B8BEC6',
   scrim: 'rgba(0,0,0,0.55)',
 };
 
@@ -114,23 +114,38 @@ export function mix(hex: string, base: string, alpha: number): string {
 
 /** Readable foreground for a filled color: ink on light fills, white on dark ones. */
 export function onAccent(hex: string): string {
-  return contrast(hex, LIGHT.text) >= contrast(hex, '#FFFFFF') ? LIGHT.text : '#FFFFFF';
+  const ink = '#15171C';
+  return contrast(hex, ink) >= contrast(hex, '#FFFFFF') ? ink : '#FFFFFF';
 }
 
-/** Darken (light bg) or lighten (dark bg) a color until it reads as text on `bg` (>= 4.5:1). */
+/** Target 7:1 on UI surfaces. Fall back to the strongest possible ink on mid-tones. */
 export function readable(hex: string, bg: string): string {
-  let c = hex;
-  const darkBg = luminance(bg) < 0.2;
-  for (let i = 0; i < 24 && contrast(c, bg) < 4.5; i++) c = darkBg ? tint(c, 0.12) : shade(c, 0.1);
-  return c;
+  if (contrast(hex, bg) >= 7) return hex;
+  const black = contrast('#000000', bg);
+  const white = contrast('#FFFFFF', bg);
+  const ink = black >= white ? '#000000' : '#FFFFFF';
+  if (Math.max(black, white) < 7) return ink;
+  let low = 0;
+  let high = 256;
+  while (high - low > 1) {
+    const mid = Math.floor((low + high) / 2);
+    if (contrast(mix(ink, hex, mid / 256), bg) >= 7) high = mid;
+    else low = mid;
+  }
+  return mix(ink, hex, high / 256);
+}
+
+/** Adjust arbitrary user colors before putting text directly on the fill. */
+export function textFill(color: string): string {
+  return readable(color, onAccent(color));
 }
 
 /** Chart marks need >= 3:1 against the card (dataviz validator). */
 export function markColor(hex: string, bg: string): string {
   let c = hex;
-  const darkBg = luminance(bg) < 0.2;
-  for (let i = 0; i < 24 && contrast(c, bg) < 3; i++) c = darkBg ? tint(c, 0.1) : shade(c, 0.1);
-  return c;
+  const lighter = contrast('#FFFFFF', bg) > contrast('#000000', bg);
+  for (let i = 0; i < 32 && contrast(c, bg) < 3; i++) c = lighter ? tint(c, 0.12) : shade(c, 0.12);
+  return contrast(c, bg) >= 3 ? c : onAccent(bg);
 }
 
 export function isHex(s: string): boolean {
@@ -154,18 +169,19 @@ export function useTheme(): Theme {
   const { settings } = useStore();
   const system = useColorScheme();
   const mode = settings.theme === 'system' ? (system === 'dark' ? 'dark' : 'light') : settings.theme;
-  const accent = settings.accent;
+  const chosenAccent = settings.accent;
   return useMemo(() => {
     const p = mode === 'dark' ? DARK : LIGHT;
+    const accent = textFill(chosenAccent);
     return {
       ...p,
       accent,
       onAccent: onAccent(accent),
       accentText: readable(accent, p.bg),
-      accentSoft: mix(accent, p.surface, p.dark ? 0.2 : 0.45),
+      accentSoft: readable(mix(accent, p.surface, p.dark ? 0.10 : 0.45), p.text),
       accentStrong: markColor(accent, p.surface),
     };
-  }, [mode, accent]);
+  }, [mode, chosenAccent]);
 }
 
 /** Theme-aware styles built once per theme: `const useSt = makeStyles((t) => ({...}))`. */
