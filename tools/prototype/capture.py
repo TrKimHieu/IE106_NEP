@@ -396,6 +396,9 @@ def build_manifest():
         for screen in data["screens"]:
             screens[screen["id"]] = screen
         links += data["links"]
+    for sid, screen in screens.items():
+        if sid.startswith("onboard-"):  # the auth flow reaches step 1 first, but all three belong together
+            screen["group"] = "onboard"
     # A state variant (same family) behaves like its siblings: copy their links onto what it also shows.
     # Then every clickable element must be linked or have a stated reason.
     families = {sid: screen.pop("family", None) for sid, screen in screens.items()}
