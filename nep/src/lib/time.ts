@@ -89,6 +89,17 @@ export function fmtDate(key: string): string {
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
 }
 
+/** Day as used mid-sentence: "hôm nay", "ngày mai", "ngày mốt", "hôm qua", else "ngày 12/2" (with the year when it is not this one). */
+export function dayPhrase(key: string, today = todayKey()): string {
+  if (key === today) return 'hôm nay';
+  if (key === addDays(today, 1)) return 'ngày mai';
+  if (key === addDays(today, 2)) return 'ngày mốt';
+  if (key === addDays(today, -1)) return 'hôm qua';
+  const d = parseKey(key);
+  const year = d.getFullYear() === parseKey(today).getFullYear() ? '' : `/${d.getFullYear()}`;
+  return `ngày ${d.getDate()}/${d.getMonth() + 1}${year}`;
+}
+
 export function fmtDateLong(key: string): string {
   const t = todayKey();
   if (key === t) return 'Hôm nay';

@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { State } from '../store/types';
+import { reducer } from '../store';
+import { DEFAULT_SETTINGS } from '../store/seed';
 import { migrateState } from './migrate';
 import { mk } from './taskSchedule.test';
 
@@ -37,4 +39,15 @@ test('migrateState keeps existing tag and session', () => {
   const m = migrateState(s);
   assert.equal(m.tasks[0].tag, 'Học');
   assert.equal(m.settings.session?.email, 'a@b.c');
+});
+
+test('registration reopens setup on a used device while login keeps completed setup', () => {
+  const state = { tasks: old(true).tasks, settings: { ...DEFAULT_SETTINGS, onboarded: true, name: 'Người cũ' } };
+  const session = { email: 'new@example.com', name: 'Người mới' };
+  const registered = reducer(state, { type: 'login', session, registering: true });
+  assert.equal(registered.settings.onboarded, false);
+  assert.equal(registered.settings.name, session.name);
+  assert.deepEqual(registered.settings.session, session);
+  assert.equal(registered.tasks, state.tasks);
+  assert.equal(reducer(state, { type: 'login', session }).settings.onboarded, true);
 });

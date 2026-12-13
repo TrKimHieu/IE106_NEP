@@ -7,7 +7,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { isDone } from '@/store';
 import type { Layout, Task } from '@/store/types';
 import { EASE_OUT, TIMING, haptic, layoutAnim } from '@/lib/motion';
-import { F, R, makeStyles, mix, onAccent, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, mix, onAccent, textFill, useTheme } from '@/lib/theme';
 import { fmtDur, fmtRange, fmtTime, moveStartMinute, nowMinutes, todayKey } from '@/lib/time';
 
 import { Icon } from './Icon';
@@ -35,7 +35,7 @@ type RowHandlers = {
 };
 
 /**
- * The day as a vertical rail. Capsules are solid once a task has started.
+ * The day as a vertical rail. Unfinished tasks use solid capsules.
  * The highlighter "now" line marks the present and counts down to what's next.
  */
 export function Timeline({
@@ -323,14 +323,14 @@ export function TaskRow({
   }));
 
   const shownStart = preview ?? start;
-  const label = `${task.title}, ${fmtTime(start)}${done ? ', đã xong' : ''}`;
+  const label = `${task.title}, ${fmtTime(start)}${done ? ', đã xong' : running ? ', đang diễn ra' : ''}`;
 
   return (
     <GestureDetector gesture={gestures}>
       <Animated.View style={[st.row, { minHeight: h + 12 }, preview !== null && st.rowLifted, rowAnim]}>
         {showTime && (
           <View style={[st.timeCol, { width: timeW, height: h }]}>
-            <Text style={[st.time, (started || preview !== null) && { color: t.text }]}>{fmtTime(shownStart)}</Text>
+            <Text style={[st.time, (!done || preview !== null) && { color: t.text }]}>{fmtTime(shownStart)}</Text>
             {task.duration >= 30 && <Text style={st.timeEnd}>{fmtTime(shownStart + task.duration)}</Text>}
           </View>
         )}
@@ -342,10 +342,11 @@ export function TaskRow({
               preview !== null && { opacity: 0 },
             ]}
           />
-          {/* Opaque backing: a faded (done) bubble must hide the rail behind it, not let it cut through. */}
+          {/* The backing hides the rail through the softly tinted completed bubble. */}
           <View style={{ backgroundColor: t.surface, borderRadius: BUBBLE / 2 }}>
-            <Press onPress={open} accessible={false} style={{ opacity: done ? 0.45 : 1 }}>
-              <IconBubble icon={task.icon} color={task.color} filled={started} size={BUBBLE} height={h} />
+            {/* Done = the soft tint with readable ink, not 45% opacity: faded, the icon fell to ~2:1 on dark. */}
+            <Press onPress={open} accessible={false}>
+              <IconBubble icon={task.icon} color={task.color} filled={!done} size={BUBBLE} height={h} />
             </Press>
           </View>
         </View>
@@ -411,11 +412,11 @@ export function TaskRow({
               {running && onFocus && preview === null && (
                 <Press
                   onPress={() => onFocus(task)}
-                  style={[st.focusChip, { backgroundColor: task.color }]}
+                  style={[st.focusChip, { backgroundColor: textFill(task.color) }]}
                   accessibilityRole="button"
                   accessibilityLabel={`Tập trung vào ${task.title}, còn ${fmtDur(end - now)}`}>
-                  <Icon name="timer" size={15} color={onAccent(task.color)} />
-                  <Txt v="caption" color={onAccent(task.color)} style={{ fontFamily: F.semibold }}>
+                  <Icon name="timer" size={15} color={onAccent(textFill(task.color))} />
+                  <Txt v="caption" color={onAccent(textFill(task.color))} style={{ fontFamily: F.semibold }}>
                     Tập trung · còn {fmtDur(end - now)}
                   </Txt>
                 </Press>

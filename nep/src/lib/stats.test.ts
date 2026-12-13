@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { compare, minutesByTag, periodRange, periodSummary, previousRange } from './stats';
+import { compare, improvement, minutesByTag, periodMetrics, periodRange, periodSummary, previousRange, timeShare } from './stats';
 import { mk } from './taskSchedule.test';
 import { addDays } from './time';
 
@@ -65,4 +65,23 @@ test('past period uses full history, so a gap later broken is not rest', () => {
   // 11 days earn 1 rest day; nothing after 11-20 so the streak breaks before today
   const t = mk({ repeat: 'daily', date: '2026-10-01', doneDates: span('2026-11-10', '2026-11-20') });
   assert.equal(periodSummary([t], 'week', '2026-11-18', '2026-11-26').longestStreak, 5); // 16..20, 21 not rest
+});
+
+test('periodMetrics counts only days up to today', () => {
+  const t = mk({ id: 'a', tag: 'Học', date: '2026-11-23', doneDates: ['2026-11-23', '2026-11-25'] });
+  const m = periodMetrics([t], 'week', periodRange('week', '2026-11-25'), '2026-11-25');
+  assert.equal(m.days, 3);
+  assert.equal(m.activeDays, 2);
+  assert.equal(m.rate, 67);
+  assert.equal(m.minutes, 60);
+  assert.deepEqual(m.slots, [1, 0, 1, 0, 0, 0, 0]);
+});
+
+test('improvement verdict and timeShare list empty tags', () => {
+  const up = improvement({ rate: 80, activeDays: 6, days: 7, minutes: 300, slots: [] }, { rate: 40, activeDays: 2, days: 7, minutes: 100, slots: [] });
+  assert.equal(up.verdict, 'Cải thiện rõ so với kỳ trước.');
+  const t = mk({ id: 'a', tag: 'Học', date: '2026-11-23', doneDates: ['2026-11-23'] });
+  const s = timeShare([t], periodRange('week', '2026-11-25'), ['Học', 'Tập luyện']);
+  assert.deepEqual(s.rows.map((r) => [r.tag, r.pct]), [['Học', 100], ['Tập luyện', 0]]);
+  assert.match(s.remark, /Học chiếm 100%/);
 });

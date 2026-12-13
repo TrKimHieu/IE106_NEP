@@ -1,12 +1,15 @@
+import { router } from 'expo-router';
+import { MascotSay } from './mascot/MascotSay';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { doneOn } from '@/store';
+import { countedOn, doneOn } from '@/store';
 import type { Task } from '@/store/types';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, todayKey, weekStart } from '@/lib/time';
+import { F, R, makeStyles, markColor, useTheme } from '@/lib/theme';
+import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekStart, weekdayIndex } from '@/lib/time';
 
-import { Press, Txt } from './ui';
+import { Icon } from './Icon';
+import { Button, Press, Sheet, Txt } from './ui';
 
 const PLOT_H = 104;
 const BAR_W = 22; // dataviz spec: <= 24px, never fill the slot
@@ -14,7 +17,7 @@ const BAR_W = 22; // dataviz spec: <= 24px, never fill the slot
 /**
  * Single-series column chart: tasks completed per day this week.
  * The title names the series, so no legend. Bars are ink (>= 3:1 in both
- * modes); the selected day is full ink with its value labelled. Tap to inspect.
+ * modes); the selected day uses the accent fill and a value label. Tap to inspect.
  */
 export function WeekChart({ tasks }: { tasks: Task[] }) {
   const t = useTheme();
@@ -25,6 +28,7 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
   const max = Math.max(1, ...values);
   const total = values.reduce((a, b) => a + b, 0);
   const [sel, setSel] = useState(Math.max(0, days.indexOf(today)));
+  const [detail, setDetail] = useState<string | null>(null);
 
   return (
     <View style={st.card}>
@@ -48,16 +52,16 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
             <Press
               key={d}
               style={st.slot}
-              onPress={() => setSel(i)}
+              onPress={() => { setSel(i); setDetail(d); }}
               accessibilityRole="button"
               accessibilityState={{ selected }}
+              accessibilityHint="Mở tóm tắt ngày"
               accessibilityLabel={`${WEEKDAYS_LONG[i]}: ${future ? 'chưa tới' : `${v} việc đã xong`}`}>
               <View style={st.barArea}>
                 {/* Every non-empty day carries its number; the selected one also labels zero or future. */}
                 {(selected || v > 0) && <Text style={[st.value, !selected && { color: t.sub }]}>{future ? '-' : v}</Text>}
-                {/* App accent, not grey: grey bars looked heavy against the green UI. */}
-                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accentStrong : t.accent }]} />}
-                {v === 0 && !future && <View style={[st.stub, { backgroundColor: t.faint }]} />}
+                {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accent : t.accentSoft }]} />}
+                {v === 0 && !future && <View style={[st.stub, { backgroundColor: markColor(t.faint, t.surface) }]} />}
               </View>
             </Press>
           );
@@ -72,7 +76,62 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
           </Text>
         ))}
       </View>
+      <DaySummary tasks={tasks} date={detail} onClose={() => setDetail(null)} />
     </View>
+  );
+}
+
+/** Days in a row the task was done, counting back from `date`. */
+function runUntil(task: Task, date: string): number {
+  let n = 0;
+  for (let d = date; task.doneDates.includes(d); d = addDays(d, -1)) n++;
+  return n;
+}
+
+function DaySummary({ tasks, date, onClose }: { tasks: Task[]; date: string | null; onClose: () => void }) {
+  const t = useTheme();
+  const today = todayKey();
+  const all = date ? countedOn(tasks, date) : [];
+  const done = all.filter((x) => date && x.doneDates.includes(date));
+  const future = !!date && date > today;
+  const title = date ? `${WEEKDAYS_LONG[weekdayIndex(date)]}, ${fmtDate(date).slice(0, 5)}` : '';
+  const addHere = () => { onClose(); router.push({ pathname: '/task', params: { date: date! } }); };
+  return (
+    <Sheet visible={date !== null} onClose={onClose}>
+      <Txt v="h1" style={{ marginBottom: 12 }}>{title}</Txt>
+      {all.length === 0 ? (
+        <>
+          <MascotSay state="bored">{`${future ? 'Ngày này chưa có việc nào.' : 'Ngày này đang trống.'} Bạn có muốn thêm một hoạt động không?`}</MascotSay>
+          <Button label="Thêm việc cho ngày này" icon="plus" style={{ marginTop: 16 }} onPress={addHere} />
+        </>
+      ) : done.length === 0 ? (
+        <>
+          <MascotSay state={future ? 'idle' : 'sad'}>{future ? `Có ${all.length} việc đang chờ ngày này.` : `Hôm đó bạn chưa hoàn thành việc nào trong ${all.length} việc. Không sao, ngày mai làm lại nhé.`}</MascotSay>
+          <Button label="Thêm việc cho ngày này" icon="plus" variant="surface" style={{ marginTop: 16 }} onPress={addHere} />
+        </>
+      ) : (
+        <>
+          <Txt v="title">Hoàn thành {done.length}/{all.length} việc</Txt>
+          <View style={{ gap: 8, marginTop: 12 }}>
+            {done.map((x) => {
+              const run = x.repeat !== 'none' ? runUntil(x, date!) : 0;
+              return (
+                <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Icon name="checkCircle" size={18} color={x.color} />
+                  <Txt v="label" style={{ flex: 1 }} numberOfLines={1}>{x.title}</Txt>
+                  {run > 1 && (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                      <Icon name="flame" size={14} color={t.accentText} />
+                      <Txt v="caption" color={t.accentText}>{run} ngày liền</Txt>
+                    </View>
+                  )}
+                </View>
+              );
+            })}
+          </View>
+        </>
+      )}
+    </Sheet>
   );
 }
 
@@ -81,7 +140,7 @@ const useSt = makeStyles((t) => ({
   head: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   plot: { flexDirection: 'row', height: PLOT_H + 24, marginTop: 12, paddingLeft: 20, alignItems: 'flex-end' },
   grid: { position: 'absolute', left: 20, right: 0, height: 1, backgroundColor: t.line, top: 24 },
-  baseline: { top: undefined, bottom: 0, backgroundColor: t.faint },
+  baseline: { top: undefined, bottom: 0, backgroundColor: markColor(t.faint, t.surface) },
   gridLabel: { position: 'absolute', left: 0, top: 16, fontFamily: F.mono, fontSize: 11, color: t.sub },
   slot: { flex: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-end' },
   barArea: { alignItems: 'center', justifyContent: 'flex-end', height: PLOT_H + 24 },

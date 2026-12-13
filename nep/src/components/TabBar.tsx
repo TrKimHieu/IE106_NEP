@@ -1,3 +1,4 @@
+import type { TourTargetId } from './tour/steps';
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Text, View } from 'react-native';
@@ -12,8 +13,8 @@ import { Press, Selection } from './ui';
 
 const TABS: Record<string, { label: string; icon: IconName }> = {
   dashboard: { label: 'Tổng quan', icon: 'chart' },
-  index: { label: 'Lịch trình', icon: 'grid' },
-  explore: { label: 'Khám phá', icon: 'leaf' },
+  index: { label: 'Lịch trình', icon: 'calendar' },
+  explore: { label: 'Khám phá', icon: 'compass' },
   profile: { label: 'Hồ sơ', icon: 'profile' },
 };
 /** Five equal columns; the add button owns the middle one, so nothing overlaps. */
@@ -66,7 +67,7 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
             return (
               <Press
                 key={name}
-                style={st.slot}
+                tourTarget={`tab.${name}` as TourTargetId} style={st.slot}
                 onPress={() => router.push({ pathname: '/task', params: { date: viewDate } })}
                 accessibilityRole="button"
                 accessibilityLabel="Thêm tác vụ">
@@ -86,7 +87,7 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
           return (
             <Press
               key={name}
-              style={st.slot}
+              tourTarget={`tab.${name}` as TourTargetId} style={st.slot}
               onPress={() =>
                 // The schedule tab always opens on today's day view; other links into it ("Xem", "Mở lịch") keep their date.
                 name === 'index' ? router.navigate({ pathname: '/', params: { reset: String(Date.now()) } }) : navigateToTab(entry.route.key)
@@ -97,6 +98,7 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
               <View style={[st.iconBox, compact && st.iconBoxCompact]}>
                 <View style={[st.pill, compact && st.pillCompact]}>
                   {entry.active && <Selection color={t.accentSoft} radius={R.full} />}
+                  {entry.active && <View style={st.currentMark} />}
                   <Icon name={tab.icon} size={22} color={color} />
                 </View>
               </View>
@@ -137,6 +139,7 @@ const useSt = makeStyles((t) => ({
   iconBoxCompact: { height: 40 },
   pill: { width: PILL_W, height: PILL_H, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   pillCompact: { width: 48, height: 30 },
+  currentMark: { position: 'absolute', bottom: 0, width: 12, height: 2, borderRadius: R.full, backgroundColor: t.text },
   add: { width: ICON_BOX, height: ICON_BOX, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
   addCompact: { width: 40, height: 40 },
   label: { fontFamily: F.medium, fontSize: 11, lineHeight: 14 },

@@ -12,15 +12,22 @@ import { Press, Selection, Txt } from './ui';
 export function MonthCalendar({
   value,
   onPick,
+  week,
   color,
   dots,
+  tourPractice,
+  excludeDate,
 }: {
   value: string;
   onPick: (key: string) => void;
+  /** Highlight the whole Monday-first week of `value`, not only that day. */
+  week?: boolean;
   /** Selection fill; defaults to the app accent. */
   color?: string;
   /** Optional: date keys that have tasks. */
   dots?: Set<string>;
+  tourPractice?: boolean;
+  excludeDate?: string;
 }) {
   const t = useTheme();
   const st = useSt();
@@ -46,21 +53,23 @@ export function MonthCalendar({
 
   const shift = (n: number) => setCursor((c) => new Date(c.getFullYear(), c.getMonth() + n, 1));
   const [picking, setPicking] = useState(false);
+  const selectedRow = week && cells.indexOf(value) >= 0 ? Math.floor(cells.indexOf(value) / 7) : -1;
+  const inWeek = (row: number) => row === selectedRow;
 
   return (
     <View>
       <View style={[st.head, compact && st.headCompact]}>
-        <Press onPress={() => setPicking((p) => !p)} style={st.title} accessibilityRole="button" accessibilityState={{ expanded: picking }} accessibilityHint="Chọn nhanh tháng và năm">
+        <Press tourControl={tourPractice} onPress={() => setPicking((p) => !p)} style={st.title} accessibilityRole="button" accessibilityState={{ expanded: picking }} accessibilityHint="Chọn nhanh tháng và năm">
           <Txt v="h1">
             Tháng {cursor.getMonth() + 1}, {cursor.getFullYear()}
           </Txt>
           <Icon name={picking ? 'chevronUp' : 'chevronDown'} size={18} color={t.text} />
         </Press>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Press onPress={() => shift(picking ? -12 : -1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm trước' : 'Tháng trước'}>
+          <Press tourControl={tourPractice} onPress={() => shift(picking ? -12 : -1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm trước' : 'Tháng trước'}>
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Press>
-          <Press onPress={() => shift(picking ? 12 : 1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm sau' : 'Tháng sau'}>
+          <Press tourControl={tourPractice} onPress={() => shift(picking ? 12 : 1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm sau' : 'Tháng sau'}>
             <Icon name="chevronRight" size={20} color={t.text} />
           </Press>
         </View>
@@ -70,7 +79,7 @@ export function MonthCalendar({
           {Array.from({ length: 12 }, (_, m) => {
             const on = m === cursor.getMonth();
             return (
-              <Press key={m} onPress={() => { setCursor(new Date(cursor.getFullYear(), m, 1)); setPicking(false); }}
+              <Press tourControl={tourPractice} key={m} onPress={() => { setCursor(new Date(cursor.getFullYear(), m, 1)); setPicking(false); }}
                 style={st.month} accessibilityRole="button" accessibilityState={{ selected: on }}>
                 {on && <Selection color={fill} radius={R.full} />}
                 <Text style={[st.dayText, on && { color: t.onAccent }]}>Th {m + 1}</Text>
@@ -88,25 +97,27 @@ export function MonthCalendar({
       </View>}
       {!picking && Array.from({ length: cells.length / 7 }, (_, r) => (
         <View key={r} style={st.row}>
+          {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill }]} />}
           {cells.slice(r * 7, r * 7 + 7).map((k, i) => {
-            const sel = k === value;
+            const sel = week ? inWeek(r) && !!k : k === value;
             const isToday = k === today;
             return (
               <Press
                 key={k ?? `e${i}`}
-                disabled={!k}
+                tourControl={tourPractice}
+                disabled={!k || k === excludeDate}
                 onPress={() => k && onPick(k)}
                 style={[st.cell, { height: cellH }]}
                 accessibilityRole="button"
                 accessibilityState={{ selected: sel }}
                 accessibilityLabel={k ? `Ngày ${parseKey(k).getDate()}${isToday ? ', hôm nay' : ''}` : undefined}>
                 {k && (
-                  <View style={[st.day, { width: daySize, height: daySize, borderRadius: daySize / 2 }, isToday && !sel && st.today]}>
-                    {sel && <Selection color={fill} radius={R.full} />}
-                    <Text style={[st.dayText, sel && { color: t.onAccent }]}>{parseKey(k).getDate()}</Text>
+                  <View style={[st.day, { width: daySize, height: daySize, borderRadius: daySize / 2 }, isToday && (week || !sel) && st.today]}>
+                    {sel && !week && <Selection color={fill} radius={R.full} />}
+                    <Text style={[st.dayText, sel && !(week && isToday) && { color: t.onAccent }]}>{parseKey(k).getDate()}</Text>
                   </View>
                 )}
-                {k && dots?.has(k) && !sel && <View style={st.dot} />}
+                {k && dots?.has(k) && (week || !sel) && <View style={st.dot} />}
               </Press>
             );
           })}
@@ -121,13 +132,14 @@ const useSt = makeStyles((t) => ({
   headCompact: { marginBottom: 8 },
   nav: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row' },
+  band: { position: 'absolute', left: 0, right: 0, top: 0, borderRadius: R.full },
   title: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 },
   months: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   month: { width: '25%', height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   dow: { flex: 1, textAlign: 'center', color: t.sub, fontFamily: F.semibold, fontSize: 12, marginBottom: 8 },
   cell: { flex: 1, alignItems: 'center', height: 50 },
   day: { width: 40, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
-  today: { borderWidth: 1.5, borderColor: t.text },
+  today: { backgroundColor: t.accentSoft },
   dayText: { fontFamily: F.semibold, fontSize: 16, color: t.text, fontVariant: ['tabular-nums'] },
   dot: { width: 4, height: 4, borderRadius: 2, marginTop: 2, backgroundColor: t.sub },
 }));

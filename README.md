@@ -1,65 +1,32 @@
 # Nếp
 
-Đồ án môn IE106. Ứng dụng mobile lập lịch trình trong ngày theo dòng thời gian, chạy trên iOS và Android.
+![Logo Hạt Nếp A2](nep/assets/brand/logo/logo-horizontal-color.png)
 
-## Tính năng
+Nếp là ứng dụng lập lịch và xây thói quen cho đồ án IE106. Mã nguồn dùng Expo SDK 58, React Native 0.88, TypeScript và Expo Router.
 
-| Màn hình | Chức năng |
-|---|---|
-| Lịch trình | Dòng thời gian theo ngày, vạch giờ hiện tại, khoảng trống giữa các task, đánh dấu xong. Vuốt task sang phải để đánh dấu xong, sang trái để xóa; nhấn giữ rồi kéo để đổi giờ. Mỗi thao tác có thông báo kèm nút Hoàn tác. Vuốt dải tuần để đổi tuần, chọn ngày trên lịch tháng. Nút chuyển Ngày / Tuần / Tháng: xem tuần liệt kê 7 ngày kèm biểu đồ số giờ đã lên lịch; xem tháng là lưới ngày có chấm màu theo task, chọn một ngày để xem việc của ngày đó. Ở cả hai chế độ đều đánh dấu xong được, nhấn vào ngày để mở dòng thời gian. |
-| Tập trung | Mở từ task đang diễn ra hoặc từ chi tiết task. Đếm ngược đến giờ kết thúc, tạm dừng / tiếp tục, thêm 5 phút, tích việc con, đánh dấu xong. |
-| Tạo / sửa task | Tên, icon (tự gợi ý theo tên), giờ bắt đầu, thời lượng, màu. Lặp hằng ngày, việc con và ghi chú nằm trong phần mở rộng. |
-| Inbox | Việc chưa có giờ. Xếp vào lịch khi cần. |
-| Tổng quan | Tiến độ hôm nay, việc tiếp theo, tổng thời gian đã lên lịch, số ngày liên tục có việc xong, biểu đồ việc đã xong trong tuần. |
-| Tìm kiếm | Tìm theo tên, ghi chú, việc con, không cần gõ dấu. Lọc: Hôm nay, Sắp tới, Đã qua, Inbox, Đã xong. |
-| Hồ sơ | Ảnh đại diện, tên, giờ thức dậy và đi ngủ, nhắc nhở, giao diện Sáng / Tối / Tự động, màu nhấn, bố cục lịch trình. |
+- **Tổng quan** hiển thị tiến độ hôm nay, việc cần xử lý và thống kê tuần, tháng.
+- **Lịch trình** có chế độ Ngày, Tuần và Tháng. Nút Thêm mở form việc, kính lúp mở Tìm kiếm.
+- **Khám phá** có Gói nếp để xem trước và thêm lịch thói quen, cùng Bảng tin lưu trên máy.
+- **Hồ sơ** có thành tựu, cài đặt và lối mở lại tour thực hành do mascot dẫn.
 
-Lần mở đầu tiên có 3 bước thiết lập: giờ thức dậy, giờ đi ngủ, nhắc nhở.
+Người dùng mới thiết lập giờ thức, giờ ngủ và nhắc nhở trước khi vào tour. Việc thực hành dùng lịch riêng trong bộ nhớ. Lịch thường và tùy chọn được lưu bằng AsyncStorage. Tài khoản, Bảng tin và Nếp AI dùng dữ liệu mô phỏng hoặc cục bộ. Nhắc nhở là thông báo cục bộ trên thiết bị có cấp quyền.
 
-Khi đánh dấu xong việc cuối cùng trong ngày, ứng dụng hiện màn hình chúc mừng.
+## Chạy và kiểm tra
 
-## Công nghệ
-
-- Expo SDK 58, React Native 0.88, TypeScript
-- Expo Router (điều hướng), React Native Reanimated (chuyển động)
-- React Native Gesture Handler (vuốt, kéo task), expo-haptics (rung phản hồi)
-- AsyncStorage (lưu dữ liệu trên máy), expo-image-picker (ảnh đại diện), react-native-svg (vòng tiến độ)
-- Font Be Vietnam Pro và JetBrains Mono
-
-## Cấu trúc thư mục
-
-```
-IE106/
-├── nep/          mã nguồn ứng dụng (xem nep/README.md)
-├── reference/    ảnh chụp giao diện tham khảo dùng khi thiết kế, kèm INDEX.md
-└── tools/        capture.ps1: chụp màn hình và cây giao diện từ Android emulator
-```
-
-## Chạy thử
+Chạy từ thư mục `nep/`.
 
 ```bash
-cd nep
-npm install
-npx expo start
-```
-
-- **iPhone:** cài Expo Go, đăng nhập cùng tài khoản Expo với máy tính (`npx expo login`), quét mã QR. Điện thoại và máy tính phải cùng mạng Wi-Fi, hoặc chạy `npx expo start --tunnel`.
-- **Android emulator:** bấm `a` trong cửa sổ Expo.
-
-## Kiểm tra mã
-
-```bash
-cd nep
+npm ci
+npm run web
+npm run lint
 npx tsc --noEmit
-npx expo lint
+npm test
 ```
 
-## Lưu ý về dữ liệu
+Xem [hướng dẫn build Android và iOS](nep/README.md) để kiểm tra icon và màn hình khởi động. Bản APK xuất trước khi cập nhật Hạt Nếp A2 vẫn chứa tài nguyên của lần build đó.
 
-Đồ án mang tính chất học tập và tham khảo. Dữ liệu trong ứng dụng (các task, lịch trình) là dữ liệu mẫu do nhóm tự đặt. Các quyết định thiết kế hiện dựa trên giả định và phân tích của nhóm; chưa có kết quả khảo sát người dùng.
+## Tài liệu dự án
 
-## Giới hạn hiện tại
-
-- Dữ liệu chỉ lưu trên máy, chưa đồng bộ giữa các thiết bị.
-- Tùy chọn nhắc nhở được lưu lại nhưng chưa gửi thông báo thật.
-- Chế độ xem dạng web chưa được kiểm thử.
+- [Mục lục tài liệu](docs/README.md)
+- [Hướng dẫn đóng góp](AGENTS.md)
+- [Bộ nhận diện Hạt Nếp A2](design/mascot-blob/README.md)

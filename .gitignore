@@ -4,6 +4,8 @@ node_modules/
 .superpowers/
 dist/
 web-build/
+/build-apk/
+/design/figma-capture/_tmp/
 
 # local Claude Code permissions
 .claude/settings.local.json

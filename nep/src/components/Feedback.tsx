@@ -1,4 +1,7 @@
+import { confirm } from '@/lib/confirm';
+import { useTour } from './tour/session';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { MASCOT_BG, Mascot } from './mascot';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -17,14 +20,14 @@ import { settledToday } from '@/lib/reminderPlan';
 import { TIMING, haptic } from '@/lib/motion';
 import { useViewport } from '@/lib/responsive';
 import { PALETTE, R, makeStyles, useTheme } from '@/lib/theme';
-import { fmtDur, fmtTime } from '@/lib/time';
+import { dayPhrase, fmtDur, fmtTime } from '@/lib/time';
 
 import { Icon, type IconName } from './Icon';
 import { Button, Press, Txt } from './ui';
 
 /** `ms`: how long it stays; bulk changes give the user longer to reach Undo. */
 type Toast = { id: number; message: string; icon?: IconName; color?: string; ms?: number; action?: { label: string; run: () => void } };
-type Celebration = { count: number; minutes: number };
+type Celebration = { date: string; count: number; minutes: number };
 
 type Feedback = {
   toast: (t: Omit<Toast, 'id'>) => void;
@@ -43,6 +46,7 @@ const TOAST_MS = 4500;
  * Lives above the navigator so it survives screen changes.
  */
 export function FeedbackProvider({ children }: { children: ReactNode }) {
+  const practicing = !!useTour()?.run;
   const [toast, setToast] = useState<Toast | null>(null);
   const [party, setParty] = useState<Celebration | null>(null);
   const [space, setSpace] = useState(0);
@@ -61,9 +65,9 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={value}>
-      <ToastSpace.Provider value={toast ? space : 0}>{children}</ToastSpace.Provider>
-      {toast && <ToastView key={toast.id} toast={toast} onSpace={setSpace} onDone={() => setToast((cur) => (cur?.id === toast.id ? null : cur))} />}
-      {party && <CelebrationView party={party} onClose={() => setParty(null)} />}
+      <ToastSpace.Provider value={!practicing && toast ? space : 0}>{children}</ToastSpace.Provider>
+      {!practicing && toast && <ToastView key={toast.id} toast={toast} onSpace={setSpace} onDone={() => setToast((cur) => (cur?.id === toast.id ? null : cur))} />}
+      {!practicing && party && <CelebrationView party={party} onClose={() => setParty(null)} />}
     </Ctx.Provider>
   );
 }
@@ -166,13 +170,13 @@ function CelebrationView({ party, onClose }: { party: Celebration; onClose: () =
       <View pointerEvents="box-none" style={st.partyCenter}>
         <Animated.View style={[st.partyCard, scrim]}>
           <Animated.View style={[st.partyBadge, badge]}>
-            <Icon name="check" size={52} color={t.onAccent} weight={{ ios: 'bold' } as never} />
+            <Mascot state="celebrate" size={80} />
           </Animated.View>
           <Txt v="h1" style={{ textAlign: 'center' }} accessibilityRole="header">
             Xong hết rồi!
           </Txt>
           <Txt v="sub" style={{ textAlign: 'center' }}>
-            Đã hoàn thành {party.count} việc hôm nay{party.minutes ? ` · ${fmtDur(party.minutes)} dự kiến` : ''}. Nghỉ ngơi xứng đáng.
+            Đã hoàn thành hết {party.count} việc {dayPhrase(party.date)}{party.minutes ? ` · ${fmtDur(party.minutes)} dự kiến` : ''}. Nghỉ ngơi xứng đáng.
           </Txt>
           <Button label="Tuyệt vời" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Animated.View>
@@ -227,12 +231,14 @@ function Piece({ x, drift, delay, duration, spin, w, h, color, fall }: { x: numb
  */
 export function useTaskActions() {
   const { tasks, dispatch } = useStore();
+  const practicing = !!useTour()?.run;
   const { toast, celebrate } = useFeedback();
 
   const toggleDone = useCallback(
     (task: Task, date: string) => {
       const undo = () => dispatch({ type: 'toggleDone', id: task.id, date });
       dispatch({ type: 'toggleDone', id: task.id, date });
+      if (practicing) return;
       if (isDone(task, date)) {
         haptic.tick();
         return;
@@ -244,22 +250,24 @@ export function useTaskActions() {
       }
       const day = countedOn(tasks, date);
       const left = day.filter((x) => x.id !== task.id && !isDone(x, date)).length;
-      if (day.length >= 2 && left === 0) {
+      if (!task.kind && day.length >= 2 && left === 0) {
         haptic.success();
-        celebrate({ count: day.length, minutes: day.reduce((n, x) => n + x.duration, 0) });
+        celebrate({ date, count: day.length, minutes: day.reduce((n, x) => n + x.duration, 0) });
         return;
       }
       haptic.tick();
       toast({ message: `Đã xong: ${task.title}`, icon: 'checkCircle', color: task.color, action: { label: 'Hoàn tác', run: undo } });
     },
-    [tasks, dispatch, toast, celebrate],
+    [tasks, dispatch, toast, celebrate, practicing],
   );
 
   const remove = useCallback(
     (task: Task) => {
-      dispatch({ type: 'delete', id: task.id });
-      haptic.warn();
-      toast({ message: `Đã xóa: ${task.title}`, icon: 'trash', action: { label: 'Hoàn tác', run: () => dispatch({ type: 'add', task }) } });
+      confirm(`Xóa “${task.title}”?`, 'Việc này sẽ được gỡ khỏi lịch.', () => {
+        dispatch({ type: 'delete', id: task.id });
+        haptic.warn();
+        toast({ message: `Đã xóa: ${task.title}`, icon: 'trash', action: { label: 'Hoàn tác', run: () => dispatch({ type: 'add', task }) } });
+      }, 'Xóa việc');
     },
     [dispatch, toast],
   );
@@ -309,7 +317,7 @@ const useSt = makeStyles((t) => ({
     width: 96,
     height: 96,
     borderRadius: R.full,
-    backgroundColor: t.accent,
+    backgroundColor: MASCOT_BG,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,

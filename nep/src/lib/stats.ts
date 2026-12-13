@@ -85,3 +85,68 @@ function insight(byTag: PeriodSummary['byTag']): string {
   if (top.pct === 0) return `Thời gian ${tag} giữ nguyên so với kỳ trước.`;
   return `Kỳ này bạn ${tag} ${top.pct > 0 ? 'nhiều' : 'ít'} hơn ${Math.abs(top.pct)}% so với kỳ trước.`;
 }
+
+export type PeriodMetrics = {
+  /** Done / scheduled real tasks, in %, over the days counted. */
+  rate: number;
+  /** Days with at least one done task, out of `days`. */
+  activeDays: number;
+  days: number;
+  /** Minutes of done tasks. */
+  minutes: number;
+  /** Done count per slot: weekdays for a week, weeks (from day 1) for a month. */
+  slots: number[];
+};
+
+/**
+ * One period's numbers for the detailed comparison. The running period only counts
+ * days up to `today`, so a Tuesday is not compared against a full week.
+ */
+export function periodMetrics(tasks: Task[], period: Period, range: Range, today: string): PeriodMetrics {
+  const real = tasks.filter((t) => !t.kind);
+  const slots = Array<number>(period === 'week' ? 7 : 5).fill(0);
+  let done = 0, scheduled = 0, activeDays = 0, minutes = 0, n = 0;
+  days(range).forEach((d, i) => {
+    if (d > today) return;
+    n++;
+    const doneHere = real.filter((t) => doneThatDay(t, d));
+    scheduled += real.filter((t) => occursOn(t, d)).length;
+    done += doneHere.length;
+    minutes += doneHere.reduce((s, t) => s + t.duration, 0);
+    if (doneHere.length) activeDays++;
+    slots[period === 'week' ? i : Math.min(4, Math.floor(i / 7))] += doneHere.length;
+  });
+  return { rate: scheduled ? Math.round((done / scheduled) * 100) : 0, activeDays, days: n, minutes, slots };
+}
+
+/** Change on the three things that matter, and one verdict so nobody has to compare day by day. */
+export function improvement(cur: PeriodMetrics, prev: PeriodMetrics): { rate: number; steady: number; minutes: number; verdict: string } {
+  const steadyPct = (m: PeriodMetrics) => (m.days ? Math.round((m.activeDays / m.days) * 100) : 0);
+  const rate = cur.rate - prev.rate;
+  const steady = steadyPct(cur) - steadyPct(prev);
+  const minutes = cur.minutes - prev.minutes;
+  if (!prev.days || (prev.minutes === 0 && prev.rate === 0)) return { rate, steady, minutes, verdict: 'Chưa có kỳ trước để so sánh. Cứ giữ nhịp này nhé.' };
+  // Each axis votes up, down or flat; small moves (<5 points, <10%) count as flat.
+  const votes = [Math.sign(Math.abs(rate) < 5 ? 0 : rate), Math.sign(Math.abs(steady) < 5 ? 0 : steady), Math.sign(Math.abs(minutes) < prev.minutes * 0.1 ? 0 : minutes)];
+  const score = votes.reduce((a, b) => a + b, 0);
+  const verdict = score >= 2 ? 'Cải thiện rõ so với kỳ trước.'
+    : score === 1 ? 'Có tiến bộ nhẹ so với kỳ trước.'
+    : score === 0 ? 'Giữ ngang kỳ trước.'
+    : score === -1 ? 'Hơi chững lại so với kỳ trước.'
+    : 'Giảm so với kỳ trước, thử bắt đầu lại từ việc nhỏ.';
+  return { rate, steady, minutes, verdict };
+}
+
+/** Share of done time per tag, every tag listed (0% too), with a one-line remark. */
+export function timeShare(tasks: Task[], range: Range, tags: string[]): { rows: { tag: string; minutes: number; pct: number }[]; remark: string } {
+  const by = minutesByTag(tasks, range);
+  const all = [...new Set([...tags, ...Object.keys(by)])];
+  const total = all.reduce((s, tag) => s + (by[tag] ?? 0), 0);
+  const rows = all.map((tag) => ({ tag, minutes: by[tag] ?? 0, pct: total ? Math.round(((by[tag] ?? 0) / total) * 100) : 0 })).sort((a, b) => b.minutes - a.minutes);
+  const empty = rows.filter((r) => r.minutes === 0).map((r) => r.tag);
+  const remark = !total ? 'Chưa có thời gian nào được ghi nhận trong kỳ này.'
+    : rows[0].pct >= 60 ? `${rows[0].tag} chiếm ${rows[0].pct}% thời gian. Cân nhắc chia bớt cho mảng khác để cân bằng hơn.`
+    : empty.length ? `Chưa dành thời gian cho ${empty.slice(0, 2).join(', ')}${empty.length > 2 ? '…' : ''}.`
+    : 'Thời gian đang khá cân bằng giữa các mảng.';
+  return { rows, remark };
+}

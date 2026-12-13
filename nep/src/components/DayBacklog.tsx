@@ -1,3 +1,4 @@
+import { useTour, useTourTarget } from './tour/session';
 import { View } from 'react-native';
 
 import { isDone } from '@/store';
@@ -13,15 +14,16 @@ export function DayBacklog({ tasks, date, onOpen, onSchedule, onToggle }: {
 }) {
   const st = useSt();
   const t = useTheme();
+  const tour = useTour();
+  const sample = useTourTarget('calendar.sample');
   if (!tasks.length) return null;
   return (
     <View style={st.card}>
       <View style={st.heading}><Txt v="h2" accessibilityRole="header">Chưa có giờ</Txt><Txt v="mono">{tasks.length} việc</Txt></View>
-      <Txt v="caption">Việc của ngày này. Bạn có thể đặt giờ khi sẵn sàng.</Txt>
       {tasks.map((task) => {
         const done = isDone(task, date);
-        return <View key={task.id} style={st.row}>
-          <CheckCircle done={done} color={task.color} label={task.title} size={24} onPress={() => onToggle(task)} />
+        return <View key={task.id} ref={task.id === 'tour-example-done' ? sample : undefined} collapsable={false} style={st.row}>
+          <CheckCircle tourTarget={tour?.run?.taskId === task.id ? 'task.done' : undefined} done={done} color={task.color} label={task.title} size={24} onPress={() => onToggle(task)} />
           <Press style={st.main} accessibilityRole="button" accessibilityLabel={`Chi tiết ${task.title}, chưa có giờ`} onPress={() => onOpen(task)}>
             <Icon name={task.icon} color={taskInk(task.color, t)} size={20} />
             <View style={{ flex: 1, gap: 3 }}><Txt v="label" style={done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }}>{task.title}</Txt>

@@ -1,5 +1,5 @@
 import type { Task } from '../store/types';
-import { BADGES, unlocked } from './badges';
+import { highestBadges, unlocked } from './badges';
 import { periodRange, periodSummary } from './stats';
 import { addDays } from './time';
 
@@ -30,6 +30,6 @@ export function wrappedData(tasks: Task[], today: string): Wrapped {
     bestDay: s.bestDay,
     longestStreak: s.longestStreak,
     doneCount: s.doneCount,
-    badgesThisMonth: unlocked(tasks, today).filter((id) => !had.has(id)).map((id) => BADGES.find((b) => b.id === id)!.title),
+    badgesThisMonth: highestBadges(unlocked(tasks, today).filter((id) => !had.has(id))).map((badge) => badge.title),
   };
 }

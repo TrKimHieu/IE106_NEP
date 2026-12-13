@@ -2,29 +2,28 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Press, Txt } from '@/components/ui';
-import { BADGES, type Badge, type BadgeState } from '@/lib/badges';
+import type { BadgeProgress } from '@/lib/badges';
 import { R, makeStyles, mix, useTheme } from '@/lib/theme';
-import { todayKey } from '@/lib/time';
-import type { Task } from '@/store/types';
-
-/** Unlocked badges in colour; locked ones faded with their progress. */
-export function BadgeGrid({ tasks, onOpen }: { tasks: Task[]; onOpen: (badge: Badge, state: BadgeState) => void }) {
+/** One tile per achievement, showing its highest unlocked milestone. */
+export function BadgeGrid({ groups, onOpen }: { groups: BadgeProgress[]; onOpen: (group: BadgeProgress) => void }) {
   const st = useSt();
   const t = useTheme();
-  const today = todayKey();
   return (
     <View style={st.grid}>
-      {BADGES.map((b) => {
-        const s = b.check(tasks, today);
+      {groups.map((group) => {
+        const { badge, state } = group.current;
+        const next = group.levels.find((level) => !level.state.done);
         return (
-          <Press key={b.id} onPress={() => onOpen(b, s)} style={st.cell}
-            accessibilityRole="button" accessibilityLabel={`${b.title}: ${b.note}. ${s.done ? 'Đã mở, bấm để chia sẻ' : `Tiến độ ${s.have} trên ${s.goal}, bấm để xem cách mở`}`}>
-            {/* Only the medal fades when locked; fading the label too pushed it below readable contrast. */}
-            <View style={[st.medal, { backgroundColor: s.done ? t.accent : mix(t.sub, t.surface, 0.25) }, !s.done && { opacity: 0.55 }]}>
-              <Icon name={b.icon} size={22} color={s.done ? t.onAccent : t.sub} />
+          <Press key={group.levels[0].badge.id} onPress={() => onOpen(group)} style={st.cell}
+            accessibilityRole="button" accessibilityLabel={`${badge.title}. ${state.done ? 'Đã mở' : badge.note}${next && next.state.goal > 1 ? `. Mốc ${next.badge.title}: ${next.state.have} trên ${next.state.goal}` : ''}. Xem thành tựu.`}>
+            <View style={[st.medal, { backgroundColor: state.done ? t.accent : mix(t.sub, t.surface, 0.18) }]}>
+              <Icon name={badge.icon} size={22} color={state.done ? t.onAccent : t.sub} />
+              {!state.done && <View style={st.lock}><Icon name="lock" size={11} color={t.text} /></View>}
             </View>
-            <Txt v="caption" numberOfLines={2} color={s.done ? t.text : t.sub} style={{ textAlign: 'center' }}>{b.title}</Txt>
-            {!s.done && s.goal > 1 && <Txt v="mono" color={t.sub} style={{ fontSize: 12 }}>{s.have}/{s.goal}</Txt>}
+            <Txt v="caption" numberOfLines={2} color={state.done ? t.text : t.sub} style={st.label}>{badge.title}</Txt>
+            {next && next.state.goal > 1 && (
+              <Txt v="caption" style={st.label}>{state.done ? 'Mốc sau ' : ''}{next.state.have}/{next.state.goal}</Txt>
+            )}
           </Press>
         );
       })}
@@ -37,4 +36,6 @@ const useSt = makeStyles((t) => ({
   // Four per row (not five) so names like "Một tuần liền" fit on two lines instead of colliding.
   cell: { width: '25%', alignItems: 'center', gap: 4, paddingHorizontal: 4 },
   medal: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  lock: { position: 'absolute', right: -2, bottom: -2, width: 18, height: 18, borderRadius: 9, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
+  label: { textAlign: 'center' },
 }));

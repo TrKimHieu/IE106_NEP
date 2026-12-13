@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
-import { F, R, makeStyles, onAccent } from '@/lib/theme';
+import { F, R, makeStyles, onAccent, textFill } from '@/lib/theme';
 import { fmtTime } from '@/lib/time';
 
 const ITEM = 44;
@@ -25,7 +25,7 @@ const Row = memo(function Row({ i, half, label, dim, onTap }: { i: number; half:
   const st = useSt();
   return (
     <Pressable onPress={() => onTap(i)} accessibilityLabel={label} style={[st.item, { top: (half + i) * ITEM }]}>
-      <Text style={[st.text, { opacity: dim === 0 ? 0 : dim === 1 ? 0.55 : 0.25 }]}>{label}</Text>
+      <Text style={[st.text, dim === 0 && { opacity: 0 }]}>{label}</Text>
     </Pressable>
   );
 });
@@ -184,8 +184,8 @@ export function TimeWheel({
         keyboardShouldPersistTaps="handled">
         {rowEls}
       </ScrollView>
-      <View pointerEvents="none" style={[st.pill, { top: half * ITEM - 6, backgroundColor: color }]}>
-        <Text style={[st.pillText, { color: onAccent(color) }]}>{label(index * STEP)}</Text>
+      <View pointerEvents="none" style={[st.pill, { top: half * ITEM - 6, backgroundColor: textFill(color) }]}>
+        <Text style={[st.pillText, { color: onAccent(textFill(color)) }]}>{label(index * STEP)}</Text>
       </View>
     </View>
   );

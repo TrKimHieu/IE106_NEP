@@ -1,5 +1,6 @@
+import { Input } from '@/components/Input';
 import { useState } from 'react';
-import { ScrollView, TextInput, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { F, R, makeStyles, onAccent, taskInk, useTheme } from '@/lib/theme';
 
@@ -40,7 +41,7 @@ export function IconPicker({
       </Txt>
       <View style={st.search}>
         <Icon name="search" size={18} color={t.sub} />
-        <TextInput
+        <Input
           value={q}
           onChangeText={setQ}
           placeholder="Tìm icon"
@@ -94,8 +95,8 @@ const useSt = makeStyles((t) => ({
     alignItems: 'center',
     gap: 8,
     backgroundColor: t.surface,
-    borderWidth: 1,
-    borderColor: t.line,
+
+
     borderRadius: R.control,
     paddingHorizontal: 14,
     height: 50,

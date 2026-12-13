@@ -49,3 +49,32 @@ test('own posts come before samples', () => {
   assert.equal(feedPosts({ ...DEFAULT_SETTINGS, posts })[0].id, 'mine');
   assert.equal(feedPosts({ ...DEFAULT_SETTINGS, posts }).length, SAMPLE_POSTS.length + 1);
 });
+
+test('editing a local post preserves its original timestamp and interactions', () => {
+  const post: Post = { id: 'mine', author: 'Tôi', at: 'Vừa xong', createdAt: 1234, text: 'Bản đầu' };
+  let s = reducer(base(), { type: 'post', post });
+  s = reducer(s, { type: 'likePost', id: post.id });
+  s = reducer(s, { type: 'editPost', id: post.id, patch: { text: 'Đã sửa' } });
+  const edited = find(s, post.id);
+  assert.deepEqual([edited.text, edited.createdAt, edited.liked, edited.own], ['Đã sửa', 1234, true, true]);
+  assert.equal(reducer(s, { type: 'editPost', id: 's1', patch: { text: 'Sai' } }), s);
+  assert.equal(reducer(s, { type: 'deletePost', id: 's1' }), s);
+});
+
+test('undo restores the deleted post and its comments at the original position', () => {
+  const post: Post = { id: 'mine', author: 'Tôi', at: '', text: 'Bài của tôi' };
+  const newer = { ...post, id: 'newer' };
+  const comment = { id: 'c1', author: 'Tôi', text: 'Bình luận', createdAt: 5678 };
+  let s = reducer(base(), { type: 'post', post });
+  s = reducer(s, { type: 'post', post: newer });
+  s = reducer(s, { type: 'commentPost', id: post.id, comment });
+  const interactions = s.settings.postState?.[post.id];
+  s = reducer(s, { type: 'deletePost', id: post.id });
+  assert.equal(find(s, post.id), undefined);
+  assert.equal(s.settings.postState?.[post.id], undefined);
+  const undo = { type: 'restorePost' as const, post, index: 1, interactions };
+  s = reducer(s, undo);
+  assert.deepEqual(s.settings.posts?.map((item) => item.id), [newer.id, post.id]);
+  assert.deepEqual(find(s, post.id).allComments, [comment]);
+  assert.equal(reducer(s, undo), s);
+});

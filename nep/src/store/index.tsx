@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { countedOn as countedOnDay } from '@/lib/taskSchedule';
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 
 import { DEFAULT_SETTINGS, seedState, uid } from './seed';
@@ -17,7 +18,7 @@ const KEY = 'nep:v1';
 /** Quiet time after the last change before saving to disk. */
 const SAVE_DELAY_MS = 400;
 
-type Action =
+export type Action =
   | { type: 'hydrate'; state: State }
   | { type: 'add'; task: Task }
   | { type: 'update'; id: string; patch: Partial<Task> }
@@ -29,10 +30,14 @@ type Action =
   | { type: 'markDone'; id: string; date: string }
   | { type: 'toggleSubtask'; id: string; subId: string }
   | { type: 'settings'; patch: Partial<Settings> }
-  | { type: 'login'; session: { email: string; name: string } }
+  | { type: 'login'; session: { email: string; name: string }; registering?: boolean }
   | { type: 'logout' }
   | { type: 'replaceTask'; id: string; tasks: Task[] }
+  | { type: 'undoTaskEdit'; before: Task; after: Task[] }
   | { type: 'post'; post: Post }
+  | { type: 'editPost'; id: string; patch: Pick<Post, 'text' | 'image' | 'packId'> }
+  | { type: 'deletePost'; id: string }
+  | { type: 'restorePost'; post: Post; index: number; interactions?: NonNullable<State['settings']['postState']>[string] }
   | { type: 'likePost'; id: string }
   | { type: 'commentPost'; id: string; comment: Comment }
   | { type: 'joinPack'; tasks: Task[] }
@@ -40,8 +45,7 @@ type Action =
   | { type: 'restartPack'; tasks: Task[] }
   | { type: 'addTag'; name: string }
   | { type: 'renameTag'; from: string; to: string }
-  | { type: 'deleteTag'; name: string }
-  | { type: 'reset' };
+  | { type: 'deleteTag'; name: string };
 
 export function reducer(state: State, a: Action): State {
   const map = (fn: (t: Task) => Task) => state.tasks.map(fn);
@@ -99,14 +103,21 @@ export function reducer(state: State, a: Action): State {
       );
       return { tasks, settings };
     }
-    case 'login':
-      // A fresh profile takes its display name from the account.
-      return { ...state, settings: { ...state.settings, session: a.session, name: state.settings.name === DEFAULT_SETTINGS.name ? a.session.name : state.settings.name } };
+    case 'login': {
+      const { settings } = state;
+      const name = a.registering || settings.name === DEFAULT_SETTINGS.name ? a.session.name : settings.name;
+      return { ...state, settings: { ...settings, session: a.session, name, onboarded: !a.registering && settings.onboarded } };
+    }
     case 'logout':
       // Tasks stay on the device; only the session goes.
       return { ...state, settings: { ...state.settings, session: null } };
     case 'replaceTask':
       return { ...state, tasks: state.tasks.flatMap((t) => (t.id === a.id ? a.tasks : [t])) };
+    case 'undoTaskEdit': {
+      if (!a.after.every((edited) => state.tasks.find((task) => task.id === edited.id) === edited)) return state;
+      const added = new Set(a.after.filter((task) => task.id !== a.before.id).map((task) => task.id));
+      return { ...state, tasks: state.tasks.filter((task) => !added.has(task.id)).map((task) => task.id === a.before.id ? a.before : task) };
+    }
     case 'likePost': {
       const ps = state.settings.postState ?? {};
       const cur = ps[a.id] ?? {};
@@ -118,6 +129,25 @@ export function reducer(state: State, a: Action): State {
       const cur = ps[a.id] ?? {};
       const comment = { ...a.comment, text: a.comment.text.trim() };
       return { ...state, settings: { ...state.settings, postState: { ...ps, [a.id]: { ...cur, comments: [...(cur.comments ?? []), comment] } } } };
+    }
+    case 'editPost': {
+      const posts = state.settings.posts ?? [];
+      if (!posts.some((p) => p.id === a.id)) return state;
+      return { ...state, settings: { ...state.settings, posts: posts.map((p) => p.id === a.id ? { ...p, ...a.patch } : p) } };
+    }
+    case 'deletePost': {
+      const posts = state.settings.posts ?? [];
+      if (!posts.some((p) => p.id === a.id)) return state;
+      const postState = { ...state.settings.postState };
+      delete postState[a.id];
+      return { ...state, settings: { ...state.settings, posts: posts.filter((p) => p.id !== a.id), postState } };
+    }
+    case 'restorePost': {
+      const posts = [...(state.settings.posts ?? [])];
+      if (posts.some((p) => p.id === a.post.id)) return state;
+      posts.splice(a.index, 0, a.post);
+      const postState = a.interactions ? { ...state.settings.postState, [a.post.id]: a.interactions } : state.settings.postState;
+      return { ...state, settings: { ...state.settings, posts, postState } };
     }
     case 'post':
       return { ...state, settings: { ...state.settings, posts: [a.post, ...(state.settings.posts ?? [])] } };
@@ -147,9 +177,6 @@ export function reducer(state: State, a: Action): State {
         tasks: map((t) => (t.tag === a.name ? { ...t, tag: FALLBACK_TAG } : t)),
         settings: { ...state.settings, tags: state.settings.tags.filter((x) => x !== a.name) },
       };
-    case 'reset':
-      // Keep onboarding + look, restore the demo tasks.
-      return seedState({ ...state.settings });
   }
 }
 
@@ -226,6 +253,12 @@ export function useStore(): Store {
   return s;
 }
 
+/** The practice tour can provide its own reducer and date without touching the saved store. */
+export function PracticeStoreBoundary({ value, children }: { value: Store | null; children: ReactNode }) {
+  const real = useStore();
+  return <Ctx.Provider value={value ?? real}>{children}</Ctx.Provider>;
+}
+
 export function useAccent(): string {
   return useStore().settings.accent;
 }
@@ -240,9 +273,9 @@ export function isDone(t: Task, date: string): boolean {
   return t.doneDates.includes(date);
 }
 
-/** Tasks completed on `date` (daily tasks count once per day). */
+/** Tasks completed on `date`: the same set the day's "x/y việc xong" counts, so the week chart matches the Hôm nay card. */
 export function doneOn(tasks: Task[], date: string): number {
-  return tasks.filter((t) => t.doneDates.includes(date)).length;
+  return countedOnDay(tasks, date).filter((t) => t.doneDates.includes(date)).length;
 }
 
 /** Current streak: same rule as badges and stats (real scheduled tasks, earned rest days bridge misses). */

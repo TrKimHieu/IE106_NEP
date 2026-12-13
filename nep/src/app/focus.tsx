@@ -1,5 +1,6 @@
+import { focusClock, useFocusRemaining, useFocusTimer } from '@/components/FocusTimer';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -15,26 +16,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTaskActions } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { ProgressRing } from '@/components/ProgressRing';
-import { Button, IconBubble, Press, Selection, Txt } from '@/components/ui';
+import { Button, IconBubble, Press, SubtaskMark, Txt } from '@/components/ui';
 import { isDone, useStore } from '@/store';
 import { haptic } from '@/lib/motion';
 import { useViewport, CONTENT_MAX_WIDTH } from '@/lib/responsive';
-import { F, R, makeStyles, markColor, mix, onAccent, taskInk, useTheme } from '@/lib/theme';
-import { fmtRange, nowMinutes, todayKey } from '@/lib/time';
+import { F, R, makeStyles, markColor, mix, onAccent, useTheme } from '@/lib/theme';
+import { fmtRange, todayKey } from '@/lib/time';
 
 /** Back to where we came from; on a fresh web load there is nothing behind, so go to the timeline. */
 function leave() {
   if (router.canGoBack()) router.back();
   else router.replace('/');
-}
-
-/** mm:ss, or h:mm:ss past an hour. */
-function clock(ms: number): string {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = String(s % 60).padStart(2, '0');
-  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${String(m).padStart(2, '0')}:${sec}`;
 }
 
 /**
@@ -53,41 +45,18 @@ export default function FocusScreen() {
   const st = useSt();
   const reduce = useReducedMotion();
 
-  // Time left is kept as an end timestamp while running, and as a frozen amount while paused.
-  const [initial] = useState(() => {
-    if (!task) return 0;
-    const start = task.start ?? 0;
-    const end = start + task.duration;
-    const now = nowMinutes();
-    const live = date === todayKey() && now >= start && now < end;
-    const secsIntoMinute = new Date().getSeconds();
-    return live ? (end - now) * 60_000 - secsIntoMinute * 1000 : task.duration * 60_000;
-  });
-  // The ring measures against the whole task, so joining mid-way shows how much is already gone.
-  const [total, setTotal] = useState(() => Math.max(initial, (task?.duration ?? 0) * 60_000, 60_000));
-  const [endAt, setEndAt] = useState<number | null>(() => task && task.start !== null && task.duration > 0 ? Date.now() + initial : null);
-  const [paused, setPaused] = useState(initial);
-  const [now, setNow] = useState(() => Date.now());
-  const rang = useRef(false);
-
-  const running = endAt !== null;
-  const left = running ? Math.max(0, Math.min(total, endAt - now)) : paused;
-  const over = !!task && task.start !== null && task.duration > 0 && left <= 0;
+  const focus = useFocusTimer();
+  const closing = useRef(false);
+  const { start, stop, toggle, addFive } = focus;
+  const session = focus.session?.id === id && focus.session.date === date ? focus.session : null;
+  const left = useFocusRemaining(session);
+  const total = session?.total ?? 1;
+  const running = !!session && session.endAt !== null;
+  const over = !!session && left <= 0;
 
   useEffect(() => {
-    if (!running) return;
-    const iv = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(iv);
-  }, [running]);
-
-  useEffect(() => {
-    if (over && !rang.current) {
-      rang.current = true;
-      haptic.success();
-      setEndAt(null);
-      setPaused(0);
-    }
-  }, [over]);
+    if (!closing.current && !session && task && task.start !== null && task.duration > 0) start(task, date, false);
+  }, [date, session, start, task]);
 
   // A slow "breathing" halo while the timer runs.
   const breath = useSharedValue(0);
@@ -114,7 +83,7 @@ export default function FocusScreen() {
       <View style={[st.root, st.center, { paddingTop: insets.top, gap: 16 }]}>
         <Icon name="timer" size={36} color={t.sub} />
         <Txt v="h2">{task.start === null ? 'Chưa có giờ bắt đầu' : 'Chưa đặt thời lượng'}</Txt>
-        <Txt v="sub" style={{ textAlign: 'center' }}>Chọn giờ bắt đầu và thời lượng cho “{task.title}” để dùng bộ đếm tập trung.</Txt>
+        <Txt v="sub" style={{ textAlign: 'center' }}>Bộ đếm cần giờ bắt đầu và thời lượng của việc.</Txt>
         <Button label={task.start === null ? 'Đặt giờ' : 'Thêm thời lượng'} onPress={() => router.replace({ pathname: '/task', params: { id: task.id, date } })} />
         <Button label="Quay lại" variant="ghost" onPress={leave} />
       </View>
@@ -130,29 +99,10 @@ export default function FocusScreen() {
   const mark = markColor(task.color, t.bg);
   const done = isDone(task, date);
 
-  const toggle = () => {
-    haptic.tick();
-    if (running) {
-      setPaused(left);
-      setEndAt(null);
-    } else if (!over) {
-      setNow(Date.now());
-      setEndAt(Date.now() + paused);
-    }
-  };
-
-  const addFive = () => {
-    haptic.tick();
-    rang.current = false;
-    const more = left + 5 * 60_000;
-    setTotal((x) => Math.max(x, more));
-    setNow(Date.now());
-    if (running || over) setEndAt(Date.now() + more);
-    else setPaused(more);
-  };
-
   const finish = () => {
+    closing.current = true;
     if (!done) toggleDone(task, date);
+    stop();
     leave();
   };
 
@@ -169,13 +119,13 @@ export default function FocusScreen() {
       ]}>
 
       <View style={st.header}>
-        <Press onPress={() => leave()} style={st.close} accessibilityRole="button" accessibilityLabel="Thoát chế độ tập trung">
-          <Icon name="close" size={22} color={t.text} />
+        <Press onPress={leave} style={st.close} accessibilityRole="button" accessibilityLabel="Thoát toàn màn hình">
+          <Icon name="chevronLeft" size={22} color={t.text} />
         </Press>
         <Txt v="label" color={t.sub}>
           Chế độ tập trung
         </Txt>
-        <View style={{ width: 48 }} />
+        <Press onPress={() => { closing.current = true; stop(); leave(); }} style={st.close} accessibilityRole="button" accessibilityLabel="Dừng đếm giờ"><Icon name="close" size={22} color={t.text} /></Press>
       </View>
 
       <ScrollView
@@ -198,7 +148,7 @@ export default function FocusScreen() {
               style={[st.clock, { color: t.text, fontSize: clockSize, lineHeight: clockLine }]}
               accessibilityRole="timer"
               accessibilityLabel={over ? 'Hết giờ' : `Còn ${Math.ceil(left / 60_000)} phút`}>
-              {clock(left)}
+              {focusClock(left)}
             </Text>
             <Txt v="sub">{over ? 'Hết giờ' : running ? 'còn lại' : 'đang tạm dừng'}</Txt>
           </ProgressRing>
@@ -217,10 +167,7 @@ export default function FocusScreen() {
                 }}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: s.done }}>
-                <View style={[st.box, { borderColor: s.done ? task.color : taskInk(task.color, t) }]}>
-                  {s.done && <Selection color={task.color} radius={7} />}
-                  {s.done && <Icon name="check" size={14} color={onAccent(task.color)} />}
-                </View>
+                <SubtaskMark done={s.done} color={task.color} />
                 <Txt style={[{ flex: 1 }, s.done && { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub }]}>{s.title}</Txt>
               </Press>
               {!!s.notes && <Txt v="sub" selectable style={{ marginLeft: 36, marginBottom: 12 }}>{s.notes}</Txt>}
@@ -263,7 +210,6 @@ const useSt = makeStyles((t) => ({
   clock: { fontFamily: F.monoBold, fontSize: 54, lineHeight: 62, fontVariant: ['tabular-nums'], letterSpacing: -1 },
   subs: { alignSelf: 'stretch', backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 6 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
-  box: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', paddingTop: 8 },
   controlsCompact: { paddingTop: 2 },
   side: { width: 76, height: 76, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', gap: 2 },

@@ -1,6 +1,9 @@
+import { Input } from '@/components/Input';
 import { backOrReplace } from '@/lib/navigation';
+import { confirm } from '@/lib/confirm';
+import { useFeedback } from '@/components/Feedback';
 import { useState } from 'react';
-import { ScrollView, TextInput, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
@@ -21,6 +24,7 @@ export default function QuickTasks() {
   const t = useTheme();
   const st = useSt();
   const list = settings.quickTasks;
+  const { toast } = useFeedback();
   const [open, setOpen] = useState<number | null>(null);
   const [iconFor, setIconFor] = useState<number | null>(null);
 
@@ -38,29 +42,35 @@ export default function QuickTasks() {
         <Txt v="h1" accessibilityRole="header">Tác vụ nhanh</Txt>
       </View>
       <ScrollView contentContainerStyle={[st.scroll, st.column]} keyboardShouldPersistTaps="handled">
-        <Txt v="sub" color={t.sub}>Hiện ở bước đầu khi tạo việc. Chạm một mục để sửa.</Txt>
+        <Txt v="sub" color={t.sub}>Các mẫu xuất hiện ở bước đầu khi tạo việc.</Txt>
         {list.map((q, i) => {
           const ink = taskInk(q.color, t);
           return (
             <View key={i} style={st.card}>
-              <Press style={st.row} onPress={() => (open === i ? close() : setOpen(i))} accessibilityRole="button" accessibilityState={{ expanded: open === i }}>
-                <Icon name={q.icon} size={26} color={q.color} />
-                <View style={{ flex: 1 }}>
-                  <Txt v="title" numberOfLines={1}>{q.title || 'Chưa đặt tên'}</Txt>
-                  <Txt v="sub" color={t.sub}>{q.duration ? fmtDur(q.duration) : 'Không đặt thời lượng'}</Txt>
-                </View>
-                <Press onPress={() => { save(list.filter((_, j) => j !== i)); setOpen(null); }} hitSlop={12} accessibilityLabel={`Xóa ${q.title}`}>
-                  <Icon name="trash" size={20} color={t.sub} />
+              <View style={st.row}>
+                <Press style={st.template} onPress={() => (open === i ? close() : setOpen(i))} accessibilityRole="button" accessibilityState={{ expanded: open === i }}>
+                  <Icon name={q.icon} size={26} color={q.color} />
+                  <View style={{ flex: 1 }}>
+                    <Txt v="title" numberOfLines={1}>{q.title || 'Chưa đặt tên'}</Txt>
+                    <Txt v="sub" color={t.sub}>{q.duration ? fmtDur(q.duration) : 'Không đặt thời lượng'}</Txt>
+                  </View>
                 </Press>
-              </Press>
+                <Press onPress={() => confirm(`Xóa mẫu “${q.title || 'Chưa đặt tên'}”?`, 'Mẫu sẽ biến mất khỏi danh sách tác vụ nhanh.', () => {
+                  save(list.filter((_, j) => j !== i));
+                  setOpen(null);
+                  toast({ message: 'Đã xóa mẫu', icon: 'trash' });
+                }, 'Xóa mẫu')} style={st.delete} accessibilityRole="button" accessibilityLabel={`Xóa ${q.title || 'mẫu chưa đặt tên'}`}>
+                  <Icon name="trash" size={20} color={t.danger} />
+                </Press>
+              </View>
               {open === i && (
                 <View style={{ gap: 4, paddingBottom: 12 }}>
                   <View style={st.titleRow}>
                     <Press style={st.iconBtn} onPress={() => setIconFor(i)} accessibilityLabel="Chọn icon">
                       <Icon name={q.icon} size={24} color={ink} />
                     </Press>
-                    <TextInput value={q.title} onChangeText={(v) => patch(i, { title: v })} placeholder="Tên" placeholderTextColor={t.sub}
-                      accessibilityLabel="Tên tác vụ nhanh" style={[st.input, { borderBottomColor: q.title.trim() ? q.color : t.danger }]} />
+                    <Input value={q.title} onChangeText={(v) => patch(i, { title: v })} placeholder="Tên" placeholderTextColor={t.sub}
+                      accessibilityLabel="Tên tác vụ nhanh" invalid={!q.title.trim()} style={st.input} />
                   </View>
                   {!q.title.trim() && <Txt v="sub" color={t.danger} accessibilityRole="alert">Nhập tên, nếu không mẫu này sẽ không được lưu.</Txt>}
                   <SectionTitle>Thời lượng</SectionTitle>
@@ -91,8 +101,10 @@ const useSt = makeStyles((t) => ({
   back: { width: 44, height: 44, borderRadius: 22, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   scroll: { gap: 12, paddingBottom: 40 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  template: { flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  delete: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   iconBtn: { width: 48, height: 48, borderRadius: R.control, backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, fontSize: 18, fontFamily: F.semibold, color: t.text, borderBottomWidth: 1.5, paddingVertical: 8 },
+  input: { flex: 1, minWidth: 0, fontSize: 18, fontFamily: F.semibold, color: t.text, paddingVertical: 8 },
 }));
