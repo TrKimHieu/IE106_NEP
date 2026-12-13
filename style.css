@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px/1.4 system-ui, sans-serif; background: #e9eaec; color: #15171c; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #d5d7db; }
+#count { margin-left: auto; color: #5b606b; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #c4c7cd; background: #fff; border-radius: 8px; cursor: pointer; color: inherit; }
+.seg button[aria-pressed="true"] { background: #15171c; color: #fff; border-color: #15171c; }
+main { flex: 1; display: flex; min-height: 0; }
+nav { width: 230px; overflow-y: auto; background: #fff; border-right: 1px solid #d5d7db; padding: 8px; }
+nav h2, aside h2 { font-size: 12px; text-transform: uppercase; color: #5b606b; margin: 12px 8px 4px; }
+nav a { display: block; padding: 4px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
+nav a[aria-current="true"] { background: #d4e89a; }
+aside { width: 290px; overflow-y: auto; background: #fff; border-left: 1px solid #d5d7db; padding: 12px; }
+aside h1 { font-size: 17px; margin: 8px 0 0; }
+aside a { color: #2557d6; cursor: pointer; }
+aside ol, aside ul { padding-left: 24px; }
+#close { float: right; }
+#map { flex: 1; min-width: 0; position: relative; overflow: hidden; cursor: grab; touch-action: none; }
+#board { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; }
+#board h2 { position: absolute; left: 0; white-space: nowrap; font-size: 36px; margin: 0; }
+#board figure { position: absolute; margin: 0; width: 195px; cursor: pointer; transition: opacity .2s; }
+.screen { position: relative; width: 195px; height: 422px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 2px 8px #0003; }
+.screen img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.spot { position: absolute; z-index: 1; display: none; border: 2px solid #0a84c9; background: #3fc1ff38; border-radius: 5px; }
+.spot b { position: absolute; right: -2px; top: -2px; min-width: 14px; padding: 0 3px; font-size: 9px; line-height: 14px; text-align: center; background: #0a84c9; color: #fff; border-radius: 7px; }
+.spot:hover { background: #e8590c55; border-color: #e8590c; }
+.hints .spot, #board figure.on .spot { display: block; }
+#board figcaption { margin-top: 4px; font-size: 12px; height: 34px; overflow: hidden; }
+#wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
+#wires path { fill: none; stroke: #2aa8e0; stroke-opacity: .35; stroke-width: 2; marker-end: url(#tip); }
+#wires path.on { stroke: #e8590c; stroke-opacity: 1; stroke-width: 3.5; marker-end: url(#tip-on); }
+#wires path.in { stroke: #2b8a3e; stroke-opacity: 1; stroke-width: 3; marker-end: url(#tip-in); }
+#wires text { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+#wires circle { fill: #e8590c; }
+/* With a screen selected, everything unrelated steps back. */
+.focused figure:not(.on):not(.near) { opacity: .25; }
+.focused #wires path:not(.on):not(.in) { stroke-opacity: .05; marker-end: none; }
+@media (max-width: 900px) { nav { display: none; } aside { position: absolute; right: 0; bottom: 0; top: auto; max-height: 45%; width: 100%; } }
