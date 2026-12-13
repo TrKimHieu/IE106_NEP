@@ -260,7 +260,7 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
             value={text}
             onChangeText={setText}
             onSubmitEditing={() => send(text)}
-            placeholder="Nhắn kế hoạch bạn muốn xếp..."
+            focusFill="bare" placeholder="Nhắn kế hoạch bạn muốn xếp..."
             placeholderTextColor={t.sub}
             style={[st.input, { color: t.text }]}
             returnKeyType="send"

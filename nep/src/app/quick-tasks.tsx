@@ -70,7 +70,7 @@ export default function QuickTasks() {
                       <Icon name={q.icon} size={24} color={ink} />
                     </Press>
                     <Input value={q.title} onChangeText={(v) => patch(i, { title: v })} placeholder="Tên" placeholderTextColor={t.sub}
-                      accessibilityLabel="Tên tác vụ nhanh" invalid={!q.title.trim()} style={st.input} />
+                      accessibilityLabel="Tên tác vụ nhanh" focusFill="bare" invalid={!q.title.trim()} style={st.input} />
                   </View>
                   {!q.title.trim() && <Txt v="sub" color={t.danger} accessibilityRole="alert">Nhập tên, nếu không mẫu này sẽ không được lưu.</Txt>}
                   <SectionTitle>Thời lượng</SectionTitle>

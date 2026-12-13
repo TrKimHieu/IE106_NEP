@@ -130,7 +130,7 @@ export default function SearchScreen() {
             autoCorrect={false}
             returnKeyType="search"
             editable={searching}
-            focusFill="none"
+            focusFill="bare"
             accessibilityLabel="Tìm tác vụ"
           />
           {!!query && (

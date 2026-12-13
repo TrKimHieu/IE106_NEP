@@ -36,7 +36,9 @@ export default function ForgotScreen() {
   const [tried, setTried] = useState(false);
   const pwErrors = tried ? resetErrors(pw) : {};
 
-  const go = (next: Step) => { setTried(false); setStep(next); };
+  // Animate step changes only: an entering animation started during the screen transition can leave the form invisible.
+  const [moved, setMoved] = useState(false);
+  const go = (next: Step) => { setMoved(true); setTried(false); setStep(next); };
   const back = () => (step === 'email' ? router.replace('/login') : go(ORDER[ORDER.indexOf(step) - 1]));
   const sendEmail = () => (isEmail(email) ? go('code') : setTried(true));
   const checkCode = () => (isCode(code) ? go('reset') : setTried(true));
@@ -49,7 +51,7 @@ export default function ForgotScreen() {
 
   return (
     <AuthShell onBack={back} eyebrow={`Bước ${ORDER.indexOf(step) + 1}/${ORDER.length}`} title={TITLE[step]} sub={SUB[step]}>
-      <Animated.View key={step} entering={layoutAnim(FadeInRight.duration(TIMING.base.duration).easing(EASE_OUT))}>
+      <Animated.View key={step} entering={moved ? layoutAnim(FadeInRight.duration(TIMING.base.duration).easing(EASE_OUT)) : undefined}>
       {step === 'email' && (
         <>
           <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email"

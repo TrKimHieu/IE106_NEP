@@ -46,7 +46,7 @@ export function IconPicker({
           onChangeText={setQ}
           placeholder="Tìm icon"
           placeholderTextColor={t.sub}
-          style={st.input}
+          focusFill="bare" style={st.input}
           autoCorrect={false}
           accessibilityLabel="Tìm icon"
         />

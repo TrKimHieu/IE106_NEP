@@ -249,7 +249,7 @@ export default function TaskEditor() {
             placeholder="Tên việc"
             accessibilityLabel="Tên việc"
             placeholderTextColor={t.sub}
-            focusFill="none"
+            focusFill="bare"
             style={[st.titleInput, { borderBottomColor: ink }]}
             underlineColorAndroid="transparent"
             ref={titleRef}
@@ -415,6 +415,7 @@ export default function TaskEditor() {
                   <Input
                     value={newSub}
                     accessibilityLabel="Thêm việc con"
+                    focusFill="bare"
                     onChangeText={setNewSub}
                     placeholder="Thêm việc con"
                     placeholderTextColor={t.sub}
@@ -437,6 +438,7 @@ export default function TaskEditor() {
                   onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 250)}
                   value={notes}
                   accessibilityLabel="Ghi chú"
+                  focusFill="bare"
                   onChangeText={setNotes}
                   placeholder="Ghi chú"
                   placeholderTextColor={t.sub}

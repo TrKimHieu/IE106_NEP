@@ -123,7 +123,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
             defaultValue={v === 'filled' ? 'IE106' : ''}
             placeholder="Tên việc, ghi chú, việc con"
             placeholderTextColor={t.sub}
-            style={{ flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text }}
+            focusFill="bare" style={{ flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text }}
           />
           {v === 'filled' && <Icon name="close" size={18} color={t.sub} />}
         </View>
