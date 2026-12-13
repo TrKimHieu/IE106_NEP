@@ -1,0 +1,1771 @@
+{
+ "screens": [
+  {
+   "id": "onboard-sleep",
+   "title": "Onboarding: giờ đi ngủ",
+   "note": "Bước 2 trong 3.",
+   "group": "onboard",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      167,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Bỏ qua thiết lập",
+     "rect": [
+      953,
+      209,
+      157,
+      60
+     ]
+    },
+    {
+     "label": "21:30",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -1188
+     ]
+    },
+    {
+     "label": "21:35",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -1056
+     ]
+    },
+    {
+     "label": "21:40",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -924
+     ]
+    },
+    {
+     "label": "21:45",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -792
+     ]
+    },
+    {
+     "label": "21:50",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -660
+     ]
+    },
+    {
+     "label": "21:55",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -528
+     ]
+    },
+    {
+     "label": "22:00",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -396
+     ]
+    },
+    {
+     "label": "22:05",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -264
+     ]
+    },
+    {
+     "label": "22:10",
+     "rect": [
+      72,
+      1234,
+      1026,
+      -132
+     ]
+    },
+    {
+     "label": "22:15",
+     "rect": [
+      72,
+      1234,
+      1026,
+      0
+     ]
+    },
+    {
+     "label": "22:20",
+     "rect": [
+      72,
+      1234,
+      1026,
+      132
+     ]
+    },
+    {
+     "label": "22:25",
+     "rect": [
+      72,
+      1366,
+      1026,
+      132
+     ]
+    },
+    {
+     "label": "22:30",
+     "rect": [
+      72,
+      1498,
+      1026,
+      132
+     ]
+    },
+    {
+     "label": "22:35",
+     "rect": [
+      72,
+      1630,
+      1026,
+      132
+     ]
+    },
+    {
+     "label": "22:40",
+     "rect": [
+      72,
+      1762,
+      1026,
+      132
+     ]
+    },
+    {
+     "label": "22:45",
+     "rect": [
+      72,
+      1894,
+      1026,
+      0
+     ]
+    },
+    {
+     "label": "22:50",
+     "rect": [
+      72,
+      2026,
+      1026,
+      -132
+     ]
+    },
+    {
+     "label": "22:55",
+     "rect": [
+      72,
+      2158,
+      1026,
+      -264
+     ]
+    },
+    {
+     "label": "23:00",
+     "rect": [
+      72,
+      2290,
+      1026,
+      -396
+     ]
+    },
+    {
+     "label": "23:05",
+     "rect": [
+      72,
+      2422,
+      1026,
+      -528
+     ]
+    },
+    {
+     "label": "Tiếp tục",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "onboard-reminder",
+   "title": "Onboarding: nhắc nhở",
+   "note": "Bước 3 trong 3.",
+   "group": "onboard",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      167,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Bỏ qua thiết lập",
+     "rect": [
+      953,
+      209,
+      157,
+      60
+     ]
+    },
+    {
+     "label": "Bật nhắc nhở",
+     "rect": [
+      60,
+      2100,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Không bật",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tour-01",
+   "title": "Hướng dẫn 1/42: Một tác vụ trên Lịch trình",
+   "note": "Đây là một việc trong ngày. Chạm tên để xem chi tiết, hoặc dùng ô tích bên trái khi làm xong. Mình sẽ tập trên lịch mẫu.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-02",
+   "title": "Hướng dẫn 2/42: Đổi ngày trong tuần",
+   "note": "Chạm một ngày khác trên dải ngang. Dòng thời gian sẽ chuyển sang ngày đó.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-03",
+   "title": "Hướng dẫn 3/42: Về hôm nay",
+   "note": "Khi xem ngày khác, nút lịch hiện số ngày hôm nay. Chạm nút đó để quay về.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-04",
+   "title": "Hướng dẫn 4/42: Mở lịch để tìm một ngày",
+   "note": "Ở hôm nay, nút ấy mở lịch tháng. Chạm để xem cách nhảy đến một ngày bất kỳ.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-05",
+   "title": "Hướng dẫn 5/42: Chọn một ngày trên lịch",
+   "note": "Dùng mũi tên để đổi tháng, hoặc chạm tiêu đề để chọn nhanh tháng và năm. Chọn một ngày khác hôm nay để đóng lịch.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-06",
+   "title": "Hướng dẫn 6/42: Quay về tuần hiện tại",
+   "note": "Chạm nút hôm nay để quay lại rồi mình sẽ xem các việc của tuần này.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-07",
+   "title": "Hướng dẫn 7/42: Xem cả tuần",
+   "note": "Chạm Tuần để xem tiến độ và danh sách việc của tuần đang chọn.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-08",
+   "title": "Hướng dẫn 8/42: Tiến độ từng ngày",
+   "note": "Mỗi cột lấy số việc đã xong chia cho tổng việc của chính ngày đó. Cột đầy và có dấu tích nghĩa là đã xong cả ngày.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-09",
+   "title": "Hướng dẫn 9/42: Các việc trong tuần",
+   "note": "Bên dưới các cột, việc được nhóm theo ngày. Bạn có thể tích xong tại đây hoặc chạm tên ngày để mở dòng thời gian.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-10",
+   "title": "Hướng dẫn 10/42: Xem cả tháng",
+   "note": "Chạm Tháng để xem lịch ở phạm vi rộng hơn.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-11",
+   "title": "Hướng dẫn 11/42: Đọc lịch tháng",
+   "note": "Chấm cho biết ngày có việc, còn dấu tích cho biết ngày đã hoàn thành hết. Chọn một ngày để xem danh sách việc bên dưới.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-12",
+   "title": "Hướng dẫn 12/42: Mở lại chế độ Ngày",
+   "note": "Chạm Ngày để quay lại dòng thời gian trước khi tạo việc.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-13",
+   "title": "Hướng dẫn 13/42: Tạo việc",
+   "note": "Chạm nút Thêm ở giữa thanh điều hướng.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-14",
+   "title": "Hướng dẫn 14/42: Đặt tên",
+   "note": "Nhập tên việc bất kỳ, rồi chạm Tiếp tục.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-15",
+   "title": "Hướng dẫn 15/42: Chọn Hôm nay",
+   "note": "Chạm Hôm nay để việc xuất hiện trên lịch hôm nay. Ngày mai là lối tắt khi muốn dời việc sang ngày kế tiếp.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-16",
+   "title": "Hướng dẫn 16/42: Chọn ngày khác",
+   "note": "Chạm biểu tượng lịch để đặt việc vào một ngày bất kỳ.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-17",
+   "title": "Hướng dẫn 17/42: Thử chọn một ngày",
+   "note": "Chọn ngày bất kỳ trên lịch. Dùng mũi tên nếu muốn chuyển sang tháng khác.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-18",
+   "title": "Hướng dẫn 18/42: Đặt giờ bắt đầu",
+   "note": "Chạm Đặt giờ để mở bánh xe chọn giờ và phút.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-19",
+   "title": "Hướng dẫn 19/42: Chọn giờ và phút",
+   "note": "Cuộn từng bánh xe để đổi giờ hoặc phút. Việc có giờ sẽ nằm đúng vị trí trên dòng thời gian. Thử chỉnh rồi chạm Tiếp.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-20",
+   "title": "Hướng dẫn 20/42: Khi chưa biết xếp vào đâu",
+   "note": "Chạm Hộp chờ. Đây là nơi ghi lại việc chưa biết làm ngày nào, để sau này bạn mở và xếp lịch.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-21",
+   "title": "Hướng dẫn 21/42: Đưa việc ra khỏi Hộp chờ",
+   "note": "Chọn lại Hôm nay. Việc đã có ngày nhưng chưa đặt giờ sẽ nằm trong nhóm Chưa có giờ của ngày đó.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-22",
+   "title": "Hướng dẫn 22/42: Ước lượng thời lượng",
+   "note": "Chạm 15p. Thời lượng là số phút bạn dự kiến dùng cho việc, khác với giờ bắt đầu.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-23",
+   "title": "Hướng dẫn 23/42: Lặp lại và nhắc nhở",
+   "note": "Dùng Lặp lại cho việc làm hằng ngày hoặc theo thứ. Khi có giờ bắt đầu, bạn cũng có thể đặt nhắc trước giờ làm.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-24",
+   "title": "Hướng dẫn 24/42: Nhóm việc bằng nhãn",
+   "note": "Nhãn cho biết việc thuộc nhóm nào. Bạn có thể lọc theo nhãn khi tìm việc và xem thống kê theo nhãn.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-25",
+   "title": "Hướng dẫn 25/42: Chọn màu",
+   "note": "Chạm một ô màu để việc dễ nhận ra trên lịch. Tên và nhãn vẫn giúp phân biệt các việc có cùng màu.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-26",
+   "title": "Hướng dẫn 26/42: Việc con và ghi chú",
+   "note": "Chia việc lớn thành các bước có thể tích riêng. Dùng ghi chú cho thông tin cần đọc lại khi bắt đầu.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-27",
+   "title": "Hướng dẫn 27/42: Lưu việc thực hành",
+   "note": "Chạm Tạo việc. Việc này chỉ tồn tại trong tour.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-28",
+   "title": "Hướng dẫn 28/42: Đánh dấu hoàn thành",
+   "note": "Chạm ô tích của việc vừa tạo trong mục Chưa có giờ.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-29",
+   "title": "Hướng dẫn 29/42: Tìm lại một việc",
+   "note": "Chạm kính lúp để mở Tìm kiếm.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-30",
+   "title": "Hướng dẫn 30/42: Tìm việc vừa tạo",
+   "note": "Nhập một phần tên việc, rồi chạm kết quả khớp.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-30-typed",
+   "title": "Hướng dẫn 30/42: đã nhập từ khóa",
+   "note": "Nhập một phần tên việc, rồi chạm kết quả khớp.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-31",
+   "title": "Hướng dẫn 31/42: Chi tiết việc",
+   "note": "Ở đây bạn xem được giờ, ghi chú và việc con. Chạm Đóng chi tiết để quay lại.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-32",
+   "title": "Hướng dẫn 32/42: Quay lại lịch",
+   "note": "Chạm nút quay lại để tiếp tục.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-33",
+   "title": "Hướng dẫn 33/42: Tổng quan",
+   "note": "Chạm Tổng quan để xem hôm nay còn việc gì.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-34",
+   "title": "Hướng dẫn 34/42: Hôm nay",
+   "note": "Xem số việc đã xong, còn lại bao nhiêu và hành động phù hợp với lịch hôm nay.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-35",
+   "title": "Hướng dẫn 35/42: Khám phá",
+   "note": "Chạm Khám phá để tìm Gói nếp và Bảng tin.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-36",
+   "title": "Hướng dẫn 36/42: Mở một Gói nếp",
+   "note": "Chạm gói Tiếng Anh 15 phút mỗi ngày để xem lộ trình.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-37",
+   "title": "Hướng dẫn 37/42: Xem lịch gợi ý",
+   "note": "Chạm Bắt đầu gói để xem Nếp tìm khung giờ trống.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-38",
+   "title": "Hướng dẫn 38/42: Kiểm tra trước khi thêm",
+   "note": "Giờ gợi ý có thể chỉnh trước khi xác nhận. Chạm quay lại để xem Bảng tin.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-39",
+   "title": "Hướng dẫn 39/42: Bảng tin",
+   "note": "Chạm Bảng tin để xem nơi chia sẻ bài viết và Gói nếp.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-40",
+   "title": "Hướng dẫn 40/42: Hồ sơ",
+   "note": "Chạm Hồ sơ để xem cài đặt và thành tựu.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-41",
+   "title": "Hướng dẫn 41/42: Thành tựu",
+   "note": "Xem các mốc đã đạt và tiến độ đến mốc tiếp theo.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-42",
+   "title": "Hướng dẫn 42/42: Mở lại hướng dẫn",
+   "note": "Bạn luôn có thể mở lại tour từ Hướng dẫn sử dụng trong Hồ sơ.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "tour-end",
+   "title": "Xong hướng dẫn: lịch trình",
+   "note": "Hướng dẫn đóng lại, lịch trở về dữ liệu thật.",
+   "group": "onboard",
+   "family": null,
+   "clickables": []
+  }
+ ],
+ "links": [
+  {
+   "from": "onboard-wake",
+   "to": "tour-01",
+   "gesture": "tap",
+   "label": "Bỏ qua thiết lập",
+   "rect": [
+    953,
+    209,
+    157,
+    60
+   ]
+  },
+  {
+   "from": "onboard-wake",
+   "to": "onboard-sleep",
+   "gesture": "tap",
+   "label": "Tiếp tục",
+   "rect": [
+    60,
+    2292,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "onboard-sleep",
+   "to": "onboard-wake",
+   "gesture": "tap",
+   "label": "Quay lại",
+   "rect": [
+    60,
+    167,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "onboard-sleep",
+   "to": "tour-01",
+   "gesture": "tap",
+   "label": "Bỏ qua thiết lập",
+   "rect": [
+    953,
+    209,
+    157,
+    60
+   ]
+  },
+  {
+   "from": "onboard-sleep",
+   "to": "onboard-reminder",
+   "gesture": "tap",
+   "label": "Tiếp tục",
+   "rect": [
+    60,
+    2292,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "onboard-reminder",
+   "to": "onboard-sleep",
+   "gesture": "tap",
+   "label": "Quay lại",
+   "rect": [
+    60,
+    167,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "onboard-reminder",
+   "to": "tour-01",
+   "gesture": "tap",
+   "label": "Bỏ qua thiết lập",
+   "rect": [
+    953,
+    209,
+    157,
+    60
+   ]
+  },
+  {
+   "from": "onboard-reminder",
+   "to": "tour-01",
+   "gesture": "tap",
+   "label": "Bật nhắc nhở",
+   "rect": [
+    60,
+    2100,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "onboard-reminder",
+   "to": "tour-01",
+   "gesture": "tap",
+   "label": "Không bật",
+   "rect": [
+    60,
+    2292,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "tour-01",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1479,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-01",
+   "to": "tour-02",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1479,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-02",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    891,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-02",
+   "to": "tour-03",
+   "gesture": "tap",
+   "label": "T2 ngày",
+   "rect": [
+    30,
+    371,
+    159,
+    252
+   ]
+  },
+  {
+   "from": "tour-03",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    654,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-03",
+   "to": "tour-04",
+   "gesture": "tap",
+   "label": "Về hôm nay",
+   "rect": [
+    792,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "tour-04",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    654,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-04",
+   "to": "tour-05",
+   "gesture": "tap",
+   "label": "Mở lịch tháng",
+   "rect": [
+    792,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "tour-05",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    534,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-05",
+   "to": "tour-06",
+   "gesture": "tap",
+   "label": "Ngày 10",
+   "rect": [
+    510,
+    1674,
+    150,
+    150
+   ]
+  },
+  {
+   "from": "tour-06",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    597,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-06",
+   "to": "tour-07",
+   "gesture": "tap",
+   "label": "Về hôm nay",
+   "rect": [
+    792,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "tour-07",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    585,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-07",
+   "to": "tour-08",
+   "gesture": "tap",
+   "label": "Xem theo tuần",
+   "rect": [
+    298,
+    197,
+    226,
+    120
+   ]
+  },
+  {
+   "from": "tour-08",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1350,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-08",
+   "to": "tour-09",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1350,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-09",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    534,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-09",
+   "to": "tour-10",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    534,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-10",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    585,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-10",
+   "to": "tour-11",
+   "gesture": "tap",
+   "label": "Xem theo tháng",
+   "rect": [
+    524,
+    197,
+    226,
+    120
+   ]
+  },
+  {
+   "from": "tour-11",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    2160,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-11",
+   "to": "tour-12",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    2160,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-12",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    585,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-12",
+   "to": "tour-13",
+   "gesture": "tap",
+   "label": "Xem theo ngày",
+   "rect": [
+    72,
+    197,
+    284,
+    120
+   ]
+  },
+  {
+   "from": "tour-13",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-13",
+   "to": "tour-14",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "tour-14",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1026,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-14",
+   "to": "tour-15",
+   "gesture": "tap",
+   "label": "Tiếp tục",
+   "rect": [
+    60,
+    2292,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "tour-15",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1287,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-15",
+   "to": "tour-16",
+   "gesture": "tap",
+   "label": "Hôm nay",
+   "rect": [
+    78,
+    830,
+    404,
+    132
+   ]
+  },
+  {
+   "from": "tour-16",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    1230,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-16",
+   "to": "tour-17",
+   "gesture": "tap",
+   "label": "Chọn ngày khác",
+   "rect": [
+    929,
+    830,
+    163,
+    132
+   ]
+  },
+  {
+   "from": "tour-17",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-17",
+   "to": "tour-18",
+   "gesture": "tap",
+   "label": "Ngày 15",
+   "rect": [
+    210,
+    1520,
+    150,
+    150
+   ]
+  },
+  {
+   "from": "tour-18",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1530,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-18",
+   "to": "tour-19",
+   "gesture": "tap",
+   "label": "Đặt giờ",
+   "rect": [
+    60,
+    1124,
+    1050,
+    138
+   ]
+  },
+  {
+   "from": "tour-19",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1452,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-19",
+   "to": "tour-20",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1452,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-20",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1233,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-20",
+   "to": "tour-21",
+   "gesture": "tap",
+   "label": "Hộp chờ",
+   "rect": [
+    78,
+    776,
+    1014,
+    132
+   ]
+  },
+  {
+   "from": "tour-21",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1089,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-21",
+   "to": "tour-22",
+   "gesture": "tap",
+   "label": "Hôm nay",
+   "rect": [
+    78,
+    632,
+    404,
+    132
+   ]
+  },
+  {
+   "from": "tour-22",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1089,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-22",
+   "to": "tour-23",
+   "gesture": "tap",
+   "label": "15p",
+   "rect": [
+    291,
+    632,
+    140,
+    132
+   ]
+  },
+  {
+   "from": "tour-23",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1107,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-23",
+   "to": "tour-24",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1107,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-24",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1251,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-24",
+   "to": "tour-25",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1251,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-25",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1635,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-25",
+   "to": "tour-26",
+   "gesture": "tap",
+   "label": "Màu #6DB892",
+   "rect": [
+    282,
+    632,
+    96,
+    96
+   ]
+  },
+  {
+   "from": "tour-26",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    477,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-26",
+   "to": "tour-27",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    477,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-27",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-27",
+   "to": "tour-28",
+   "gesture": "tap",
+   "label": "Tạo việc",
+   "rect": [
+    60,
+    2292,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "tour-28",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-28",
+   "to": "tour-29",
+   "gesture": "tap",
+   "label": "Hoàn thành: Doc sach",
+   "rect": [
+    102,
+    1397,
+    72,
+    72
+   ]
+  },
+  {
+   "from": "tour-29",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    540,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-29",
+   "to": "tour-30",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "tour-30",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    591,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-30",
+   "to": "tour-30-typed",
+   "gesture": "tap",
+   "label": "Tìm tác vụ",
+   "rect": [
+    366,
+    181,
+    528,
+    139
+   ]
+  },
+  {
+   "from": "tour-30-typed",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1326,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-30-typed",
+   "to": "tour-31",
+   "gesture": "tap",
+   "label": "Doc sach, ",
+   "rect": [
+    102,
+    938,
+    852,
+    120
+   ]
+  },
+  {
+   "from": "tour-31",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    477,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-31",
+   "to": "tour-32",
+   "gesture": "tap",
+   "label": "Đóng chi tiết",
+   "rect": [
+    60,
+    2268,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "tour-32",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    534,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-32",
+   "to": "tour-33",
+   "gesture": "tap",
+   "label": "Quay lại",
+   "rect": [
+    60,
+    179,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "tour-33",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-33",
+   "to": "tour-34",
+   "gesture": "tap",
+   "label": "Tổng quan",
+   "rect": [
+    36,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "tour-34",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1212,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-34",
+   "to": "tour-35",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    1212,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-35",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-35",
+   "to": "tour-36",
+   "gesture": "tap",
+   "label": "Khám phá",
+   "rect": [
+    695,
+    2298,
+    219,
+    180
+   ]
+  },
+  {
+   "from": "tour-36",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1170,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-36",
+   "to": "tour-37",
+   "gesture": "tap",
+   "label": "Tiếng Anh 15 phút",
+   "rect": [
+    60,
+    497,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "tour-37",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-37",
+   "to": "tour-38",
+   "gesture": "tap",
+   "label": "Bắt đầu gói",
+   "rect": [
+    60,
+    2256,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "tour-38",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    1653,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-38",
+   "to": "tour-39",
+   "gesture": "tap",
+   "label": "Quay lại",
+   "rect": [
+    60,
+    179,
+    1050,
+    78
+   ]
+  },
+  {
+   "from": "tour-39",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    591,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-39",
+   "to": "tour-40",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "tour-40",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    78,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-40",
+   "to": "tour-41",
+   "gesture": "tap",
+   "label": "Hồ sơ",
+   "rect": [
+    914,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "tour-41",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    705,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-41",
+   "to": "tour-42",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    844,
+    705,
+    248,
+    168
+   ]
+  },
+  {
+   "from": "tour-42",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Bỏ qua",
+   "rect": [
+    273,
+    420,
+    312,
+    168
+   ]
+  },
+  {
+   "from": "tour-42",
+   "to": "tour-end",
+   "gesture": "tap",
+   "label": "Hoàn tất",
+   "rect": [
+    735,
+    420,
+    357,
+    168
+   ]
+  },
+  {
+   "from": "tour-end",
+   "to": "day",
+   "gesture": "tap",
+   "label": "Lịch trình",
+   "rect": [
+    270,
+    2290,
+    240,
+    190
+   ]
+  }
+ ]
+}

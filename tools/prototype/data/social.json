@@ -1,0 +1,4899 @@
+{
+ "screens": [
+  {
+   "id": "explore",
+   "title": "Khám phá: Gói nếp",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Gói nếp",
+     "rect": [
+      72,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Bảng tin",
+     "rect": [
+      585,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Tiếng Anh 15 phút mỗi ngày",
+     "rect": [
+      60,
+      497,
+      507,
+      405
+     ]
+    },
+    {
+     "label": "Luyện nói IELTS",
+     "rect": [
+      603,
+      497,
+      507,
+      405
+     ]
+    },
+    {
+     "label": "Đọc 1 cuốn sách mỗi tháng",
+     "rect": [
+      60,
+      1076,
+      1050,
+      339
+     ]
+    },
+    {
+     "label": "Học cách học",
+     "rect": [
+      60,
+      1589,
+      507,
+      405
+     ]
+    },
+    {
+     "label": "Lập trình căn bản",
+     "rect": [
+      603,
+      1589,
+      507,
+      405
+     ]
+    },
+    {
+     "label": "Chạy bộ cho người mới",
+     "rect": [
+      60,
+      2168,
+      507,
+      88
+     ]
+    },
+    {
+     "label": "Giãn cơ buổi sáng",
+     "rect": [
+      603,
+      2168,
+      507,
+      88
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "title": "Chi tiết gói nếp",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      803,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Duolingo, App · Bài học 5 phút, có chuỗi ngày.",
+     "rect": [
+      60,
+      1811,
+      1050,
+      204
+     ]
+    },
+    {
+     "label": "6 Minute English (BBC), Khoá học · Podcast ngắn, có transcript.",
+     "rect": [
+      60,
+      2045,
+      1050,
+      55
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-preview",
+   "title": "Xem trước lịch của gói",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      803,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Đổi giờ Ôn từ vựng tiếng Anh",
+     "rect": [
+      819,
+      1193,
+      243,
+      144
+     ]
+    },
+    {
+     "label": "Đổi giờ Nghe podcast tiếng Anh",
+     "rect": [
+      819,
+      1463,
+      243,
+      144
+     ]
+    },
+    {
+     "label": "Duolingo, App · Bài học 5 phút, có chuỗi ngày.",
+     "rect": [
+      60,
+      1931,
+      1050,
+      97
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      2064,
+      231,
+      168
+     ]
+    },
+    {
+     "label": "Xác nhận và thêm vào lịch",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-time",
+   "title": "Gói: đổi giờ gợi ý",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      803,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Đổi giờ Ôn từ vựng tiếng Anh",
+     "rect": [
+      819,
+      1193,
+      243,
+      144
+     ]
+    },
+    {
+     "label": "06",
+     "rect": [
+      173,
+      1427,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "07",
+     "rect": [
+      173,
+      1559,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1691,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "59",
+     "rect": [
+      637,
+      1427,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "00",
+     "rect": [
+      637,
+      1559,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "01",
+     "rect": [
+      637,
+      1691,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Đổi giờ Nghe podcast tiếng Anh",
+     "rect": [
+      819,
+      1949,
+      243,
+      79
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      2064,
+      231,
+      168
+     ]
+    },
+    {
+     "label": "Xác nhận và thêm vào lịch",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-added",
+   "title": "Đã tham gia gói",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      947,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Chia sẻ tiến độ",
+     "rect": [
+      428,
+      947,
+      334,
+      84
+     ]
+    },
+    {
+     "label": "Đổi giờ Ôn từ vựng tiếng Anh",
+     "rect": [
+      819,
+      1337,
+      243,
+      144
+     ]
+    },
+    {
+     "label": "Đổi giờ Nghe podcast tiếng Anh",
+     "rect": [
+      819,
+      1607,
+      243,
+      144
+     ]
+    },
+    {
+     "label": "Duolingo, App · Bài học 5 phút, có chuỗi ngày.",
+     "rect": [
+      60,
+      2027,
+      1050,
+      193
+     ]
+    },
+    {
+     "label": "Rời gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Đã bắt đầu \"Tiếng Anh 15 phút mỗi ngày\"",
+     "rect": [
+      96,
+      2064,
+      1002,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-leave",
+   "title": "Xác nhận rời gói",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "HỦY",
+     "rect": [
+      647,
+      1407,
+      192,
+      162
+     ]
+    },
+    {
+     "label": "RỜI GÓI",
+     "rect": [
+      839,
+      1407,
+      217,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-share",
+   "title": "Chia sẻ gói",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Nội dung bài đăng",
+     "rect": [
+      60,
+      1320,
+      1050,
+      288
+     ]
+    },
+    {
+     "label": "Bỏ gói",
+     "rect": [
+      930,
+      1674,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Ảnh",
+     "rect": [
+      60,
+      1884,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Gói",
+     "rect": [
+      600,
+      1884,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Đăng",
+     "rect": [
+      60,
+      2088,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed",
+   "title": "Khám phá: Bảng tin",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Gói nếp",
+     "rect": [
+      72,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Bảng tin",
+     "rect": [
+      585,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Đăng bài mới",
+     "rect": [
+      60,
+      383,
+      1050,
+      192
+     ]
+    },
+    {
+     "label": "Xem gói Tiếng Anh 15 phút mỗi ngày",
+     "rect": [
+      156,
+      1460,
+      858,
+      144
+     ]
+    },
+    {
+     "label": "Thích, 38 lượt",
+     "rect": [
+      102,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Bình luận, 2",
+     "rect": [
+      432,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ",
+     "rect": [
+      762,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-compose",
+   "title": "Đăng bài mới",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Nội dung bài đăng",
+     "rect": [
+      60,
+      1566,
+      1050,
+      288
+     ]
+    },
+    {
+     "label": "Ảnh",
+     "rect": [
+      60,
+      1884,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Gói",
+     "rect": [
+      600,
+      1884,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Đăng",
+     "rect": [
+      60,
+      2088,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-comments",
+   "title": "Bình luận",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Gói nếp",
+     "rect": [
+      72,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Bảng tin",
+     "rect": [
+      585,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Đăng bài mới",
+     "rect": [
+      60,
+      383,
+      1050,
+      192
+     ]
+    },
+    {
+     "label": "Xem gói Tiếng Anh 15 phút mỗi ngày",
+     "rect": [
+      156,
+      1460,
+      858,
+      144
+     ]
+    },
+    {
+     "label": "Thích, 38 lượt",
+     "rect": [
+      102,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Bình luận, 2",
+     "rect": [
+      432,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ",
+     "rect": [
+      762,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-share",
+   "title": "Chia sẻ bài viết",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Copy",
+     "rect": [
+      966,
+      1396,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      0,
+      2113,
+      234,
+      347
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      234,
+      2113,
+      234,
+      347
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      468,
+      2113,
+      234,
+      347
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      702,
+      2113,
+      234,
+      347
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      936,
+      2113,
+      234,
+      347
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      0,
+      2514,
+      234,
+      18
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      234,
+      2514,
+      234,
+      18
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      468,
+      2514,
+      234,
+      18
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      702,
+      2514,
+      234,
+      18
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      936,
+      2514,
+      234,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "title": "Hồ sơ",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đổi ảnh đại diện",
+     "rect": [
+      423,
+      239,
+      324,
+      324
+     ]
+    },
+    {
+     "label": "Tên: Khách. Bấm để đổi",
+     "rect": [
+      331,
+      605,
+      509,
+      144
+     ]
+    },
+    {
+     "label": "Khởi đầu. Đã mở. Xem thành tựu.",
+     "rect": [
+      96,
+      1241,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Nếp đã thành. Đã mở. Xem thành tựu.",
+     "rect": [
+      341,
+      1241,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "200 việc. Đã mở. Xem thành tựu.",
+     "rect": [
+      585,
+      1241,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Bắt đầu một nếp. Tham gia gói nếp đầu tiên. Xem thành tựu.",
+     "rect": [
+      830,
+      1241,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "Về đích. Hoàn thành trọn một gói nếp. Xem thành tựu.",
+     "rect": [
+      96,
+      1529,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Cú đêm. Hoàn thành một việc có giờ bắt đầu từ 22:00. Xem thành tựu.",
+     "rect": [
+      341,
+      1529,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Chim sớm. Hoàn thành một việc có giờ bắt đầu trước 7:00. Xem thành tựu.",
+     "rect": [
+      585,
+      1529,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Quay lại. Hoàn thành một việc sau 3 ngày vắng. Xem thành tựu.",
+     "rect": [
+      830,
+      1529,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-photo",
+   "title": "Đổi ảnh đại diện",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Chọn từ thư viện",
+     "rect": [
+      60,
+      2028,
+      1050,
+      174
+     ]
+    },
+    {
+     "label": "Chụp ảnh mới",
+     "rect": [
+      60,
+      2232,
+      1050,
+      174
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-name",
+   "title": "Đổi tên",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Tên hiển thị",
+     "rect": [
+      60,
+      2046,
+      1050,
+      162
+     ]
+    },
+    {
+     "label": "Lưu tên",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge",
+   "title": "Chi tiết huy hiệu",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu Khởi đầu",
+     "rect": [
+      96,
+      2016,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-dark",
+   "title": "Chọn giao diện Tối",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đổi ảnh đại diện",
+     "rect": [
+      423,
+      239,
+      324,
+      324
+     ]
+    },
+    {
+     "label": "Tên: Khách. Bấm để đổi",
+     "rect": [
+      331,
+      605,
+      509,
+      144
+     ]
+    },
+    {
+     "label": "Khởi đầu. Đã mở. Xem thành tựu.",
+     "rect": [
+      96,
+      1241,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Nếp đã thành. Đã mở. Xem thành tựu.",
+     "rect": [
+      341,
+      1241,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "200 việc. Đã mở. Xem thành tựu.",
+     "rect": [
+      585,
+      1241,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Bắt đầu một nếp. Tham gia gói nếp đầu tiên. Xem thành tựu.",
+     "rect": [
+      830,
+      1241,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "Về đích. Hoàn thành trọn một gói nếp. Xem thành tựu.",
+     "rect": [
+      96,
+      1529,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Cú đêm. Hoàn thành một việc có giờ bắt đầu từ 22:00. Xem thành tựu.",
+     "rect": [
+      341,
+      1529,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Chim sớm. Hoàn thành một việc có giờ bắt đầu trước 7:00. Xem thành tựu.",
+     "rect": [
+      585,
+      1529,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Quay lại. Hoàn thành một việc sau 3 ngày vắng. Xem thành tựu.",
+     "rect": [
+      830,
+      1529,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      1949,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-scroll1",
+   "title": "Hồ sơ (cuộn xuống 1)",
+   "note": "",
+   "group": "social",
+   "family": "profile",
+   "clickables": [
+    {
+     "label": "Khởi đầu. Đã mở. Xem thành tựu.",
+     "rect": [
+      96,
+      147,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Nếp đã thành. Đã mở. Xem thành tựu.",
+     "rect": [
+      341,
+      147,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "200 việc. Đã mở. Xem thành tựu.",
+     "rect": [
+      585,
+      147,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Bắt đầu một nếp. Tham gia gói nếp đầu tiên. Xem thành tựu.",
+     "rect": [
+      830,
+      147,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "Về đích. Hoàn thành trọn một gói nếp. Xem thành tựu.",
+     "rect": [
+      96,
+      435,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Cú đêm. Hoàn thành một việc có giờ bắt đầu từ 22:00. Xem thành tựu.",
+     "rect": [
+      341,
+      435,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Chim sớm. Hoàn thành một việc có giờ bắt đầu trước 7:00. Xem thành tựu.",
+     "rect": [
+      585,
+      435,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Quay lại. Hoàn thành một việc sau 3 ngày vắng. Xem thành tựu.",
+     "rect": [
+      830,
+      435,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      855,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      855,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      855,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Nhắc nhở",
+     "rect": [
+      922,
+      1209,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Nút Nếp AI",
+     "rect": [
+      922,
+      1377,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      1503,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      1671,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1839,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      2007,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      2175,
+      954,
+      81
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-wake",
+   "title": "Chỉnh giờ thức dậy",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      143,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "06:50",
+     "rect": [
+      108,
+      347,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "06:55",
+     "rect": [
+      108,
+      479,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "07:00",
+     "rect": [
+      108,
+      611,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "07:05",
+     "rect": [
+      108,
+      743,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "07:10",
+     "rect": [
+      108,
+      875,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      108,
+      1043,
+      465,
+      168
+     ]
+    },
+    {
+     "label": "Lưu giờ",
+     "rect": [
+      597,
+      1043,
+      465,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      1250,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1418,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      1586,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      1754,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Quản lý nhãn, 5",
+     "rect": [
+      108,
+      1922,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-sleep",
+   "title": "Chỉnh giờ đi ngủ",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      143,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      311,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "22:20",
+     "rect": [
+      108,
+      515,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "22:25",
+     "rect": [
+      108,
+      647,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "22:30",
+     "rect": [
+      108,
+      779,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "22:35",
+     "rect": [
+      108,
+      911,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "22:40",
+     "rect": [
+      108,
+      1043,
+      954,
+      132
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      108,
+      1211,
+      465,
+      168
+     ]
+    },
+    {
+     "label": "Lưu giờ",
+     "rect": [
+      597,
+      1211,
+      465,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1418,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      1586,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      1754,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Quản lý nhãn, 5",
+     "rect": [
+      108,
+      1922,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-birthday",
+   "title": "Sinh nhật",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Ngày sinh, dạng ngày trên tháng",
+     "rect": [
+      60,
+      2058,
+      1050,
+      162
+     ]
+    },
+    {
+     "label": "Lưu",
+     "rect": [
+      60,
+      2268,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-tags",
+   "title": "Quản lý nhãn",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Tên nhãn Học",
+     "rect": [
+      60,
+      1302,
+      894,
+      162
+     ]
+    },
+    {
+     "label": "Xoá nhãn Học",
+     "rect": [
+      1050,
+      1353,
+      60,
+      60
+     ]
+    },
+    {
+     "label": "Tên nhãn Tập luyện",
+     "rect": [
+      60,
+      1488,
+      894,
+      162
+     ]
+    },
+    {
+     "label": "Xoá nhãn Tập luyện",
+     "rect": [
+      1050,
+      1539,
+      60,
+      60
+     ]
+    },
+    {
+     "label": "Tên nhãn Công việc",
+     "rect": [
+      60,
+      1674,
+      894,
+      162
+     ]
+    },
+    {
+     "label": "Xoá nhãn Công việc",
+     "rect": [
+      1050,
+      1725,
+      60,
+      60
+     ]
+    },
+    {
+     "label": "Tên nhãn Nghỉ ngơi",
+     "rect": [
+      60,
+      2046,
+      894,
+      162
+     ]
+    },
+    {
+     "label": "Xoá nhãn Nghỉ ngơi",
+     "rect": [
+      1050,
+      2097,
+      60,
+      60
+     ]
+    },
+    {
+     "label": "Tên nhãn mới",
+     "rect": [
+      60,
+      2235,
+      655,
+      162
+     ]
+    },
+    {
+     "label": "Thêm",
+     "rect": [
+      751,
+      2232,
+      359,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-logout",
+   "title": "Xác nhận đăng xuất",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "HỦY",
+     "rect": [
+      564,
+      1372,
+      192,
+      162
+     ]
+    },
+    {
+     "label": "ĐĂNG XUẤT",
+     "rect": [
+      756,
+      1372,
+      300,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick-tasks",
+   "title": "Tác vụ nhanh",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      132,
+      132
+     ]
+    },
+    {
+     "label": "Trả lời email, 15p",
+     "rect": [
+      102,
+      440,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Trả lời email",
+     "rect": [
+      924,
+      464,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Xem phim, 1g 30p",
+     "rect": [
+      102,
+      668,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Xem phim",
+     "rect": [
+      924,
+      692,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Gặp bạn bè, 1g",
+     "rect": [
+      102,
+      896,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Gặp bạn bè",
+     "rect": [
+      924,
+      920,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chạy bộ, 45p",
+     "rect": [
+      102,
+      1124,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Chạy bộ",
+     "rect": [
+      924,
+      1148,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Thêm tác vụ nhanh",
+     "rect": [
+      60,
+      1352,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom",
+   "title": "Màu nhấn và bố cục",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      81,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      264,
+      452,
+      696,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      81,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      264,
+      778,
+      696,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-basic",
+   "title": "Chọn bố cục Cơ bản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      778,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "day-basic",
+   "title": "Lịch trình: bố cục Cơ bản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Xem theo ngày",
+     "rect": [
+      72,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tuần",
+     "rect": [
+      298,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tháng",
+     "rect": [
+      524,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Đang xem 13 tháng 12. Mở lịch tháng",
+     "rect": [
+      792,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm kiếm việc",
+     "rect": [
+      966,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "T2 ngày 7, 11 tác vụ",
+     "rect": [
+      30,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T3 ngày 8, 11 tác vụ",
+     "rect": [
+      189,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "T4 ngày 9, 11 tác vụ",
+     "rect": [
+      347,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T5 ngày 10, 11 tác vụ",
+     "rect": [
+      506,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "T6 ngày 11, 11 tác vụ",
+     "rect": [
+      664,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T7 ngày 12, 10 tác vụ",
+     "rect": [
+      823,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "CN ngày 13, 10 tác vụ, hôm nay",
+     "rect": [
+      981,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      655,
+      150,
+      376
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45, đang diễn ra",
+     "rect": [
+      372,
+      679,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      1032,
+      703,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Tập trung vào Đi chợ và dọn nhà, còn 2g 19p",
+     "rect": [
+      372,
+      835,
+      530,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1199,
+      150,
+      220
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      372,
+      1226,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      1032,
+      1247,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1557,
+      150,
+      377
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      372,
+      1581,
+      630,
+      195
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      1032,
+      1605,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      2072,
+      150,
+      184
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      372,
+      2099,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      1032,
+      2120,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-basic",
+   "title": "Tổng quan: bố cục Cơ bản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lại 1 việc trễ",
+     "rect": [
+      108,
+      851,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      1283,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1319,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      1691,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      1727,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1859,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1895,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      2027,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      2063,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      2195,
+      371,
+      61
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-minimal",
+   "title": "Chọn bố cục Tối giản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      81,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      264,
+      452,
+      696,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      81,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      264,
+      778,
+      696,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "day-minimal",
+   "title": "Lịch trình: bố cục Tối giản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Xem theo ngày",
+     "rect": [
+      72,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tuần",
+     "rect": [
+      298,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tháng",
+     "rect": [
+      524,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Đang xem 13 tháng 12. Mở lịch tháng",
+     "rect": [
+      792,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm kiếm việc",
+     "rect": [
+      966,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "T2 ngày 7, 11 tác vụ",
+     "rect": [
+      30,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T3 ngày 8, 11 tác vụ",
+     "rect": [
+      189,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "T4 ngày 9, 11 tác vụ",
+     "rect": [
+      347,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T5 ngày 10, 11 tác vụ",
+     "rect": [
+      506,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "T6 ngày 11, 11 tác vụ",
+     "rect": [
+      664,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "T7 ngày 12, 10 tác vụ",
+     "rect": [
+      823,
+      371,
+      158,
+      216
+     ]
+    },
+    {
+     "label": "CN ngày 13, 10 tác vụ, hôm nay",
+     "rect": [
+      981,
+      371,
+      159,
+      216
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      39,
+      655,
+      150,
+      376
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45, đang diễn ra",
+     "rect": [
+      222,
+      679,
+      780,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      1032,
+      703,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Tập trung vào Đi chợ và dọn nhà, còn 2g 18p",
+     "rect": [
+      222,
+      835,
+      528,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      39,
+      1199,
+      150,
+      220
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      222,
+      1226,
+      780,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      1032,
+      1247,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      39,
+      1557,
+      150,
+      377
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      222,
+      1584,
+      780,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      1032,
+      1605,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      39,
+      2072,
+      150,
+      184
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      222,
+      2099,
+      780,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      1032,
+      2120,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-minimal",
+   "title": "Tổng quan: bố cục Tối giản",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lại 1 việc trễ",
+     "rect": [
+      108,
+      851,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      1283,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1319,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      1691,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      1727,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1859,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1895,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      2027,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      2063,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      2195,
+      371,
+      61
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-full",
+   "title": "Chọn bố cục Đầy đủ",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "day-full",
+   "title": "Lịch trình: bố cục Đầy đủ",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Xem theo ngày",
+     "rect": [
+      72,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tuần",
+     "rect": [
+      298,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tháng",
+     "rect": [
+      524,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Đang xem 13 tháng 12. Mở lịch tháng",
+     "rect": [
+      792,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm kiếm việc",
+     "rect": [
+      966,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "T2 ngày 7, 11 tác vụ",
+     "rect": [
+      30,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T3 ngày 8, 11 tác vụ",
+     "rect": [
+      189,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "T4 ngày 9, 11 tác vụ",
+     "rect": [
+      347,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T5 ngày 10, 11 tác vụ",
+     "rect": [
+      506,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "T6 ngày 11, 11 tác vụ",
+     "rect": [
+      664,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T7 ngày 12, 10 tác vụ",
+     "rect": [
+      823,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "CN ngày 13, 10 tác vụ, hôm nay",
+     "rect": [
+      981,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      691,
+      150,
+      376
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45, đang diễn ra",
+     "rect": [
+      372,
+      715,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      1032,
+      739,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Tập trung vào Đi chợ và dọn nhà, còn 2g 18p",
+     "rect": [
+      372,
+      871,
+      528,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1235,
+      150,
+      220
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      372,
+      1262,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      1032,
+      1283,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1593,
+      150,
+      377
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      372,
+      1617,
+      630,
+      195
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      1032,
+      1641,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      2108,
+      150,
+      148
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      372,
+      2135,
+      630,
+      121
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      1032,
+      2156,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-full",
+   "title": "Tổng quan: bố cục Đầy đủ",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lại 1 việc trễ",
+     "rect": [
+      108,
+      851,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      1283,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1319,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      1691,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      1727,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1859,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1895,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      2027,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      2063,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      2195,
+      371,
+      61
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "Nếp AI",
+   "note": "",
+   "group": "social",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Làm mới cuộc trò chuyện",
+     "rect": [
+      882,
+      491,
+      96,
+      96
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      1008,
+      488,
+      102,
+      102
+     ]
+    },
+    {
+     "label": "Gợi ý hôm nay",
+     "rect": [
+      60,
+      1013,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Xếp Hộp chờ",
+     "rect": [
+      597,
+      1013,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Sắp việc trễ",
+     "rect": [
+      60,
+      1247,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Ôn bài + tập gym",
+     "rect": [
+      597,
+      1247,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Nhắn kế hoạch bạn muốn xếp...",
+     "rect": [
+      108,
+      2307,
+      846,
+      113
+     ]
+    },
+    {
+     "label": "Nói kế hoạch",
+     "rect": [
+      984,
+      2310,
+      108,
+      108
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "explore",
+   "to": "pack",
+   "gesture": "tap",
+   "label": "Tiếng Anh 15 phút",
+   "rect": [
+    60,
+    497,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "pack",
+   "to": "pack-preview",
+   "gesture": "tap",
+   "label": "Bắt đầu gói",
+   "rect": [
+    60,
+    2256,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "pack-preview",
+   "to": "pack-time",
+   "gesture": "tap",
+   "label": "Đổi giờ",
+   "rect": [
+    819,
+    1193,
+    243,
+    144
+   ]
+  },
+  {
+   "from": "pack-time",
+   "to": "pack-added",
+   "gesture": "tap",
+   "label": "Xác nhận và thêm vào lịch",
+   "rect": [
+    60,
+    2256,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "pack-added",
+   "to": "pack-leave",
+   "gesture": "tap",
+   "label": "Rời gói",
+   "rect": [
+    60,
+    2256,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack",
+   "gesture": "tap",
+   "label": "Tiếng Anh 15 phút",
+   "rect": [
+    60,
+    497,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "pack",
+   "to": "pack-share",
+   "gesture": "tap",
+   "label": "Chia sẻ gói",
+   "rect": [
+    120,
+    803,
+    248,
+    84
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "explore",
+   "gesture": "tap",
+   "label": "Gói nếp",
+   "rect": [
+    72,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-compose",
+   "gesture": "tap",
+   "label": "Đăng bài mới",
+   "rect": [
+    60,
+    383,
+    1050,
+    192
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-comments",
+   "gesture": "tap",
+   "label": "Bình luận, ",
+   "rect": [
+    432,
+    1715,
+    306,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-share",
+   "gesture": "tap",
+   "label": "Chia sẻ",
+   "rect": [
+    762,
+    1715,
+    306,
+    144
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-photo",
+   "gesture": "tap",
+   "label": "Đổi ảnh đại diện",
+   "rect": [
+    423,
+    239,
+    324,
+    324
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-name",
+   "gesture": "tap",
+   "label": "Tên: ",
+   "rect": [
+    331,
+    605,
+    509,
+    144
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge",
+   "gesture": "tap",
+   "label": "Khởi đầu. Đã mở",
+   "rect": [
+    96,
+    1241,
+    245,
+    246
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll2",
+   "to": "profile-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll3",
+   "to": "profile-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll4",
+   "to": "profile-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll5",
+   "to": "profile-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-dark",
+   "gesture": "tap",
+   "label": "Tối",
+   "rect": [
+    418,
+    1949,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-wake",
+   "gesture": "tap",
+   "label": "Giờ thức dậy",
+   "rect": [
+    210,
+    1566,
+    597,
+    69
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-sleep",
+   "gesture": "tap",
+   "label": "Giờ đi ngủ",
+   "rect": [
+    210,
+    1298,
+    597,
+    69
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-birthday",
+   "gesture": "tap",
+   "label": "Sinh nhật",
+   "rect": [
+    210,
+    1466,
+    526,
+    69
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-tags",
+   "gesture": "tap",
+   "label": "Quản lý nhãn",
+   "rect": [
+    210,
+    1971,
+    690,
+    69
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-logout",
+   "gesture": "tap",
+   "label": "Đăng xuất",
+   "rect": [
+    108,
+    1968,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2155,
+    954,
+    101
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1988,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2007,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-basic",
+   "gesture": "tap",
+   "label": "Cơ bản",
+   "rect": [
+    418,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "custom-basic",
+   "to": "day-basic",
+   "gesture": "tap",
+   "label": "Lịch trình",
+   "rect": null
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2007,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-minimal",
+   "gesture": "tap",
+   "label": "Tối giản",
+   "rect": [
+    764,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "custom-minimal",
+   "to": "day-minimal",
+   "gesture": "tap",
+   "label": "Lịch trình",
+   "rect": null
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2007,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-full",
+   "gesture": "tap",
+   "label": "Đầy đủ",
+   "rect": [
+    72,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "custom-full",
+   "to": "day-full",
+   "gesture": "tap",
+   "label": "Lịch trình",
+   "rect": null
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "day-basic",
+   "to": "dashboard-basic",
+   "gesture": "tap",
+   "label": "Tổng quan",
+   "rect": [
+    30,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "day-minimal",
+   "to": "dashboard-minimal",
+   "gesture": "tap",
+   "label": "Tổng quan",
+   "rect": [
+    30,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "day-full",
+   "to": "dashboard-full",
+   "gesture": "tap",
+   "label": "Tổng quan",
+   "rect": [
+    30,
+    2290,
+    240,
+    190
+   ]
+  }
+ ]
+}

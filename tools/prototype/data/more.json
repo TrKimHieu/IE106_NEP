@@ -1,0 +1,2510 @@
+{
+ "screens": [
+  {
+   "id": "focus",
+   "title": "Tập trung toàn màn hình",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "focus-paused",
+   "title": "Tập trung: tạm dừng",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": []
+  },
+  {
+   "id": "focus-pill",
+   "title": "Đang tập trung: ô nổi trên lịch",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2028,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tiếp tục đếm giờ",
+     "rect": [
+      990,
+      2028,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Xem theo ngày",
+     "rect": [
+      72,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tuần",
+     "rect": [
+      298,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Xem theo tháng",
+     "rect": [
+      524,
+      197,
+      226,
+      120
+     ]
+    },
+    {
+     "label": "Đang xem 13 tháng 12. Mở lịch tháng",
+     "rect": [
+      792,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm kiếm việc",
+     "rect": [
+      966,
+      185,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "T2 ngày 7, 11 tác vụ",
+     "rect": [
+      30,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T3 ngày 8, 11 tác vụ",
+     "rect": [
+      189,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "T4 ngày 9, 11 tác vụ",
+     "rect": [
+      347,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T5 ngày 10, 11 tác vụ",
+     "rect": [
+      506,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "T6 ngày 11, 11 tác vụ",
+     "rect": [
+      664,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "T7 ngày 12, 10 tác vụ",
+     "rect": [
+      823,
+      371,
+      158,
+      252
+     ]
+    },
+    {
+     "label": "CN ngày 13, 10 tác vụ, hôm nay",
+     "rect": [
+      981,
+      371,
+      159,
+      252
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      691,
+      150,
+      376
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45, đang diễn ra",
+     "rect": [
+      372,
+      715,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      1032,
+      739,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Tập trung vào Đi chợ và dọn nhà, còn 2g 19p",
+     "rect": [
+      372,
+      871,
+      530,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1235,
+      150,
+      220
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      372,
+      1262,
+      630,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      1032,
+      1283,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      1593,
+      150,
+      377
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      372,
+      1617,
+      630,
+      195
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      1032,
+      1641,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      189,
+      2108,
+      150,
+      148
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      372,
+      2135,
+      630,
+      121
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      1032,
+      2156,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "title": "Tổng quan",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2028,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2028,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lại 1 việc trễ",
+     "rect": [
+      108,
+      851,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      1283,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1319,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      1691,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      1727,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1859,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1895,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      2027,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      2063,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      2195,
+      371,
+      61
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-reschedule",
+   "title": "Xếp lại việc trễ",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      1824,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      1824,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Tập trung",
+     "rect": [
+      108,
+      908,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1340,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1376,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, 13:00",
+     "rect": [
+      108,
+      1508,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1544,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      1676,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      1712,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      1844,
+      371,
+      144
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      2096,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      1824,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Đã xếp lại 1 việc",
+     "rect": [
+      96,
+      2064,
+      700,
+      60
+     ]
+    },
+    {
+     "label": "Hoàn tác",
+     "rect": [
+      832,
+      2028,
+      266,
+      132
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-streak",
+   "title": "Chuỗi ngày liên tiếp",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2280,
+      1050,
+      144
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-all",
+   "title": "Tổng quan: xem hết việc còn lại",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2028,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2028,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Chuỗi 35 ngày liên tiếp có việc hoàn thành",
+     "rect": [
+      747,
+      251,
+      315,
+      144
+     ]
+    },
+    {
+     "label": "Tập trung",
+     "rect": [
+      108,
+      908,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      1340,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1376,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, 13:00",
+     "rect": [
+      108,
+      1508,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1544,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      1676,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      1712,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      108,
+      1844,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      990,
+      1880,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Nấu và ăn tối, 19:00",
+     "rect": [
+      108,
+      2012,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nấu và ăn tối",
+     "rect": [
+      990,
+      2048,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Nghỉ ngơi sau bữa tối, 20:15",
+     "rect": [
+      108,
+      2180,
+      834,
+      76
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ ngơi sau bữa tối",
+     "rect": [
+      990,
+      2216,
+      72,
+      40
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-trend",
+   "title": "Tổng quan: xu hướng",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2028,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2028,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      143,
+      834,
+      100
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      143,
+      72,
+      64
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30",
+     "rect": [
+      108,
+      267,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      990,
+      303,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Nấu và ăn tối, 19:00",
+     "rect": [
+      108,
+      435,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nấu và ăn tối",
+     "rect": [
+      990,
+      471,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Nghỉ ngơi sau bữa tối, 20:15",
+     "rect": [
+      108,
+      603,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ ngơi sau bữa tối",
+     "rect": [
+      990,
+      639,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Học tiếng Anh, 21:00",
+     "rect": [
+      108,
+      771,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Học tiếng Anh",
+     "rect": [
+      990,
+      807,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Chuẩn bị cho ngày mai, 21:45",
+     "rect": [
+      108,
+      939,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Chuẩn bị cho ngày mai",
+     "rect": [
+      990,
+      975,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Gọi điện cho mẹ, Chưa có giờ",
+     "rect": [
+      108,
+      1107,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Gọi điện cho mẹ",
+     "rect": [
+      990,
+      1143,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      108,
+      1275,
+      179,
+      144
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      1527,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      2025,
+      126,
+      231
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-bottom",
+   "title": "Tổng quan: cuối trang",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2028,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2028,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Gọi điện cho mẹ, Chưa có giờ",
+     "rect": [
+      108,
+      143,
+      834,
+      102
+     ]
+    },
+    {
+     "label": "Hoàn thành: Gọi điện cho mẹ",
+     "rect": [
+      990,
+      143,
+      72,
+      66
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      108,
+      269,
+      179,
+      144
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      521,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      1019,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "So sánh tuần và tháng",
+     "rect": [
+      60,
+      1572,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Nếp Wrapped tháng 12",
+     "rect": [
+      60,
+      1764,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrapped",
+   "title": "Nếp Wrapped",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      1002,
+      176,
+      168,
+      168
+     ]
+    },
+    {
+     "label": "Tháng 12 của bạn, 115g 30p, dành cho 92 việc đã hoàn thành.",
+     "rect": [
+      0,
+      344,
+      1170,
+      1900
+     ]
+    },
+    {
+     "label": "Tiếp",
+     "rect": [
+      72,
+      2244,
+      1026,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "title": "Tìm kiếm",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2274,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2274,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      528,
+      139
+     ]
+    },
+    {
+     "label": "Lọc theo nhãn",
+     "rect": [
+      966,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng, Chưa gán ngày, Cá nhân",
+     "rect": [
+      102,
+      743,
+      966,
+      120
+     ]
+    },
+    {
+     "label": "Đọc một chương sách, Chưa gán ngày, Nghỉ ngơi",
+     "rect": [
+      102,
+      938,
+      966,
+      120
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00 - 12:55, Nghỉ ngơi",
+     "rect": [
+      102,
+      1268,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1289,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30 - 19:00, Tập luyện",
+     "rect": [
+      102,
+      1463,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      990,
+      1484,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nấu và ăn tối, 19:00 - 20:00, Cá nhân",
+     "rect": [
+      102,
+      1658,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nấu và ăn tối",
+     "rect": [
+      990,
+      1679,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nghỉ ngơi sau bữa tối, 20:15 - 21:00, Nghỉ ngơi",
+     "rect": [
+      102,
+      1853,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ ngơi sau bữa tối",
+     "rect": [
+      990,
+      1874,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Học tiếng Anh, 21:00 - 21:30, Học",
+     "rect": [
+      102,
+      2048,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Học tiếng Anh",
+     "rect": [
+      990,
+      2069,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chuẩn bị cho ngày mai, 21:45 - 22:20, Cá nhân",
+     "rect": [
+      102,
+      2243,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Chuẩn bị cho ngày mai",
+     "rect": [
+      990,
+      2264,
+      78,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-today",
+   "title": "Lọc: hôm nay",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2274,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2274,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      528,
+      139
+     ]
+    },
+    {
+     "label": "Lọc theo nhãn",
+     "rect": [
+      966,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Ăn sáng thong thả, 07:30 - 08:30, Cá nhân",
+     "rect": [
+      102,
+      743,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn sáng thong thả",
+     "rect": [
+      990,
+      764,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45 - 12:00, Cá nhân",
+     "rect": [
+      102,
+      938,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      959,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00 - 12:55, Nghỉ ngơi",
+     "rect": [
+      102,
+      1133,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1154,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Thanh toán hóa đơn điện, 13:00 - 13:10, Cá nhân",
+     "rect": [
+      102,
+      1328,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      1349,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10 - 17:30, Cá nhân",
+     "rect": [
+      102,
+      1523,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      1544,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30 - 19:00, Tập luyện",
+     "rect": [
+      102,
+      1718,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      990,
+      1739,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nấu và ăn tối, 19:00 - 20:00, Cá nhân",
+     "rect": [
+      102,
+      1913,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nấu và ăn tối",
+     "rect": [
+      990,
+      1934,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nghỉ ngơi sau bữa tối, 20:15 - 21:00, Nghỉ ngơi",
+     "rect": [
+      102,
+      2108,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ ngơi sau bữa tối",
+     "rect": [
+      990,
+      2129,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Học tiếng Anh, 21:00 - 21:30, Học",
+     "rect": [
+      102,
+      2303,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Học tiếng Anh",
+     "rect": [
+      990,
+      2324,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chuẩn bị cho ngày mai, 21:45 - 22:20, Cá nhân",
+     "rect": [
+      102,
+      2498,
+      852,
+      34
+     ]
+    },
+    {
+     "label": "Hoàn thành: Chuẩn bị cho ngày mai",
+     "rect": [
+      990,
+      2519,
+      78,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-past",
+   "title": "Lọc: đã qua",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2274,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2274,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      702,
+      139
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Đặt lại bộ lọc",
+     "rect": [
+      306,
+      1136,
+      558,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-tags",
+   "title": "Lọc theo nhãn",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Nhãn Học, 1 việc",
+     "rect": [
+      60,
+      2124,
+      217,
+      120
+     ]
+    },
+    {
+     "label": "Nhãn Tập luyện, 1 việc",
+     "rect": [
+      301,
+      2124,
+      333,
+      120
+     ]
+    },
+    {
+     "label": "Nhãn Công việc, 3 việc",
+     "rect": [
+      658,
+      2124,
+      354,
+      120
+     ]
+    },
+    {
+     "label": "Nhãn Cá nhân, 11 việc",
+     "rect": [
+      60,
+      2268,
+      323,
+      120
+     ]
+    },
+    {
+     "label": "Nhãn Nghỉ ngơi, 3 việc",
+     "rect": [
+      407,
+      2268,
+      341,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-none",
+   "title": "Tìm kiếm: không có kết quả",
+   "note": "",
+   "group": "more",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Mở chế độ tập trung",
+     "rect": [
+      546,
+      2274,
+      444,
+      156
+     ]
+    },
+    {
+     "label": "Tạm dừng đếm giờ",
+     "rect": [
+      990,
+      2274,
+      144,
+      156
+     ]
+    },
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      618,
+      139
+     ]
+    },
+    {
+     "label": "Xóa ô tìm kiếm",
+     "rect": [
+      1014,
+      224,
+      54,
+      54
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Đặt lại bộ lọc",
+     "rect": [
+      306,
+      1136,
+      558,
+      168
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "day",
+   "to": "focus",
+   "gesture": "tap",
+   "label": "Tập trung vào",
+   "rect": [
+    372,
+    871,
+    530,
+    90
+   ]
+  },
+  {
+   "from": "focus",
+   "to": "focus-pill",
+   "gesture": "tap",
+   "label": "Thu nhỏ",
+   "rect": [
+    36,
+    168,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "focus",
+   "to": "day",
+   "gesture": "tap",
+   "label": "Dừng",
+   "rect": [
+    990,
+    168,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "focus",
+   "to": "focus",
+   "gesture": "tap",
+   "label": "+5 phút",
+   "rect": [
+    105,
+    2200,
+    230,
+    230
+   ]
+  },
+  {
+   "from": "focus",
+   "to": "focus-paused",
+   "gesture": "tap",
+   "label": "Tạm dừng",
+   "rect": [
+    441,
+    2170,
+    288,
+    288
+   ]
+  },
+  {
+   "from": "focus",
+   "to": "day-done-toast",
+   "gesture": "tap",
+   "label": "Xong",
+   "rect": [
+    834,
+    2200,
+    230,
+    230
+   ]
+  },
+  {
+   "from": "focus-paused",
+   "to": "focus",
+   "gesture": "tap",
+   "label": "Tiếp tục",
+   "rect": [
+    441,
+    2170,
+    288,
+    288
+   ]
+  },
+  {
+   "from": "focus-paused",
+   "to": "focus-pill",
+   "gesture": "tap",
+   "label": "Thu nhỏ",
+   "rect": [
+    36,
+    168,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "focus-pill",
+   "to": "focus",
+   "gesture": "tap",
+   "label": "2:",
+   "rect": [
+    550,
+    2030,
+    450,
+    150
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-reschedule",
+   "gesture": "tap",
+   "label": "Xếp lại 1 việc trễ",
+   "rect": [
+    108,
+    851,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-streak",
+   "gesture": "tap",
+   "label": "Chuỗi ",
+   "rect": [
+    747,
+    251,
+    315,
+    144
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-all",
+   "gesture": "tap",
+   "label": "Xem thêm",
+   "rect": [
+    108,
+    1844,
+    371,
+    144
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-trend",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare",
+   "to": "dash-bottom",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-bottom",
+   "to": "wrapped",
+   "gesture": "tap",
+   "label": "Nếp Wrapped",
+   "rect": [
+    60,
+    1764,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "day",
+   "gesture": "tap",
+   "label": "Quay lại",
+   "rect": [
+    60,
+    179,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-today",
+   "gesture": "tap",
+   "label": "Hôm nay",
+   "rect": [
+    296,
+    371,
+    266,
+    108
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-past",
+   "gesture": "tap",
+   "label": "Đã qua",
+   "rect": [
+    864,
+    371,
+    234,
+    108
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-tags",
+   "gesture": "tap",
+   "label": "Lọc theo nhãn",
+   "rect": [
+    966,
+    179,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search-tags",
+   "to": "search",
+   "gesture": "back",
+   "label": "Nút back",
+   "rect": null
+  },
+  {
+   "from": "search",
+   "to": "search-none",
+   "gesture": "tap",
+   "label": "Tìm tác vụ",
+   "rect": [
+    200,
+    180,
+    750,
+    130
+   ]
+  },
+  {
+   "from": "search-none",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Xóa ô tìm kiếm",
+   "rect": [
+    1014,
+    224,
+    54,
+    54
+   ]
+  },
+  {
+   "from": "dash-trend",
+   "to": "dash-bottom",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  }
+ ]
+}
