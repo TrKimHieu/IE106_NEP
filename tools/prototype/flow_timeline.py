@@ -132,7 +132,6 @@ def create(r):
     r.at("create-form-more", "+ Nhãn")
     r.act("+ Nhãn", "create-new-tag")
     r.shot("create-new-tag", "Thêm nhãn mới", "Đóng")
-    sh("input keyevent 111")  # the new-tag field is inline: just drop the keyboard
     r.swipe_up("create-new-tag", "create-form-end")
     r.shot("create-form-end", "Tạo việc: màu, việc con, ghi chú", "Thêm việc con", family="form")
     r.link("Đóng form", "create-discard")
@@ -162,4 +161,5 @@ def edit(r):
 def run(r):
     for part in (sheet, toggle, swipe, calendar, week, create, edit):
         if r.section(part.__name__):
-            part(r)
+            with r.optional(part.__name__):
+                part(r)

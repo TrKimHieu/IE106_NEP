@@ -77,4 +77,3 @@ def run(r):
     r.type("Nhập lại mật khẩu", "123456")
     r.shot("auth-register-filled", "Đăng ký: đã điền", "Tạo tài khoản", family="register")
     r.act("Tạo tài khoản", "onboard-wake", index=-1)
-    r.shot("onboard-wake", "Onboarding: giờ thức dậy", "Giờ thức dậy", "Bước 1 trong 3.")

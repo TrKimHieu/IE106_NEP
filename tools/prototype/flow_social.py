@@ -8,7 +8,8 @@ def reveal(r, label, frm):
     """Scroll until `label` is on screen. Returns the screen id that shows it (`frm`, or a scrolled variant)."""
     for step in range(6):
         node = find(dump(), label)
-        if node and node["rect"][1] + node["rect"][3] < 2300:
+        in_bar = label in ("Thêm tác vụ", "Tổng quan", "Lịch trình", "Khám phá", "Hồ sơ")
+        if node and (in_bar or node["rect"][1] + node["rect"][3] < 2300):
             if not step:
                 r.at(frm, "")
                 return frm

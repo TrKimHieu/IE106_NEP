@@ -25,8 +25,8 @@ DATA = Path(__file__).parent / "data"  # one JSON per flow, merged into site/man
 ADB = os.path.join(os.environ["LOCALAPPDATA"], "Android", "Sdk", "platform-tools", "adb.exe")
 PKG = "com.ie106.nep"
 SIZE = (1170, 2532)  # 19.5:9, 390x844 dp at density 480
-FLOWS = ["auth", "onboard", "timeline", "more", "social"]
-GROUPS = {"auth": "Chào và đăng nhập", "onboard": "Thiết lập và hướng dẫn", "timeline": "Lịch trình và chi tiết việc", "more": "Tập trung, Tổng quan, Tìm kiếm", "social": "Khám phá, Hồ sơ, tùy biến"}
+FLOWS = ["auth", "onboard", "timeline", "more", "social", "full", "retry"]
+GROUPS = {"auth": "Chào và đăng nhập", "onboard": "Thiết lập và hướng dẫn", "timeline": "Lịch trình và chi tiết việc", "more": "Tập trung, Tổng quan, Tìm kiếm", "social": "Khám phá, Hồ sơ, tùy biến", "full": "Trạng thái bổ sung", "retry": "Trạng thái bổ sung"}
 
 # Controls that behave the same wherever they show up: (label pattern, screen they open).
 EVERYWHERE = [
@@ -54,6 +54,8 @@ def setup(theme):
     for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         sh(f"settings put global {scale} 1")  # with animations off some content never appears
     sh("cmd uimode night " + ("yes" if theme == "dark" else "no"))
+    for ime in sh("ime list -s").split():  # no keyboard: it covers buttons and leaks clipboard suggestions
+        sh(f"ime disable {ime}")
     sh("settings put global sysui_demo_allowed 1")
     demo = "am broadcast -a com.android.systemui.demo -e command "
     sh(demo + "clock -e hhmm 0941")
@@ -147,6 +149,7 @@ class Recorder:
 
     def at(self, sid, expect):
         """Back on a screen that is already captured: re-read it so links start from there."""
+        time.sleep(1.5)  # let the previous transition finish before reading
         self.nodes, self.current = wait_for(expect), sid
 
     def link(self, label, to, gesture="tap", frm=None, index=0, rect=None):
@@ -259,7 +262,6 @@ class Recorder:
     def type_text(self, text):
         text = text.replace(" ", "%s")
         sh(f"input text '{text}'")
-        sh("input keyevent 111")  # hide the keyboard without navigating back
         time.sleep(0.6)
 
     def back(self, to=None):
@@ -270,9 +272,10 @@ class Recorder:
 
     def save(self):
         DATA.mkdir(exist_ok=True)
+        own = [s for sid, s in self.screens.items() if s is not getattr(self, "borrowed", {}).get(sid)]
         if self.theme == "light":  # positions are the same in both themes
             (DATA / f"{self.flow}.json").write_text(
-                json.dumps({"screens": list(self.screens.values()), "links": self.links}, ensure_ascii=False, indent=1),
+                json.dumps({"screens": own, "links": self.links}, ensure_ascii=False, indent=1),
                 encoding="utf-8")
 
 
@@ -284,6 +287,100 @@ SKIP = {
     "Email": "ô nhập liệu", "Mật khẩu": "ô nhập liệu", "Tên": "ô nhập liệu",
     "Mã 6 số": "ô nhập liệu", "Mật khẩu mới": "ô nhập liệu", "Nhập lại mật khẩu": "ô nhập liệu",
 }
+
+
+# Buttons that return to the screen which opened this one.
+EVERYWHERE += [
+    ('^Màu nhấn và bố cục', 'custom'),
+    ('^Màu nhấn Chanh$', 'custom-accent-chanh'),
+    ('^Màu nhấn Cam$', 'custom-accent-cam'),
+    ('^Màu nhấn Trời$', 'custom-accent-troi'),
+    ('^Màu nhấn Hồng$', 'custom-accent-hong'),
+    ('^Màu nhấn Bạc hà$', 'custom-accent-bacha'),
+    ('^Màu nhấn Oải hương$', 'custom-accent-tim'),
+    ('^Đầy đủ$', 'custom-full'),
+    ('^Cơ bản$', 'custom-basic'),
+    ('^Tối giản$', 'custom-minimal'),
+    ('^Chọn icon$', 'create-icons'),
+    ('^Tạo việc$', 'create-saved'),
+    ('^Khác$', 'create-duration-other'),
+    ('^Chọn ngày khác', 'create-date-other'),
+    ('^Chọn giờ kết thúc', 'create-end-time'),
+    ('^\\+ Nhãn', 'create-new-tag'),
+    ('^Thêm màu', 'create-color-more'),
+    ('^Chia sẻ gói', 'pack-share'),
+    ('^Mở chế độ tập trung', 'focus'),
+    ('^Tạm dừng đếm giờ', 'focus-paused'),
+    ('^Tiếp tục đếm giờ', 'focus'),
+    ('^Xem thêm', 'dash-all'),
+    ('^Thanh toán hóa đơn', 'dash-task'),
+    ('^Hộp chờ, ', 'dash-inbox'),
+    ('^Chuỗi .*liên tiếp', 'dash-streak'),
+    ('^Bắt đầu gói', 'pack-preview'),
+    ('^Xác nhận và thêm', 'pack-added'),
+    ('^Xem gói ', 'pack'),
+    ('^Gói nếp$', 'explore'),
+    ('^Bảng tin$', 'feed'),
+    ('^Đăng bài mới', 'feed-compose'),
+    ('^Bình luận, ', 'feed-comments'),
+    ('^Chia sẻ$', 'feed-share'),
+    ('^Khởi đầu', 'profile-badge'),
+    ('^Nếp đã thành', 'profile-badge-2'),
+    ('^\\d+ việc\\. ', 'profile-badge-3'),
+    ('^Bắt đầu một nếp', 'profile-badge-4'),
+    ('^Về đích', 'profile-badge-5'),
+    ('^Cú đêm', 'profile-badge-6'),
+    ('^Chim sớm', 'profile-badge-7'),
+    ('^Quay lại. Hoàn', 'profile-badge-8'),
+    ('^Sinh nhật', 'profile-birthday'),
+    ('^Tác vụ nhanh$', 'quick-tasks'),
+    ('^Quản lý nhãn', 'profile-tags'),
+    ('^Đổi ảnh đại diện', 'profile-photo'),
+    ('^Tên: ', 'profile-name'),
+    ('^Nhắc nhở$', 'profile-reminder-on'),
+    ('^Nút Nếp AI', 'profile-ai-off'),
+    ('^Thêm tác vụ nhanh', 'quick-add'),
+    ('^Xóa (Trả lời|Xem phim|Gặp bạn|Chạy bộ)', 'quick-delete'),
+    ('^(Trả lời email|Xem phim|Gặp bạn bè|Chạy bộ), ', 'quick-edit'),
+    ('^Mẫu: Trả lời', 'create-template-email'),
+    ('^Mẫu: Xem phim', 'create-template-film'),
+    ('^Mẫu: Gặp bạn', 'create-template-friends'),
+    ('^Mẫu: Chạy bộ', 'create-template-run'),
+    ('^Sửa tác vụ nhanh', 'create-quick-tasks'),
+    ('^Lọc theo nhãn', 'search-tags'),
+    ('^\\d+ ngày tới', 'search-week'),
+    ('^Đã qua$', 'search-past'),
+    ('^Tất cả$', 'search'),
+    ('^So sánh tuần và tháng', 'dash-compare'),
+    ('^So sánh theo tháng', 'dash-compare-month'),
+    ('^So sánh theo tuần', 'dash-compare'),
+    ('^Bỏ thích, ', 'feed'),
+    ('^Thích, ', 'feed-liked'),
+    ('^(Đọc một chương|Mua thêm kem)', 'search-task'),
+    ('^Xếp lịch ', 'task-edit'),
+    ('^Đổi giờ ', 'pack-time'),
+    ('^Xếp lại \\d+ việc', 'dash-reschedule'),
+    ('^Thêm việc con', 'create-subtask'),
+    ('^Ghi chú$', 'create-note'),
+    ('^Mở dòng thời gian', 'day-other'),
+    ('^Xóa mẫu', 'quick-delete'),
+    ('^Chưa đặt tên', 'quick-add'),
+    ('^Tập trung$', 'focus'),
+    ('^So sánh chi tiết', 'dash-compare'),
+    ('^Gọi điện cho mẹ', 'task-sheet'),
+    ('^Tiếp tục$', 'create-form'),
+]
+
+CLOSE = re.compile(r"^(Đóng|Quay lại$|Hủy$|HỦY$|Đã hiểu$|Giữ bài$|Đóng form|Đóng menu|Tiếp tục sửa|Allow$|Don’t allow)")
+# Controls that only change something on the screen they are on.
+IN_PLACE = [
+    (r"^(Ngày \d|T\d$|T\d ngày|CN|Th \d|Tháng (trước|sau|\d)|Năm (trước|sau))", "chọn ngày hoặc tháng ngay trên lịch"),
+    (r"^(Thứ \S+|Chủ Nhật)(,|:| ngày)", "mở hoặc xem số liệu của một ngày trong tuần"),
+    (r"^(Use voice typing|Delete|Show emoji|More stylus|Next|Done)", "nút của bàn phím hệ thống"),
+    (r"^(Màu #|Mã màu|Tên nhãn|Nhãn |Số giờ|Số phút|Tên việc|Tên hiển thị|Ngày sinh|Nhắn kế hoạch|Tìm icon|Tìm tác vụ|Bạn đang nghĩ)", "nhập liệu hoặc chọn giá trị"),
+    (r"^(Không|\d+p|\d+(,\d)?g|Tắt|Đúng giờ|Trước \d+ phút|Một lần|Hằng ngày|Chọn thứ|Sáng|Tối|Tự động|Học$|Tập luyện$|Công việc$|Cá nhân$|Nghỉ ngơi$|Hôm nay|Ngày mai|Hộp chờ$)", "đổi lựa chọn tại chỗ"),
+    (r"^(báo|ngủ|giường|tắm|ăn|cà|nước|thuốc|dọn|nhà|mua|thú|học|trường|máy|công|email|thư|gọi|họp|tiền|viết)$", "chọn icon trong lưới"),
+]
 
 
 def overlaps(a, b):
@@ -315,8 +412,16 @@ def build_manifest():
                     links.append({"from": sid, "to": target, "gesture": "tap", "label": item["label"], "rect": item["rect"]})
                 else:
                     skipped.append((sid, item["label"], "đang ở màn này"))
+            elif CLOSE.match(item["label"]) and (parent := next((l["from"] for l in links if l["to"] == sid and l["from"] != sid), None)):
+                links.append({"from": sid, "to": parent, "gesture": "tap", "label": item["label"], "rect": item["rect"]})
+            elif reason := next((why for pattern, why in IN_PLACE if re.search(pattern, item["label"])), None):
+                skipped.append((sid, item["label"], reason))
             elif item["label"] in SKIP:
                 skipped.append((sid, item["label"], SKIP[item["label"]]))
+            elif re.search(r"(App|Sách|Khoá học) · ", item["label"]):
+                skipped.append((sid, item["label"], "mở liên kết ngoài app"))
+            elif re.search(r"^(XÓA|XOÁ|RỜI|ĐĂNG XUẤT|Cập nhật|Lưu|Copy|Đặt lại|Hoàn tác|Thu gọn)", item["label"]):
+                skipped.append((sid, item["label"], "hoàn tất thao tác rồi quay về màn trước"))
             else:
                 missing.append((sid, item["label"]))
     # Links into screens not captured yet are dropped (they come back once that flow runs).
@@ -324,6 +429,7 @@ def build_manifest():
     if pending:
         print("  not captured yet:", pending)
     links = [l for l in links if l["to"] in screens and l["from"] in screens]
+    links = list({(l["from"], l["to"], l["gesture"], l["label"], str(l["rect"])): l for l in links}.values())
     (DATA / "coverage.txt").write_text(
         "".join(f"THIẾU {s}: {l}\n" for s, l in missing) + "".join(f"bỏ qua {s}: {l} ({r})\n" for s, l, r in skipped),
         encoding="utf-8")

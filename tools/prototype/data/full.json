@@ -1,0 +1,11129 @@
+{
+ "screens": [
+  {
+   "id": "search",
+   "title": "Tìm kiếm",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      528,
+      139
+     ]
+    },
+    {
+     "label": "Lọc theo nhãn",
+     "rect": [
+      966,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng, Chưa gán ngày, Cá nhân",
+     "rect": [
+      102,
+      743,
+      966,
+      120
+     ]
+    },
+    {
+     "label": "Đọc một chương sách, Chưa gán ngày, Nghỉ ngơi",
+     "rect": [
+      102,
+      938,
+      966,
+      120
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00 - 12:55, Nghỉ ngơi",
+     "rect": [
+      102,
+      1268,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      1289,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Đi bộ hoặc tập thể dục, 18:30 - 19:00, Tập luyện",
+     "rect": [
+      102,
+      1463,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi bộ hoặc tập thể dục",
+     "rect": [
+      990,
+      1484,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nấu và ăn tối, 19:00 - 20:00, Cá nhân",
+     "rect": [
+      102,
+      1658,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nấu và ăn tối",
+     "rect": [
+      990,
+      1679,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Nghỉ ngơi sau bữa tối, 20:15 - 21:00, Nghỉ ngơi",
+     "rect": [
+      102,
+      1853,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ ngơi sau bữa tối",
+     "rect": [
+      990,
+      1874,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Học tiếng Anh, 21:00 - 21:30, Học",
+     "rect": [
+      102,
+      2048,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Học tiếng Anh",
+     "rect": [
+      990,
+      2069,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chuẩn bị cho ngày mai, 21:45 - 22:20, Cá nhân",
+     "rect": [
+      102,
+      2243,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Chuẩn bị cho ngày mai",
+     "rect": [
+      990,
+      2264,
+      78,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-scroll1",
+   "title": "Hồ sơ (cuộn xuống 1)",
+   "note": "",
+   "group": "full",
+   "family": "profile",
+   "clickables": [
+    {
+     "label": "Khởi đầu. Đã mở. Xem thành tựu.",
+     "rect": [
+      96,
+      152,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Nếp đã thành. Đã mở. Xem thành tựu.",
+     "rect": [
+      341,
+      152,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "200 việc. Đã mở. Xem thành tựu.",
+     "rect": [
+      585,
+      152,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Bắt đầu một nếp. Tham gia gói nếp đầu tiên. Xem thành tựu.",
+     "rect": [
+      830,
+      152,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "Về đích. Hoàn thành trọn một gói nếp. Xem thành tựu.",
+     "rect": [
+      96,
+      440,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Cú đêm. Hoàn thành một việc có giờ bắt đầu từ 22:00. Xem thành tựu.",
+     "rect": [
+      341,
+      440,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Chim sớm. Hoàn thành một việc có giờ bắt đầu trước 7:00. Xem thành tựu.",
+     "rect": [
+      585,
+      440,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Quay lại. Hoàn thành một việc sau 3 ngày vắng. Xem thành tựu.",
+     "rect": [
+      830,
+      440,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Nhắc nhở",
+     "rect": [
+      922,
+      1214,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Nút Nếp AI",
+     "rect": [
+      922,
+      1382,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      1508,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      1676,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1844,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      2012,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      2180,
+      954,
+      76
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-2",
+   "title": "Gói nếp: Luyện nói IELTS",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      701,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "IELTS Liz, Khoá học · Đề Speaking theo chủ đề, miễn phí.",
+     "rect": [
+      60,
+      1475,
+      1050,
+      252
+     ]
+    },
+    {
+     "label": "Cambridge IELTS, Sách · Bộ đề thật, luyện theo từng cuốn.",
+     "rect": [
+      60,
+      1757,
+      1050,
+      204
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-3",
+   "title": "Gói nếp: Đọc 1 cuốn sách mỗi tháng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      803,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Atomic Habits – James Clear, Sách · Xây thói quen bằng thay đổi rất nhỏ.",
+     "rect": [
+      60,
+      1577,
+      1050,
+      204
+     ]
+    },
+    {
+     "label": "Đắc Nhân Tâm – Dale Carnegie, Sách · Kỹ năng giao tiếp kinh điển.",
+     "rect": [
+      60,
+      1811,
+      1050,
+      204
+     ]
+    },
+    {
+     "label": "Goodreads, App · Ghi lại sách đã đọc và tìm sách mới.",
+     "rect": [
+      60,
+      2045,
+      1050,
+      55
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-4",
+   "title": "Gói nếp: Học cách học",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      701,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Learning How to Learn (Coursera), Khoá học · Có phụ đề tiếng Việt, học miễn phí.",
+     "rect": [
+      60,
+      1475,
+      1050,
+      312
+     ]
+    },
+    {
+     "label": "Kỹ thuật Pomodoro, App · Dùng chế độ Tập trung trong Nếp.",
+     "rect": [
+      60,
+      1817,
+      1050,
+      204
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-5",
+   "title": "Gói nếp: Lập trình căn bản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      701,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "CS50 (Harvard), Khoá học · Khoá nhập môn miễn phí nổi tiếng nhất.",
+     "rect": [
+      60,
+      1475,
+      1050,
+      252
+     ]
+    },
+    {
+     "label": "freeCodeCamp, Khoá học · Bài tập HTML, CSS, JavaScript có chấm tự động.",
+     "rect": [
+      60,
+      1757,
+      1050,
+      252
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-6",
+   "title": "Gói nếp: Chạy bộ cho người mới",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      803,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Nike Run Club, App · Có bài chạy có hướng dẫn bằng giọng nói.",
+     "rect": [
+      60,
+      1577,
+      1050,
+      252
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-7",
+   "title": "Gói nếp: Giãn cơ buổi sáng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      1050,
+      78
+     ]
+    },
+    {
+     "label": "Chia sẻ gói",
+     "rect": [
+      120,
+      701,
+      248,
+      84
+     ]
+    },
+    {
+     "label": "Yoga With Adriene, Khoá học · Video ngắn trên YouTube cho người mới.",
+     "rect": [
+      60,
+      1475,
+      1050,
+      252
+     ]
+    },
+    {
+     "label": "Bắt đầu gói",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-cam",
+   "title": "Màu nhấn Cam",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-troi",
+   "title": "Màu nhấn Trời",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-hong",
+   "title": "Màu nhấn Hồng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-bacha",
+   "title": "Màu nhấn Bạc hà",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-tim",
+   "title": "Màu nhấn Oải hương",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-accent-chanh",
+   "title": "Màu nhấn Chanh",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      425,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Ăn trưa, 13:00",
+     "rect": [
+      414,
+      452,
+      546,
+      138
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa",
+     "rect": [
+      990,
+      473,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      231,
+      751,
+      150,
+      188
+     ]
+    },
+    {
+     "label": "Đọc sách, 14:00",
+     "rect": [
+      414,
+      775,
+      546,
+      174
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc sách",
+     "rect": [
+      990,
+      799,
+      90,
+      90
+     ]
+    },
+    {
+     "label": "Màu nhấn Chanh",
+     "rect": [
+      60,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Cam",
+     "rect": [
+      238,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Trời",
+     "rect": [
+      416,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Hồng",
+     "rect": [
+      594,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Bạc hà",
+     "rect": [
+      772,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Màu nhấn Oải hương",
+     "rect": [
+      950,
+      1455,
+      160,
+      204
+     ]
+    },
+    {
+     "label": "Đầy đủ",
+     "rect": [
+      72,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Cơ bản",
+     "rect": [
+      418,
+      1851,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối giản",
+     "rect": [
+      764,
+      1851,
+      334,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-template-email",
+   "title": "Tạo việc từ mẫu Trả lời email",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      404,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      416,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Hôm nay 13/12",
+     "rect": [
+      78,
+      830,
+      404,
+      132
+     ]
+    },
+    {
+     "label": "Ngày mai 14/12",
+     "rect": [
+      494,
+      830,
+      423,
+      132
+     ]
+    },
+    {
+     "label": "Chọn ngày khác",
+     "rect": [
+      929,
+      830,
+      163,
+      132
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      78,
+      974,
+      1014,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "09",
+     "rect": [
+      173,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "10",
+     "rect": [
+      173,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "44",
+     "rect": [
+      637,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "45",
+     "rect": [
+      637,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "46",
+     "rect": [
+      637,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Chọn giờ kết thúc",
+     "rect": [
+      713,
+      1955,
+      397,
+      68
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      78,
+      2082,
+      201,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      291,
+      2082,
+      140,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      443,
+      2082,
+      148,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      603,
+      2082,
+      141,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      756,
+      2082,
+      150,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      918,
+      2082,
+      174,
+      132
+     ]
+    },
+    {
+     "label": "Tạo việc",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-template-film",
+   "title": "Tạo việc từ mẫu Xem phim",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      404,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      416,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Hôm nay 13/12",
+     "rect": [
+      78,
+      830,
+      404,
+      132
+     ]
+    },
+    {
+     "label": "Ngày mai 14/12",
+     "rect": [
+      494,
+      830,
+      423,
+      132
+     ]
+    },
+    {
+     "label": "Chọn ngày khác",
+     "rect": [
+      929,
+      830,
+      163,
+      132
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      78,
+      974,
+      1014,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "09",
+     "rect": [
+      173,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "10",
+     "rect": [
+      173,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "44",
+     "rect": [
+      637,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "45",
+     "rect": [
+      637,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "46",
+     "rect": [
+      637,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Chọn giờ kết thúc",
+     "rect": [
+      713,
+      1955,
+      397,
+      68
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      78,
+      2082,
+      201,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      291,
+      2082,
+      140,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      443,
+      2082,
+      148,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      603,
+      2082,
+      141,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      756,
+      2082,
+      150,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      918,
+      2082,
+      174,
+      132
+     ]
+    },
+    {
+     "label": "Tạo việc",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-template-friends",
+   "title": "Tạo việc từ mẫu Gặp bạn bè",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      404,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      416,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Hôm nay 13/12",
+     "rect": [
+      78,
+      830,
+      404,
+      132
+     ]
+    },
+    {
+     "label": "Ngày mai 14/12",
+     "rect": [
+      494,
+      830,
+      423,
+      132
+     ]
+    },
+    {
+     "label": "Chọn ngày khác",
+     "rect": [
+      929,
+      830,
+      163,
+      132
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      78,
+      974,
+      1014,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "09",
+     "rect": [
+      173,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "10",
+     "rect": [
+      173,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "44",
+     "rect": [
+      637,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "45",
+     "rect": [
+      637,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "46",
+     "rect": [
+      637,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Chọn giờ kết thúc",
+     "rect": [
+      713,
+      1955,
+      397,
+      68
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      78,
+      2082,
+      201,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      291,
+      2082,
+      140,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      443,
+      2082,
+      148,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      603,
+      2082,
+      141,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      756,
+      2082,
+      150,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      918,
+      2082,
+      174,
+      132
+     ]
+    },
+    {
+     "label": "Tạo việc",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-week",
+   "title": "Lọc: 7 ngày tới",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      528,
+      139
+     ]
+    },
+    {
+     "label": "Lọc theo nhãn",
+     "rect": [
+      966,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Chuẩn bị bữa trưa mang theo, 20:00 - 20:15, Cá nhân",
+     "rect": [
+      102,
+      743,
+      852,
+      120
+     ]
+    },
+    {
+     "label": "Hoàn thành: Chuẩn bị bữa trưa mang theo",
+     "rect": [
+      990,
+      764,
+      78,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-inbox",
+   "title": "Lọc: hộp chờ",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tìm tác vụ",
+     "rect": [
+      366,
+      181,
+      528,
+      139
+     ]
+    },
+    {
+     "label": "Lọc theo nhãn",
+     "rect": [
+      966,
+      179,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tất cả",
+     "rect": [
+      72,
+      371,
+      218,
+      108
+     ]
+    },
+    {
+     "label": "Hôm nay",
+     "rect": [
+      296,
+      371,
+      266,
+      108
+     ]
+    },
+    {
+     "label": "7 ngày tới",
+     "rect": [
+      568,
+      371,
+      290,
+      108
+     ]
+    },
+    {
+     "label": "Đã qua",
+     "rect": [
+      864,
+      371,
+      234,
+      108
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      1104,
+      371,
+      6,
+      108
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng, Chưa gán ngày, Cá nhân",
+     "rect": [
+      102,
+      743,
+      966,
+      120
+     ]
+    },
+    {
+     "label": "Đọc một chương sách, Chưa gán ngày, Nghỉ ngơi",
+     "rect": [
+      102,
+      938,
+      966,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-task",
+   "title": "Tìm kiếm: mở một việc",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Thao tác khác",
+     "rect": [
+      966,
+      1719,
+      144,
+      126
+     ]
+    },
+    {
+     "label": "Sửa tác vụ",
+     "rect": [
+      60,
+      2070,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Xếp vào lịch",
+     "rect": [
+      60,
+      2268,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-scroll1",
+   "title": "Tổng quan (cuộn xuống 1)",
+   "note": "",
+   "group": "full",
+   "family": "dashboard",
+   "clickables": [
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      205,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      241,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      613,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      649,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      781,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      817,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      949,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      985,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      1117,
+      371,
+      144
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      1369,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      1867,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-inbox",
+   "title": "Tổng quan: mở Hộp chờ",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Thanh toán hóa đơn điện, Từ 12/12 · 20:00",
+     "rect": [
+      108,
+      205,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Thanh toán hóa đơn điện",
+     "rect": [
+      990,
+      241,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đi chợ và dọn nhà, 08:45",
+     "rect": [
+      108,
+      613,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đi chợ và dọn nhà",
+     "rect": [
+      990,
+      649,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Ăn trưa và nghỉ, 12:00",
+     "rect": [
+      108,
+      781,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Ăn trưa và nghỉ",
+     "rect": [
+      990,
+      817,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Dành thời gian cho gia đình, 13:10",
+     "rect": [
+      108,
+      949,
+      834,
+      144
+     ]
+    },
+    {
+     "label": "Hoàn thành: Dành thời gian cho gia đình",
+     "rect": [
+      990,
+      985,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      1117,
+      371,
+      144
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      1369,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng",
+     "rect": [
+      108,
+      1609,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Mua thêm kem đánh răng",
+     "rect": [
+      881,
+      1609,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Đọc một chương sách",
+     "rect": [
+      108,
+      1777,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Đọc một chương sách",
+     "rect": [
+      881,
+      1777,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-scroll2",
+   "title": "Tổng quan (cuộn xuống 2)",
+   "note": "",
+   "group": "full",
+   "family": "dashboard",
+   "clickables": [
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      240,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng",
+     "rect": [
+      108,
+      480,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Mua thêm kem đánh răng",
+     "rect": [
+      881,
+      480,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Đọc một chương sách",
+     "rect": [
+      108,
+      648,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Đọc một chương sách",
+     "rect": [
+      881,
+      648,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "So sánh tuần và tháng",
+     "rect": [
+      60,
+      1735,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "So sánh theo tuần",
+     "rect": [
+      687,
+      1984,
+      171,
+      89
+     ]
+    },
+    {
+     "label": "So sánh theo tháng",
+     "rect": [
+      858,
+      1984,
+      195,
+      89
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-compare",
+   "title": "So sánh tuần và tháng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Xem thêm 6 việc",
+     "rect": [
+      108,
+      143,
+      371,
+      18
+     ]
+    },
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      269,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng",
+     "rect": [
+      108,
+      509,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Mua thêm kem đánh răng",
+     "rect": [
+      881,
+      509,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Đọc một chương sách",
+     "rect": [
+      108,
+      677,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Đọc một chương sách",
+     "rect": [
+      881,
+      677,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      1211,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "So sánh tuần và tháng",
+     "rect": [
+      60,
+      1764,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "So sánh theo tuần",
+     "rect": [
+      687,
+      2013,
+      171,
+      89
+     ]
+    },
+    {
+     "label": "So sánh theo tháng",
+     "rect": [
+      858,
+      2013,
+      195,
+      89
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-task",
+   "title": "Tổng quan: mở việc quá hạn",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Thao tác khác",
+     "rect": [
+      966,
+      1521,
+      144,
+      126
+     ]
+    },
+    {
+     "label": "Bắt đầu tập trung",
+     "rect": [
+      60,
+      1872,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Sửa tác vụ",
+     "rect": [
+      60,
+      2070,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Đánh dấu xong",
+     "rect": [
+      60,
+      2268,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrapped-2",
+   "title": "Nếp Wrapped: trang 2",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      1002,
+      176,
+      168,
+      168
+     ]
+    },
+    {
+     "label": "Bạn chăm nhất với, Công việc, 47g, ít hơn 50% so với tháng trước.",
+     "rect": [
+      0,
+      344,
+      1170,
+      1900
+     ]
+    },
+    {
+     "label": "Tiếp",
+     "rect": [
+      72,
+      2244,
+      1026,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrapped-3",
+   "title": "Nếp Wrapped: trang 3",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      1002,
+      176,
+      168,
+      168
+     ]
+    },
+    {
+     "label": "Ngày đỉnh nhất, Thứ Năm, 03/12 là ngày bạn xong nhiều việc nhất.",
+     "rect": [
+      0,
+      344,
+      1170,
+      1900
+     ]
+    },
+    {
+     "label": "Tiếp",
+     "rect": [
+      72,
+      2244,
+      1026,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrapped-4",
+   "title": "Nếp Wrapped: trang 4",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      1002,
+      176,
+      168,
+      168
+     ]
+    },
+    {
+     "label": "Chuỗi dài nhất, 13 ngày, liên tiếp có việc hoàn thành.",
+     "rect": [
+      0,
+      344,
+      1170,
+      1900
+     ]
+    },
+    {
+     "label": "Tiếp",
+     "rect": [
+      72,
+      2244,
+      1026,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrapped-5",
+   "title": "Nếp Wrapped: trang 5",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      1002,
+      176,
+      168,
+      168
+     ]
+    },
+    {
+     "label": "Huy hiệu mới, 2, Nếp đã thành · 200 việc",
+     "rect": [
+      0,
+      344,
+      1170,
+      1900
+     ]
+    },
+    {
+     "label": "Chia sẻ tổng kết tháng",
+     "rect": [
+      72,
+      2244,
+      1026,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-today",
+   "title": "Nếp AI: Gợi ý hôm nay",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Làm mới cuộc trò chuyện",
+     "rect": [
+      882,
+      491,
+      96,
+      96
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      1008,
+      488,
+      102,
+      102
+     ]
+    },
+    {
+     "label": "Hoàn thành: Mua thêm kem đánh răng",
+     "rect": [
+      102,
+      1305,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đổi giờ Mua thêm kem đánh răng",
+     "rect": [
+      679,
+      1304,
+      389,
+      75
+     ]
+    },
+    {
+     "label": "Hoàn thành: Tập gym",
+     "rect": [
+      102,
+      1461,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đổi giờ Tập gym",
+     "rect": [
+      679,
+      1460,
+      389,
+      75
+     ]
+    },
+    {
+     "label": "Hoàn thành: Nghỉ giải lao",
+     "rect": [
+      102,
+      1617,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đổi giờ Nghỉ giải lao",
+     "rect": [
+      679,
+      1616,
+      389,
+      75
+     ]
+    },
+    {
+     "label": "Hoàn thành: Đọc một chương sách",
+     "rect": [
+      102,
+      1773,
+      72,
+      72
+     ]
+    },
+    {
+     "label": "Đổi giờ Đọc một chương sách",
+     "rect": [
+      679,
+      1772,
+      389,
+      75
+     ]
+    },
+    {
+     "label": "Áp dụng vào lịch (4 việc)",
+     "rect": [
+      102,
+      1905,
+      966,
+      168
+     ]
+    },
+    {
+     "label": "Gợi ý hôm nay",
+     "rect": [
+      60,
+      2163,
+      430,
+      105
+     ]
+    },
+    {
+     "label": "Xếp Hộp chờ",
+     "rect": [
+      514,
+      2163,
+      403,
+      105
+     ]
+    },
+    {
+     "label": "Sắp việc trễ",
+     "rect": [
+      941,
+      2163,
+      169,
+      105
+     ]
+    },
+    {
+     "label": "Nhắn kế hoạch bạn muốn xếp...",
+     "rect": [
+      108,
+      2307,
+      846,
+      113
+     ]
+    },
+    {
+     "label": "Nói kế hoạch",
+     "rect": [
+      984,
+      2310,
+      108,
+      108
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-inbox",
+   "title": "Nếp AI: Xếp Hộp chờ",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Làm mới cuộc trò chuyện",
+     "rect": [
+      882,
+      491,
+      96,
+      96
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      1008,
+      488,
+      102,
+      102
+     ]
+    },
+    {
+     "label": "Gợi ý hôm nay",
+     "rect": [
+      60,
+      1013,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Xếp Hộp chờ",
+     "rect": [
+      597,
+      1013,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Sắp việc trễ",
+     "rect": [
+      60,
+      1247,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Ôn bài + tập gym",
+     "rect": [
+      597,
+      1247,
+      513,
+      210
+     ]
+    },
+    {
+     "label": "Nhắn kế hoạch bạn muốn xếp...",
+     "rect": [
+      108,
+      2307,
+      846,
+      113
+     ]
+    },
+    {
+     "label": "Nói kế hoạch",
+     "rect": [
+      984,
+      2310,
+      108,
+      108
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-late",
+   "title": "Nếp AI: Sắp việc trễ",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Làm mới cuộc trò chuyện",
+     "rect": [
+      882,
+      491,
+      96,
+      96
+     ]
+    },
+    {
+     "label": "Thu gọn",
+     "rect": [
+      1008,
+      488,
+      102,
+      102
+     ]
+    },
+    {
+     "label": "Gợi ý hôm nay",
+     "rect": [
+      60,
+      2163,
+      430,
+      105
+     ]
+    },
+    {
+     "label": "Xếp Hộp chờ",
+     "rect": [
+      514,
+      2163,
+      403,
+      105
+     ]
+    },
+    {
+     "label": "Sắp việc trễ",
+     "rect": [
+      941,
+      2163,
+      169,
+      105
+     ]
+    },
+    {
+     "label": "Nhắn kế hoạch bạn muốn xếp...",
+     "rect": [
+      108,
+      2307,
+      846,
+      113
+     ]
+    },
+    {
+     "label": "Nói kế hoạch",
+     "rect": [
+      984,
+      2310,
+      108,
+      108
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-liked",
+   "title": "Bảng tin: đã thích",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Gói nếp",
+     "rect": [
+      72,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Bảng tin",
+     "rect": [
+      585,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Đăng bài mới",
+     "rect": [
+      60,
+      383,
+      1050,
+      192
+     ]
+    },
+    {
+     "label": "Xem gói Tiếng Anh 15 phút mỗi ngày",
+     "rect": [
+      156,
+      1460,
+      858,
+      144
+     ]
+    },
+    {
+     "label": "Bỏ thích, 39 lượt",
+     "rect": [
+      102,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Bình luận, 2",
+     "rect": [
+      432,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ",
+     "rect": [
+      762,
+      1715,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-compose-pack",
+   "title": "Đăng bài: chọn gói",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Nội dung bài đăng",
+     "rect": [
+      60,
+      428,
+      1050,
+      288
+     ]
+    },
+    {
+     "label": "Ảnh",
+     "rect": [
+      60,
+      746,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Gói",
+     "rect": [
+      600,
+      746,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Tiếng Anh 15 phút mỗi ngày, 30 ngày",
+     "rect": [
+      102,
+      944,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Luyện nói IELTS, 21 ngày",
+     "rect": [
+      102,
+      1088,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Đọc 1 cuốn sách mỗi tháng, 30 ngày",
+     "rect": [
+      102,
+      1232,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Học cách học, 14 ngày",
+     "rect": [
+      102,
+      1376,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Lập trình căn bản, 30 ngày",
+     "rect": [
+      102,
+      1520,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Chạy bộ cho người mới, 28 ngày",
+     "rect": [
+      102,
+      1664,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Giãn cơ buổi sáng, 21 ngày",
+     "rect": [
+      102,
+      1808,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Ngủ sớm, bớt điện thoại, 14 ngày",
+     "rect": [
+      102,
+      1952,
+      966,
+      144
+     ]
+    },
+    {
+     "label": "Đăng",
+     "rect": [
+      60,
+      2132,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      2300,
+      1050,
+      136
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-compose-typed",
+   "title": "Đăng bài: đã nhập",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Nội dung bài đăng",
+     "rect": [
+      60,
+      777,
+      1050,
+      288
+     ]
+    },
+    {
+     "label": "Ảnh",
+     "rect": [
+      60,
+      1095,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Gói",
+     "rect": [
+      600,
+      1095,
+      510,
+      168
+     ]
+    },
+    {
+     "label": "Đăng",
+     "rect": [
+      60,
+      1299,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Hủy",
+     "rect": [
+      60,
+      1467,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Open features menu",
+     "rect": [
+      6,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "Clipboard",
+     "rect": [
+      231,
+      1623,
+      192,
+      132
+     ]
+    },
+    {
+     "label": "Translate",
+     "rect": [
+      489,
+      1623,
+      192,
+      132
+     ]
+    },
+    {
+     "label": "Settings",
+     "rect": [
+      747,
+      1623,
+      192,
+      132
+     ]
+    },
+    {
+     "label": "Use voice typing",
+     "rect": [
+      1038,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "q",
+     "rect": [
+      6,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "w",
+     "rect": [
+      121,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "e",
+     "rect": [
+      236,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "r",
+     "rect": [
+      352,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "t",
+     "rect": [
+      468,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "y",
+     "rect": [
+      584,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "u",
+     "rect": [
+      700,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "i",
+     "rect": [
+      816,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "o",
+     "rect": [
+      932,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "p",
+     "rect": [
+      1048,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "a",
+     "rect": [
+      6,
+      1930,
+      173,
+      151
+     ]
+    },
+    {
+     "label": "s",
+     "rect": [
+      179,
+      1930,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "d",
+     "rect": [
+      294,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "f",
+     "rect": [
+      410,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "g",
+     "rect": [
+      526,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "h",
+     "rect": [
+      642,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "j",
+     "rect": [
+      758,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "k",
+     "rect": [
+      874,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "l",
+     "rect": [
+      990,
+      1930,
+      174,
+      151
+     ]
+    },
+    {
+     "label": "Shift",
+     "rect": [
+      6,
+      2081,
+      173,
+      152
+     ]
+    },
+    {
+     "label": "z",
+     "rect": [
+      179,
+      2081,
+      115,
+      152
+     ]
+    },
+    {
+     "label": "x",
+     "rect": [
+      294,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "c",
+     "rect": [
+      410,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "v",
+     "rect": [
+      526,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "b",
+     "rect": [
+      642,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "n",
+     "rect": [
+      758,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "m",
+     "rect": [
+      874,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "Delete",
+     "rect": [
+      990,
+      2081,
+      174,
+      152
+     ]
+    },
+    {
+     "label": "Symbol keyboard",
+     "rect": [
+      6,
+      2233,
+      173,
+      155
+     ]
+    },
+    {
+     "label": ",",
+     "rect": [
+      179,
+      2233,
+      115,
+      155
+     ]
+    },
+    {
+     "label": "Emoji button",
+     "rect": [
+      294,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Space",
+     "rect": [
+      410,
+      2233,
+      464,
+      155
+     ]
+    },
+    {
+     "label": "Period",
+     "rect": [
+      874,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Enter",
+     "rect": [
+      990,
+      2233,
+      174,
+      155
+     ]
+    },
+    {
+     "label": "Back",
+     "rect": [
+      71,
+      2388,
+      210,
+      144
+     ]
+    },
+    {
+     "label": "Switch input method",
+     "rect": [
+      889,
+      2388,
+      210,
+      144
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-posted",
+   "title": "Bảng tin: bài vừa đăng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Gói nếp",
+     "rect": [
+      72,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Bảng tin",
+     "rect": [
+      585,
+      179,
+      513,
+      144
+     ]
+    },
+    {
+     "label": "Đăng bài mới",
+     "rect": [
+      60,
+      383,
+      1050,
+      192
+     ]
+    },
+    {
+     "label": "Tùy chọn bài viết",
+     "rect": [
+      924,
+      653,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Thích, 0 lượt",
+     "rect": [
+      102,
+      953,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Bình luận, 0",
+     "rect": [
+      432,
+      953,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ",
+     "rect": [
+      762,
+      953,
+      306,
+      144
+     ]
+    },
+    {
+     "label": "Xem gói Tiếng Anh 15 phút mỗi ngày",
+     "rect": [
+      156,
+      2024,
+      858,
+      144
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      1824,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Đã đăng bài",
+     "rect": [
+      96,
+      2064,
+      1002,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-menu",
+   "title": "Menu bài viết",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng menu bài viết",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Sửa bài",
+     "rect": [
+      618,
+      797,
+      408,
+      156
+     ]
+    },
+    {
+     "label": "Xóa bài",
+     "rect": [
+      618,
+      953,
+      408,
+      156
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feed-delete",
+   "title": "Xác nhận xóa bài",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Giữ bài",
+     "rect": [
+      60,
+      2268,
+      513,
+      168
+     ]
+    },
+    {
+     "label": "Xóa bài",
+     "rect": [
+      597,
+      2268,
+      513,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-2",
+   "title": "Huy hiệu: Nếp đã thành",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu 3 ngày liền",
+     "rect": [
+      96,
+      1098,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu Một tuần trọn",
+     "rect": [
+      96,
+      1557,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu Nếp đã thành",
+     "rect": [
+      96,
+      2016,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-3",
+   "title": "Huy hiệu: 200 việc",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu 50 việc",
+     "rect": [
+      96,
+      1557,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Chia sẻ huy hiệu 200 việc",
+     "rect": [
+      96,
+      2016,
+      244,
+      144
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-4",
+   "title": "Huy hiệu: Bắt đầu một nếp",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-5",
+   "title": "Huy hiệu: Về đích",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-6",
+   "title": "Huy hiệu: Cú đêm",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-7",
+   "title": "Huy hiệu: Chim sớm",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-badge-8",
+   "title": "Huy hiệu: Quay lại",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Đã hiểu",
+     "rect": [
+      60,
+      2256,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-reminder-on",
+   "title": "Bật nhắc nhở",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "",
+     "rect": [
+      29,
+      826,
+      1110,
+      949
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      29,
+      826,
+      1110,
+      949
+     ]
+    },
+    {
+     "label": "Allow",
+     "rect": [
+      149,
+      1308,
+      871,
+      168
+     ]
+    },
+    {
+     "label": "Don’t allow",
+     "rect": [
+      149,
+      1488,
+      871,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-ai-off",
+   "title": "Tắt nút Nếp AI",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Khởi đầu. Đã mở. Xem thành tựu.",
+     "rect": [
+      96,
+      152,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Nếp đã thành. Đã mở. Xem thành tựu.",
+     "rect": [
+      341,
+      152,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "200 việc. Đã mở. Xem thành tựu.",
+     "rect": [
+      585,
+      152,
+      245,
+      246
+     ]
+    },
+    {
+     "label": "Bắt đầu một nếp. Tham gia gói nếp đầu tiên. Xem thành tựu.",
+     "rect": [
+      830,
+      152,
+      244,
+      246
+     ]
+    },
+    {
+     "label": "Về đích. Hoàn thành trọn một gói nếp. Xem thành tựu.",
+     "rect": [
+      96,
+      440,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Cú đêm. Hoàn thành một việc có giờ bắt đầu từ 22:00. Xem thành tựu.",
+     "rect": [
+      341,
+      440,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Chim sớm. Hoàn thành một việc có giờ bắt đầu trước 7:00. Xem thành tựu.",
+     "rect": [
+      585,
+      440,
+      245,
+      198
+     ]
+    },
+    {
+     "label": "Quay lại. Hoàn thành một việc sau 3 ngày vắng. Xem thành tựu.",
+     "rect": [
+      830,
+      440,
+      244,
+      198
+     ]
+    },
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      860,
+      334,
+      126
+     ]
+    },
+    {
+     "label": "Nhắc nhở",
+     "rect": [
+      922,
+      1214,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Nút Nếp AI",
+     "rect": [
+      922,
+      1382,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      1508,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      1676,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1844,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      2012,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      2180,
+      954,
+      76
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-scroll2",
+   "title": "Hồ sơ (cuộn xuống 2)",
+   "note": "",
+   "group": "full",
+   "family": "profile",
+   "clickables": [
+    {
+     "label": "Sáng",
+     "rect": [
+      72,
+      143,
+      334,
+      17
+     ]
+    },
+    {
+     "label": "Tối",
+     "rect": [
+      418,
+      143,
+      334,
+      17
+     ]
+    },
+    {
+     "label": "Tự động",
+     "rect": [
+      764,
+      143,
+      334,
+      17
+     ]
+    },
+    {
+     "label": "Nhắc nhở",
+     "rect": [
+      922,
+      388,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Nút Nếp AI",
+     "rect": [
+      922,
+      556,
+      140,
+      81
+     ]
+    },
+    {
+     "label": "Giờ thức dậy, 07:00",
+     "rect": [
+      108,
+      682,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Giờ đi ngủ, 22:30",
+     "rect": [
+      108,
+      850,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Sinh nhật, Chưa đặt",
+     "rect": [
+      108,
+      1018,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Màu nhấn và bố cục",
+     "rect": [
+      108,
+      1186,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tác vụ nhanh",
+     "rect": [
+      108,
+      1354,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Quản lý nhãn, 5",
+     "rect": [
+      108,
+      1522,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Hướng dẫn sử dụng",
+     "rect": [
+      108,
+      1864,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Đăng xuất",
+     "rect": [
+      108,
+      2032,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile-tag-delete",
+   "title": "Xác nhận xoá nhãn",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "HỦY",
+     "rect": [
+      582,
+      1372,
+      192,
+      162
+     ]
+    },
+    {
+     "label": "XOÁ NHÃN",
+     "rect": [
+      774,
+      1372,
+      282,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick-add",
+   "title": "Thêm tác vụ nhanh",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      132,
+      132
+     ]
+    },
+    {
+     "label": "Trả lời email, 15p",
+     "rect": [
+      102,
+      440,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Trả lời email",
+     "rect": [
+      924,
+      464,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Xem phim, 1g 30p",
+     "rect": [
+      102,
+      668,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Xem phim",
+     "rect": [
+      924,
+      692,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Gặp bạn bè, 1g",
+     "rect": [
+      102,
+      896,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Gặp bạn bè",
+     "rect": [
+      924,
+      920,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chạy bộ, 45p",
+     "rect": [
+      102,
+      1124,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Chạy bộ",
+     "rect": [
+      924,
+      1148,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chưa đặt tên, 30p",
+     "rect": [
+      102,
+      1352,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa mẫu chưa đặt tên",
+     "rect": [
+      924,
+      1376,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      102,
+      1544,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tên tác vụ nhanh",
+     "rect": [
+      282,
+      1551,
+      786,
+      129
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      120,
+      2054,
+      221,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      353,
+      2054,
+      161,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      526,
+      2054,
+      168,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      706,
+      2054,
+      161,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      879,
+      2054,
+      171,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      120,
+      2198,
+      930,
+      132
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick-edit",
+   "title": "Sửa tác vụ nhanh",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Quay lại",
+     "rect": [
+      60,
+      179,
+      132,
+      132
+     ]
+    },
+    {
+     "label": "Trả lời email, 15p",
+     "rect": [
+      102,
+      440,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Trả lời email",
+     "rect": [
+      924,
+      464,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      102,
+      632,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Tên tác vụ nhanh",
+     "rect": [
+      282,
+      639,
+      786,
+      129
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      120,
+      1016,
+      221,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      353,
+      1016,
+      161,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      526,
+      1016,
+      168,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      706,
+      1016,
+      161,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      879,
+      1016,
+      171,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      120,
+      1160,
+      930,
+      132
+     ]
+    },
+    {
+     "label": "Màu #E8897F",
+     "rect": [
+      120,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #E9AE5B",
+     "rect": [
+      214,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #6DB892",
+     "rect": [
+      307,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #5DB8C2",
+     "rect": [
+      401,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #7A9FE6",
+     "rect": [
+      495,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #8E8BE0",
+     "rect": [
+      588,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #B48AD8",
+     "rect": [
+      682,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #E28AAE",
+     "rect": [
+      776,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Màu #8B939E",
+     "rect": [
+      869,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Thêm màu",
+     "rect": [
+      963,
+      1550,
+      87,
+      87
+     ]
+    },
+    {
+     "label": "Xem phim, 1g 30p",
+     "rect": [
+      102,
+      1727,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Xem phim",
+     "rect": [
+      924,
+      1751,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Gặp bạn bè, 1g",
+     "rect": [
+      102,
+      1955,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Gặp bạn bè",
+     "rect": [
+      924,
+      1979,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chạy bộ, 45p",
+     "rect": [
+      102,
+      2183,
+      798,
+      192
+     ]
+    },
+    {
+     "label": "Xóa Chạy bộ",
+     "rect": [
+      924,
+      2207,
+      144,
+      144
+     ]
+    },
+    {
+     "label": "Chưa đặt tên, 30p",
+     "rect": [
+      102,
+      2411,
+      798,
+      121
+     ]
+    },
+    {
+     "label": "Xóa mẫu chưa đặt tên",
+     "rect": [
+      924,
+      2435,
+      144,
+      97
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick-delete",
+   "title": "Xóa tác vụ nhanh",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "HỦY",
+     "rect": [
+      608,
+      1372,
+      192,
+      162
+     ]
+    },
+    {
+     "label": "XÓA MẪU",
+     "rect": [
+      800,
+      1372,
+      256,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-basic",
+   "title": "Tạo việc: bố cục Cơ bản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      572,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      584,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Mẫu: Trả lời email",
+     "rect": [
+      60,
+      887,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Mẫu: Xem phim",
+     "rect": [
+      60,
+      1190,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Mẫu: Gặp bạn bè",
+     "rect": [
+      60,
+      1493,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Open features menu",
+     "rect": [
+      6,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      363,
+      1638,
+      444,
+      102
+     ]
+    },
+    {
+     "label": "Use voice typing",
+     "rect": [
+      1038,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "q",
+     "rect": [
+      6,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "w",
+     "rect": [
+      121,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "e",
+     "rect": [
+      236,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "r",
+     "rect": [
+      352,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "t",
+     "rect": [
+      468,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "y",
+     "rect": [
+      584,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "u",
+     "rect": [
+      700,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "i",
+     "rect": [
+      816,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "o",
+     "rect": [
+      932,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "p",
+     "rect": [
+      1048,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "a",
+     "rect": [
+      6,
+      1930,
+      173,
+      151
+     ]
+    },
+    {
+     "label": "s",
+     "rect": [
+      179,
+      1930,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "d",
+     "rect": [
+      294,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "f",
+     "rect": [
+      410,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "g",
+     "rect": [
+      526,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "h",
+     "rect": [
+      642,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "j",
+     "rect": [
+      758,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "k",
+     "rect": [
+      874,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "l",
+     "rect": [
+      990,
+      1930,
+      174,
+      151
+     ]
+    },
+    {
+     "label": "Shift",
+     "rect": [
+      6,
+      2081,
+      173,
+      152
+     ]
+    },
+    {
+     "label": "z",
+     "rect": [
+      179,
+      2081,
+      115,
+      152
+     ]
+    },
+    {
+     "label": "x",
+     "rect": [
+      294,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "c",
+     "rect": [
+      410,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "v",
+     "rect": [
+      526,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "b",
+     "rect": [
+      642,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "n",
+     "rect": [
+      758,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "m",
+     "rect": [
+      874,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "Delete",
+     "rect": [
+      990,
+      2081,
+      174,
+      152
+     ]
+    },
+    {
+     "label": "Symbol keyboard",
+     "rect": [
+      6,
+      2233,
+      173,
+      155
+     ]
+    },
+    {
+     "label": ",",
+     "rect": [
+      179,
+      2233,
+      115,
+      155
+     ]
+    },
+    {
+     "label": "Emoji button",
+     "rect": [
+      294,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Space",
+     "rect": [
+      410,
+      2233,
+      464,
+      155
+     ]
+    },
+    {
+     "label": "Period",
+     "rect": [
+      874,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Next",
+     "rect": [
+      990,
+      2233,
+      174,
+      155
+     ]
+    },
+    {
+     "label": "Back",
+     "rect": [
+      71,
+      2388,
+      210,
+      144
+     ]
+    },
+    {
+     "label": "Switch input method",
+     "rect": [
+      889,
+      2388,
+      210,
+      144
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-form-basic",
+   "title": "Biểu mẫu tạo việc: bố cục Cơ bản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      404,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      416,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Hôm nay 13/12",
+     "rect": [
+      78,
+      830,
+      404,
+      132
+     ]
+    },
+    {
+     "label": "Ngày mai 14/12",
+     "rect": [
+      494,
+      830,
+      423,
+      132
+     ]
+    },
+    {
+     "label": "Chọn ngày khác",
+     "rect": [
+      929,
+      830,
+      163,
+      132
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      78,
+      974,
+      1014,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "09",
+     "rect": [
+      173,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "10",
+     "rect": [
+      173,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "44",
+     "rect": [
+      637,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "45",
+     "rect": [
+      637,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "46",
+     "rect": [
+      637,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Chọn giờ kết thúc",
+     "rect": [
+      713,
+      1955,
+      397,
+      68
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      78,
+      2082,
+      201,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      291,
+      2082,
+      140,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      443,
+      2082,
+      148,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      603,
+      2082,
+      141,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      756,
+      2082,
+      150,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      918,
+      2082,
+      174,
+      132
+     ]
+    },
+    {
+     "label": "Số giờ",
+     "rect": [
+      60,
+      2256,
+      192,
+      6
+     ]
+    },
+    {
+     "label": "Số phút",
+     "rect": [
+      384,
+      2256,
+      192,
+      6
+     ]
+    },
+    {
+     "label": "Tạo việc",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "task-sheet-basic",
+   "title": "Chi tiết việc: bố cục Cơ bản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Thao tác khác",
+     "rect": [
+      966,
+      1545,
+      144,
+      126
+     ]
+    },
+    {
+     "label": "Bắt đầu tập trung",
+     "rect": [
+      60,
+      1872,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Sửa tác vụ",
+     "rect": [
+      60,
+      2070,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Đánh dấu xong",
+     "rect": [
+      60,
+      2268,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-minimal",
+   "title": "Tạo việc: bố cục Tối giản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      572,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      584,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Mẫu: Trả lời email",
+     "rect": [
+      60,
+      887,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Mẫu: Xem phim",
+     "rect": [
+      60,
+      1190,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Mẫu: Gặp bạn bè",
+     "rect": [
+      60,
+      1493,
+      1050,
+      261
+     ]
+    },
+    {
+     "label": "Open features menu",
+     "rect": [
+      6,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "",
+     "rect": [
+      363,
+      1638,
+      444,
+      102
+     ]
+    },
+    {
+     "label": "Use voice typing",
+     "rect": [
+      1038,
+      1623,
+      126,
+      132
+     ]
+    },
+    {
+     "label": "q",
+     "rect": [
+      6,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "w",
+     "rect": [
+      121,
+      1779,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "e",
+     "rect": [
+      236,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "r",
+     "rect": [
+      352,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "t",
+     "rect": [
+      468,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "y",
+     "rect": [
+      584,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "u",
+     "rect": [
+      700,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "i",
+     "rect": [
+      816,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "o",
+     "rect": [
+      932,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "p",
+     "rect": [
+      1048,
+      1779,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "a",
+     "rect": [
+      6,
+      1930,
+      173,
+      151
+     ]
+    },
+    {
+     "label": "s",
+     "rect": [
+      179,
+      1930,
+      115,
+      151
+     ]
+    },
+    {
+     "label": "d",
+     "rect": [
+      294,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "f",
+     "rect": [
+      410,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "g",
+     "rect": [
+      526,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "h",
+     "rect": [
+      642,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "j",
+     "rect": [
+      758,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "k",
+     "rect": [
+      874,
+      1930,
+      116,
+      151
+     ]
+    },
+    {
+     "label": "l",
+     "rect": [
+      990,
+      1930,
+      174,
+      151
+     ]
+    },
+    {
+     "label": "Shift",
+     "rect": [
+      6,
+      2081,
+      173,
+      152
+     ]
+    },
+    {
+     "label": "z",
+     "rect": [
+      179,
+      2081,
+      115,
+      152
+     ]
+    },
+    {
+     "label": "x",
+     "rect": [
+      294,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "c",
+     "rect": [
+      410,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "v",
+     "rect": [
+      526,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "b",
+     "rect": [
+      642,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "n",
+     "rect": [
+      758,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "m",
+     "rect": [
+      874,
+      2081,
+      116,
+      152
+     ]
+    },
+    {
+     "label": "Delete",
+     "rect": [
+      990,
+      2081,
+      174,
+      152
+     ]
+    },
+    {
+     "label": "Symbol keyboard",
+     "rect": [
+      6,
+      2233,
+      173,
+      155
+     ]
+    },
+    {
+     "label": ",",
+     "rect": [
+      179,
+      2233,
+      115,
+      155
+     ]
+    },
+    {
+     "label": "Emoji button",
+     "rect": [
+      294,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Space",
+     "rect": [
+      410,
+      2233,
+      464,
+      155
+     ]
+    },
+    {
+     "label": "Period",
+     "rect": [
+      874,
+      2233,
+      116,
+      155
+     ]
+    },
+    {
+     "label": "Next",
+     "rect": [
+      990,
+      2233,
+      174,
+      155
+     ]
+    },
+    {
+     "label": "Back",
+     "rect": [
+      71,
+      2388,
+      210,
+      144
+     ]
+    },
+    {
+     "label": "Switch input method",
+     "rect": [
+      889,
+      2388,
+      210,
+      144
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-form-minimal",
+   "title": "Biểu mẫu tạo việc: bố cục Tối giản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng form",
+     "rect": [
+      60,
+      244,
+      78,
+      78
+     ]
+    },
+    {
+     "label": "Chọn icon",
+     "rect": [
+      60,
+      404,
+      186,
+      186
+     ]
+    },
+    {
+     "label": "Tên việc",
+     "rect": [
+      294,
+      416,
+      816,
+      162
+     ]
+    },
+    {
+     "label": "Hôm nay 13/12",
+     "rect": [
+      78,
+      830,
+      404,
+      132
+     ]
+    },
+    {
+     "label": "Ngày mai 14/12",
+     "rect": [
+      494,
+      830,
+      423,
+      132
+     ]
+    },
+    {
+     "label": "Chọn ngày khác",
+     "rect": [
+      929,
+      830,
+      163,
+      132
+     ]
+    },
+    {
+     "label": "Hộp chờ",
+     "rect": [
+      78,
+      974,
+      1014,
+      132
+     ]
+    },
+    {
+     "label": "08",
+     "rect": [
+      173,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "09",
+     "rect": [
+      173,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "10",
+     "rect": [
+      173,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "44",
+     "rect": [
+      637,
+      1382,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "45",
+     "rect": [
+      637,
+      1514,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "46",
+     "rect": [
+      637,
+      1646,
+      360,
+      132
+     ]
+    },
+    {
+     "label": "Chọn giờ kết thúc",
+     "rect": [
+      713,
+      1955,
+      397,
+      68
+     ]
+    },
+    {
+     "label": "Không",
+     "rect": [
+      78,
+      2082,
+      201,
+      132
+     ]
+    },
+    {
+     "label": "15p",
+     "rect": [
+      291,
+      2082,
+      140,
+      132
+     ]
+    },
+    {
+     "label": "30p",
+     "rect": [
+      443,
+      2082,
+      148,
+      132
+     ]
+    },
+    {
+     "label": "1g",
+     "rect": [
+      603,
+      2082,
+      141,
+      132
+     ]
+    },
+    {
+     "label": "1,5g",
+     "rect": [
+      756,
+      2082,
+      150,
+      132
+     ]
+    },
+    {
+     "label": "Khác",
+     "rect": [
+      918,
+      2082,
+      174,
+      132
+     ]
+    },
+    {
+     "label": "Số giờ",
+     "rect": [
+      60,
+      2256,
+      192,
+      6
+     ]
+    },
+    {
+     "label": "Số phút",
+     "rect": [
+      384,
+      2256,
+      192,
+      6
+     ]
+    },
+    {
+     "label": "Tạo việc",
+     "rect": [
+      60,
+      2292,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "task-sheet-minimal",
+   "title": "Chi tiết việc: bố cục Tối giản",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Đóng",
+     "rect": [
+      0,
+      0,
+      1170,
+      2532
+     ]
+    },
+    {
+     "label": "Thao tác khác",
+     "rect": [
+      966,
+      1545,
+      144,
+      126
+     ]
+    },
+    {
+     "label": "Bắt đầu tập trung",
+     "rect": [
+      60,
+      1872,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Sửa tác vụ",
+     "rect": [
+      60,
+      2070,
+      1050,
+      168
+     ]
+    },
+    {
+     "label": "Đánh dấu xong",
+     "rect": [
+      60,
+      2268,
+      1050,
+      168
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dash-compare-month",
+   "title": "So sánh theo tháng",
+   "note": "",
+   "group": "full",
+   "family": null,
+   "clickables": [
+    {
+     "label": "Hộp chờ, 2 việc chưa xếp ngày",
+     "rect": [
+      60,
+      240,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mua thêm kem đánh răng",
+     "rect": [
+      108,
+      480,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Mua thêm kem đánh răng",
+     "rect": [
+      881,
+      480,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Đọc một chương sách",
+     "rect": [
+      108,
+      648,
+      725,
+      144
+     ]
+    },
+    {
+     "label": "Xếp lịch Đọc một chương sách",
+     "rect": [
+      881,
+      648,
+      181,
+      144
+     ]
+    },
+    {
+     "label": "Thứ Hai: 9 việc đã xong",
+     "rect": [
+      174,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Ba: 11 việc đã xong",
+     "rect": [
+      300,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Tư: 7 việc đã xong",
+     "rect": [
+      426,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Năm: 0 việc đã xong",
+     "rect": [
+      552,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Sáu: 8 việc đã xong",
+     "rect": [
+      678,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Thứ Bảy: 8 việc đã xong",
+     "rect": [
+      804,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "Chủ Nhật: 1 việc đã xong",
+     "rect": [
+      930,
+      1182,
+      126,
+      384
+     ]
+    },
+    {
+     "label": "So sánh tuần và tháng",
+     "rect": [
+      60,
+      1735,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "So sánh theo tuần",
+     "rect": [
+      687,
+      1984,
+      171,
+      89
+     ]
+    },
+    {
+     "label": "So sánh theo tháng",
+     "rect": [
+      858,
+      1984,
+      195,
+      89
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboard-scroll4",
+   "title": "Tổng quan (cuộn xuống 4)",
+   "note": "",
+   "group": "full",
+   "family": "dashboard",
+   "clickables": [
+    {
+     "label": "So sánh chi tiết",
+     "rect": [
+      108,
+      1522,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Chia sẻ tổng kết",
+     "rect": [
+      108,
+      1720,
+      954,
+      168
+     ]
+    },
+    {
+     "label": "Nếp Wrapped tháng 12",
+     "rect": [
+      60,
+      1972,
+      1050,
+      156
+     ]
+    },
+    {
+     "label": "Mở Nếp AI",
+     "rect": [
+      48,
+      2028,
+      162,
+      162
+     ]
+    },
+    {
+     "label": "Tổng quan",
+     "rect": [
+      36,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Lịch trình",
+     "rect": [
+      256,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Thêm tác vụ",
+     "rect": [
+      475,
+      2298,
+      220,
+      180
+     ]
+    },
+    {
+     "label": "Khám phá",
+     "rect": [
+      695,
+      2298,
+      219,
+      180
+     ]
+    },
+    {
+     "label": "Hồ sơ",
+     "rect": [
+      914,
+      2298,
+      220,
+      180
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "explore",
+   "to": "pack-2",
+   "gesture": "tap",
+   "label": "Luyện nói IELTS",
+   "rect": [
+    603,
+    497,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack-3",
+   "gesture": "tap",
+   "label": "Đọc 1 cuốn sách mỗi tháng",
+   "rect": [
+    60,
+    1076,
+    1050,
+    339
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack-4",
+   "gesture": "tap",
+   "label": "Học cách học",
+   "rect": [
+    60,
+    1589,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack-5",
+   "gesture": "tap",
+   "label": "Lập trình căn bản",
+   "rect": [
+    603,
+    1589,
+    507,
+    405
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack-6",
+   "gesture": "tap",
+   "label": "Chạy bộ cho người mới",
+   "rect": [
+    60,
+    2168,
+    507,
+    88
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "pack-7",
+   "gesture": "tap",
+   "label": "Giãn cơ buổi sáng",
+   "rect": [
+    603,
+    2168,
+    507,
+    88
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1986,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-cam",
+   "gesture": "tap",
+   "label": "Màu nhấn Cam",
+   "rect": [
+    238,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2022,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-troi",
+   "gesture": "tap",
+   "label": "Màu nhấn Trời",
+   "rect": [
+    416,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2009,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-hong",
+   "gesture": "tap",
+   "label": "Màu nhấn Hồng",
+   "rect": [
+    594,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1990,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-bacha",
+   "gesture": "tap",
+   "label": "Màu nhấn Bạc hà",
+   "rect": [
+    772,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1988,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-tim",
+   "gesture": "tap",
+   "label": "Màu nhấn Oải hương",
+   "rect": [
+    950,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2023,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-accent-chanh",
+   "gesture": "tap",
+   "label": "Màu nhấn Chanh",
+   "rect": [
+    60,
+    1455,
+    160,
+    204
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-email",
+   "gesture": "tap",
+   "label": "Mẫu: Trả lời email",
+   "rect": [
+    60,
+    887,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-film",
+   "gesture": "tap",
+   "label": "Mẫu: Xem phim",
+   "rect": [
+    60,
+    1190,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-friends",
+   "gesture": "tap",
+   "label": "Mẫu: Gặp bạn bè",
+   "rect": [
+    60,
+    1493,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-week",
+   "gesture": "tap",
+   "label": "7 ngày tới",
+   "rect": [
+    568,
+    371,
+    290,
+    108
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-inbox",
+   "gesture": "tap",
+   "label": "Hộp chờ",
+   "rect": [
+    1104,
+    371,
+    6,
+    108
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-task",
+   "gesture": "tap",
+   "label": "Đọc một chương sách",
+   "rect": [
+    258,
+    938,
+    720,
+    66
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dash-inbox",
+   "gesture": "tap",
+   "label": "Hộp chờ, ",
+   "rect": [
+    60,
+    1335,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dash-compare",
+   "gesture": "tap",
+   "label": "So sánh tuần và tháng",
+   "rect": [
+    60,
+    1748,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dash-compare",
+   "gesture": "tap",
+   "label": "So sánh tuần và tháng",
+   "rect": [
+    60,
+    1739,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dash-compare",
+   "to": "dash-compare-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare-scroll1",
+   "to": "dash-compare-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare-scroll2",
+   "to": "dash-compare-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare-scroll3",
+   "to": "dash-compare-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare-scroll4",
+   "to": "dash-compare-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dash-compare-scroll5",
+   "to": "dash-compare-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-task",
+   "gesture": "tap",
+   "label": "Thanh toán hóa đơn điện",
+   "rect": [
+    108,
+    1283,
+    834,
+    66
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "wrapped",
+   "gesture": "tap",
+   "label": "Nếp Wrapped",
+   "rect": [
+    60,
+    1978,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "wrapped",
+   "to": "wrapped-2",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-2",
+   "to": "wrapped-3",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-3",
+   "to": "wrapped-4",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-4",
+   "to": "wrapped-5",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-today",
+   "gesture": "tap",
+   "label": "Gợi ý hôm nay",
+   "rect": [
+    60,
+    1013,
+    513,
+    210
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-inbox",
+   "gesture": "tap",
+   "label": "Xếp Hộp chờ",
+   "rect": [
+    514,
+    2163,
+    403,
+    105
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-late",
+   "gesture": "tap",
+   "label": "Sắp việc trễ",
+   "rect": [
+    60,
+    1247,
+    513,
+    210
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-liked",
+   "gesture": "tap",
+   "label": "Thích, ",
+   "rect": [
+    102,
+    1715,
+    306,
+    144
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-compose",
+   "gesture": "tap",
+   "label": "Đăng bài mới",
+   "rect": [
+    60,
+    383,
+    1050,
+    192
+   ]
+  },
+  {
+   "from": "feed-compose",
+   "to": "feed-compose-pack",
+   "gesture": "tap",
+   "label": "Gói",
+   "rect": [
+    600,
+    1884,
+    510,
+    168
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-compose",
+   "gesture": "tap",
+   "label": "Đăng bài mới",
+   "rect": [
+    60,
+    383,
+    1050,
+    192
+   ]
+  },
+  {
+   "from": "feed-compose",
+   "to": "feed-compose-typed",
+   "gesture": "tap",
+   "label": "Nội dung bài đăng",
+   "rect": null
+  },
+  {
+   "from": "feed-compose-typed",
+   "to": "feed-posted",
+   "gesture": "tap",
+   "label": "Đăng",
+   "rect": [
+    60,
+    2160,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "feed-posted",
+   "to": "feed-menu",
+   "gesture": "tap",
+   "label": "Tùy chọn bài viết",
+   "rect": [
+    924,
+    653,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "feed-menu",
+   "to": "feed-delete",
+   "gesture": "tap",
+   "label": "Xóa bài",
+   "rect": [
+    618,
+    953,
+    408,
+    156
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-2",
+   "gesture": "tap",
+   "label": "Nếp đã thành. Đã mở",
+   "rect": [
+    341,
+    1241,
+    244,
+    246
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-3",
+   "gesture": "tap",
+   "label": "200 việc. Đã mở",
+   "rect": [
+    585,
+    1241,
+    245,
+    246
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-4",
+   "gesture": "tap",
+   "label": "Bắt đầu một nếp",
+   "rect": [
+    842,
+    1391,
+    220,
+    96
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-5",
+   "gesture": "tap",
+   "label": "Về đích",
+   "rect": [
+    151,
+    1679,
+    134,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-6",
+   "gesture": "tap",
+   "label": "Cú đêm",
+   "rect": [
+    394,
+    1679,
+    137,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-7",
+   "gesture": "tap",
+   "label": "Chim sớm",
+   "rect": [
+    620,
+    1679,
+    174,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-8",
+   "gesture": "tap",
+   "label": "Quay lại. Hoàn thành",
+   "rect": [
+    830,
+    1529,
+    244,
+    198
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-reminder-on",
+   "gesture": "tap",
+   "label": "Nhắc nhở",
+   "rect": [
+    922,
+    1225,
+    140,
+    81
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-ai-off",
+   "gesture": "tap",
+   "label": "Nút Nếp AI",
+   "rect": [
+    922,
+    1394,
+    140,
+    81
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll2",
+   "to": "profile-tags",
+   "gesture": "tap",
+   "label": "Quản lý nhãn",
+   "rect": [
+    210,
+    1507,
+    690,
+    69
+   ]
+  },
+  {
+   "from": "profile-tags",
+   "to": "profile-tag-delete",
+   "gesture": "tap",
+   "label": "Xoá nhãn Học",
+   "rect": [
+    1050,
+    1353,
+    60,
+    60
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-photo",
+   "gesture": "tap",
+   "label": "Đổi ảnh đại diện",
+   "rect": [
+    423,
+    239,
+    324,
+    324
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2173,
+    954,
+    83
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-add",
+   "gesture": "tap",
+   "label": "Thêm tác vụ nhanh",
+   "rect": [
+    60,
+    1352,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2174,
+    954,
+    82
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-edit",
+   "gesture": "tap",
+   "label": "Trả lời email, ",
+   "rect": [
+    102,
+    440,
+    798,
+    192
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2158,
+    954,
+    98
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-delete",
+   "gesture": "tap",
+   "label": "Xóa Chạy bộ",
+   "rect": [
+    924,
+    1148,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2022,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-basic",
+   "gesture": "tap",
+   "label": "Cơ bản",
+   "rect": [
+    418,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "day-basic",
+   "to": "create-basic",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    465,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "create-basic",
+   "to": "create-form-basic",
+   "gesture": "tap",
+   "label": "Mẫu: Chạy bộ",
+   "rect": [
+    60,
+    1796,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day-basic",
+   "to": "task-sheet-basic",
+   "gesture": "tap",
+   "label": "Ăn trưa và nghỉ",
+   "rect": [
+    60,
+    1180,
+    1050,
+    240
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1991,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-minimal",
+   "gesture": "tap",
+   "label": "Tối giản",
+   "rect": [
+    764,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "day-minimal",
+   "to": "create-minimal",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    465,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "create-minimal",
+   "to": "create-form-minimal",
+   "gesture": "tap",
+   "label": "Mẫu: Chạy bộ",
+   "rect": [
+    60,
+    1796,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day-minimal",
+   "to": "task-sheet-minimal",
+   "gesture": "tap",
+   "label": "Ăn trưa và nghỉ",
+   "rect": [
+    60,
+    1180,
+    1050,
+    240
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2020,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-full",
+   "gesture": "tap",
+   "label": "Đầy đủ",
+   "rect": [
+    72,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-email",
+   "gesture": "tap",
+   "label": "Mẫu: Trả lời email",
+   "rect": [
+    60,
+    887,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-film",
+   "gesture": "tap",
+   "label": "Mẫu: Xem phim",
+   "rect": [
+    60,
+    1190,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-template-friends",
+   "gesture": "tap",
+   "label": "Mẫu: Gặp bạn bè",
+   "rect": [
+    60,
+    1493,
+    1050,
+    261
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "create",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    475,
+    2298,
+    220,
+    180
+   ]
+  },
+  {
+   "from": "create",
+   "to": "create-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll1",
+   "to": "create-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll2",
+   "to": "create-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll3",
+   "to": "create-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll4",
+   "to": "create-scroll5",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "create-scroll5",
+   "to": "create-scroll6",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-week",
+   "gesture": "tap",
+   "label": "7 ngày tới",
+   "rect": [
+    568,
+    371,
+    290,
+    108
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-inbox",
+   "gesture": "tap",
+   "label": "Hộp chờ",
+   "rect": [
+    1104,
+    371,
+    6,
+    108
+   ]
+  },
+  {
+   "from": "day",
+   "to": "search",
+   "gesture": "tap",
+   "label": "Tìm kiếm việc",
+   "rect": [
+    966,
+    185,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "search",
+   "to": "search-task",
+   "gesture": "tap",
+   "label": "Đọc một chương sách",
+   "rect": [
+    258,
+    938,
+    720,
+    66
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dash-inbox",
+   "gesture": "tap",
+   "label": "Hộp chờ, ",
+   "rect": [
+    60,
+    1369,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dash-compare",
+   "gesture": "tap",
+   "label": "So sánh tuần và tháng",
+   "rect": [
+    60,
+    1764,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dash-compare",
+   "gesture": "tap",
+   "label": "So sánh tuần và tháng",
+   "rect": [
+    60,
+    1735,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dash-compare",
+   "to": "dash-compare-month",
+   "gesture": "tap",
+   "label": "Tháng",
+   "rect": [
+    60,
+    1735,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dash-task",
+   "gesture": "tap",
+   "label": "Thanh toán hóa đơn điện",
+   "rect": [
+    108,
+    1283,
+    834,
+    66
+   ]
+  },
+  {
+   "from": "dashboard",
+   "to": "dashboard-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll1",
+   "to": "dashboard-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dashboard-scroll3",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll3",
+   "to": "dashboard-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "dashboard-scroll4",
+   "to": "wrapped",
+   "gesture": "tap",
+   "label": "Nếp Wrapped",
+   "rect": [
+    60,
+    1972,
+    1050,
+    156
+   ]
+  },
+  {
+   "from": "wrapped",
+   "to": "wrapped-2",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-2",
+   "to": "wrapped-3",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-3",
+   "to": "wrapped-4",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "wrapped-4",
+   "to": "wrapped-5",
+   "gesture": "tap",
+   "label": "Tiếp",
+   "rect": [
+    72,
+    2244,
+    1026,
+    168
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-today",
+   "gesture": "tap",
+   "label": "Gợi ý hôm nay",
+   "rect": [
+    60,
+    1013,
+    513,
+    210
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-inbox",
+   "gesture": "tap",
+   "label": "Xếp Hộp chờ",
+   "rect": [
+    514,
+    2163,
+    403,
+    105
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "ai-late",
+   "gesture": "tap",
+   "label": "Sắp việc trễ",
+   "rect": [
+    60,
+    1247,
+    513,
+    210
+   ]
+  },
+  {
+   "from": "day",
+   "to": "ai",
+   "gesture": "tap",
+   "label": "Mở Nếp AI",
+   "rect": [
+    48,
+    2028,
+    162,
+    162
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-liked",
+   "gesture": "tap",
+   "label": "Thích, ",
+   "rect": [
+    102,
+    1715,
+    306,
+    144
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-compose",
+   "gesture": "tap",
+   "label": "Đăng bài mới",
+   "rect": [
+    60,
+    383,
+    1050,
+    192
+   ]
+  },
+  {
+   "from": "feed-compose",
+   "to": "feed-compose-pack",
+   "gesture": "tap",
+   "label": "Gói",
+   "rect": [
+    600,
+    1884,
+    510,
+    168
+   ]
+  },
+  {
+   "from": "explore",
+   "to": "feed",
+   "gesture": "tap",
+   "label": "Bảng tin",
+   "rect": [
+    585,
+    179,
+    513,
+    144
+   ]
+  },
+  {
+   "from": "feed",
+   "to": "feed-compose",
+   "gesture": "tap",
+   "label": "Đăng bài mới",
+   "rect": [
+    60,
+    383,
+    1050,
+    192
+   ]
+  },
+  {
+   "from": "feed-compose",
+   "to": "feed-compose-typed",
+   "gesture": "tap",
+   "label": "Nội dung bài đăng",
+   "rect": null
+  },
+  {
+   "from": "feed-compose-typed",
+   "to": "feed-posted",
+   "gesture": "tap",
+   "label": "Đăng",
+   "rect": [
+    60,
+    1299,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "feed-posted",
+   "to": "feed-menu",
+   "gesture": "tap",
+   "label": "Tùy chọn bài viết",
+   "rect": [
+    924,
+    653,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "feed-menu",
+   "to": "feed-delete",
+   "gesture": "tap",
+   "label": "Xóa bài",
+   "rect": [
+    618,
+    953,
+    408,
+    156
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-2",
+   "gesture": "tap",
+   "label": "Nếp đã thành. Đã mở",
+   "rect": [
+    341,
+    1241,
+    244,
+    246
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-3",
+   "gesture": "tap",
+   "label": "200 việc. Đã mở",
+   "rect": [
+    585,
+    1241,
+    245,
+    246
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-4",
+   "gesture": "tap",
+   "label": "Bắt đầu một nếp",
+   "rect": [
+    842,
+    1391,
+    220,
+    96
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-5",
+   "gesture": "tap",
+   "label": "Về đích",
+   "rect": [
+    151,
+    1679,
+    134,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-6",
+   "gesture": "tap",
+   "label": "Cú đêm",
+   "rect": [
+    394,
+    1679,
+    137,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-7",
+   "gesture": "tap",
+   "label": "Chim sớm",
+   "rect": [
+    620,
+    1679,
+    174,
+    48
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-badge-8",
+   "gesture": "tap",
+   "label": "Quay lại. Hoàn thành",
+   "rect": [
+    830,
+    1529,
+    244,
+    198
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-reminder-on",
+   "gesture": "tap",
+   "label": "Nhắc nhở",
+   "rect": [
+    922,
+    1240,
+    140,
+    81
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-ai-off",
+   "gesture": "tap",
+   "label": "Nút Nếp AI",
+   "rect": [
+    922,
+    1382,
+    140,
+    81
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll2",
+   "to": "profile-tags",
+   "gesture": "tap",
+   "label": "Quản lý nhãn",
+   "rect": [
+    210,
+    1507,
+    690,
+    69
+   ]
+  },
+  {
+   "from": "profile-tags",
+   "to": "profile-tag-delete",
+   "gesture": "tap",
+   "label": "Xoá nhãn Học",
+   "rect": [
+    1050,
+    1353,
+    60,
+    60
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-photo",
+   "gesture": "tap",
+   "label": "Đổi ảnh đại diện",
+   "rect": [
+    423,
+    239,
+    324,
+    324
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2177,
+    954,
+    79
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-add",
+   "gesture": "tap",
+   "label": "Thêm tác vụ nhanh",
+   "rect": [
+    60,
+    1352,
+    1050,
+    168
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2176,
+    954,
+    80
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-edit",
+   "gesture": "tap",
+   "label": "Trả lời email, ",
+   "rect": [
+    102,
+    440,
+    798,
+    192
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "quick-tasks",
+   "gesture": "tap",
+   "label": "Tác vụ nhanh",
+   "rect": [
+    108,
+    2161,
+    954,
+    95
+   ]
+  },
+  {
+   "from": "quick-tasks",
+   "to": "quick-delete",
+   "gesture": "tap",
+   "label": "Xóa Chạy bộ",
+   "rect": [
+    924,
+    1148,
+    144,
+    144
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2019,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-basic",
+   "gesture": "tap",
+   "label": "Cơ bản",
+   "rect": [
+    418,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "day-basic",
+   "to": "create-basic",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    465,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    2012,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-minimal",
+   "gesture": "tap",
+   "label": "Tối giản",
+   "rect": [
+    764,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "day-minimal",
+   "to": "create-minimal",
+   "gesture": "tap",
+   "label": "Thêm tác vụ",
+   "rect": [
+    465,
+    2290,
+    240,
+    190
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "profile-scroll1",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll1",
+   "to": "profile-scroll2",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  },
+  {
+   "from": "profile-scroll2",
+   "to": "custom",
+   "gesture": "tap",
+   "label": "Màu nhấn và bố cục",
+   "rect": [
+    108,
+    1186,
+    954,
+    168
+   ]
+  },
+  {
+   "from": "custom",
+   "to": "custom-full",
+   "gesture": "tap",
+   "label": "Đầy đủ",
+   "rect": [
+    72,
+    1851,
+    334,
+    126
+   ]
+  },
+  {
+   "from": "dashboard-scroll2",
+   "to": "dashboard-scroll4",
+   "gesture": "swipe-up",
+   "label": "nội dung",
+   "rect": [
+    60,
+    1500,
+    1050,
+    600
+   ]
+  }
+ ]
+}

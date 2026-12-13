@@ -21,7 +21,7 @@ def run(r):
     r.tap("Đăng nhập bằng email")
     r.at("auth-login", "Quên mật khẩu?")
     r.tap("Dùng thử không cần tài khoản")
-    r.at("onboard-wake", "Giờ thức dậy")
+    r.shot("onboard-wake", "Onboarding: giờ thức dậy", "Giờ thức dậy", "Bước 1 trong 3.")
     r.link("Bỏ qua thiết lập", "tour-01")
     r.act("Tiếp tục", "onboard-sleep")
     r.shot("onboard-sleep", "Onboarding: giờ đi ngủ", "Giờ đi ngủ", "Bước 2 trong 3.")
