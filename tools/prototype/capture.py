@@ -399,6 +399,11 @@ def build_manifest():
     for sid, screen in screens.items():
         if sid.startswith("onboard-"):  # the auth flow reaches step 1 first, but all three belong together
             screen["group"] = "onboard"
+        if sid.startswith("custom-accent-"):  # next to the customization screen they belong to
+            screen["group"] = "social"
+    order = ["chanh", "cam", "troi", "hong", "bacha", "tim"]  # as the app lists the accent colours
+    for name in order:
+        screens[f"custom-accent-{name}"] = screens.pop(f"custom-accent-{name}")
     # A state variant (same family) behaves like its siblings: copy their links onto what it also shows.
     # Then every clickable element must be linked or have a stated reason.
     families = {sid: screen.pop("family", None) for sid, screen in screens.items()}
