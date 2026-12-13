@@ -242,6 +242,7 @@ $('#theme').onclick = (e) => {
   }
 };
 $('#hints').onchange = (e) => $('#board').classList.toggle('hints', e.target.checked);
+$('#links').onchange = (e) => $('#wires').classList.toggle('off', !e.target.checked);
 $('#fit').onclick = () => { select(null); fit(0, 0, ...size); };
 $('#close').onclick = () => select(null);
 
