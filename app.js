@@ -29,6 +29,7 @@ function family(id) {
   if (a === 'auth') return ['login', 'forgot', 'register'].includes(b) ? `auth-${b}` : 'auth';
   if (['basic', 'minimal', 'full'].includes(b)) return 'layout';
   if (a === 'dash' || a === 'wrapped') return 'dashboard';
+  if (a === 'ai') return 'ai';
   if (id.startsWith('day-calendar')) return 'calendar';
   return a;
 }
