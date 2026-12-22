@@ -65,7 +65,7 @@ export function Timeline({
         <View style={st.emptyMark}>
           <Icon name="calendar" size={30} color={t.onAccent} />
         </View>
-        <Txt v="h2">Không có tác vụ</Txt>
+        <Txt v="h2">Không có việc</Txt>
       </View>
     );
   }
@@ -412,6 +412,7 @@ export function TaskRow({
               {running && onFocus && preview === null && (
                 <Press
                   onPress={() => onFocus(task)}
+                  hitSlop={{ top: 6, bottom: 6 }}
                   style={[st.focusChip, { backgroundColor: textFill(task.color) }]}
                   accessibilityRole="button"
                   accessibilityLabel={`Tập trung vào ${task.title}, còn ${fmtDur(end - now)}`}>
@@ -460,7 +461,7 @@ const useSt = makeStyles((t) => ({
   },
   slide: { flex: 1, flexDirection: 'row', alignItems: 'flex-start', backgroundColor: t.surface },
   content: { flex: 1, paddingLeft: 4, paddingTop: 2, minHeight: BUBBLE, justifyContent: 'center', gap: 6 },
-  contentPress: { gap: 2, minHeight: BUBBLE - 4, justifyContent: 'center' },
+  contentPress: { gap: 2, minHeight: BUBBLE - 2, justifyContent: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   title: { fontSize: 18, lineHeight: 23 },
   titleDone: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
@@ -470,7 +471,7 @@ const useSt = makeStyles((t) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    height: 30,
+    height: 36,
     paddingHorizontal: 12,
     borderRadius: R.full,
   },

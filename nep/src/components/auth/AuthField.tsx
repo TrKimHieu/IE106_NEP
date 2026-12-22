@@ -7,8 +7,8 @@ import { Icon } from '@/components/Icon';
 import { Press, Txt } from '@/components/ui';
 import { R, makeStyles, useTheme } from '@/lib/theme';
 
-/** Labelled input with its error right under it (sign-in, sign-up, password reset). */
-export function AuthField({ label, error, ...input }: TextInputProps & { label: string; error?: string }) {
+/** Labelled input; a neutral hint sits under it until an error (red, with an icon) takes its place. */
+export function AuthField({ label, error, hint, ...input }: TextInputProps & { label: string; error?: string; hint?: string }) {
   const t = useTheme();
   const st = useSt();
   const secret = !!input.secureTextEntry;
@@ -34,11 +34,16 @@ export function AuthField({ label, error, ...input }: TextInputProps & { label: 
           </Press>
         )}
       </View>
-      {!!error && (
-        <Txt v="caption" color={t.danger} accessibilityLiveRegion="polite">
-          {error}
-        </Txt>
-      )}
+      {error ? (
+        <View style={st.error}>
+          <Icon name="error" size={16} color={t.danger} />
+          <Txt v="caption" color={t.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+            {error}
+          </Txt>
+        </View>
+      ) : hint ? (
+        <Txt v="caption">{hint}</Txt>
+      ) : null}
     </View>
   );
 }
@@ -53,6 +58,7 @@ const useSt = makeStyles((t) => ({
     fontSize: 16,
     color: t.text,
   },
+  error: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   secret: { paddingRight: 64 },
   reveal: { position: 'absolute', right: 4, top: 0, bottom: 0, width: 56, alignItems: 'center', justifyContent: 'center' },
 }));

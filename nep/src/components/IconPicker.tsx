@@ -37,18 +37,18 @@ export function IconPicker({
   return (
     <Sheet visible={visible} onClose={onClose} style={{ height: '85%' }}>
       <Txt v="h1" style={{ marginBottom: 12 }}>
-        Chọn icon
+        Chọn biểu tượng
       </Txt>
       <View style={st.search}>
         <Icon name="search" size={18} color={t.sub} />
         <Input
           value={q}
           onChangeText={setQ}
-          placeholder="Tìm icon"
+          placeholder="Tìm biểu tượng"
           placeholderTextColor={t.sub}
           focusFill="bare" style={st.input}
           autoCorrect={false}
-          accessibilityLabel="Tìm icon"
+          accessibilityLabel="Tìm biểu tượng"
         />
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 30 }}>
@@ -81,7 +81,7 @@ export function IconPicker({
         ))}
         {!groups.length && (
           <Txt v="sub" style={{ textAlign: 'center', marginTop: 40 }}>
-            Không có icon phù hợp.
+            Không có biểu tượng phù hợp.
           </Txt>
         )}
       </ScrollView>

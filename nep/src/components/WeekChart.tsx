@@ -58,8 +58,8 @@ export function WeekChart({ tasks }: { tasks: Task[] }) {
               accessibilityHint="Mở tóm tắt ngày"
               accessibilityLabel={`${WEEKDAYS_LONG[i]}: ${future ? 'chưa tới' : `${v} việc đã xong`}`}>
               <View style={st.barArea}>
-                {/* Every non-empty day carries its number; the selected one also labels zero or future. */}
-                {(selected || v > 0) && <Text style={[st.value, !selected && { color: t.sub }]}>{future ? '-' : v}</Text>}
+                {/* Every past day carries its number, zero included; a selected future day shows a dash. */}
+                {(selected || !future) && <Text style={[st.value, !selected && { color: t.sub }]}>{future ? '-' : v}</Text>}
                 {v > 0 && <View style={[st.bar, { height: h, backgroundColor: selected ? t.accent : t.accentSoft }]} />}
                 {v === 0 && !future && <View style={[st.stub, { backgroundColor: markColor(t.faint, t.surface) }]} />}
               </View>

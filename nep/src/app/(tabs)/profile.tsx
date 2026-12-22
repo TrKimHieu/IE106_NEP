@@ -1,17 +1,17 @@
 import { Input } from '@/components/Input';
 import { useTour, useTourTarget } from '@/components/tour/session';
-import { STEPS, type TourTargetId } from '@/components/tour/steps';
+import { STEPS } from '@/components/tour/steps';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Alert, Platform, ScrollView, Switch, Text, View, type ScrollViewInstance } from 'react-native';
+import { Platform, ScrollView, Switch, Text, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
 import { useFeedback } from '@/components/Feedback';
 import { Icon, type IconName } from '@/components/Icon';
 import { TimeWheel } from '@/components/TimeWheel';
-import { Button, Press, Selection, Sheet, Txt } from '@/components/ui';
+import { Button, Press, Selection, Sheet, Txt, touchBox } from '@/components/ui';
 import { FALLBACK_TAG, tagCounts } from '@/lib/tags';
 import { badgeProgress, type Badge, type BadgeProgress } from '@/lib/badges';
 import { BadgeGrid } from '@/components/BadgeGrid';
@@ -35,28 +35,28 @@ const MODES: { key: ThemeMode; label: string }[] = [
 ];
 
 
-function Row({ icon, label, value, onPress, right, last, tourTarget }: { tourTarget?: TourTargetId; icon: IconName; label: string; value?: string; onPress?: () => void; right?: ReactNode; last?: boolean }) {
+function Row({ icon, label, value, onPress, right, last, danger, checked }: { danger?: boolean; icon: IconName; label: string; value?: string; onPress: () => void; right?: ReactNode; last?: boolean; checked?: boolean }) {
   const t = useTheme();
   const st = useSt();
+  const isSwitch = checked !== undefined;
   return (
-    <>
-      {/* Rows with their own control (a switch) are plain views, not a disabled button around it. */}
-      {onPress ? (
-        <Press tourTarget={tourTarget} onPress={onPress} style={[st.row, !last && st.rowLine]} accessibilityRole="button">
-          <Icon name={icon} size={20} color={t.text} />
-          <Txt style={{ flex: 1 }}>{label}</Txt>
-          {value != null && <Txt v="mono">{value}</Txt>}
-          {right ?? <Icon name="chevronRight" size={18} color={t.sub} />}
-        </Press>
-      ) : (
-        <View style={[st.row, !last && st.rowLine]}>
-          <Icon name={icon} size={20} color={t.text} />
-          <Txt style={{ flex: 1 }}>{label}</Txt>
-          {value != null && <Txt v="mono">{value}</Txt>}
-          {right}
+    <Press onPress={onPress} style={[st.row, !last && st.rowLine]} accessibilityRole={isSwitch ? 'switch' : 'button'}
+      accessibilityLabel={isSwitch ? label : undefined} aria-checked={checked}>
+      <Icon name={icon} size={20} color={danger ? t.danger : t.text} />
+      <Txt style={{ flex: 1 }} color={danger ? t.danger : undefined}>{label}</Txt>
+      {value != null && <Txt v="mono">{value}</Txt>}
+      {isSwitch ? (
+        // The whole row is the touch target; the switch only shows the state.
+        <View pointerEvents="none" aria-hidden importantForAccessibility="no-hide-descendants">
+          <Switch value={checked} trackColor={{ true: t.accentStrong, false: t.sub }} thumbColor="#FFFFFF"
+            // Android adds vertical margin to Switch, which pushed it above the row's centre line.
+            style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }} />
         </View>
-      )}
-    </>
+      ) : right === undefined ? (
+        // The chevron promises another screen; rows that act in place pass `right={null}`.
+        <Icon name="chevronRight" size={18} color={t.sub} />
+      ) : right}
+    </Press>
   );
 }
 
@@ -85,16 +85,14 @@ export default function ProfileScreen() {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const tour = useTour();
   const focused = useIsFocused();
-  const badgesTarget = useTourTarget('profile.badges');
-  const badgesY = useRef(0);
+  const guideTarget = useTourTarget('profile.guide');
   const getTourTarget = tour?.getTarget;
-  const target = tour?.run && STEPS[tour.run.index].target[0];
+  const target = tour?.run && STEPS[tour.run.index].target;
   useEffect(() => {
-    if (!focused || (target !== 'profile.badges' && target !== 'profile.guide')) return;
+    if (!focused || target !== 'profile.guide') return;
     const reveal = () => {
       const node = Platform.OS === 'web' ? getTourTarget?.(target) as unknown as HTMLElement | undefined : undefined;
       if (node?.scrollIntoView) node.scrollIntoView({ block: 'center', inline: 'nearest' });
-      else if (target === 'profile.badges') scrollRef.current?.scrollTo({ y: Math.max(0, badgesY.current - 40), animated: false });
       else scrollRef.current?.scrollToEnd({ animated: false });
     };
     const frame = requestAnimationFrame(reveal);
@@ -116,7 +114,7 @@ export default function ProfileScreen() {
     const perm =
       source === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert('Cần cấp quyền', source === 'camera' ? 'Hãy cho phép Nếp dùng camera.' : 'Hãy cho phép Nếp truy cập thư viện ảnh.');
+      toast({ message: source === 'camera' ? 'Hãy cho phép Nếp dùng camera.' : 'Hãy cho phép Nếp truy cập thư viện ảnh.', icon: 'camera' });
       return;
     }
     // Small square JPEG kept as a data: URI, so it persists in storage and works on web too.
@@ -163,7 +161,7 @@ export default function ProfileScreen() {
           {[
             { n: completed, l: 'lần hoàn thành' },
             { n: days, l: 'ngày liên tục' },
-            { n: tasks.length, l: 'tác vụ đang có' },
+            { n: tasks.length, l: 'việc đang có' },
           ].map((s, i) => (
             <View key={s.l} style={[st.statBox, i > 0 && st.statLine]}>
               <Txt v="number" style={{ fontSize: 26, lineHeight: 30 }}>
@@ -174,14 +172,9 @@ export default function ProfileScreen() {
           ))}
         </View>
 
-        <View ref={badgesTarget} collapsable={false} onLayout={(event) => {
-          badgesY.current = event.nativeEvent.layout.y;
-          if (target === 'profile.badges') scrollRef.current?.scrollTo({ y: Math.max(0, badgesY.current - 40), animated: false });
-        }}>
-          <Txt v="label" color={t.sub} style={st.groupTitle}>
-            Thành tựu · {badges.filter(({ current }) => current.state.done).length}/{badges.length}
-          </Txt>
-        </View>
+        <Txt v="label" color={t.sub} style={st.groupTitle}>
+          Thành tựu · {badges.filter(({ current }) => current.state.done).length}/{badges.length}
+        </Txt>
         <BadgeGrid groups={badges} onOpen={setBadgeInfo} />
 
         <Txt v="label" color={t.sub} style={st.groupTitle}>
@@ -206,32 +199,14 @@ export default function ProfileScreen() {
           <Row
             icon="bell"
             label="Nhắc nhở"
-            right={
-              <Switch
-                value={settings.notifications}
-                onValueChange={async (v) => dispatch({ type: 'settings', patch: { notifications: v && (await askReminderPermission()) } })}
-                // Both track states must stand out from the row in light and dark, or the thumb looks cut off.
-                trackColor={{ true: t.accent, false: t.sub }}
-                thumbColor="#FFFFFF"
-                // Android adds vertical margin to Switch, which pushed it above the row's centre line.
-                style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }}
-                accessibilityLabel="Nhắc nhở"
-              />
-            }
+            checked={settings.notifications}
+            onPress={async () => dispatch({ type: 'settings', patch: { notifications: !settings.notifications && (await askReminderPermission()) } })}
           />
           <Row
             icon="sparkles"
             label="Nút Nếp AI"
-            right={
-              <Switch
-                value={settings.aiAssistant !== false}
-                onValueChange={(v) => dispatch({ type: 'settings', patch: { aiAssistant: v } })}
-                trackColor={{ true: t.accent, false: t.sub }}
-                thumbColor="#FFFFFF"
-                style={{ alignSelf: 'center', marginVertical: Platform.OS === 'android' ? -6 : 0 }}
-                accessibilityLabel="Nút Nếp AI"
-              />
-            }
+            checked={settings.aiAssistant !== false}
+            onPress={() => dispatch({ type: 'settings', patch: { aiAssistant: settings.aiAssistant === false } })}
           />
           {/* Each wheel opens right under its own row: one shared editor below both read as editing bedtime. */}
           {(['wake', 'sleep'] as const).map((k) => (
@@ -241,6 +216,7 @@ export default function ProfileScreen() {
                 label={k === 'wake' ? 'Giờ thức dậy' : 'Giờ đi ngủ'}
                 value={fmtTime(settings[k])}
                 onPress={() => setEditingTime(editingTime === k ? null : k)}
+                right={<Icon name={editingTime === k ? 'chevronUp' : 'chevronDown'} size={18} color={t.sub} />}
               />
               {editingTime === k && (
                 <View
@@ -274,12 +250,16 @@ export default function ProfileScreen() {
           Dữ liệu
         </Txt>
         <View style={st.group}>
-          <Row tourTarget="profile.guide" icon="info" label="Hướng dẫn sử dụng" onPress={() => router.push('/guide')} />
+          <View ref={guideTarget} collapsable={false}>
+            <Row icon="info" label="Hướng dẫn sử dụng" onPress={() => router.push('/guide')} />
+          </View>
           <Row
-            icon="lock"
+            icon="logout"
             label="Đăng xuất"
+            danger
+            right={null}
             onPress={() =>
-              confirmBase('Đăng xuất?', 'Dữ liệu vẫn được giữ trên máy này.', () => { dispatch({ type: 'logout' }); router.replace('/welcome'); }, 'Đăng xuất')
+              confirmBase('Đăng xuất?', 'Dữ liệu vẫn được giữ trên máy này.', () => { dispatch({ type: 'logout' }); router.replace('/login'); }, 'Đăng xuất')
             }
             last
           />
@@ -399,7 +379,7 @@ export default function ProfileScreen() {
           onPress={() => { dispatch({ type: 'settings', patch: { birthday: parseBirthday(draftBirthday)! } }); setSheet(null); }}
         />
         {settings.birthday && (
-          <Button label="Xoá sinh nhật" variant="danger" style={{ marginTop: 10 }} onPress={() => confirmBase(
+          <Button label="Xóa sinh nhật" variant="danger" style={{ marginTop: 10 }} onPress={() => confirmBase(
             'Xóa ngày sinh?', 'Lịch tháng sẽ bỏ dấu sinh nhật.', () => {
               dispatch({ type: 'settings', patch: { birthday: undefined } });
               setSheet(null);
@@ -410,13 +390,13 @@ export default function ProfileScreen() {
       </Sheet>
 
       <ShareSheet
-        card={badgeShare && { title: `Huy hiệu: ${badgeShare.title}`, lines: [badgeShare.note, 'Mở khoá trên Nếp'] }}
+        card={badgeShare && { title: `Huy hiệu: ${badgeShare.title}`, lines: [badgeShare.note, 'Mở khóa trên Nếp'] }}
         text={badgeShare ? `Mình vừa mở huy hiệu "${badgeShare.title}" trên Nếp.` : ''}
         onClose={() => setBadgeShare(null)}
       />
       <Sheet visible={sheet === 'tags'} onClose={() => setSheet(null)} scroll>
         <Txt v="h1" style={st.sheetTitle}>Nhãn</Txt>
-        <Txt v="caption" style={{ marginBottom: 8 }}>Xoá nhãn sẽ chuyển các việc sang {`"${FALLBACK_TAG}"`}.</Txt>
+        <Txt v="caption" style={{ marginBottom: 8 }}>Xóa nhãn sẽ chuyển các việc sang {`"${FALLBACK_TAG}"`}.</Txt>
         {tagCounts(tasks, settings.tags).map(({ tag, count }) => (
           <View key={tag} style={st.tagRow}>
             {/* The fallback tag cannot be renamed: plain text, not a field that ignores typing. */}
@@ -435,10 +415,10 @@ export default function ProfileScreen() {
             )}
             <Txt v="mono">{count}</Txt>
             {tag !== FALLBACK_TAG && (
-              <Press hitSlop={10} onPress={() => confirmBase(`Xoá nhãn "${tag}"?`, count ? `${count} việc của nhãn này sẽ chuyển sang "${FALLBACK_TAG}".` : 'Nhãn này chưa có việc nào.', () => {
+              <Press style={touchBox(20)} onPress={() => confirmBase(`Xóa nhãn "${tag}"?`, count ? `${count} việc của nhãn này sẽ chuyển sang "${FALLBACK_TAG}".` : 'Nhãn này chưa có việc nào.', () => {
                 dispatch({ type: 'deleteTag', name: tag });
                 toast({ message: `Đã xóa nhãn ${tag}`, icon: 'trash' });
-              }, 'Xoá nhãn')} accessibilityRole="button" accessibilityLabel={`Xoá nhãn ${tag}`}>
+              }, 'Xóa nhãn')} accessibilityRole="button" accessibilityLabel={`Xóa nhãn ${tag}`}>
                 <Icon name="trash" size={20} color={t.danger} />
               </Press>
             )}
@@ -522,7 +502,7 @@ const useSt = makeStyles((t) => ({
   statLine: { borderLeftWidth: 1, borderLeftColor: t.line },
   groupTitle: { marginTop: 28, marginBottom: 10, marginLeft: 4 },
   segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.control, padding: 4, gap: 4 },
-  segItem: { flex: 1, height: 42, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },
+  segItem: { flex: 1, height: 48, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
   group: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },

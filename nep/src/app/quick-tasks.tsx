@@ -66,7 +66,7 @@ export default function QuickTasks() {
               {open === i && (
                 <View style={{ gap: 4, paddingBottom: 12 }}>
                   <View style={st.titleRow}>
-                    <Press style={st.iconBtn} onPress={() => setIconFor(i)} accessibilityLabel="Chọn icon">
+                    <Press style={st.iconBtn} onPress={() => setIconFor(i)} accessibilityLabel="Chọn biểu tượng">
                       <Icon name={q.icon} size={24} color={ink} />
                     </Press>
                     <Input value={q.title} onChangeText={(v) => patch(i, { title: v })} placeholder="Tên" placeholderTextColor={t.sub}
@@ -98,7 +98,7 @@ const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
   column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 20 },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
-  back: { width: 44, height: 44, borderRadius: 22, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
+  back: { width: 48, height: 48, borderRadius: 24, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   scroll: { gap: 12, paddingBottom: 40 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },

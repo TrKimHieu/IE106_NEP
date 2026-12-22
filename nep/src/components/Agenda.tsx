@@ -1,12 +1,11 @@
-import { useTour, useTourTarget } from './tour/session';
-import { STEPS } from './tour/steps';
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Platform, Text, View, type ScrollViewInstance } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { countedOn, isDone } from '@/store';
 import { completionProgress } from '@/lib/taskSchedule';
 import type { Task } from '@/store/types';
+import { tuckBubble } from '@/lib/tuckBubble';
 import { F, R, makeStyles, markColor, onAccent, useTheme } from '@/lib/theme';
 import { WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, dateKey, durationSummary, fmtDateLong, fmtDur, fmtTime, parseKey, todayKey, weekdayIndex } from '@/lib/time';
 
@@ -82,30 +81,12 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
     }),
     [monday, tasks],
   );
-  const tour = useTour();
-  const target = tour?.run && STEPS[tour.run.index].target[0];
-  const barsTarget = useTourTarget('calendar.weekProgress');
-  const tasksTarget = useTourTarget('calendar.weekTasks');
-  const scroll = useRef<ScrollViewInstance>(null);
-  const taskGroupY = useRef(0);
-  const getTourTarget = tour?.getTarget;
-  useEffect(() => {
-    if (target !== 'calendar.weekTasks') return;
-    const reveal = () => {
-      const node = Platform.OS === 'web' ? getTourTarget?.('calendar.weekTasks') as unknown as HTMLElement | undefined : undefined;
-      if (node?.scrollIntoView) node.scrollIntoView({ block: 'center', inline: 'nearest' });
-      else scroll.current?.scrollTo({ y: taskGroupY.current, animated: false });
-    };
-    const frame = requestAnimationFrame(reveal);
-    const settle = setTimeout(reveal, 180);
-    return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
-  }, [getTourTarget, target]);
   const total = days.reduce((n, d) => n + d.total, 0);
   const done = days.reduce((n, d) => n + d.done, 0);
   const estimate = durationSummary(days.flatMap((d) => d.items));
 
   return (
-    <ScrollView ref={scroll} contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView onScroll={tuckBubble} scrollEventThrottle={64} contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
       <View style={st.summary}>
         <Txt v="sub">
           {done}/{total} việc xong
@@ -113,7 +94,7 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
         {!!estimate && <Txt v="sub">{estimate}</Txt>}
       </View>
 
-      <View ref={barsTarget} collapsable={false} style={st.bars}>
+      <View style={st.bars}>
         {days.map((d, i) => {
           const isToday = d.key === today;
           return (
@@ -135,8 +116,7 @@ export function WeekView({ monday, tasks, onOpen, onToggle, onDay }: { monday: s
         const date = parseKey(d.key);
         const isToday = d.key === today;
         return (
-          <View key={d.key} ref={isToday ? tasksTarget : undefined} collapsable={false} style={st.day}
-            onLayout={isToday ? (event) => { taskGroupY.current = event.nativeEvent.layout.y; } : undefined}>
+          <View key={d.key} style={st.day}>
             <Press
               style={st.dayHead}
               onPress={() => onDay(d.key)}
@@ -176,7 +156,6 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
   const t = useTheme();
   const st = useSt();
   const today = todayKey();
-  const monthTarget = useTourTarget('calendar.monthGrid');
   const sel = parseKey(selected);
   const year = sel.getFullYear();
   const month = sel.getMonth();
@@ -198,7 +177,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
   const items = byDay.get(selected) ?? [];
 
   return (
-    <ScrollView contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView onScroll={tuckBubble} scrollEventThrottle={64} contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
       <View style={st.summary}>
         <Txt v="sub">
           {done}/{total} việc xong
@@ -211,7 +190,7 @@ export function MonthView({ selected, onSelect, tasks, onOpen, onToggle, onDay, 
         </Txt>
       </View>
 
-      <View ref={monthTarget} collapsable={false} style={st.grid}>
+      <View style={st.grid}>
         <View style={st.gridRow}>
           {WEEKDAYS_SHORT.map((d) => (
             <Text key={d} style={st.dow}>
@@ -306,11 +285,11 @@ const useSt = makeStyles((t) => ({
   list: { marginTop: 6, marginLeft: 52, backgroundColor: t.bg, borderRadius: R.control + 4, paddingHorizontal: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
   rowLine: { borderTopWidth: 1, borderTopColor: t.line },
-  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40 },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   time: { width: 42 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   done: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
-  openBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 40, paddingHorizontal: 14, borderRadius: R.full, backgroundColor: t.chip },
+  openBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 48, paddingHorizontal: 14, borderRadius: R.full, backgroundColor: t.chip },
   empty: { marginTop: 8 },
 
   grid: { marginTop: 14 },

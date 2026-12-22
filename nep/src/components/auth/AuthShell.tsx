@@ -21,8 +21,7 @@ export function AuthShell({
 }: {
   /** Mascot above the title. */
   hero?: ReactNode;
-  /** Left out on the welcome screen, where the mascot does the talking and the content sits mid-screen. */
-  title?: string;
+  title: string;
   sub?: string;
   /** Small line above the title, e.g. "Bước 1/3". */
   eyebrow?: string;
@@ -38,11 +37,11 @@ export function AuthShell({
         contentContainerStyle={[st.scroll, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <View style={[st.column, !title && st.centered]}>
+        <View style={st.column}>
           {(onBack || eyebrow) && (
             <View style={st.top}>
               {onBack ? (
-                <Press onPress={onBack} hitSlop={12} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
+                <Press onPress={onBack} style={st.back} accessibilityRole="button" accessibilityLabel="Quay lại">
                   <Icon name="chevronLeft" size={24} color={t.text} />
                 </Press>
               ) : (
@@ -58,11 +57,9 @@ export function AuthShell({
 
           {hero && <View style={st.hero}>{hero}</View>}
 
-          {title && (
-            <Txt v="display" accessibilityRole="header">
-              {title}
-            </Txt>
-          )}
+          <Txt v="display" accessibilityRole="header">
+            {title}
+          </Txt>
           {sub && (
             <Txt v="sub" style={st.sub}>
               {sub}
@@ -83,7 +80,7 @@ export function AuthAlt({ text, action, onPress }: { text: string; action: strin
   return (
     <View style={st.alt}>
       <Txt v="sub">{text}</Txt>
-      <Press onPress={onPress} hitSlop={8} accessibilityRole="link" accessibilityLabel={action}>
+      <Press onPress={onPress} style={st.altAction} accessibilityRole="link" accessibilityLabel={action}>
         <Txt v="label" color={t.accentText}>
           {action}
         </Txt>
@@ -96,10 +93,10 @@ const useSt = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.bg },
   scroll: { flexGrow: 1, paddingHorizontal: 24 },
   column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', flexGrow: 1 },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginBottom: 8 },
-  back: { width: 44, height: 44, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', marginLeft: -10 },
-  centered: { justifyContent: 'center' },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, marginBottom: 8 },
+  back: { width: 48, height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center', marginLeft: -10 },
   hero: { alignItems: 'center', paddingTop: 4, paddingBottom: 22 },
   sub: { marginTop: 6, marginBottom: 22 },
-  alt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10 },
+  alt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  altAction: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 4 },
 }));

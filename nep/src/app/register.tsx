@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { AuthField } from '@/components/auth/AuthField';
 import { AuthAlt, AuthShell } from '@/components/auth/AuthShell';
 import { Button } from '@/components/ui';
-import { signupErrors } from '@/lib/authForm';
+import { PASSWORD_MIN, signupErrors } from '@/lib/authForm';
 import { useEnterApp } from '@/lib/authSession';
 import { makeStyles } from '@/lib/theme';
 
@@ -26,7 +26,7 @@ export default function RegisterScreen() {
 
   return (
     <AuthShell
-      onBack={() => router.replace('/welcome')}
+      onBack={() => router.replace('/login')}
       title="Tạo tài khoản"
       sub="Bắt đầu xây nếp sống của bạn.">
       <AuthField label="Tên" value={form.name} onChangeText={set('name')} placeholder="Tên hiển thị" autoComplete="name" error={errors.name} />
@@ -44,7 +44,8 @@ export default function RegisterScreen() {
         label="Mật khẩu"
         value={form.password}
         onChangeText={set('password')}
-        placeholder="Từ 6 ký tự"
+        placeholder="Tạo mật khẩu"
+        hint={`Cần ít nhất ${PASSWORD_MIN} ký tự`}
         secureTextEntry
         autoComplete="new-password"
         error={errors.password}
@@ -53,7 +54,7 @@ export default function RegisterScreen() {
         label="Nhập lại mật khẩu"
         value={form.confirm}
         onChangeText={set('confirm')}
-        placeholder="Nhập lại mật khẩu"
+        placeholder="Gõ lại mật khẩu ở trên"
         secureTextEntry
         autoComplete="new-password"
         error={errors.confirm}

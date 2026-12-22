@@ -1,7 +1,4 @@
 import { Input } from '@/components/Input';
-import { useTour, useTourTarget } from '@/components/tour/session';
-import { Spotlight } from '@/components/tour/Spotlight';
-import { STEPS, type TourTargetId } from '@/components/tour/steps';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, ScrollView, Text, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
@@ -15,7 +12,7 @@ import { useFeedback } from '@/components/Feedback';
 import { confirm } from '@/lib/confirm';
 import { IconPicker } from '@/components/IconPicker';
 import { ColorRow, DateChips, DurationPicker, ReminderPicker, RepeatPicker, StartClock, TagPicker } from '@/components/task-editor/FormPickers';
-import { Button, Press, SectionTitle, Sheet, SubtaskMark, Txt } from '@/components/ui';
+import { Button, Press, SectionTitle, Sheet, SubtaskMark, Txt, touchBox } from '@/components/ui';
 import { useKeyboardHeight } from '@/lib/keyboard';
 import { editFuture, editOccurrence } from '@/lib/series';
 import { validateTaskDraft } from '@/lib/taskDraft';
@@ -41,10 +38,6 @@ function guessIcon(title: string): IconName | null {
 }
 
 export default function TaskEditor() {
-  const tour = useTour();
-  const [practicing] = useState(() => !!tour?.run);
-  const titleTarget = useTourTarget('task.name');
-  const target = tour?.run && STEPS[tour.run.index].target[0];
   const t = useTheme();
   const st = useSt();
   const p = useLocalSearchParams<{ id?: string; date?: string; inbox?: string; schedule?: string }>();
@@ -66,11 +59,11 @@ export default function TaskEditor() {
   const [tag, setTag] = useState(existing?.tag ?? 'Cá nhân');
   const [seriesPatch, setSeriesPatch] = useState<(Partial<Task> & { date: string | null }) | null>(null);
   const [date, setDate] = useState<string | null>(
-    scheduling ? baseDate : existing ? existing.date : practicing || p.inbox === '1' ? null : baseDate,
+    scheduling ? baseDate : existing ? existing.date : p.inbox === '1' ? null : baseDate,
   );
   const [dateTouched, setDateTouched] = useState(false);
   const [start, setStart] = useState<number | null>(
-    existing ? existing.start : practicing ? null : nextSlot(baseDate === todayKey() ? nowMinutes() : 9 * 60),
+    existing ? existing.start : nextSlot(baseDate === todayKey() ? nowMinutes() : 9 * 60),
   );
   const [duration, setDuration] = useState(existing?.duration ?? 15);
   const [repeat, setRepeat] = useState<Task['repeat']>(existing?.repeat ?? 'none');
@@ -87,26 +80,6 @@ export default function TaskEditor() {
     return tasksOn(tasks, date).filter((o) => o.id !== existing?.id && o.start! < end && start < o.start! + Math.max(o.duration, 1));
   }, [tasks, date, start, duration, existing?.id]);
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const positions = useRef<Partial<Record<TourTargetId, number>>>({});
-  const clockTarget = useTourTarget('task.clock');
-  const repeatTarget = useTourTarget('task.repeat');
-  const tagsTarget = useTourTarget('task.tags');
-  const colorTarget = useTourTarget('task.color');
-  const detailsTarget = useTourTarget('task.details');
-  const getTourTarget = tour?.getTarget;
-  useEffect(() => {
-    if (!target) return;
-    const reveal = () => {
-      const y = positions.current[target];
-      if (y === undefined) return;
-      const node = Platform.OS === 'web' ? getTourTarget?.(target) as unknown as HTMLElement | undefined : undefined;
-      if (node?.scrollIntoView) node.scrollIntoView({ block: 'center', inline: 'nearest' });
-      else scrollRef.current?.scrollTo({ y, animated: false });
-    };
-    const frame = requestAnimationFrame(reveal);
-    const settle = setTimeout(reveal, 180);
-    return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
-  }, [getTourTarget, target]);
   const revealRepeat = useRef(false);
   const addSub = () => {
     if (!newSub.trim()) return;
@@ -124,8 +97,8 @@ export default function TaskEditor() {
   const saving = useRef(false);
   const [baseline] = useState(() => JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, remindBefore, notes, subtasks }));
   const dirty = !!newSub.trim() || baseline !== JSON.stringify({ title, icon, color, tag, date, start, duration, repeat, repeatDays, remindBefore, notes, subtasks });
-  const leave = () => { if (practicing) return; if (router.canGoBack()) router.back(); else router.replace('/'); };
-  usePreventRemove(dirty && !saved && !discarding && !practicing, ({ repeat }) => setDiscardAction({ repeat }));
+  const leave = () => { if (router.canGoBack()) router.back(); else router.replace('/'); };
+  usePreventRemove(dirty && !saved && !discarding, ({ repeat }) => setDiscardAction({ repeat }));
   useEffect(() => { if (saved) { if (router.canGoBack()) router.back(); else router.replace('/'); } }, [saved]);
 
   // autoFocus fires before the modal transition ends on Android, so focus a bit later.
@@ -186,7 +159,7 @@ export default function TaskEditor() {
     else dispatch({ type: 'add', task: { id: uid(), doneDates: [], ...(value as Omit<Task, 'id' | 'doneDates'>) } });
     const savedDate = scope === 'all' ? value.date : occurrence;
     const day = savedDate && `${fmtDateLong(savedDate)} (${fmtDate(savedDate).slice(0, 5)})`;
-    if (!practicing) toast({
+    toast({
       message: existing
         ? day ? `Đã cập nhật việc ${scope === 'future' ? 'từ' : 'cho'} ${day}` : 'Đã cập nhật việc trong Hộp chờ'
         : day ? `Đã lưu vào ${day}` : 'Đã lưu vào Hộp chờ',
@@ -222,11 +195,11 @@ export default function TaskEditor() {
 
   return (
     // Taps that no control takes (empty space, labels) put the keyboard away.
-    <View style={[st.root, { paddingTop: topPad }]} onStartShouldSetResponder={() => { if (!practicing) Keyboard.dismiss(); return false; }}>
+    <View style={[st.root, { paddingTop: topPad }]} onStartShouldSetResponder={() => { Keyboard.dismiss(); return false; }}>
       <GestureDetector gesture={pullDown}>
       <View style={st.top}>
         <View style={[st.grabber, { backgroundColor: t.line }]} />
-        <Press onPress={leave} hitSlop={12} accessibilityRole="button" accessibilityLabel="Đóng form">
+        <Press onPress={leave} style={touchBox(26)} accessibilityRole="button" accessibilityLabel="Đóng form">
           <Icon name="close" size={26} color={t.text} />
         </Press>
         <Text style={st.heading}>
@@ -239,8 +212,8 @@ export default function TaskEditor() {
       <View style={st.titleWrap}>
         {step === 'what' && <SectionTitle>Tên</SectionTitle>}
 
-        <View ref={titleTarget} collapsable={false} style={[st.titleRow, step === 'form' && { marginTop: 10 }]}>
-          <Press style={st.iconBtn} onPress={() => setSheet('icon')} accessibilityLabel="Chọn icon">
+        <View style={[st.titleRow, step === 'form' && { marginTop: 10 }]}>
+          <Press style={st.iconBtn} onPress={() => setSheet('icon')} accessibilityLabel="Chọn biểu tượng">
             <Icon name={icon} size={30} color={ink} />
           </Press>
           <Input
@@ -253,14 +226,13 @@ export default function TaskEditor() {
             style={[st.titleInput, { borderBottomColor: ink }]}
             underlineColorAndroid="transparent"
             ref={titleRef}
-            editable={!practicing || target === 'task.name'}
             returnKeyType="next"
-            onSubmitEditing={() => { if (hasTitle && (!practicing || target === 'task.name')) { Keyboard.dismiss(); setStep('form'); tour?.advance('task.next'); } }}
+            onSubmitEditing={() => { if (hasTitle) { Keyboard.dismiss(); setStep('form'); } }}
           />
         </View>
         {!hasTitle && (
           <Txt v="sub" accessibilityLiveRegion="polite" style={st.titleHint}>
-            {step === 'what' ? 'Nhập tên tác vụ để tiếp tục.' : 'Nhập tên tác vụ để lưu.'}
+            {step === 'what' ? 'Nhập tên việc để tiếp tục.' : 'Nhập tên việc để lưu.'}
           </Txt>
         )}
       </View>
@@ -303,12 +275,11 @@ export default function TaskEditor() {
             {!isAnchor && (
               <>
                 <SectionTitle>Ngày</SectionTitle>
-                <View onLayout={(e) => { const y = e.nativeEvent.layout.y; positions.current['task.inbox'] = y; positions.current['task.returnToday'] = y; positions.current['task.pickDate'] = y; }}>
+                <View>
                   <DateChips date={date} color={color} onChange={(d) => {
                   setDate(d);
                   setDateTouched(true);
-                  if (practicing && d === null) setStart(null);
-                  if (!practicing && d !== null && start === null) setStart(nextSlot(d === todayKey() ? nowMinutes() : 9 * 60));
+                  if (d !== null && start === null) setStart(nextSlot(d === todayKey() ? nowMinutes() : 9 * 60));
                 }} />
                 </View>
               </>
@@ -318,13 +289,11 @@ export default function TaskEditor() {
               <>
                 <SectionTitle right={start !== null && <Text style={[st.range, { color: ink }]}>{fmtRange(start, duration)}</Text>}>Giờ bắt đầu</SectionTitle>
                 {start === null ? (
-                  <Press accessibilityRole="button" tourTarget="task.setTime" onPress={() => setStart(nextSlot(date === todayKey() ? nowMinutes() : 9 * 60))} style={st.addTime}>
+                  <Press accessibilityRole="button" onPress={() => setStart(nextSlot(date === todayKey() ? nowMinutes() : 9 * 60))} style={st.addTime}>
                     <Text style={[st.inboxText, { color: ink }]}>+ Đặt giờ</Text>
                   </Press>
                 ) : (
-                  <View ref={clockTarget} collapsable={false} onLayout={(e) => { positions.current['task.clock'] = e.nativeEvent.layout.y; }}>
-                    <StartClock tourPractice={target === 'task.clock'} value={start} color={color} onChange={(fn) => setStart((v) => (typeof fn === 'function' ? fn(v ?? 0) : fn))} />
-                  </View>
+                  <StartClock value={start} color={color} onChange={(fn) => setStart((v) => (typeof fn === 'function' ? fn(v ?? 0) : fn))} />
                 )}
                 {clashes.length > 0 && (
                   <Text accessibilityRole="alert" style={[st.warn, { color: t.danger }]}>
@@ -335,7 +304,7 @@ export default function TaskEditor() {
             )}
 
             <SectionTitle right={!inInbox && start !== null && (
-              <Press onPress={() => setByEnd((v) => !v)} hitSlop={10} accessibilityRole="button">
+              <Press onPress={() => setByEnd((v) => !v)} style={{ minHeight: 48, marginVertical: -12, justifyContent: 'center' }} accessibilityRole="button">
                 <Text style={[st.range, { color: ink }]}>{byEnd ? 'Chọn thời lượng' : 'Chọn giờ kết thúc'}</Text>
               </Press>
             )}>{byEnd && start !== null && !inInbox ? 'Giờ kết thúc' : 'Thời lượng'}</SectionTitle>
@@ -348,7 +317,6 @@ export default function TaskEditor() {
               })} />
             ) : (
               <View onLayout={({ nativeEvent: { layout } }) => {
-                positions.current['task.duration'] = layout.y;
                 if (!revealRepeat.current) return;
                 revealRepeat.current = false;
                 scrollRef.current?.scrollTo({ y: layout.y, animated: true });
@@ -365,7 +333,7 @@ export default function TaskEditor() {
             {!inInbox && !isAnchor && (
               <>
                 <SectionTitle>Lặp lại</SectionTitle>
-                <View ref={repeatTarget} collapsable={false} onLayout={(e) => { positions.current['task.repeat'] = e.nativeEvent.layout.y; }}>
+                <View>
                   <RepeatPicker repeat={repeat} days={repeatDays} date={date!} color={color}
                   onChange={(r, d) => { setRepeat(r); setRepeatDays(d); }} /></View>
               </>
@@ -379,23 +347,23 @@ export default function TaskEditor() {
             )}
 
             <SectionTitle>Nhãn</SectionTitle>
-            <View ref={tagsTarget} collapsable={false} onLayout={(e) => { positions.current['task.tags'] = e.nativeEvent.layout.y; }}>
+            <View>
               <TagPicker value={tag} tags={settings.tags} color={color} onChange={setTag} onAdd={(name) => dispatch({ type: 'addTag', name })} />
             </View>
 
             <SectionTitle>Màu</SectionTitle>
-            <View ref={colorTarget} collapsable={false} onLayout={(e) => { positions.current['task.color'] = e.nativeEvent.layout.y; }}>
+            <View>
               <ColorRow value={color} onChange={setColor} />
             </View>
 
-            <View ref={detailsTarget} collapsable={false} onLayout={(e) => { positions.current['task.details'] = e.nativeEvent.layout.y; }}>
+            <View>
               <SectionTitle>Việc con</SectionTitle>
               <View style={st.details}>
                 {subtasks.map((s) => (
                   <View key={s.id} style={st.subRow}>
                     <Press
                       onPress={() => setSubtasks((xs) => xs.map((x) => (x.id === s.id ? { ...x, done: !x.done } : x)))}
-                      hitSlop={12}
+                      style={touchBox(24)}
                       accessibilityRole="checkbox"
                       accessibilityLabel={s.title}
                       accessibilityState={{ checked: s.done }}>
@@ -405,7 +373,7 @@ export default function TaskEditor() {
                   <Press onPress={() => confirm(`Xóa việc con “${s.title}”?`, 'Việc con sẽ được bỏ khỏi bản nháp.', () => {
                     setSubtasks((xs) => xs.filter((x) => x.id !== s.id));
                     toast({ message: 'Đã xóa việc con', icon: 'trash' });
-                  }, 'Xóa việc con')} hitSlop={15} accessibilityRole="button" accessibilityLabel={`Xóa việc con ${s.title}`}>
+                  }, 'Xóa việc con')} style={touchBox(18)} accessibilityRole="button" accessibilityLabel={`Xóa việc con ${s.title}`}>
                     <Icon name="trash" size={18} color={t.danger} />
                     </Press>
                   </View>
@@ -426,7 +394,7 @@ export default function TaskEditor() {
                     onSubmitEditing={addSub}
                   />
                   {!!newSub.trim() && (
-                    <Press onPress={addSub} hitSlop={10} style={[st.addSub, { backgroundColor: textFill(color) }]} accessibilityRole="button" accessibilityLabel="Thêm việc con này">
+                    <Press onPress={addSub} style={[st.addSub, { backgroundColor: textFill(color) }]} accessibilityRole="button" accessibilityLabel="Thêm việc con này">
                       <Text style={[st.inboxText, { color: onAccent(textFill(color)) }]}>Thêm</Text>
                     </Press>
                   )}
@@ -461,12 +429,12 @@ export default function TaskEditor() {
       <View style={[st.footer, { paddingBottom: Platform.OS === 'ios' && kb > 0 ? kb + 16 : Math.max(insets.bottom, 14) }]}>
         {error && <Text accessibilityRole="alert" style={{ color: t.danger, marginBottom: 8 }}>{error}</Text>}
         {step === 'what' ? (
-          <Button tourTarget="task.next" label="Tiếp tục" color={color} onPress={() => { Keyboard.dismiss(); setStep('form'); }} disabled={!hasTitle} />
+          <Button label="Tiếp tục" color={color} onPress={() => { Keyboard.dismiss(); setStep('form'); }} disabled={!hasTitle} />
         ) : (
           <Button
             label={mode === 'edit' ? 'Cập nhật' : mode === 'schedule' ? 'Thêm vào lịch' : 'Tạo việc'}
             color={color}
-            tourTarget="task.save" tourManual onPress={save}
+            onPress={save}
             disabled={!hasTitle || saved}
           />
         )}
@@ -483,7 +451,6 @@ export default function TaskEditor() {
         <Button label="Tiếp tục sửa" color={color} onPress={() => setDiscardAction(null)} />
         <Button label="Bỏ thay đổi" variant="ghost" onPress={() => { const action = discardAction; setDiscardAction(null); setDiscarding(true); action?.repeat(); }} />
       </Sheet>
-      <Spotlight surface="/task" />
       <IconPicker
         visible={sheet === 'icon'}
         value={icon}
@@ -507,7 +474,7 @@ const useSt = makeStyles((t) => ({
   scroll: { paddingHorizontal: 20 },
   titleWrap: { paddingHorizontal: 20, paddingBottom: 8, backgroundColor: t.bg },
   titleHint: { marginTop: 8 },
-  addSub: { minHeight: 34, paddingHorizontal: 14, borderRadius: 17, justifyContent: 'center' },
+  addSub: { minHeight: 48, paddingHorizontal: 14, borderRadius: 24, justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   iconBtn: { width: 62, height: 62, borderRadius: R.control, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   titleInput: { flex: 1, minWidth: 0, fontSize: 24, fontFamily: F.bold, borderBottomWidth: 1.5, paddingHorizontal: 14, paddingVertical: 8 },
@@ -519,7 +486,7 @@ const useSt = makeStyles((t) => ({
   editQuick: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, marginTop: 4 },
   inboxRow: { flexDirection: 'row', gap: 12 },
   inboxText: { fontSize: 16, fontFamily: F.bold },
-  addTime: { justifyContent: 'center', paddingHorizontal: 16, height: 46, borderRadius: 23, backgroundColor: t.chip },
+  addTime: { justifyContent: 'center', paddingHorizontal: 16, height: 48, borderRadius: 24, backgroundColor: t.chip },
   details: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 16, paddingVertical: 4 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50, borderBottomWidth: 1, borderBottomColor: t.line },
   subText: { flex: 1, fontFamily: F.regular, fontSize: 16, color: t.text },

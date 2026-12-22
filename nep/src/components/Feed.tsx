@@ -14,7 +14,8 @@ import { useFeedback } from '@/components/Feedback';
 import { Icon } from '@/components/Icon';
 import { PostComposer } from '@/components/PostComposer';
 import { ShareCard } from '@/components/ShareCard';
-import { Button, Press, Sheet, Txt } from '@/components/ui';
+import { Press, Txt } from '@/components/ui';
+import { confirm } from '@/lib/confirm';
 import { feedPosts, type FeedPost } from '@/lib/feed';
 import { TOPIC_COLOR } from '@/lib/packColor';
 import { EASE_OUT, haptic, layoutAnim, TIMING } from '@/lib/motion';
@@ -60,7 +61,6 @@ function PostCard({ p, onEdit }: { p: FeedPost; onEdit: (post: Post) => void }) 
   const st = useSt();
   const t = useTheme();
   const [open, setOpen] = useState(false);
-  const [deleting, setDeleting] = useState(false);
   // Window position of the kebab while its popup is open.
   const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
   const kebab = useRef<ComponentRef<typeof View>>(null);
@@ -85,7 +85,6 @@ function PostCard({ p, onEdit }: { p: FeedPost; onEdit: (post: Post) => void }) 
     const post = settings.posts?.[index];
     if (!post) return;
     const interactions = settings.postState?.[p.id];
-    setDeleting(false);
     dispatch({ type: 'deletePost', id: p.id });
     toast({ message: 'Đã xóa bài viết', icon: 'trash', color: t.danger,
       action: { label: 'Hoàn tác', run: () => dispatch({ type: 'restorePost', post, index, interactions }) } });
@@ -209,19 +208,11 @@ function PostCard({ p, onEdit }: { p: FeedPost; onEdit: (post: Post) => void }) 
           <Press style={st.menuItem} accessibilityRole="button" onPress={() => { setMenu(null); onEdit(p); }}>
             <Icon name="pencil" size={20} color={t.text} /><Txt v="label">Sửa bài</Txt>
           </Press>
-          <Press style={[st.menuItem, st.menuLine]} accessibilityRole="button" onPress={() => { setMenu(null); setDeleting(true); }}>
+          <Press style={[st.menuItem, st.menuLine]} accessibilityRole="button" onPress={() => { setMenu(null); confirm('Xóa bài viết?', 'Bài sẽ biến mất khỏi Bảng tin.', remove, 'Xóa bài'); }}>
             <Icon name="trash" size={20} color={t.danger} /><Txt v="label" color={t.danger}>Xóa bài</Txt>
           </Press>
         </Animated.View>
       </Modal>}
-      {p.own && deleting && <Sheet visible onClose={() => setDeleting(false)}>
-        <Txt v="h2" accessibilityRole="header">Xóa bài viết?</Txt>
-        <Txt v="sub" style={st.deleteSummary} numberOfLines={2}>{p.text || pack?.title || p.card?.title || 'Bài có ảnh đính kèm'}</Txt>
-        <View style={st.menu}>
-          <Button label="Giữ bài" variant="ghost" style={st.grow} onPress={() => setDeleting(false)} />
-          <Button label="Xóa bài" variant="danger" style={st.grow} onPress={remove} />
-        </View>
-      </Sheet>}
     </Animated.View>
   );
 }
@@ -233,11 +224,9 @@ const useSt = makeStyles((t) => ({
   grow: { flex: 1, minWidth: 0 },
   post: { backgroundColor: t.surface, borderRadius: R.card, padding: 14, gap: 10 },
   more: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  menu: { flexDirection: 'row', gap: 8, backgroundColor: t.chip, borderRadius: R.control },
   popup: { position: 'absolute', minWidth: 164, backgroundColor: t.raised, borderRadius: R.control, paddingHorizontal: 14, elevation: 6, boxShadow: '0 5px 20px #0003' },
   menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 },
   menuLine: { borderTopWidth: 1, borderTopColor: t.line },
-  deleteSummary: { marginTop: 8, marginBottom: 14 },
   packFooter: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 4, minHeight: 48 },
   commentHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },

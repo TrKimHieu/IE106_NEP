@@ -4,7 +4,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { Button, Press, Sheet, Txt } from '@/components/ui';
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { R, makeStyles, useTheme } from '@/lib/theme';
 
 const APPLE =
   'M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z';
@@ -14,16 +14,16 @@ const FACEBOOK =
 type Provider = 'apple' | 'google' | 'facebook';
 type ProviderInfo = { label: string; email: string; name: string; /** Button fill; none = light button. */ fill?: string };
 
-/** Each provider stands for a made-up account: the demo only needs the look of the flow. */
+/** Each provider stands for a made-up account: the trial build only needs the look of the flow. */
 const PROVIDERS: Record<Provider, ProviderInfo> = {
   apple: { label: 'Apple', email: 'an.nguyen@icloud.com', name: 'An Nguyễn' },
-  google: { label: 'Gmail', email: 'an.nguyen@gmail.com', name: 'An Nguyễn' },
+  google: { label: 'Google', email: 'an.nguyen@gmail.com', name: 'An Nguyễn' },
   facebook: { label: 'Facebook', email: 'an.nguyen@facebook.com', name: 'An Nguyễn', fill: '#0A45A1' },
 };
 const ORDER: Provider[] = ['apple', 'google', 'facebook'];
 
 /**
- * Quick sign-in: one button per brand, then a sheet that says which account data
+ * Quick sign-in: three small buttons in one row, below the email form, then a sheet that says which account data
  * Nếp takes before the user goes in. No network call, no real account.
  */
 export function SocialLogin({ onSignedIn }: { onSignedIn: (session: { email: string; name: string }) => void }) {
@@ -53,9 +53,9 @@ export function SocialLogin({ onSignedIn }: { onSignedIn: (session: { email: str
               accessibilityRole="button"
               accessibilityLabel={`Đăng nhập bằng ${label}`}
               style={[st.btn, fill ? { backgroundColor: fill } : { backgroundColor: t.surface }]}>
-              <Brand id={id} size={22} mono={fill ? ink : undefined} />
-              <Txt v="label" style={[st.btnText, { color: ink }]} numberOfLines={1}>
-                Đăng nhập bằng {label}
+              <Brand id={id} size={18} mono={fill ? ink : undefined} />
+              <Txt v="label" style={{ color: ink, fontSize: 14 }} numberOfLines={1}>
+                {label}
               </Txt>
             </Press>
           );
@@ -82,7 +82,7 @@ export function SocialLogin({ onSignedIn }: { onSignedIn: (session: { email: str
             </View>
 
             <Txt v="caption" style={st.note}>
-              Bản demo: không có dữ liệu nào được gửi đi hay lưu lại.
+              Bản dùng thử: không có dữ liệu nào được gửi đi hay lưu lại.
             </Txt>
 
             <Button label={`Tiếp tục với ${p.label}`} onPress={accept} style={st.accept} />
@@ -135,18 +135,17 @@ function Brand({ id, size, mono }: { id: Provider; size: number; mono?: string }
 }
 
 const useSt = makeStyles((t) => ({
-  list: { gap: 10 },
+  list: { flexDirection: 'row', gap: 8 },
   btn: {
-    height: 58,
+    flex: 1,
+    height: 48,
     borderRadius: R.control,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
+    gap: 5,
+    paddingHorizontal: 4,
   },
-  btnText: { fontFamily: F.bold, fontSize: 16 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 },
   disc: { width: 52, height: 52, borderRadius: R.full, backgroundColor: t.chip, alignItems: 'center', justifyContent: 'center' },
   headText: { flex: 1, gap: 2 },

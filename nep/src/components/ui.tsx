@@ -23,8 +23,7 @@ import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, markColor, mix, onAccent, taskInk, textFill, useTheme } from '@/lib/theme';
 
 import { Icon, type IconName } from './Icon';
-import { useTour, useTourTarget } from './tour/session';
-import { STEPS, type TourTargetId } from './tour/steps';
+import { useTour } from './tour/session';
 
 // ---------- type scale ----------
 
@@ -58,21 +57,16 @@ export function Txt({
 // ---------- interaction ----------
 
 /** Pressable with a small physical push. */
-export function Press({ style, children, pressEffect = true, tourTarget, tourManual, tourControl, onPress, ...rest }: PressableProps & {
-  style?: StyleProp<ViewStyle>; children?: ReactNode; pressEffect?: boolean; tourTarget?: TourTargetId; tourManual?: boolean; tourControl?: boolean;
+export function Press({ style, children, pressEffect = true, tourControl, onPress, ...rest }: PressableProps & {
+  style?: StyleProp<ViewStyle>; children?: ReactNode; pressEffect?: boolean;
+  /** Belongs to the tour's own card: the only kind that works while the tour runs. */
+  tourControl?: boolean;
 }) {
-  const tour = useTour();
-  const ref = useTourTarget(tourTarget);
-  const step = tour?.run && STEPS[tour.run.index];
-  const blocked = !!step && !tourControl && (!tourTarget || !(step.target as readonly string[]).includes(tourTarget));
+  const blocked = !!useTour()?.run && !tourControl;
   return (
-    <Pressable {...rest} ref={tourTarget ? ref : undefined} collapsable={tourTarget ? false : undefined}
+    <Pressable {...rest}
       {...(blocked ? { importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true, focusable: false, tabIndex: -1 } : {})}
-      onPress={onPress && !blocked ? (event) => {
-        if (!tourControl && tour && !tour.allows(tourTarget)) return;
-        onPress(event);
-        if (tourTarget && !tourManual) tour?.advance(tourTarget);
-      } : undefined}
+      onPress={blocked ? undefined : onPress}
       style={({ pressed }) => [style, pressed && pressEffect && !blocked && { opacity: 0.75, transform: [{ scale: 0.97 }] }]}>
       {children}
     </Pressable>
@@ -87,8 +81,6 @@ export function Button({
   icon,
   style,
   disabled,
-  tourTarget,
-  tourManual,
   tourControl,
 }: {
   label: string;
@@ -99,8 +91,6 @@ export function Button({
   icon?: IconName;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
-  tourTarget?: TourTargetId;
-  tourManual?: boolean;
   tourControl?: boolean;
 }) {
   const t = useTheme();
@@ -115,8 +105,6 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
-      tourTarget={tourTarget}
-      tourManual={tourManual}
       tourControl={tourControl}
       style={[
         st.btn,
@@ -146,8 +134,6 @@ export function Sheet({
   handleColor,
   style,
   scroll = false,
-  overlay,
-  lockDismiss,
 }: {
   visible: boolean;
   onClose: () => void;
@@ -156,8 +142,6 @@ export function Sheet({
   style?: StyleProp<ViewStyle>;
   /** Wrap the body in a ScrollView: needed when the content can outgrow a short viewport. */
   scroll?: boolean;
-  overlay?: ReactNode;
-  lockDismiss?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -177,7 +161,6 @@ export function Sheet({
     onClose();
   };
   const pan = usePanGesture({
-    enabled: !lockDismiss,
     activeOffsetY: 8,
     failOffsetX: [-24, 24],
     onUpdate: (e) => {
@@ -202,7 +185,7 @@ export function Sheet({
       {visible && (
         <View style={st.sheetRoot}>
           <Animated.View entering={layoutAnim(FadeIn.duration(180))} exiting={layoutAnim(FadeOut.duration(150))} style={StyleSheet.absoluteFill}>
-            <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={lockDismiss ? undefined : onClose} accessibilityLabel="Đóng" accessible={!lockDismiss} />
+            <Pressable style={[st.backdrop, { backgroundColor: t.scrim }]} onPress={onClose} accessibilityLabel="Đóng" />
           </Animated.View>
           {/* The drag sits on an inner view: the slide-in animation owns the outer transform. */}
           <Animated.View
@@ -245,7 +228,6 @@ export function Sheet({
               )}
             </Animated.View>
           </Animated.View>
-          {overlay}
         </View>
       )}
     </Modal>
@@ -258,9 +240,14 @@ export function Sheet({
  * Android (new architecture): the background drawable is created without it.
  * A freshly mounted View gets both props at once, so it stays rounded.
  */
-export function Selection({ color, radius, still }: { color: string; radius: number; still?: boolean }) {
+export function Selection({ color, radius, still, outline = true }: {
+  color: string; radius: number; still?: boolean;
+  /** Pale accents sit at ~1.3:1 on a card, so the edge is darkened to >= 3:1. Off for neutral fills that are not a selection. */
+  outline?: boolean;
+}) {
+  const t = useTheme();
   return <Animated.View pointerEvents="none" entering={still ? undefined : layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))}
-    style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
+    style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }, outline && { borderWidth: 1.5, borderColor: markColor(color, t.chip) }]} />;
 }
 
 /** Scale bounce when something is ticked or unticked, but not on first render: a list of done rows should not all bounce on open. */
@@ -286,7 +273,7 @@ export function SubtaskMark({ done, color }: { done: boolean; color: string }) {
   return (
     <Animated.View pointerEvents="none" style={[{
       width: 24, height: 24, borderRadius: 7,
-      borderWidth: done ? 0 : 2, borderColor: markColor(color, t.surface),
+      borderWidth: done ? 0 : 2, borderColor: markColor(color, t.chip),
       alignItems: 'center', justifyContent: 'center',
     }, anim]}>
       {done && <Selection still color={color} radius={7} />}
@@ -295,6 +282,11 @@ export function SubtaskMark({ done, color }: { done: boolean; color: string }) {
   );
 }
 
+/** Smallest comfortable tap area. The negative margin keeps a small glyph's place in the layout. */
+export const touchBox = (size: number): ViewStyle => ({
+  width: 48, height: 48, margin: (size - 48) / 2, alignItems: 'center', justifyContent: 'center',
+});
+
 /** Round completion toggle. Grows into place when ticked so the action registers. */
 export function CheckCircle({
   done,
@@ -302,31 +294,27 @@ export function CheckCircle({
   onPress,
   size = 30,
   label,
-  tourTarget,
 }: {
   done: boolean;
   color: string;
   onPress: () => void;
   size?: number;
   label?: string;
-  tourTarget?: TourTargetId;
 }) {
   const t = useTheme();
   const anim = useTickScale(done);
   return (
     <Press
       onPress={onPress}
-      hitSlop={12}
+      style={touchBox(size)}
       accessibilityRole="checkbox"
       accessibilityLabel={label ? `Hoàn thành: ${label}` : 'Hoàn thành'}
-      tourTarget={tourTarget}
-      tourManual
       accessibilityState={{ checked: done }}>
       <Animated.View
         style={[
           {
             width: size, height: size, borderRadius: size / 2,
-            borderWidth: done ? 0 : 2, borderColor: markColor(color, t.surface),
+            borderWidth: done ? 0 : 2, borderColor: markColor(color, t.chip),
             alignItems: 'center', justifyContent: 'center',
           },
           anim,

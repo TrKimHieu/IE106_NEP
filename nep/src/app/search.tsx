@@ -1,8 +1,5 @@
 import { Input } from '@/components/Input';
 import { FocusDock } from '@/components/FocusTimer';
-import { useTour, useTourTarget } from '@/components/tour/session';
-import { Spotlight } from '@/components/tour/Spotlight';
-import { STEPS } from '@/components/tour/steps';
 import { backOrReplace } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { Keyboard, ScrollView, Text, View } from 'react-native';
@@ -12,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { TaskSheet } from '@/components/TaskSheet';
 import { useTaskActions } from '@/components/Feedback';
-import { Button, CheckCircle, IconBubble, Press, Selection, Sheet, Txt } from '@/components/ui';
+import { Button, CheckCircle, IconBubble, Press, Selection, Sheet, Txt, touchBox } from '@/components/ui';
 import { occursOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
@@ -50,9 +47,6 @@ function groupLabel(k: string) {
 }
 
 export default function SearchScreen() {
-  const tour = useTour();
-  const inputTarget = useTourTarget('search.input');
-  const searching = !tour?.run || STEPS[tour.run.index].target[0] === 'search.input';
   const { tasks, settings } = useStore();
   const { toggleDone } = useTaskActions();
   const insets = useSafeAreaInsets();
@@ -116,10 +110,10 @@ export default function SearchScreen() {
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
       {/* One row: round back button, search field, tag filter. The big "Tìm kiếm" title only repeated the field. */}
       <View style={[st.column, st.chrome]}>
-        <Press tourTarget="search.back" onPress={() => backOrReplace('/')} style={st.roundBtn} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => backOrReplace('/')} style={st.roundBtn} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={22} color={t.text} />
         </Press>
-        <View ref={inputTarget} collapsable={false} style={st.search}>
+        <View style={st.search}>
           <Icon name="search" size={20} color={t.sub} />
           <Input
             value={query}
@@ -129,13 +123,12 @@ export default function SearchScreen() {
             style={st.input}
             autoCorrect={false}
             returnKeyType="search"
-            editable={searching}
             focusFill="bare"
-            accessibilityLabel="Tìm tác vụ"
+            accessibilityLabel="Tìm việc"
           />
           {!!query && (
             <Animated.View entering={layoutAnim(ZoomIn.duration(150))} exiting={layoutAnim(ZoomOut.duration(150))}>
-              <Press onPress={() => setQuery('')} hitSlop={15} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
+              <Press onPress={() => setQuery('')} style={touchBox(18)} accessibilityRole="button" accessibilityLabel="Xóa ô tìm kiếm">
                 <Icon name="close" size={18} color={t.sub} />
               </Press>
             </Animated.View>
@@ -156,7 +149,7 @@ export default function SearchScreen() {
           {FILTERS.map((f) => {
             const sel = f.key === filter;
             return (
-              <Press key={f.key} onPress={() => setFilter(f.key)} style={st.segBtn} hitSlop={{ top: 5, bottom: 5 }} accessibilityRole="tab" accessibilityState={{ selected: sel }}>
+              <Press key={f.key} onPress={() => setFilter(f.key)} style={st.segBtn} accessibilityRole="tab" accessibilityState={{ selected: sel }}>
                 {sel && <Selection color={t.accent} radius={R.full} />}
                 <Text style={[st.chipText, sel && { color: t.onAccent }]}>{f.label}</Text>
               </Press>
@@ -178,7 +171,7 @@ export default function SearchScreen() {
               <Icon name="search" size={30} color={t.onAccent} />
             </View>
             <Txt v="h2" style={{ textAlign: 'center' }}>
-              {q ? `Không có kết quả cho “${query.trim()}”` : 'Không có tác vụ'}
+              {q ? `Không có kết quả cho “${query.trim()}”` : 'Không có việc'}
             </Txt>
             {(filter !== 'all' || tag || q) && (
               <Txt v="sub" style={{ textAlign: 'center' }}>
@@ -207,7 +200,6 @@ export default function SearchScreen() {
                   <Press
                     style={st.rowMain}
                     accessibilityRole="button"
-                    tourTarget={query.trim() && tour?.run?.taskId === x.id ? 'search.result' : undefined}
                     onPress={() => { Keyboard.dismiss(); setOpen({ id: x.id, date: x.date === null ? null : x.repeat === 'daily' ? today : x.date }); }}>
                     <IconBubble icon={x.icon} color={x.color} filled={!done} size={40} />
                     <View style={{ flex: 1 }}>
@@ -264,8 +256,7 @@ export default function SearchScreen() {
         {tag && <Button label="Bỏ lọc nhãn" icon="reset" variant="surface" onPress={() => { setTag(null); setTagSheet(false); }} />}
       </Sheet>
       <FocusDock />
-      <Spotlight surface="/search" />
-      <TaskSheet tourDetails={!!tour?.run} task={tasks.find((x) => x.id === open?.id) ?? null} date={open?.date ?? null} onClose={() => setOpen(null)} />
+      <TaskSheet task={tasks.find((x) => x.id === open?.id) ?? null} date={open?.date ?? null} onClose={() => setOpen(null)} />
     </View>
   );
 }
@@ -289,13 +280,13 @@ const useSt = makeStyles((t) => ({
     paddingHorizontal: 14,
     height: 48,
   },
-  input: { flex: 1, fontFamily: F.regular, fontSize: 17, color: t.text },
+  input: { flex: 1, height: 48, fontFamily: F.regular, fontSize: 17, color: t.text },
   segWrap: { flexGrow: 0, marginHorizontal: 20, marginTop: 12, marginBottom: 4, borderRadius: R.full, backgroundColor: t.surface },
   seg: { padding: 4, gap: 2 },
-  segBtn: { paddingHorizontal: 14, height: 36, borderRadius: R.full, justifyContent: 'center' },
+  segBtn: { paddingHorizontal: 14, height: 48, borderRadius: R.full, justifyContent: 'center' },
   filterDot: { position: 'absolute', top: 9, right: 7, width: 16, height: 16, borderRadius: 8, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
   tagList: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 16 },
-  chip: { paddingHorizontal: 14, height: 40, borderRadius: R.full, backgroundColor: t.bg, justifyContent: 'center', },
+  chip: { paddingHorizontal: 14, height: 48, borderRadius: R.full, backgroundColor: t.bg, justifyContent: 'center' },
   chipText: { fontFamily: F.semibold, fontSize: 14, color: t.text },
   results: { paddingHorizontal: 20, paddingBottom: 30 },
   countLine: { marginTop: 6 },
@@ -304,8 +295,8 @@ const useSt = makeStyles((t) => ({
   noteHit: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 },
   group: { marginTop: 18, marginBottom: 8 },
   card: { backgroundColor: t.surface, borderRadius: R.card, paddingHorizontal: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
-  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
+  rowMain: { flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowLine: { borderTopWidth: 1, borderTopColor: t.line },
   done: { textDecorationLine: 'line-through', textDecorationColor: t.text, color: t.sub },
   empty: { alignItems: 'center', paddingTop: 50, gap: 8, paddingHorizontal: 20 },

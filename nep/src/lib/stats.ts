@@ -74,16 +74,20 @@ export function periodSummary(tasks: Task[], period: Period, anchor: string, tod
     longestStreak = Math.max(longestStreak, run);
   }
 
-  return { byTag, doneCount, doneRate: scheduled ? Math.round((doneCount / scheduled) * 100) : 0, bestDay, longestStreak, insight: insight(byTag) };
+  return { byTag, doneCount, doneRate: scheduled ? Math.round((doneCount / scheduled) * 100) : 0, bestDay, longestStreak, insight: insight(byTag, period) };
 }
 
-function insight(byTag: PeriodSummary['byTag']): string {
+/** The period by name: "tuần này" reads at once, "kỳ này" does not. */
+export const PERIOD_WORD: Record<Period, string> = { week: 'tuần', month: 'tháng' };
+
+function insight(byTag: PeriodSummary['byTag'], period: Period): string {
+  const word = PERIOD_WORD[period];
   const top = [...byTag].sort((a, b) => Math.abs(b.cur - b.prev) - Math.abs(a.cur - a.prev))[0];
   if (!top || (top.cur === 0 && top.prev === 0)) return 'Hoàn thành vài việc để xem so sánh.';
   const tag = top.tag;
-  if (top.pct === null) return `Bạn bắt đầu ${tag} trong kỳ này.`;
-  if (top.pct === 0) return `Thời gian ${tag} giữ nguyên so với kỳ trước.`;
-  return `Kỳ này bạn ${tag} ${top.pct > 0 ? 'nhiều' : 'ít'} hơn ${Math.abs(top.pct)}% so với kỳ trước.`;
+  if (top.pct === null) return `Bạn bắt đầu có việc "${tag}" trong ${word} này.`;
+  if (top.pct === 0) return `Thời gian cho "${tag}" giữ nguyên so với ${word} trước.`;
+  return `${word === 'tuần' ? 'Tuần' : 'Tháng'} này, thời gian cho "${tag}" ${top.pct > 0 ? 'nhiều' : 'ít'} hơn ${Math.abs(top.pct)}% so với ${word} trước.`;
 }
 
 export type PeriodMetrics = {
@@ -120,20 +124,21 @@ export function periodMetrics(tasks: Task[], period: Period, range: Range, today
 }
 
 /** Change on the three things that matter, and one verdict so nobody has to compare day by day. */
-export function improvement(cur: PeriodMetrics, prev: PeriodMetrics): { rate: number; steady: number; minutes: number; verdict: string } {
+export function improvement(cur: PeriodMetrics, prev: PeriodMetrics, period: Period): { rate: number; steady: number; minutes: number; verdict: string } {
   const steadyPct = (m: PeriodMetrics) => (m.days ? Math.round((m.activeDays / m.days) * 100) : 0);
+  const last = `${PERIOD_WORD[period]} trước`;
   const rate = cur.rate - prev.rate;
   const steady = steadyPct(cur) - steadyPct(prev);
   const minutes = cur.minutes - prev.minutes;
-  if (!prev.days || (prev.minutes === 0 && prev.rate === 0)) return { rate, steady, minutes, verdict: 'Chưa có kỳ trước để so sánh. Cứ giữ nhịp này nhé.' };
+  if (!prev.days || (prev.minutes === 0 && prev.rate === 0)) return { rate, steady, minutes, verdict: `Chưa có dữ liệu ${last} để so sánh. Cứ giữ nhịp này nhé.` };
   // Each axis votes up, down or flat; small moves (<5 points, <10%) count as flat.
   const votes = [Math.sign(Math.abs(rate) < 5 ? 0 : rate), Math.sign(Math.abs(steady) < 5 ? 0 : steady), Math.sign(Math.abs(minutes) < prev.minutes * 0.1 ? 0 : minutes)];
   const score = votes.reduce((a, b) => a + b, 0);
-  const verdict = score >= 2 ? 'Cải thiện rõ so với kỳ trước.'
-    : score === 1 ? 'Có tiến bộ nhẹ so với kỳ trước.'
-    : score === 0 ? 'Giữ ngang kỳ trước.'
-    : score === -1 ? 'Hơi chững lại so với kỳ trước.'
-    : 'Giảm so với kỳ trước, thử bắt đầu lại từ việc nhỏ.';
+  const verdict = score >= 2 ? `Cải thiện rõ so với ${last}.`
+    : score === 1 ? `Có tiến bộ nhẹ so với ${last}.`
+    : score === 0 ? `Giữ ngang ${last}.`
+    : score === -1 ? `Hơi chững lại so với ${last}.`
+    : `Giảm so với ${last}, thử bắt đầu lại từ việc nhỏ.`;
   return { rate, steady, minutes, verdict };
 }
 
@@ -144,7 +149,7 @@ export function timeShare(tasks: Task[], range: Range, tags: string[]): { rows: 
   const total = all.reduce((s, tag) => s + (by[tag] ?? 0), 0);
   const rows = all.map((tag) => ({ tag, minutes: by[tag] ?? 0, pct: total ? Math.round(((by[tag] ?? 0) / total) * 100) : 0 })).sort((a, b) => b.minutes - a.minutes);
   const empty = rows.filter((r) => r.minutes === 0).map((r) => r.tag);
-  const remark = !total ? 'Chưa có thời gian nào được ghi nhận trong kỳ này.'
+  const remark = !total ? 'Chưa có thời gian nào được ghi nhận.'
     : rows[0].pct >= 60 ? `${rows[0].tag} chiếm ${rows[0].pct}% thời gian. Cân nhắc chia bớt cho mảng khác để cân bằng hơn.`
     : empty.length ? `Chưa dành thời gian cho ${empty.slice(0, 2).join(', ')}${empty.length > 2 ? '…' : ''}.`
     : 'Thời gian đang khá cân bằng giữa các mảng.';

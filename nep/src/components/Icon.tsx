@@ -24,6 +24,8 @@ const MAP = {
   search: ['magnifyingglass', 'search'],
   filter: ['line.3.horizontal.decrease', 'filter_list'],
   lock: ['lock.fill', 'lock'],
+  logout: ['rectangle.portrait.and.arrow.right', 'logout'],
+  error: ['exclamationmark.circle.fill', 'error'],
   eye: ['eye', 'visibility'],
   eyeOff: ['eye.slash', 'visibility_off'],
   chevronRight: ['chevron.right', 'chevron_right'],

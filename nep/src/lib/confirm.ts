@@ -1,13 +1,14 @@
-import { Alert, Platform } from 'react-native';
+export type ConfirmRequest = { title: string; msg: string; onOk: () => void; okLabel: string };
 
-/** Alert.alert is a no-op on web; fall back to window.confirm there. */
+let show: ((request: ConfirmRequest) => void) | null = null;
+
+/** The one <ConfirmDialog /> at the root registers itself here. */
+export function onConfirmRequest(fn: (request: ConfirmRequest) => void) {
+  show = fn;
+  return () => { if (show === fn) show = null; };
+}
+
+/** Ask before a destructive action, in the app's own dialog on every platform. */
 export function confirm(title: string, msg: string, onOk: () => void, okLabel = 'Đồng ý') {
-  if (Platform.OS === 'web') {
-    if (globalThis.confirm?.(`${title}\n\n${msg}`)) onOk();
-    return;
-  }
-  Alert.alert(title, msg, [
-    { text: 'Hủy', style: 'cancel' },
-    { text: okLabel, style: 'destructive', onPress: onOk },
-  ]);
+  show?.({ title, msg, onOk, okLabel });
 }

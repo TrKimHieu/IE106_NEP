@@ -60,6 +60,8 @@ export type Settings = {
   tags: string[];
   /** Mock sign-in; null = signed out. */
   session: { email: string; name: string } | null;
+  /** Email to prefill on the login screen, kept when "Ghi nhớ email" is ticked. Never the password. */
+  savedEmail?: string;
   /** Posts the user shared to Bảng tin (newest first). */
   posts?: Post[];
   /** The user's likes and comments, by post id (sample posts live in code, so these sit here). */

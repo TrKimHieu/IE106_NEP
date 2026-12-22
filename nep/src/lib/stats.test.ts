@@ -41,6 +41,7 @@ test('insight mentions the biggest change', () => {
   const s = periodSummary([t], 'week', '2026-11-26');
   assert.match(s.insight, /Học/);
   assert.match(s.insight, /100%/);
+  assert.match(s.insight, /^Tuần này, .* so với tuần trước\.$/);
 });
 
 test('insight with no data', () => {
@@ -78,8 +79,8 @@ test('periodMetrics counts only days up to today', () => {
 });
 
 test('improvement verdict and timeShare list empty tags', () => {
-  const up = improvement({ rate: 80, activeDays: 6, days: 7, minutes: 300, slots: [] }, { rate: 40, activeDays: 2, days: 7, minutes: 100, slots: [] });
-  assert.equal(up.verdict, 'Cải thiện rõ so với kỳ trước.');
+  const up = improvement({ rate: 80, activeDays: 6, days: 7, minutes: 300, slots: [] }, { rate: 40, activeDays: 2, days: 7, minutes: 100, slots: [] }, 'month');
+  assert.equal(up.verdict, 'Cải thiện rõ so với tháng trước.');
   const t = mk({ id: 'a', tag: 'Học', date: '2026-11-23', doneDates: ['2026-11-23'] });
   const s = timeShare([t], periodRange('week', '2026-11-25'), ['Học', 'Tập luyện']);
   assert.deepEqual(s.rows.map((r) => [r.tag, r.pct]), [['Học', 100], ['Tập luyện', 0]]);

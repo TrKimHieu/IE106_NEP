@@ -229,7 +229,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
             </Txt>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 }}>
-            <Txt v="mono">15p</Txt>
+            <Txt v="mono">15 phút</Txt>
             <View style={{ width: 34, height: 34, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="calendarEdit" size={18} color={t.text} />
             </View>
@@ -287,7 +287,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
             <View style={{ position: 'absolute', left: 10, right: 14, height: 2, backgroundColor: t.accentStrong }} />
             {v === 'next' && (
               <Txt v="caption" color={t.text} style={{ marginLeft: 'auto', backgroundColor: t.surface, paddingLeft: 8, maxWidth: '62%' }} numberOfLines={1}>
-                còn 1g đến Học IE106
+                còn 1 giờ đến Học IE106
               </Txt>
             )}
           </View>
@@ -320,7 +320,7 @@ export function GalleryPiece({ c, v }: { c: string; v: string }): ReactNode {
               </Txt>
             ) : undefined
           }>
-          Inbox
+          Hộp chờ
         </SectionTitle>
       );
 

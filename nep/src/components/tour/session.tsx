@@ -2,21 +2,22 @@ import { router } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Keyboard, Platform, type ViewInstance } from 'react-native';
 
-import { PracticeStoreBoundary, reducer, useStore, type Action } from '@/store';
+import { PracticeStoreBoundary, useStore } from '@/store';
 import type { State } from '@/store/types';
 import { todayKey } from '@/lib/time';
-import { advanceTour, STEPS, type TourOrigin, type TourRun, type TourTargetId } from './steps';
+import { moveTour, STEPS, type TourOrigin, type TourRun, type TourTargetId } from './steps';
 
 type TourControl = {
   run: TourRun | null;
   begin: (origin: TourOrigin) => void;
   finish: () => void;
-  advance: (id: TourTargetId | 'next', taskId?: string) => void;
-  next: (index: number) => void;
-  allows: (id?: TourTargetId) => boolean;
+  move: (by: 1 | -1) => void;
   register: (id: TourTargetId, view: ViewInstance | null) => void;
   getTarget: (id: TourTargetId) => ViewInstance | undefined;
 };
+
+/** The tour shows sample tasks; nothing done on screen meanwhile may change them or the real data. */
+const ignore = () => {};
 
 const Context = createContext<TourControl | null>(null);
 export const useTour = () => useContext(Context);
@@ -71,33 +72,15 @@ export function TourProvider({ children }: { children: ReactNode }) {
     setState(null);
   }, []);
 
-  const advance = useCallback((id: TourTargetId | 'next', taskId?: string) => {
+  const move = useCallback((by: 1 | -1) => {
     const active = current.current;
     if (!active) return;
-    const next = advanceTour(active, id, taskId);
-    if (next === active) return;
-    if (next.index === STEPS.length) { finish(); return; }
+    const next = moveTour(active, by);
+    if (!next) { finish(); return; }
     current.current = next;
     setRun(next);
+    if (STEPS[next.index].screen !== STEPS[active.index].screen) router.navigate(STEPS[next.index].screen);
   }, [finish]);
-
-  const dispatch = useCallback((action: Action) => {
-    const active = current.current;
-    if (!active) return;
-    if (action.type === 'add' && advanceTour(active, 'task.save', action.task.id) === active) return;
-    if (action.type === 'toggleDone' && advanceTour(active, 'task.done', action.id) === active) return;
-    setState((old) => old ? reducer(old, action) : old);
-    if (action.type === 'add') advance('task.save', action.task.id);
-    if (action.type === 'toggleDone') advance('task.done', action.id);
-  }, [advance]);
-  const next = useCallback((index: number) => {
-    if (current.current?.index === index) advance('next');
-  }, [advance]);
-
-  const allows = useCallback((id?: TourTargetId) => {
-    const active = current.current;
-    return !active || (!!id && (STEPS[active.index].target as readonly string[]).includes(id));
-  }, []);
 
   useEffect(() => {
     if (!run) return;
@@ -108,14 +91,19 @@ export function TourProvider({ children }: { children: ReactNode }) {
       document.addEventListener('keydown', escape);
       return () => document.removeEventListener('keydown', escape);
     }
-    const back = BackHandler.addEventListener('hardwareBackPress', () => { finish(); return true; });
+    // The system back button walks the tour back; on the first step it leaves.
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (run.index === 0) finish();
+      else move(-1);
+      return true;
+    });
     return () => back.remove();
-  }, [run, finish]);
+  }, [run, finish, move]);
 
-  const value = useMemo(() => ({ run, begin, finish, advance, next, allows, register, getTarget }), [run, begin, finish, advance, next, allows, register, getTarget]);
+  const value = useMemo(() => ({ run, begin, finish, move, register, getTarget }), [run, begin, finish, move, register, getTarget]);
   return (
     <Context.Provider value={value}>
-      <PracticeStoreBoundary value={state ? { ...state, ready: true, viewDate, setViewDate, dispatch } : null}>
+      <PracticeStoreBoundary value={state ? { ...state, ready: true, viewDate, setViewDate, dispatch: ignore } : null}>
         {children}
       </PracticeStoreBoundary>
     </Context.Provider>

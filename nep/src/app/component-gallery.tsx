@@ -23,7 +23,7 @@ const WIDTH = 390;
 const BUTTONS: Record<string, ComponentProps<typeof Button>> = {
   solid: { label: 'Tiếp tục', onPress: noop },
   'solid-icon': { label: 'Đánh dấu xong', icon: 'checkCircle', onPress: noop },
-  'surface-icon': { label: 'Sửa tác vụ', icon: 'pencil', variant: 'surface', onPress: noop },
+  'surface-icon': { label: 'Sửa việc', icon: 'pencil', variant: 'surface', onPress: noop },
   ghost: { label: 'Không bật', variant: 'ghost', onPress: noop },
   disabled: { label: 'Tiếp tục', disabled: true, onPress: noop },
 };

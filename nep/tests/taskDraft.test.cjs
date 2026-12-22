@@ -88,7 +88,7 @@ test('dragging late tasks preserves start, crosses midnight without backward jum
 test('duration summaries omit an unknown total and sum known estimates', () => {
   assert.equal(durationSummary([{ duration: 0 }, { duration: 0 }]), '');
   assert.equal(durationSummary([]), '');
-  assert.equal(durationSummary([{ duration: 0 }, { duration: 30 }]), '30p dự kiến');
-  assert.equal(durationSummary([{ duration: 15 }, { duration: 30 }]), '45p dự kiến');
-  assert.equal(durationSummary([{ duration: 30, start: null }]), '30p dự kiến');
+  assert.equal(durationSummary([{ duration: 0 }, { duration: 30 }]), '30 phút dự kiến');
+  assert.equal(durationSummary([{ duration: 15 }, { duration: 30 }]), '45 phút dự kiến');
+  assert.equal(durationSummary([{ duration: 30, start: null }]), '30 phút dự kiến');
 });

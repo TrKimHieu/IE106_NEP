@@ -11,7 +11,7 @@ import { useStore } from '@/store';
 export default function TabsLayout() {
   const { settings } = useStore();
 
-  if (!settings.session) return <Redirect href="/welcome" />;
+  if (!settings.session) return <Redirect href="/login" />;
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
   return (
@@ -25,7 +25,7 @@ export default function TabsLayout() {
       {/* Plain sibling of the JS tabs, so it always draws on top of them (a sibling of the root native stack could end up behind it on iOS). */}
       {settings.aiAssistant !== false && <NepAI />}
       <FocusDock insideTabs />
-      <Spotlight surface="tabs" />
+      <Spotlight />
     </View>
   );
 }
