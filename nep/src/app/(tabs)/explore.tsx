@@ -1,5 +1,4 @@
-import { useTour } from '@/components/tour/session';
-import { PRACTICE_PACK, STEPS } from '@/components/tour/steps';
+import { useTourTarget } from '@/components/tour/session';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -10,6 +9,7 @@ import { Feed } from '@/components/Feed';
 import { Icon } from '@/components/Icon';
 import { Press, Selection, Txt } from '@/components/ui';
 import { PACKS, TOPICS } from '@/content/packs';
+import { tuckBubble } from '@/lib/tuckBubble';
 import { TIMING } from '@/lib/motion';
 import { TOPIC_COLOR } from '@/lib/packColor';
 import { packLevel, packProgress } from '@/lib/packs';
@@ -33,10 +33,8 @@ export default function ExploreScreen() {
   const { fontScale } = useWindowDimensions();
   const t = useTheme();
   const st = useSt();
-  const [selectedTab, setTab] = useState<Tab>('packs');
-  const tour = useTour();
-  const tourTarget = tour?.run && STEPS[tour.run.index].target[0];
-  const tab = tourTarget === 'explore.pack' ? 'packs' : selectedTab;
+  const [tab, setTab] = useState<Tab>('packs');
+  const tabsTarget = useTourTarget('explore.tabs');
   const [segmentWidth, setSegmentWidth] = useState(0);
   const segment = useSharedValue(0);
   useEffect(() => {
@@ -60,7 +58,7 @@ export default function ExploreScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }, safePad]}>
       <View style={[st.column, st.switcher]}>
-        <View style={st.seg} accessibilityRole="tablist" accessibilityLabel="Nội dung Khám phá"
+        <View ref={tabsTarget} collapsable={false} style={st.seg} accessibilityRole="tablist" accessibilityLabel="Nội dung Khám phá"
           onLayout={(event) => setSegmentWidth(event.nativeEvent.layout.width)}>
           {segmentWidth > 8 && <Animated.View pointerEvents="none" style={[st.marker, { width: (segmentWidth - 8) / 2 }, marker]}>
             <Selection color={t.accent} radius={R.control} />
@@ -68,7 +66,7 @@ export default function ExploreScreen() {
           {TABS.map(([key, label]) => {
             const selected = key === tab;
             return (
-              <Press key={key} tourTarget={key === 'feed' ? 'explore.feed' : undefined} onPress={() => changeTab(key)} style={st.segBtn} accessibilityRole="tab" aria-selected={selected}>
+              <Press key={key} onPress={() => changeTab(key)} style={st.segBtn} accessibilityRole="tab" aria-selected={selected}>
                 {selected && segmentWidth <= 8 && <Selection color={t.accent} radius={R.control} />}
                 <Txt v="label" color={selected ? t.onAccent : t.text} style={st.segText}>{label}</Txt>
               </Press>
@@ -79,6 +77,7 @@ export default function ExploreScreen() {
 
       <ScrollView
         style={[st.scroller, tab !== 'packs' && st.hidden]}
+        onScroll={tuckBubble} scrollEventThrottle={64}
         contentContainerStyle={[st.column, st.scroll]}>
         {joined.length > 0 && (
           <View style={st.section}>
@@ -89,7 +88,7 @@ export default function ExploreScreen() {
               const schedule = `Cấp ${level} · Ngày ${pr.day}/${pr.total}`;
               const progress = `Hoàn thành ${pr.pct}%`;
               return (
-                <Press key={p.id} tourTarget={p.id === PRACTICE_PACK ? 'explore.pack' : undefined} style={st.joined} onPress={() => openPack(p.id)} accessibilityRole="button"
+                <Press key={p.id} style={st.joined} onPress={() => openPack(p.id)} accessibilityRole="button"
                   accessibilityLabel={`${p.title}. ${schedule}. ${progress}. Chuỗi ${pr.streak} ngày.`}>
                   <Txt v="title">{p.title}</Txt>
                   <View style={st.meta}>
@@ -118,7 +117,7 @@ export default function ExploreScreen() {
               <Txt v="h2" accessibilityRole="header">{topic}</Txt>
               <View style={st.grid}>
                 {packs.map((p) => (
-                  <Press key={p.id} tourTarget={p.id === PRACTICE_PACK ? 'explore.pack' : undefined}
+                  <Press key={p.id}
                     style={[st.card, { width: count === 1 ? '100%' : cardWidth, backgroundColor: mix(color, t.surface, t.dark ? 0.2 : 0.14) }]}
                     onPress={() => openPack(p.id)} accessibilityRole="button" accessibilityLabel={p.title}
                     accessibilityHint={`${p.days} ngày, ${p.items.length} việc. Mở chi tiết gói.`}>
@@ -135,7 +134,8 @@ export default function ExploreScreen() {
       {feedVisited && (
         <ScrollView
           style={[st.scroller, tab !== 'feed' && st.hidden]}
-          contentContainerStyle={[st.column, st.scroll]}
+          onScroll={tuckBubble} scrollEventThrottle={64}
+        contentContainerStyle={[st.column, st.scroll]}
           automaticallyAdjustKeyboardInsets
           scrollsChildToFocus
           keyboardShouldPersistTaps="handled"

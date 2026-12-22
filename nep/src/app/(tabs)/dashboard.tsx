@@ -27,6 +27,7 @@ import { haptic, layoutAnim, EASE_OUT, TIMING } from '@/lib/motion';
 import { overdueTasks, replan } from '@/lib/replan';
 import { CONTENT_MAX_WIDTH, useViewport } from '@/lib/responsive';
 import { R, makeStyles, useTheme } from '@/lib/theme';
+import { tuckBubble } from '@/lib/tuckBubble';
 import { addDays, fmtDate, fmtDur, fmtTime, nowMinutes, todayKey, weekStart } from '@/lib/time';
 
 const PREVIEW_COUNT = 3;
@@ -168,7 +169,7 @@ export default function Dashboard() {
 
   return (
     <View style={[st.root, { paddingTop: insets.top }, vp.extraPad(20)]}>
-      <ScrollView contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView onScroll={tuckBubble} scrollEventThrottle={64} contentContainerStyle={st.scroll} showsVerticalScrollIndicator={false}>
         {!ready ? (
           <View accessible accessibilityLabel="Đang tải Tổng quan" accessibilityRole="progressbar" style={st.stack}>
             <View style={st.hero}>
@@ -295,13 +296,13 @@ export default function Dashboard() {
                       text: summary.insight,
                       card: {
                         title: period === 'week' ? 'Tổng kết tuần' : 'Tổng kết tháng',
-                        lines: [...summary.byTag.slice(0, 2).map((tag) => `${tag.tag} ${fmtDur(tag.cur) || '0p'}${tag.pct === null ? ' · mới' : ` · ${tag.pct > 0 ? '+' : ''}${tag.pct}%`}`), `${summary.doneCount} việc xong`],
+                        lines: [...summary.byTag.slice(0, 2).map((tag) => `${tag.tag} ${fmtDur(tag.cur)}${tag.pct === null ? ' · mới' : ` · ${tag.pct > 0 ? '+' : ''}${tag.pct}%`}`), `${summary.doneCount} việc xong`],
                       },
                     });
                   }} />}
                   {hasMonthData && <Press style={st.shortcut} onPress={() => router.push('/wrapped')} accessibilityRole="button">
                     <Icon name="star" size={20} color={t.accentText} />
-                    <Txt v="label" style={st.flex}>{`Nếp Wrapped tháng ${Number(today.slice(5, 7))}`}</Txt>
+                    <Txt v="label" style={st.flex}>{`Tổng kết tháng ${Number(today.slice(5, 7))}`}</Txt>
                     <Icon name="chevronRight" size={18} color={t.sub} />
                   </Press>}
                 </>

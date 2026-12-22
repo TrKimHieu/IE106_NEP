@@ -17,7 +17,7 @@ const LAYOUTS: { key: Layout; label: string; hint?: string }[] = [
   { key: 'minimal', label: 'Tối giản', hint: 'Ẩn thêm cột giờ' },
 ];
 
-const ACCENT_NAMES = ['Chanh', 'Cam', 'Trời', 'Hồng', 'Bạc hà', 'Oải hương'];
+const ACCENT_NAMES = ['Chanh', 'Cam', 'Trời', 'Hồng', 'Bạc hà', 'Tím'];
 
 /** A fixed future day so the preview always shows a free-time gap. */
 const PREVIEW: Task[] = (() => {
@@ -73,7 +73,7 @@ export default function Customization() {
                   {sel && <Icon name="check" size={swatch * 0.4} color={onAccent(c)} />}
                 </View>
                 <Txt v="caption" color={sel ? t.text : t.sub} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center' }}>
-                  {ACCENT_NAMES[i] === 'Oải hương' ? 'Tím' : ACCENT_NAMES[i]}
+                  {ACCENT_NAMES[i]}
                 </Txt>
               </Press>
             );
@@ -113,10 +113,10 @@ const useSt = makeStyles((t) => ({
   preview: { backgroundColor: t.surface, borderRadius: R.card, maxHeight: 300, overflow: 'hidden' },
   label: { marginTop: 28, marginBottom: 12, marginLeft: 4 },
   accents: { flexDirection: 'row', justifyContent: 'space-between', gap: 6 },
-  accentItem: { flex: 1, alignItems: 'center', gap: 6 },
+  accentItem: { flex: 1, minHeight: 48, alignItems: 'center', gap: 6 },
   swatch: { alignItems: 'center', justifyContent: 'center' },
   hint: { marginTop: 12 },
   segment: { flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.control, padding: 4, gap: 4 },
-  segItem: { flex: 1, height: 42, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },
+  segItem: { flex: 1, height: 48, borderRadius: R.control - 4, alignItems: 'center', justifyContent: 'center' },
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
 }));

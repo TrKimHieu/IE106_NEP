@@ -22,7 +22,7 @@ export const PROMPTS: { intent: Intent; icon: IconName; label: string }[] = [
 ];
 
 /** What the fake voice input "hears". */
-export const VOICE_SAMPLE = 'Chiều nay xếp giúp mình ôn IE106 1g30p, tập gym 45p và đọc sách tối nhé';
+export const VOICE_SAMPLE = 'Chiều nay xếp giúp mình ôn IE106 1 giờ 30 phút, tập gym 45 phút và đọc sách tối nhé';
 
 export function intentOf(text: string): Intent {
   if (text === VOICE_SAMPLE) return 'voice';

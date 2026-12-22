@@ -48,7 +48,7 @@ export default function FocusScreen() {
   const focus = useFocusTimer();
   const closing = useRef(false);
   const { start, stop, toggle, addFive } = focus;
-  const session = focus.session?.id === id && focus.session.date === date ? focus.session : null;
+  const session = focus.session && focus.session.id === id && focus.session.date === date ? focus.session : null;
   const left = useFocusRemaining(session);
   const total = session?.total ?? 1;
   const running = !!session && session.endAt !== null;
@@ -72,7 +72,7 @@ export default function FocusScreen() {
   if (!task) {
     return (
       <View style={[st.root, st.center, { paddingTop: insets.top }]}>
-        <Txt v="h2">Tác vụ không còn tồn tại.</Txt>
+        <Txt v="h2">Việc không còn tồn tại.</Txt>
         <Button label="Quay lại" onPress={() => leave()} style={{ marginTop: 16 }} />
       </View>
     );

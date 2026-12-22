@@ -1,5 +1,3 @@
-import { useTourTarget } from '@/components/tour/session';
-import { Spotlight } from '@/components/tour/Spotlight';
 import * as WebBrowser from 'expo-web-browser';
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -11,7 +9,7 @@ import { Icon } from '@/components/Icon';
 import { PostComposer } from '@/components/PostComposer';
 import { ShareSheet } from '@/components/ShareSheet';
 import { StartClock } from '@/components/task-editor/FormPickers';
-import { Button, Press, SectionTitle, Txt } from '@/components/ui';
+import { Button, Press, SectionTitle, Txt, touchBox } from '@/components/ui';
 import { PACKS } from '@/content/packs';
 import { confirm } from '@/lib/confirm';
 import { backOrReplace } from '@/lib/navigation';
@@ -25,7 +23,6 @@ import type { Task } from '@/store/types';
 const weekdaysLabel = (days?: number[]) => (days?.length ? days.map((d) => WEEKDAYS_SHORT[d]).join(', ') : 'Mỗi ngày');
 
 export default function PackScreen() {
-  const suggestedTime = useTourTarget('pack.suggestedTime');
   const { id } = useLocalSearchParams<{ id: string }>();
   const pack = PACKS.find((p) => p.id === id);
   const { tasks, settings, dispatch } = useStore();
@@ -69,7 +66,7 @@ export default function PackScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top }]}>
       <View style={st.top}>
-        <Press tourTarget="pack.back" onPress={() => backOrReplace('/explore')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Quay lại">
+        <Press onPress={() => backOrReplace('/explore')} style={touchBox(26)} accessibilityRole="button" accessibilityLabel="Quay lại">
           <Icon name="chevronLeft" size={26} color={t.text} />
         </Press>
       </View>
@@ -85,11 +82,11 @@ export default function PackScreen() {
           )}
           <View style={{ flexDirection: 'row', gap: 20 }}>
             {/* Anyone can recommend a pack; only a joined one has progress to share. */}
-            <Press onPress={() => setPosting(true)} accessibilityRole="button" style={{ paddingVertical: 4 }}>
+            <Press onPress={() => setPosting(true)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
               <Txt v="label" color={t.accentText}>Chia sẻ gói</Txt>
             </Press>
             {joined && (
-              <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ paddingVertical: 4 }}>
+              <Press onPress={() => setSharing(true)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
                 <Txt v="label" color={t.accentText}>Chia sẻ tiến độ</Txt>
               </Press>
             )}
@@ -97,8 +94,8 @@ export default function PackScreen() {
         </View>
 
         <SectionTitle>{preview ? 'Xem trước lịch' : joined ? 'Lịch của gói' : 'Mỗi ngày gồm'}</SectionTitle>
-        {(preview || joined ? rows : pack.items.map((it, i) => ({ id: String(i), title: it.title, icon: it.icon, duration: it.duration, days: it.weekdays, start: null }) as unknown as Task)).map((row, index) => (
-          <View key={row.id} ref={preview && index === 0 ? suggestedTime : undefined} collapsable={false} style={st.item}>
+        {(preview || joined ? rows : pack.items.map((it, i) => ({ id: String(i), title: it.title, icon: it.icon, duration: it.duration, days: it.weekdays, start: null }) as unknown as Task)).map((row) => (
+          <View key={row.id} style={st.item}>
             <View style={st.itemRow}>
               <Icon name={row.icon} size={22} color={ink} />
               <View style={{ flex: 1 }}>
@@ -123,7 +120,7 @@ export default function PackScreen() {
         {pack.resources.map((r) => (
           <Press key={r.title} disabled={!r.url} onPress={() => r.url && WebBrowser.openBrowserAsync(r.url)} style={st.item} accessibilityRole={r.url ? 'link' : undefined}>
             <View style={st.itemRow}>
-              <Icon name={r.kind === 'Sách' ? 'book' : r.kind === 'App' ? 'phone' : 'school'} size={22} color={ink} />
+              <Icon name={r.kind === 'Sách' ? 'book' : r.kind === 'Ứng dụng' ? 'phone' : 'school'} size={22} color={ink} />
               <View style={{ flex: 1 }}>
                 <Txt v="label">{r.title}</Txt>
                 <Txt v="caption">{r.kind} · {r.note}</Txt>
@@ -157,11 +154,10 @@ export default function PackScreen() {
         ) : (
           <>
             <Txt v="caption">Nếp gợi ý giờ trống. Bạn có thể chỉnh giờ trước khi thêm vào lịch.</Txt>
-            <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} tourTarget="pack.preview" onPress={startPreview} />
+            <Button label={level > 0 ? `Bắt đầu ở Cấp ${level + 1}` : 'Bắt đầu gói'} color={color} onPress={startPreview} />
           </>
         )}
       </View>
-      <Spotlight surface="/pack/[id]" />
       <PostComposer visible={posting} initialPackId={pack.id} onClose={() => setPosting(false)} />
       <ShareSheet
         card={sharing ? { title: progress.day >= progress.total ? 'Hoàn thành gói nếp' : 'Đang theo gói nếp', lines: [pack.title, `Ngày ${progress.day}/${progress.total}`, `Chuỗi ${progress.streak} · hoàn thành ${progress.pct}%`] } : null}

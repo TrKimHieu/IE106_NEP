@@ -3,7 +3,7 @@ import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { F, R, makeStyles, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, markColor, onAccent, useTheme } from '@/lib/theme';
 import { useViewport } from '@/lib/responsive';
 import { WEEKDAYS_SHORT, dateKey, parseKey, todayKey } from '@/lib/time';
 
@@ -17,8 +17,6 @@ export function MonthCalendar({
   week,
   color,
   dots,
-  tourPractice,
-  excludeDate,
 }: {
   value: string;
   onPick: (key: string) => void;
@@ -28,8 +26,6 @@ export function MonthCalendar({
   color?: string;
   /** Optional: date keys that have tasks. */
   dots?: Set<string>;
-  tourPractice?: boolean;
-  excludeDate?: string;
 }) {
   const t = useTheme();
   const st = useSt();
@@ -63,17 +59,17 @@ export function MonthCalendar({
   return (
     <View>
       <View style={[st.head, compact && st.headCompact]}>
-        <Press tourControl={tourPractice} onPress={() => setPicking((p) => !p)} style={st.title} accessibilityRole="button" accessibilityState={{ expanded: picking }} accessibilityHint="Chọn nhanh tháng và năm">
+        <Press onPress={() => setPicking((p) => !p)} style={st.title} accessibilityRole="button" accessibilityState={{ expanded: picking }} accessibilityHint="Chọn nhanh tháng và năm">
           <Txt v="h1">
             Tháng {cursor.getMonth() + 1}, {cursor.getFullYear()}
           </Txt>
           <Icon name={picking ? 'chevronUp' : 'chevronDown'} size={18} color={t.text} />
         </Press>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Press tourControl={tourPractice} onPress={() => shift(picking ? -12 : -1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm trước' : 'Tháng trước'}>
+          <Press onPress={() => shift(picking ? -12 : -1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm trước' : 'Tháng trước'}>
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Press>
-          <Press tourControl={tourPractice} onPress={() => shift(picking ? 12 : 1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm sau' : 'Tháng sau'}>
+          <Press onPress={() => shift(picking ? 12 : 1)} style={st.nav} accessibilityRole="button" accessibilityLabel={picking ? 'Năm sau' : 'Tháng sau'}>
             <Icon name="chevronRight" size={20} color={t.text} />
           </Press>
         </View>
@@ -83,10 +79,10 @@ export function MonthCalendar({
           {Array.from({ length: 12 }, (_, m) => {
             const on = m === cursor.getMonth();
             return (
-              <Press tourControl={tourPractice} key={m} onPress={() => { setCursor(new Date(cursor.getFullYear(), m, 1)); setPicking(false); }}
+              <Press key={m} onPress={() => { setCursor(new Date(cursor.getFullYear(), m, 1)); setPicking(false); }}
                 style={st.month} accessibilityRole="button" accessibilityState={{ selected: on }}>
                 {on && <Selection color={fill} radius={R.full} />}
-                <Text style={[st.dayText, on && { color: t.onAccent }]}>Th {m + 1}</Text>
+                <Text style={[st.dayText, on && { color: onAccent(fill) }]}>Th {m + 1}</Text>
               </Press>
             );
           })}
@@ -102,15 +98,14 @@ export function MonthCalendar({
       {!picking && <Animated.View key={`${cursor.getFullYear()}-${cursor.getMonth()}`} entering={enter}>
       {Array.from({ length: cells.length / 7 }, (_, r) => (
         <View key={r} style={st.row}>
-          {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill }]} />}
+          {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill, borderColor: markColor(fill, t.surface) }]} />}
           {cells.slice(r * 7, r * 7 + 7).map((k, i) => {
             const sel = week ? inWeek(r) && !!k : k === value;
             const isToday = k === today;
             return (
               <Press
                 key={k ?? `e${i}`}
-                tourControl={tourPractice}
-                disabled={!k || k === excludeDate}
+                disabled={!k}
                 onPress={() => k && onPick(k)}
                 style={[st.cell, { height: cellH }]}
                 accessibilityRole="button"
@@ -119,7 +114,7 @@ export function MonthCalendar({
                 {k && (
                   <View style={[st.day, { width: daySize, height: daySize, borderRadius: daySize / 2 }, isToday && (week || !sel) && st.today]}>
                     {sel && !week && <Selection color={fill} radius={R.full} />}
-                    <Text style={[st.dayText, sel && !(week && isToday) && { color: t.onAccent }]}>{parseKey(k).getDate()}</Text>
+                    <Text style={[st.dayText, sel && !(week && isToday) && { color: onAccent(fill) }]}>{parseKey(k).getDate()}</Text>
                   </View>
                 )}
                 {k && dots?.has(k) && (week || !sel) && <View style={st.dot} />}
@@ -138,7 +133,7 @@ const useSt = makeStyles((t) => ({
   headCompact: { marginBottom: 8 },
   nav: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row' },
-  band: { position: 'absolute', left: 0, right: 0, top: 0, borderRadius: R.full },
+  band: { position: 'absolute', left: 0, right: 0, top: 0, borderRadius: R.full, borderWidth: 1.5 },
   title: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 },
   months: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   month: { width: '25%', height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },

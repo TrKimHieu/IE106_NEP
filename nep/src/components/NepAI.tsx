@@ -12,6 +12,7 @@ import { TimeWheel } from './TimeWheel';
 import { Button, CheckCircle, IconBubble, Press, Sheet, Txt } from './ui';
 import { PROMPTS, VOICE_SAMPLE, dayLabel, freeMinutes, clashes, intentOf, lateTasks, mockPlan, replyFor, retime, type Intent, type PlanItem } from '@/lib/aiMock';
 import { TAB_BAR_HEIGHT } from '@/lib/responsive';
+import { onTuckBubble } from '@/lib/tuckBubble';
 import { makeStyles, mix, onAccent, useTheme } from '@/lib/theme';
 import { addDays, fmtDate, fmtDur, fmtRange, fmtTime, nowMinutes, todayKey } from '@/lib/time';
 import { inboxTasks, unscheduledOn, useStore } from '@/store';
@@ -73,12 +74,27 @@ function Bubble({ visible, onPress }: { visible: boolean; onPress: () => void })
   // Keep the chosen side after rotation or other changes to the safe area.
   useEffect(() => settleBubble(pos, minX, maxX, minY, maxY, side), [pos, minX, maxX, minY, maxY, side]);
 
+  // Out of the way while a list scrolls; back once it has been still for a moment.
+  const [tuck] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    let back: ReturnType<typeof setTimeout> | null = null;
+    const slide = (toValue: number) => Animated.timing(tuck, { toValue, duration: 180, useNativeDriver: false }).start();
+    const stop = onTuckBubble(() => {
+      if (back) clearTimeout(back);
+      else slide(1);
+      back = setTimeout(() => { back = null; slide(0); }, 700);
+    });
+    return () => { stop(); if (back) clearTimeout(back); tuck.setValue(0); };
+  }, [tuck]);
+
   if (!visible) return null;
+
+  const away = tuck.interpolate({ inputRange: [0, 1], outputRange: [0, (SIZE + EDGE * 2) * (side === 'left' ? -1 : 1)] });
 
   return (
     <Animated.View
       {...drag.handlers}
-      style={[st.bubble, { backgroundColor: t.dark ? t.raised : MASCOT_BG, transform: [...pos.getTranslateTransform(), { translateY: lift }] }]}>
+      style={[st.bubble, { backgroundColor: t.dark ? t.raised : MASCOT_BG, transform: [...pos.getTranslateTransform(), { translateY: lift }, { translateX: away }] }]}>
       <Press style={st.bubblePress} onPress={drag.press} accessibilityRole="button" accessibilityLabel="Mở Nếp AI">
         <Mascot state="idle" size={SIZE * 0.82} />
       </Press>
@@ -97,7 +113,7 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
   const now = date === today ? nowMinutes() : 0;
   const inbox = useMemo(() => [...inboxTasks(tasks), ...unscheduledOn(tasks, date)], [tasks, date]);
   const free = freeMinutes(tasks, date, settings.wake, settings.sleep, now);
-  const greeting = `Chào bạn! ${dayLabel(date)} còn trống ${fmtDur(free) || '0p'} giữa ${fmtTime(settings.wake)} – ${fmtTime(settings.sleep)} và có ${inbox.length} việc trong Hộp chờ. Bạn muốn mình xếp gì nào?`;
+  const greeting = `Chào bạn! ${dayLabel(date)} còn trống ${fmtDur(free)} giữa ${fmtTime(settings.wake)} – ${fmtTime(settings.sleep)} và có ${inbox.length} việc trong Hộp chờ. Bạn muốn mình xếp gì nào?`;
 
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
@@ -169,7 +185,7 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
       return { id: old.id, patch: { date: old.date, start: old.start, duration: old.duration } };
     });
     picked.filter((p) => p.status === 'new').forEach((p) => dispatch({ type: 'add', task: p.task }));
-    // Duration too: an inbox task with none is shown as 30p on the card and should keep it.
+    // Duration too: an inbox task with none is shown as 30 minutes on the card and should keep it.
     dispatch({ type: 'patchMany', patches: existing.map((p) => ({ id: p.task.id, patch: { date: p.task.date, start: p.task.start, duration: p.task.duration } })) });
     setMsgs((m) => m.map((x) => (x.id === msg.id ? { ...x, applied: true } : x)));
     onClose();
@@ -199,12 +215,12 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
         </View>
         <View style={{ flex: 1 }}>
           <Txt v="title">Nếp AI</Txt>
-          <Txt v="caption" color={t.sub}>{`${dayLabel(date)}${date === today ? ` ${fmtDate(date).slice(0, 5)}` : ''} · còn trống ${fmtDur(free) || '0p'}`}</Txt>
+          <Txt v="caption" color={t.sub}>{`${dayLabel(date)}${date === today ? ` ${fmtDate(date).slice(0, 5)}` : ''} · còn trống ${fmtDur(free)}`}</Txt>
         </View>
-        <Press onPress={reset} hitSlop={10} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Làm mới cuộc trò chuyện">
+        <Press onPress={reset} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Làm mới cuộc trò chuyện">
           <Icon name="reset" size={20} color={t.sub} />
         </Press>
-        <Press onPress={onClose} hitSlop={10} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Thu gọn">
+        <Press onPress={onClose} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Thu gọn">
           <Icon name="close" size={22} color={t.sub} />
         </Press>
       </View>
@@ -231,7 +247,7 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
         {typing && (
           <View style={[st.row, { gap: 10 }]}>
             <View style={[st.msg, { backgroundColor: t.surface }]}><Txt v="body" color={t.sub}>• • •</Txt></View>
-            <Press onPress={cancel} hitSlop={8} accessibilityRole="button"><Txt v="sub" color={t.sub}>Hủy</Txt></Press>
+            <Press onPress={cancel} style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button"><Txt v="sub" color={t.sub}>Hủy</Txt></Press>
           </View>
         )}
       </ScrollView>
@@ -250,7 +266,7 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
         <View style={[st.inputRow, { backgroundColor: t.surface }]}>
           <Wave color={t.accentStrong} />
           <Txt v="sub" color={t.sub} style={{ flex: 1 }}>Đang nghe…</Txt>
-          <Press onPress={cancel} hitSlop={8} style={[st.round, { backgroundColor: t.chip }]} accessibilityRole="button" accessibilityLabel="Dừng nghe">
+          <Press onPress={cancel} style={[st.round, { backgroundColor: t.chip }]} accessibilityRole="button" accessibilityLabel="Dừng nghe">
             <Icon name="stop" size={18} color={t.text} />
           </Press>
         </View>
@@ -267,11 +283,11 @@ function Chat({ open, onClose }: { open: boolean; onClose: () => void }) {
           />
           {text.trim() ? (
             // Same filled circle as the mic: a bare light-green icon sank into the white field in light mode.
-            <Press onPress={() => send(text)} hitSlop={8} style={[st.round, { backgroundColor: t.accentStrong }]} accessibilityRole="button" accessibilityLabel="Gửi">
+            <Press onPress={() => send(text)} style={[st.round, { backgroundColor: t.accentStrong }]} accessibilityRole="button" accessibilityLabel="Gửi">
               <Icon name="send" size={18} color={onAccent(t.accentStrong)} />
             </Press>
           ) : (
-            <Press onPress={listen} disabled={typing} hitSlop={8} style={[st.round, { backgroundColor: t.accent }]} accessibilityRole="button" accessibilityLabel="Nói kế hoạch">
+            <Press onPress={listen} disabled={typing} style={[st.round, { backgroundColor: t.accent }]} accessibilityRole="button" accessibilityLabel="Nói kế hoạch">
               <Icon name="mic" size={18} color={onAccent(t.accent)} />
             </Press>
           )}
@@ -354,7 +370,6 @@ function PlanCard({ msg, tasks, onRetime, onApply }: { msg: Msg; tasks: Task[]; 
               <Press
                 onPress={() => setEditing(editing === p.task.id ? null : p.task.id)}
                 disabled={msg.applied}
-                hitSlop={10}
                 style={[st.time, { backgroundColor: msg.applied ? 'transparent' : t.chip }, bad && { backgroundColor: mix(t.danger, t.chip, 0.12) }]}
                 accessibilityRole="button"
                 accessibilityLabel={`Đổi giờ ${p.task.title}`}>
@@ -392,18 +407,18 @@ const useSt = makeStyles((t) => ({
   },
   bubblePress: { flex: 1, borderRadius: SIZE / 2, alignItems: 'center', justifyContent: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 8 },
-  iconBtn: { padding: 6 },
+  iconBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   chipBar: { flexGrow: 0, marginTop: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999 },
+  chip: { flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999 },
   msg: { maxWidth: '85%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18 },
   card: { borderRadius: 18, padding: 14, gap: 12 },
   tag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
-  time: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 8 },
+  time: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 8 },
   wheel: { borderRadius: 14, padding: 8, gap: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cell: { width: '48%', flexGrow: 1, gap: 6, padding: 12, borderRadius: 14 },
-  round: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, paddingLeft: 16, paddingRight: 6, paddingVertical: 4, marginTop: 8, minHeight: 48 },
-  input: { flex: 1, fontSize: 16, paddingVertical: 8 },
+  round: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, paddingLeft: 16, paddingRight: 6, paddingVertical: 4, marginTop: 8, minHeight: 56 },
+  input: { flex: 1, minHeight: 48, fontSize: 16, paddingVertical: 8 },
 }));

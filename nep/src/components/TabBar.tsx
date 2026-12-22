@@ -1,4 +1,4 @@
-import type { TourTargetId } from './tour/steps';
+import { useTourTarget } from './tour/session';
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Text, View } from 'react-native';
@@ -20,7 +20,7 @@ const TABS: Record<string, { label: string; icon: IconName }> = {
 /** Five equal columns; the add button owns the middle one, so nothing overlaps. */
 const ORDER = ['dashboard', 'index', 'add', 'explore', 'profile'] as const;
 
-const ICON_BOX = 44; // shared icon row height keeps every label on one baseline
+const ICON_BOX = 48; // shared icon row height keeps every label on one baseline
 const PILL_W = 56;
 const PILL_H = 32;
 
@@ -31,6 +31,7 @@ const PILL_H = 32;
  */
 export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   const { viewDate } = useStore();
+  const addTarget = useTourTarget('tab.add');
   const t = useTheme();
   const st = useSt();
   const vp = useViewport();
@@ -67,12 +68,12 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
             return (
               <Press
                 key={name}
-                tourTarget={`tab.${name}` as TourTargetId} style={st.slot}
+                style={st.slot}
                 onPress={() => router.push({ pathname: '/task', params: { date: viewDate } })}
                 accessibilityRole="button"
-                accessibilityLabel="Thêm tác vụ">
+                accessibilityLabel="Thêm việc">
                 <View style={[st.iconBox, compact && st.iconBoxCompact]}>
-                  <View style={[st.add, compact && st.addCompact]}>
+                  <View ref={addTarget} collapsable={false} style={[st.add, compact && st.addCompact]}>
                     <Icon name="plus" size={compact ? 22 : 24} color={t.onAccent} weight={{ ios: 'semibold' } as never} />
                   </View>
                 </View>
@@ -87,7 +88,7 @@ export function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
           return (
             <Press
               key={name}
-              tourTarget={`tab.${name}` as TourTargetId} style={st.slot}
+              style={st.slot}
               onPress={() =>
                 // The schedule tab always opens on today's day view; other links into it ("Xem", "Mở lịch") keep their date.
                 name === 'index' ? router.navigate({ pathname: '/', params: { reset: String(Date.now()) } }) : navigateToTab(entry.route.key)
@@ -136,12 +137,12 @@ const useSt = makeStyles((t) => ({
   barCompact: { paddingVertical: 4 },
   slot: { flex: 1, alignItems: 'center', gap: 2 },
   iconBox: { height: ICON_BOX, alignItems: 'center', justifyContent: 'center' },
-  iconBoxCompact: { height: 40 },
+  iconBoxCompact: { height: 48 },
   pill: { width: PILL_W, height: PILL_H, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   pillCompact: { width: 48, height: 30 },
   currentMark: { position: 'absolute', bottom: 0, width: 12, height: 2, borderRadius: R.full, backgroundColor: t.text },
-  add: { width: ICON_BOX, height: ICON_BOX, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
-  addCompact: { width: 40, height: 40 },
+  add: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
+  addCompact: { width: 44, height: 44 },
   label: { fontFamily: F.medium, fontSize: 11, lineHeight: 14 },
   labelActive: { fontFamily: F.semibold },
 }));

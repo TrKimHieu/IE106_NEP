@@ -1,7 +1,4 @@
 import { Input } from '@/components/Input';
-import { useTour, useTourTarget } from '@/components/tour/session';
-import { STEPS } from '@/components/tour/steps';
-import type { TourTargetId } from '@/components/tour/steps';
 import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { Platform, ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 
@@ -11,9 +8,9 @@ import { Press, Selection, Txt } from '@/components/ui';
 import { DEFAULT_LEAD } from '@/lib/reminderPlan';
 import { parseDuration } from '@/lib/taskDraft';
 import { F, PALETTE, R, isHex, makeStyles, mix, onAccent, textFill, useTheme } from '@/lib/theme';
-import { WEEKDAYS_SHORT, addDays, fmtDate, todayKey, weekdayIndex } from '@/lib/time';
+import { WEEKDAYS_SHORT, addDays, fmtDate, fmtDur, todayKey, weekdayIndex } from '@/lib/time';
 
-const ROW = 44;
+const ROW = 48;
 /** Inner radius + padding = outer radius, for every padded track. */
 const PAD = 6, CHIP_R = 10, SW_PAD = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -31,13 +28,13 @@ const WHEEL = [
 ];
 
 /** One selectable pill; selected pills fill with the task color. */
-function Chip({ selected, color, onPress, label, flex = true, expanded, fill, tourTarget }: { selected: boolean; color: string; onPress: () => void; label: ReactNode; flex?: boolean; expanded?: boolean; fill?: boolean; tourTarget?: TourTargetId }) {
+function Chip({ selected, color, onPress, label, flex = true, expanded, fill }: { selected: boolean; color: string; onPress: () => void; label: ReactNode; flex?: boolean; expanded?: boolean; fill?: boolean }) {
   const st = useSt();
   const t = useTheme();
   const fillColor = selected ? textFill(color) : t.chip;
   return (
-    <Press tourTarget={tourTarget} onPress={onPress} style={[st.chip, flex && { flexGrow: 1 }, fill && st.fill]} accessibilityRole="radio" aria-checked={selected} aria-expanded={expanded} accessibilityLabel={typeof label === 'string' ? label : 'Chọn ngày khác'}>
-      <Selection key={selected ? 'selected' : 'idle'} color={fillColor} radius={CHIP_R} />
+    <Press onPress={onPress} style={[st.chip, flex && { flexGrow: 1 }, fill && st.fill]} accessibilityRole="radio" aria-checked={selected} aria-expanded={expanded} accessibilityLabel={typeof label === 'string' ? label : 'Chọn ngày khác'}>
+      <Selection outline={selected} key={selected ? 'selected' : 'idle'} color={fillColor} radius={CHIP_R} />
       <Txt v="label" numberOfLines={1} color={selected ? onAccent(fillColor) : t.text}>{label}</Txt>
     </Press>
   );
@@ -47,23 +44,20 @@ function Chip({ selected, color, onPress, label, flex = true, expanded, fill, to
 export function DateChips({ date, color, onChange }: { date: string | null; color: string; onChange: (d: string | null) => void }) {
   const st = useSt();
   const t = useTheme();
-  const tour = useTour();
-  const target = tour?.run && STEPS[tour.run.index].target[0];
-  const pickerTarget = useTourTarget('task.pickDate');
   const [calendar, setCalendar] = useState(false);
   const today = todayKey(), tomorrow = addDays(today, 1);
   const other = date !== null && date !== today && date !== tomorrow;
   return (
     <>
       <View style={st.row}>
-        <Chip tourTarget={target === 'task.returnToday' ? 'task.returnToday' : 'task.today'} selected={date === today} color={color} label={`Hôm nay ${fmtDate(today).slice(0, 5)}`} onPress={() => { onChange(today); setCalendar(false); }} />
+        <Chip selected={date === today} color={color} label={`Hôm nay ${fmtDate(today).slice(0, 5)}`} onPress={() => { onChange(today); setCalendar(false); }} />
         <Chip selected={date === tomorrow} color={color} label={`Ngày mai ${fmtDate(tomorrow).slice(0, 5)}`} onPress={() => { onChange(tomorrow); setCalendar(false); }} />
-        <Chip tourTarget="task.openCalendar" selected={other} expanded={calendar} color={color} label={other ? fmtDate(date!).slice(0, 5) : <Icon name="calendar" size={20} color={t.text} />} onPress={() => setCalendar((v) => !v)} />
-        <Chip tourTarget="task.inbox" selected={date === null} color={color} label="Hộp chờ" onPress={() => { onChange(null); setCalendar(false); }} />
+        <Chip selected={other} expanded={calendar} color={color} label={other ? fmtDate(date!).slice(0, 5) : <Icon name="calendar" size={20} color={t.text} />} onPress={() => setCalendar((v) => !v)} />
+        <Chip selected={date === null} color={color} label="Hộp chờ" onPress={() => { onChange(null); setCalendar(false); }} />
       </View>
       {calendar && (
-        <View ref={pickerTarget} collapsable={false} style={{ marginTop: 8 }}>
-          <MonthCalendar value={date ?? today} color={color} tourPractice={target === 'task.pickDate'} onPick={(k) => { onChange(k); setCalendar(false); tour?.advance('task.pickDate'); }} />
+        <View style={{ marginTop: 8 }}>
+          <MonthCalendar value={date ?? today} color={color} onPick={(k) => { onChange(k); setCalendar(false); }} />
         </View>
       )}
     </>
@@ -95,8 +89,8 @@ export function TagPicker({ value, tags, color, onChange, onAdd }: { value: stri
  * Independent hour and minute lists, every value selectable. The list is drawn three
  * times and always re-centred on the middle copy, so it scrolls round both ways (00 ↔ 59).
  */
-export function ClockColumn({ label, count, value, color, onChange, tourPractice }: {
-  label: string; count: number; value: number; color: string; onChange: (n: number) => void; tourPractice?: boolean;
+export function ClockColumn({ label, count, value, color, onChange }: {
+  label: string; count: number; value: number; color: string; onChange: (n: number) => void;
 }) {
   const st = useSt();
   const t = useTheme();
@@ -166,7 +160,7 @@ export function ClockColumn({ label, count, value, color, onChange, tourPractice
           onScrollEndDrag={(e) => commit(e, (e.nativeEvent.velocity?.y ?? 0) === 0)} onMomentumScrollEnd={(e) => commit(e, true)}
           scrollEventThrottle={32} keyboardShouldPersistTaps="handled">
           {Array.from({ length: count * 3 }, (_, i) => (
-            <Press tourControl={tourPractice} key={i} onPress={() => choose(i)} style={st.wheelRow}>
+            <Press key={i} onPress={() => choose(i)} style={st.wheelRow}>
               <Txt v="number" color={i % count === selected ? t.text : t.sub} style={{ fontSize: 26 }}>{pad(i % count)}</Txt>
             </Press>
           ))}
@@ -177,19 +171,18 @@ export function ClockColumn({ label, count, value, color, onChange, tourPractice
 }
 
 /** `onChange` is a state setter, so the hour and minute columns never overwrite each other's change. */
-export function StartClock({ value, color, onChange, tourPractice }: { value: number; color: string; onChange: Dispatch<SetStateAction<number>>; tourPractice?: boolean }) {
+export function StartClock({ value, color, onChange }: { value: number; color: string; onChange: Dispatch<SetStateAction<number>> }) {
   const st = useSt();
   return (
     <View style={st.clock}>
-      <ClockColumn tourPractice={tourPractice} label="Giờ" count={24} value={Math.floor(value / 60)} color={color} onChange={(h) => onChange((v) => h * 60 + (v % 60))} />
+      <ClockColumn label="Giờ" count={24} value={Math.floor(value / 60)} color={color} onChange={(h) => onChange((v) => h * 60 + (v % 60))} />
       <Txt v="number" style={{ marginTop: 20 }}>:</Txt>
-      <ClockColumn tourPractice={tourPractice} label="Phút" count={60} value={value % 60} color={color} onChange={(m) => onChange((v) => Math.floor(v / 60) * 60 + m)} />
+      <ClockColumn label="Phút" count={60} value={value % 60} color={color} onChange={(m) => onChange((v) => Math.floor(v / 60) * 60 + m)} />
     </View>
   );
 }
 
 const PRESETS = [15, 30, 60, 90];
-const presetLabel = (m: number) => (m === 60 ? '1g' : m === 90 ? '1,5g' : `${m}p`);
 
 /** A few common lengths plus a field for an exact one. */
 export function DurationPicker({ value, color, onChange, onCustomOpen }: {
@@ -214,7 +207,7 @@ export function DurationPicker({ value, color, onChange, onCustomOpen }: {
       <View style={st.row}>
         <Chip selected={!custom && value === 0} color={color} label="Không" onPress={() => { setCustom(false); onChange(0); }} />
         {PRESETS.map((m) => (
-          <Chip key={m} tourTarget={m === 15 ? 'task.duration' : undefined} selected={!custom && value === m} color={color} label={presetLabel(m)} onPress={() => { setCustom(false); onChange(m); }} />
+          <Chip key={m} selected={!custom && value === m} color={color} label={fmtDur(m)} onPress={() => { setCustom(false); onChange(m); }} />
         ))}
         <Chip selected={custom} color={color} label="Khác" onPress={() => {
           if (!custom) onCustomOpen?.();
@@ -268,32 +261,25 @@ export function RepeatPicker({ repeat, days, date, color, onChange }: {
 
 /** Palette swatches plus a "#" swatch that opens a hex field in place. */
 export function ColorRow({ value, onChange }: { value: string; onChange: (c: string) => void }) {
-  const tour = useTour();
-  const choosing = !!tour?.run && STEPS[tour.run.index].target[0] === 'task.color';
   const st = useSt();
   const t = useTheme();
   const inPalette = PALETTE.some((c) => c.toLowerCase() === value.toLowerCase());
   const [hexOpen, setHexOpen] = useState(!inPalette);
   const [hex, setHex] = useState(value.replace('#', '').toUpperCase());
-  // All swatches plus "#" share one row: size them from the measured width.
-  const [w, setW] = useState(0);
-  const ring = w ? Math.min(38, Math.floor((w - 2 * SW_PAD - PALETTE.length * 2) / (PALETTE.length + 1))) : 32;
-  const ringStyle = { width: ring, height: ring, borderRadius: ring / 2 };
-  const dot = { width: ring - 10, height: ring - 10, borderRadius: (ring - 10) / 2 };
   return (
     <>
-      <View style={[st.swatches, { borderRadius: ring / 2 + SW_PAD }]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+      <View style={st.swatches}>
         {PALETTE.map((c) => (
-          <Press tourControl={choosing} key={c} onPress={() => { onChange(c); setHexOpen(false); setHex(c.slice(1).toUpperCase()); if (choosing) tour?.advance('task.color'); }} accessibilityLabel={`Màu ${c}`}
-            style={[st.swatchRing, ringStyle]} accessibilityRole="button" accessibilityState={{ selected: c.toLowerCase() === value.toLowerCase() }}>
-            <View style={[dot, st.colorDot, { backgroundColor: c }]}>
+          <Press key={c} onPress={() => { onChange(c); setHexOpen(false); setHex(c.slice(1).toUpperCase()); }} accessibilityLabel={`Màu ${c}`}
+            style={st.swatchRing} accessibilityRole="button" accessibilityState={{ selected: c.toLowerCase() === value.toLowerCase() }}>
+            <View style={[st.dot, st.colorDot, { backgroundColor: c }]}>
               {c.toLowerCase() === value.toLowerCase() && <Icon name="check" size={14} color={onAccent(c)} />}
             </View>
           </Press>
         ))}
         <Press onPress={() => setHexOpen((v) => !v)} accessibilityLabel="Thêm màu" accessibilityState={{ expanded: hexOpen }}
-          style={[st.swatchRing, ringStyle]}>
-          <View style={[dot, { backgroundColor: inPalette ? t.chip : value, alignItems: 'center', justifyContent: 'center' }]}>
+          style={st.swatchRing}>
+          <View style={[st.dot, { backgroundColor: inPalette ? t.chip : value, alignItems: 'center', justifyContent: 'center' }]}>
             <Icon name={inPalette ? 'plus' : 'check'} size={16} color={inPalette ? t.text : onAccent(value)} />
           </View>
         </Press>
@@ -332,7 +318,7 @@ export function ColorRow({ value, onChange }: { value: string; onChange: (c: str
 
 const useSt = makeStyles((t) => ({
   row: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: t.surface, borderRadius: CHIP_R + PAD, padding: PAD, gap: 4 },
-  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: CHIP_R, alignItems: 'center', justifyContent: 'center' },
+  chip: { minHeight: 48, minWidth: 48, paddingHorizontal: 8, borderRadius: CHIP_R, alignItems: 'center', justifyContent: 'center' },
   // Equal shares of one line: the row never wraps.
   fill: { flex: 1, minWidth: 0, paddingHorizontal: 2 },
   clock: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
@@ -342,14 +328,15 @@ const useSt = makeStyles((t) => ({
   highlight: { position: 'absolute', top: ROW, left: 4, right: 4, height: ROW, borderRadius: R.control - 4 },
   fields: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
   input: { minWidth: 64, minHeight: 48, paddingHorizontal: 14, backgroundColor: t.chip, borderRadius: R.control, fontSize: 20, fontFamily: F.mono, color: t.text, textAlign: 'center' },
-  swatches: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: t.surface, padding: SW_PAD },
-  swatchRing: { alignItems: 'center', justifyContent: 'center' },
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: t.surface, borderRadius: R.card, padding: SW_PAD },
+  swatchRing: { width: '20%', height: 48, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 34, height: 34, borderRadius: 17 },
   colorDot: { alignItems: 'center', justifyContent: 'center' },
   swatch: { width: 28, height: 28, borderRadius: R.control },
-  // 12 per row: one hue per column, tones stacked.
+  // 6 per row, so each colour gets a full-size target; every tone takes two rows.
   wheelGrid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, padding: SW_PAD, backgroundColor: t.surface, borderRadius: R.card },
-  wheelCell: { width: `${100 / 12}%`, aspectRatio: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  wheelDot: { width: '76%', height: '76%', borderRadius: 999 },
+  wheelCell: { width: `${100 / 6}%`, height: 48, alignItems: 'center', justifyContent: 'center' },
+  wheelDot: { width: 36, height: 36, borderRadius: 18 },
 }));
 
 const REMIND_OPTIONS: { value: number | null; label: string }[] = [

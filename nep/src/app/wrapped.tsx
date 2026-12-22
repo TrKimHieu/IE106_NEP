@@ -27,7 +27,7 @@ export default function WrappedScreen() {
   const w = useMemo(() => wrappedData(tasks, todayKey()), [tasks]);
 
   const pages: Page[] = w.hasData ? [
-    { icon: 'clock', kicker: `${w.monthLabel} của bạn`, big: fmtDur(w.totalMinutes) || '0p', line: `dành cho ${w.doneCount} việc đã hoàn thành.` },
+    { icon: 'clock', kicker: `${w.monthLabel} của bạn`, big: fmtDur(w.totalMinutes), line: `dành cho ${w.doneCount} việc đã hoàn thành.` },
     {
       icon: 'star', kicker: 'Bạn chăm nhất với', big: w.topTag?.tag ?? '—',
       line: w.topTag ? `${fmtDur(w.topTag.minutes)}${w.topTag.pct === null ? ', lần đầu xuất hiện trong tháng.' : `, ${w.topTag.pct >= 0 ? 'nhiều' : 'ít'} hơn ${Math.abs(w.topTag.pct)}% so với tháng trước.`}` : '',
@@ -67,7 +67,7 @@ export default function WrappedScreen() {
             accessibilityHint="Chạm bên phải để sang trang sau, bên trái để quay lại">
             <Icon name={p.icon} size={40} color={t.onAccent} />
             <Txt v="label" color={t.onAccent}>{p.kicker}</Txt>
-            <Txt v="number" color={t.onAccent} style={st.big} adjustsFontSizeToFit numberOfLines={1}>{p.big}</Txt>
+            <Txt v="number" color={t.onAccent} style={st.big} adjustsFontSizeToFit numberOfLines={2}>{p.big}</Txt>
             <Txt v="title" color={t.onAccent} style={{ textAlign: 'center' }}>{p.line}</Txt>
           </Pressable>
         ))}
@@ -80,7 +80,7 @@ export default function WrappedScreen() {
         )}
       </View>
       <ShareSheet
-        card={sharing ? { title: `Nếp Wrapped · ${w.monthLabel}`, lines: pages.slice(0, 4).map((p) => `${p.kicker}: ${p.big}`) } : null}
+        card={sharing ? { title: `Tổng kết · ${w.monthLabel}`, lines: pages.slice(0, 4).map((p) => `${p.kicker}: ${p.big}`) } : null}
         text={`${w.monthLabel} của mình trên Nếp.`}
         onClose={() => setSharing(false)}
       />

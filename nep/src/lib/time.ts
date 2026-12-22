@@ -41,12 +41,12 @@ export function fmtTime(min: number): string {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 }
 
-/** Short duration: 15p, 1g, 1g 30p. */
+/** Duration in full words: 15 phút, 1 giờ, 1 giờ 30 phút. Testers did not read "g" and "p" as units. */
 export function fmtDur(min: number): string {
-  if (min < 60) return `${min}p`;
+  if (min < 60) return `${min} phút`;
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return m ? `${h}g ${m}p` : `${h}g`;
+  return m ? `${h} giờ ${m} phút` : `${h} giờ`;
 }
 
 export function fmtRange(start: number, duration: number): string {
@@ -56,12 +56,6 @@ export function fmtRange(start: number, duration: number): string {
 
 export function endLabel(start: number, duration: number): string {
   return `${fmtTime(start + duration)}${start + duration >= DAY ? ' ngày hôm sau' : ''}`;
-}
-
-export function durationLabel(minutes: number): string {
-  if (!minutes) return 'Không đặt';
-  const h = Math.floor(minutes / 60), m = minutes % 60;
-  return [h ? `${h} giờ` : '', m ? `${m} phút` : ''].filter(Boolean).join(' ');
 }
 
 /** Only estimated durations contribute; an empty estimate is not a zero-length day. */

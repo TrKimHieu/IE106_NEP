@@ -16,6 +16,7 @@ import { useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { FeedbackProvider } from '@/components/Feedback';
 import { StoreProvider, saveState, useStore } from '@/store';
 import { listenReminderActions, syncReminders } from '@/lib/reminders';
@@ -67,8 +68,7 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
           <FocusProvider>
           <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: t.bg }, statusBarStyle: Platform.OS === 'android' ? (t.dark ? 'light' : 'dark') : undefined }}>
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
-            <Stack.Screen name="login" />
+            <Stack.Screen name="login" options={{ gestureEnabled: false }} />
             <Stack.Screen name="register" />
             <Stack.Screen name="forgot" />
             <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
@@ -82,6 +82,7 @@ function Root({ fontsReady }: { fontsReady: boolean }) {
             <Stack.Screen name="quick-tasks" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="focus" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom', gestureEnabled: false }} />
           </Stack>
+          <ConfirmDialog />
           </FocusProvider>
         </FeedbackProvider>
       </TourProvider>

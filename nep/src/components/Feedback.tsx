@@ -310,7 +310,7 @@ const useSt = makeStyles((t) => ({
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
-  toastAction: { minHeight: 44, paddingHorizontal: 10, justifyContent: 'center' },
+  toastAction: { minHeight: 48, paddingHorizontal: 10, justifyContent: 'center' },
   partyCenter: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', padding: 28 },
   partyCard: { width: '100%', maxWidth: 360, backgroundColor: t.bg, borderRadius: R.card + 6, padding: 24, alignItems: 'center', gap: 10 },
   partyBadge: {

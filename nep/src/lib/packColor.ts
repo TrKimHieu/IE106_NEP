@@ -5,6 +5,6 @@ import { PALETTE } from './palette';
 export const TOPIC_COLOR: Record<PackTopic, string> = {
   'Ngoại ngữ': PALETTE[3],
   'Đọc sách': PALETTE[6],
-  'Khoá học': PALETTE[4],
-  'Sức khoẻ': PALETTE[2],
+  'Khóa học': PALETTE[4],
+  'Sức khỏe': PALETTE[2],
 };

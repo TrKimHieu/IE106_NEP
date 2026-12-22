@@ -1,5 +1,3 @@
-import { useTour, useTourTarget } from './tour/session';
-import { STEPS } from './tour/steps';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 
@@ -38,9 +36,6 @@ export function WeekStrip({
 }) {
   const t = useTheme();
   const st = useSt();
-  const tour = useTour();
-  const choosing = !!tour?.run && STEPS[tour.run.index].target[0] === 'calendar.pickDay';
-  const strip = useTourTarget('calendar.pickDay');
   const vp = useViewport();
   const [width, setWidth] = useState(0);
   const list = useRef<FlatList<string>>(null);
@@ -59,7 +54,7 @@ export function WeekStrip({
   const height = weekStripHeight(compact, showDots);
 
   return (
-    <View ref={strip} collapsable={false} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height }}>
+    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height }}>
       {width > 0 && (
         <FlatList
           ref={list}
@@ -76,7 +71,7 @@ export function WeekStrip({
             // Swiping to another week keeps the same weekday selected.
             const i = Math.round(e.nativeEvent.contentOffset.x / width);
             const wk = weeks[i];
-            if (wk && wk !== weekStart(selected) && !tour?.run) {
+            if (wk && wk !== weekStart(selected)) {
               const dow = (parseKey(selected).getDay() + 6) % 7;
               onSelect(addDays(wk, dow));
             }
@@ -93,11 +88,10 @@ export function WeekStrip({
                   <Press
                     key={key}
                     style={st.slot}
-                    tourControl={choosing && !isToday}
-                    onPress={() => { onSelect(key); if (choosing && !isToday) tour?.advance('calendar.pickDay'); }}
+                    onPress={() => onSelect(key)}
                     accessibilityRole="button"
                     accessibilityState={{ selected: sel }}
-                    accessibilityLabel={`${label} ngày ${parseKey(key).getDate()}, ${day.length} tác vụ${isToday ? ', hôm nay' : ''}`}>
+                    accessibilityLabel={`${label} ngày ${parseKey(key).getDate()}, ${day.length} việc${isToday ? ', hôm nay' : ''}`}>
                     <View style={[st.capsule, { height: height - 4 }, isToday && !sel && st.today]}>
                       {sel && <Selection color={t.accent} radius={R.full} />}
                       {!compact && <Text style={[st.dow, { color: sel ? t.onAccent : isToday ? t.text : t.sub }]}>{label}</Text>}

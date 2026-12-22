@@ -7,7 +7,7 @@ import { AuthField } from '@/components/auth/AuthField';
 import { AuthShell } from '@/components/auth/AuthShell';
 import { useFeedback } from '@/components/Feedback';
 import { Button } from '@/components/ui';
-import { DEMO_CODE, isCode, isEmail, resetErrors } from '@/lib/authForm';
+import { PASSWORD_MIN, SAMPLE_CODE, emailError, isCode, resetErrors } from '@/lib/authForm';
 import { makeStyles } from '@/lib/theme';
 
 type Step = 'email' | 'code' | 'reset';
@@ -21,7 +21,7 @@ const TITLE: Record<Step, string> = {
 
 const SUB: Record<Step, string> = {
   email: 'Nhập email để thử quy trình đặt lại mật khẩu.',
-  code: `Nhập mã demo ${DEMO_CODE} để tiếp tục.`,
+  code: `Bản dùng thử không gửi email. Nhập mã mẫu ${SAMPLE_CODE} để tiếp tục.`,
   reset: 'Thử đặt mật khẩu mới. Mật khẩu này không được lưu.',
 };
 
@@ -40,7 +40,7 @@ export default function ForgotScreen() {
   const [moved, setMoved] = useState(false);
   const go = (next: Step) => { setMoved(true); setTried(false); setStep(next); };
   const back = () => (step === 'email' ? router.replace('/login') : go(ORDER[ORDER.indexOf(step) - 1]));
-  const sendEmail = () => (isEmail(email) ? go('code') : setTried(true));
+  const sendEmail = () => (emailError(email) ? setTried(true) : go('code'));
   const checkCode = () => (isCode(code) ? go('reset') : setTried(true));
   const finish = () => {
     setTried(true);
@@ -55,8 +55,8 @@ export default function ForgotScreen() {
       {step === 'email' && (
         <>
           <AuthField label="Email" value={email} onChangeText={setEmail} placeholder="ban@vidu.com" autoCapitalize="none" keyboardType="email-address" autoComplete="email"
-            error={tried && !isEmail(email) ? 'Email chưa đúng' : undefined} onSubmitEditing={sendEmail} />
-          <Button label="Xem mã demo" style={st.submit} onPress={sendEmail} />
+            error={tried ? emailError(email) : undefined} onSubmitEditing={sendEmail} />
+          <Button label="Nhận mã xác nhận" style={st.submit} onPress={sendEmail} />
         </>
       )}
 
@@ -70,7 +70,7 @@ export default function ForgotScreen() {
             keyboardType="number-pad"
             maxLength={6}
             autoComplete="one-time-code"
-            error={tried && !isCode(code) ? 'Mã gồm 6 chữ số' : undefined}
+            error={tried && !isCode(code) ? code ? `Mã cần đủ 6 chữ số, còn thiếu ${6 - code.length}` : 'Bạn chưa nhập mã xác nhận' : undefined}
             onSubmitEditing={checkCode}
           />
           <Button label="Tiếp tục" style={st.submit} onPress={checkCode} />
@@ -83,7 +83,8 @@ export default function ForgotScreen() {
             label="Mật khẩu mới"
             value={pw.password}
             onChangeText={(v) => setPw((p) => ({ ...p, password: v }))}
-            placeholder="Từ 6 ký tự"
+            placeholder="Tạo mật khẩu mới"
+            hint={`Cần ít nhất ${PASSWORD_MIN} ký tự`}
             secureTextEntry
             autoComplete="new-password"
             error={pwErrors.password}
@@ -92,7 +93,7 @@ export default function ForgotScreen() {
             label="Nhập lại mật khẩu"
             value={pw.confirm}
             onChangeText={(v) => setPw((p) => ({ ...p, confirm: v }))}
-            placeholder="Nhập lại mật khẩu"
+            placeholder="Gõ lại mật khẩu ở trên"
             secureTextEntry
             autoComplete="new-password"
             error={pwErrors.confirm}

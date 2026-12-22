@@ -1,8 +1,5 @@
 import { useFocusTimer } from '@/components/FocusTimer';
-import { Spotlight } from '@/components/tour/Spotlight';
-import { useTour, useTourTarget } from '@/components/tour/session';
-import { STEPS } from '@/components/tour/steps';
-import type { TourTargetId } from '@/components/tour/steps';
+import { useTour } from '@/components/tour/session';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
@@ -35,10 +32,11 @@ import { Press, Sheet, Txt } from '@/components/ui';
 import { WeekStrip, weekStripHeight } from '@/components/WeekStrip';
 import { countedOn, isDone, tasksOn, unscheduledOn, useStore } from '@/store';
 import type { Task } from '@/store/types';
+import { tuckBubble } from '@/lib/tuckBubble';
 import { useViewport } from '@/lib/responsive';
 import { EASE_OUT, SWITCH_DELAY, TIMING, haptic, layoutAnim } from '@/lib/motion';
 import { F, R, makeStyles, useTheme } from '@/lib/theme';
-import { WEEKDAYS_LONG, addDays, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart, weekdayIndex } from '@/lib/time';
+import { addDays, addMonths, durationSummary, fmtWeekRange, parseKey, todayKey, weekStart } from '@/lib/time';
 
 type Mode = 'day' | 'week' | 'month';
 /** Comfortable width for the day/week/month switch; it may shrink on narrow phones. */
@@ -48,6 +46,8 @@ const MODES: { key: Mode; label: string }[] = [
   { key: 'week', label: 'Tuần' },
   { key: 'month', label: 'Tháng' },
 ];
+
+const NEAR: Record<number, string | undefined> = { [-1]: 'trước', 0: 'này', 1: 'sau' };
 
 /**
  * One slot of the day/week/month switch.
@@ -66,14 +66,14 @@ function ModeTab({
   progress,
   selected,
   compact,
-  onPress, tourTarget,
+  onPress,
 }: {
   label: string;
   index: number;
   progress: SharedValue<number>;
   selected: boolean;
   compact: boolean;
-  tourTarget: TourTargetId; onPress: () => void;
+  onPress: () => void;
 }) {
   const t = useTheme();
   const st = useSt();
@@ -83,7 +83,7 @@ function ModeTab({
     color: interpolateColor(clamp(1 - Math.abs(progress.value - index), 0, 1), [0, 1], [t.text, t.onAccent]),
   }));
   return (
-    <Press pressEffect={false} tourTarget={tourTarget}
+    <Press pressEffect={false}
       onPress={onPress}
       onPressIn={() => {
         down.value = withTiming(1, { duration: 100 });
@@ -91,7 +91,7 @@ function ModeTab({
       onPressOut={() => {
         down.value = withTiming(0, { duration: 220, easing: EASE_OUT });
       }}
-      style={[st.segItem, compact && st.segItemCompact]}
+      style={st.segItem}
       accessibilityRole="tab"
       aria-selected={selected}
       accessibilityState={{ selected }}
@@ -131,8 +131,6 @@ function ScheduleCalendarIcon({ size, color, day }: { size: number; color: strin
 
 export default function TimelineScreen() {
   const tour = useTour();
-  const target = tour?.run && STEPS[tour.run.index].target[0];
-  const calendarPicker = useTourTarget('calendar.pickDate');
 
   // viewDate is shared with the tab bar so its centre "+" adds to the day being viewed.
   const { tasks, settings, viewDate: date, setViewDate: setDate } = useStore();
@@ -192,19 +190,13 @@ export default function TimelineScreen() {
   // "Hôm nay" appears only while today is off screen.
   const showsToday = mode === 'day' ? isToday : mode === 'week' ? monday === thisMonday : date.slice(0, 7) === today.slice(0, 7);
   const weeksAway = Math.round((parseKey(monday).getTime() - parseKey(thisMonday).getTime()) / (7 * 864e5));
+  const monthsAway = (d.getFullYear() - parseKey(today).getFullYear()) * 12 + d.getMonth() - parseKey(today).getMonth();
+  // Named before the dates ("Tuần trước · 14 - 20/12"), so the relation reads first.
   const kicker =
-    mode === 'day'
-      ? `${WEEKDAYS_LONG[weekdayIndex(date)]}${isToday ? ', hôm nay' : ''}`
-      : mode === 'week'
-        ? weeksAway === 0
-          ? 'Tuần này'
-          : weeksAway === -1
-            ? 'Tuần trước'
-            : weeksAway === 1
-              ? 'Tuần sau'
-              : `Tháng ${parseKey(monday).getMonth() + 1}, ${parseKey(monday).getFullYear()}`
-        : `${d.getFullYear()}${showsToday ? ', tháng này' : ''}`;
-  const title = mode === 'day' ? `${d.getDate()} tháng ${d.getMonth() + 1}` : mode === 'week' ? fmtWeekRange(monday) : `Tháng ${d.getMonth() + 1}`;
+    mode === 'week'
+      ? NEAR[weeksAway] ? `Tuần ${NEAR[weeksAway]}` : `Tháng ${parseKey(monday).getMonth() + 1}, ${parseKey(monday).getFullYear()}`
+      : NEAR[monthsAway] ? `Tháng ${NEAR[monthsAway]}` : '';
+  const title = mode === 'day' ? `${d.getDate()} tháng ${d.getMonth() + 1}` : mode === 'week' ? fmtWeekRange(monday) : kicker ? `${d.getMonth() + 1}/${d.getFullYear()}` : `Tháng ${d.getMonth() + 1}, ${d.getFullYear()}`;
 
   // Functional update: quick repeated taps each step from the latest date, never a stale one.
   const shift = (n: number) => {
@@ -275,9 +267,9 @@ export default function TimelineScreen() {
       {/* No date title: the switch takes the top row, with the month calendar and "Hôm nay" beside it. */}
       <View style={[st.header, compact && st.headerCompact]}>
         <View style={st.segment} accessibilityRole="tablist" onLayout={(e) => setSegW(e.nativeEvent.layout.width)}>
-          <Animated.View style={[st.pill, { backgroundColor: t.accent }, pillStyle]} />
+          <Animated.View style={[st.pill, pillStyle]} />
           {MODES.map((m, i) => (
-            <ModeTab key={m.key} tourTarget={`calendar.${m.key}`} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
+            <ModeTab key={m.key} label={m.label} index={i} progress={tab} selected={m.key === mode} compact={compact} onPress={() => go(m.key)} />
           ))}
         </View>
         {/* One button, two jobs. Away from today it shows today's date and jumps back;
@@ -285,9 +277,8 @@ export default function TimelineScreen() {
             appears there to come back to this month. */}
         {(!showsToday || mode !== 'month') && (
           <Press
-            tourTarget={showsToday ? 'calendar.openPicker' : target === 'calendar.returnFromPicker' ? 'calendar.returnFromPicker' : 'calendar.today'}
             onPress={() => (showsToday ? setCalendar(true) : (setDir(date < today ? 1 : -1), setDate(today)))}
-            style={[st.iconBtn, compact && st.iconBtnCompact, !showsToday && { backgroundColor: t.accent }]}
+            style={[st.iconBtn, !showsToday && { backgroundColor: t.accent }]}
             accessibilityRole="button"
             accessibilityLabel={showsToday ? `Đang xem ${title}. Mở lịch tháng` : 'Về hôm nay'}>
             <ScheduleCalendarIcon
@@ -297,7 +288,7 @@ export default function TimelineScreen() {
             />
           </Press>
         )}
-        <Press tourTarget="calendar.search" onPress={() => router.push('/search')} style={[st.iconBtn, compact && st.iconBtnCompact]} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
+        <Press onPress={() => router.push('/search')} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Tìm kiếm việc">
           <Icon name="search" size={compact ? 20 : 22} color={t.text} />
         </Press>
       </View>
@@ -306,12 +297,11 @@ export default function TimelineScreen() {
       {mode !== 'day' && (
         <View style={st.period}>
           <Press onPress={() => shift(-1)} style={st.periodBtn} accessibilityRole="button" accessibilityLabel={mode === 'week' ? 'Tuần trước' : 'Tháng trước'}>
-            <Icon name="chevronLeft" size={18} color={t.sub} />
+            <Icon name="chevronLeft" size={26} color={t.text} />
           </Press>
-          <Txt v="label">{title}</Txt>
-          <Txt v="sub">· {kicker}</Txt>
+          <Txt v="label">{kicker ? `${kicker} · ` : ''}{title}</Txt>
           <Press onPress={() => shift(1)} style={st.periodBtn} accessibilityRole="button" accessibilityLabel={mode === 'week' ? 'Tuần sau' : 'Tháng sau'}>
-            <Icon name="chevronRight" size={18} color={t.sub} />
+            <Icon name="chevronRight" size={26} color={t.text} />
           </Press>
         </View>
       )}
@@ -342,7 +332,7 @@ export default function TimelineScreen() {
           )}
           {mode === 'day' && (
             <>
-              <ScrollView ref={dayScroll} contentContainerStyle={{ paddingHorizontal: 6 }} showsVerticalScrollIndicator={false}>
+              <ScrollView ref={dayScroll} onScroll={tuckBubble} scrollEventThrottle={64} contentContainerStyle={{ paddingHorizontal: 6 }} showsVerticalScrollIndicator={false}>
                 {counted.length > 0 && (
                   // Scrolls away with the day instead of sitting on top of it.
                   <View style={[st.summary, compact && st.summaryCompact]}>
@@ -380,23 +370,16 @@ export default function TimelineScreen() {
       <TaskSheet task={openTask} date={open?.date ?? date} onClose={() => setOpen(null)} />
 
       <Sheet visible={calendar}
-        onClose={() => { setCalendar(false); if (target === 'calendar.pickDate') tour?.finish(); }}
-        lockDismiss={target === 'calendar.pickDate'}
-        overlay={<Spotlight surface="calendarPicker" onSkip={() => setCalendar(false)} />} scroll>
-        <View ref={calendarPicker} collapsable={false}>
-          <MonthCalendar
-            value={date}
-            week={mode === 'week'}
-            dots={dated}
-            tourPractice={target === 'calendar.pickDate'}
-            excludeDate={target === 'calendar.pickDate' ? today : undefined}
-            onPick={(k) => {
-              pickDay(k);
-              setCalendar(false);
-              tour?.advance('calendar.pickDate');
-            }}
-          />
-        </View>
+        onClose={() => setCalendar(false)} scroll>
+        <MonthCalendar
+          value={date}
+          week={mode === 'week'}
+          dots={dated}
+          onPick={(k) => {
+            pickDay(k);
+            setCalendar(false);
+          }}
+        />
       </Sheet>
     </View>
   );
@@ -414,19 +397,17 @@ const useSt = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconBtnCompact: { width: 40, height: 40 },
   segment: { flex: 1, maxWidth: SEG_DAY + 40, flexDirection: 'row', backgroundColor: t.surface, borderRadius: R.full, padding: 4 },
   period: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   periodBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   // The selected slot, drawn behind the labels and animated as one piece so it
   // glides between slots. Absolute children sit against the padding box, so
   // `0` here already clears the switch's own `padding: 4`.
-  pill: { position: 'absolute', left: 4, top: 4, bottom: 4, borderRadius: R.full },
+  pill: { position: 'absolute', left: 4, top: 4, bottom: 4, borderRadius: R.full, backgroundColor: t.accent, borderWidth: 1.5, borderColor: t.accentStrong },
   // Height is animated (see stripStyle); clipping lets the week capsules retreat
   // behind the edge instead of spilling over the week/month view.
   strip: { overflow: 'hidden' },
-  segItem: { flex: 1, height: 40, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
-  segItemCompact: { height: 34 },
+  segItem: { flex: 1, height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },
   segText: { fontFamily: F.semibold, fontSize: 15, color: t.text },
   segTextCompact: { fontSize: 14 },
   sheet: {

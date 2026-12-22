@@ -1,8 +1,6 @@
 import { EASE_OUT, TIMING, layoutAnim } from '@/lib/motion';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useFocusTimer } from './FocusTimer';
-import { useTour } from './tour/session';
-import { Spotlight } from './tour/Spotlight';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -18,11 +16,10 @@ import { Icon, type IconName } from './Icon';
 import { Button, IconBubble, Pill, Press, Selection, Sheet, SubtaskMark, Txt } from './ui';
 
 /** Detail sheet shown when tapping a task anywhere in the app. */
-export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | null; date: string | null; onClose: () => void; tourDetails?: boolean }) {
+export function TaskSheet({ task, date, onClose }: { task: Task | null; date: string | null; onClose: () => void }) {
   const { dispatch } = useStore();
   const { toggleDone, remove } = useTaskActions();
   const focus = useFocusTimer();
-  const tour = useTour();
   const t = useTheme();
   const st = useSt();
   const { right } = useSafeAreaInsets();
@@ -51,9 +48,8 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
   ];
 
   return (
-    <Sheet lockDismiss={tourDetails} overlay={tourDetails && <Spotlight surface="detail" onSkip={onClose} />} visible onClose={() => {
+    <Sheet visible onClose={() => {
       if (menu) setMenu(false);
-      else if (tourDetails) { onClose(); tour?.finish(); }
       else close();
     }} handleColor={task.color}>
       <ScrollView bounces={false} style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
@@ -76,7 +72,7 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
             accessibilityRole="button"
             accessibilityState={{ expanded: menu }}
             accessibilityLabel="Thao tác khác">
-            {menu && <Selection color={t.chip} radius={R.full} />}
+            {menu && <Selection outline={false} color={t.chip} radius={R.full} />}
             <Icon name="more" size={22} color={t.text} />
           </Press>
         </View>
@@ -116,7 +112,7 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
           />
         )}
         <Button
-          label="Sửa tác vụ"
+          label="Sửa việc"
           icon="pencil"
           variant="surface"
           style={{ marginTop: !inInbox && !done && task.duration > 0 ? 10 : 22 }}
@@ -134,14 +130,13 @@ export function TaskSheet({ task, date, onClose, tourDetails }: { task: Task | n
           }
         />
       </ScrollView>
-      {tourDetails && <Button tourTarget="search.closeDetail" label="Đóng chi tiết" onPress={onClose} />}
       {menu && (
         <View style={st.popup} pointerEvents="box-none">
-          <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(false)} accessibilityRole="button" accessibilityLabel="Đóng menu tác vụ" />
+          <Press style={StyleSheet.absoluteFill} onPress={() => setMenu(false)} accessibilityRole="button" accessibilityLabel="Đóng menu việc" />
           <Animated.View entering={layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))} style={[st.menu, { right: Math.max(20, right) }]} accessibilityViewIsModal>
             {overflow.filter((action) => !action.hidden).map((action, index) => (
               <Press key={action.label} style={[st.menuItem, index > 0 && st.menuLine]} onPress={action.onPress}
-                accessibilityRole="button" accessibilityLabel={`${action.label} tác vụ`}>
+                accessibilityRole="button" accessibilityLabel={`${action.label} việc`}>
                 <Icon name={action.icon} size={20} color={action.danger ? t.danger : t.text} />
                 <Txt v="label" color={action.danger ? t.danger : t.text}>{action.label}</Txt>
               </Press>
