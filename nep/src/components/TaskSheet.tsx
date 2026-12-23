@@ -72,7 +72,7 @@ export function TaskSheet({ task, date, onClose }: { task: Task | null; date: st
             accessibilityRole="button"
             accessibilityState={{ expanded: menu }}
             accessibilityLabel="Thao tác khác">
-            {menu && <Selection outline={false} color={t.chip} radius={R.full} />}
+            {menu && <Selection color={t.chip} radius={R.full} />}
             <Icon name="more" size={22} color={t.text} />
           </Press>
         </View>
