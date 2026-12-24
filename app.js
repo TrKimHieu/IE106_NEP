@@ -18,7 +18,7 @@ const applyView = () => { $('#board').style.transform = `translate(${view.x}px, 
 
 const COLS = 12;
 const NAMES = {
-  auth: 'Màn chào', 'auth-login': 'Đăng nhập', 'auth-forgot': 'Quên mật khẩu', 'auth-register': 'Đăng ký', onboard: 'Thiết lập ban đầu', tour: 'Hướng dẫn từng bước',
+  auth: 'Đăng nhập nhanh', 'auth-login': 'Đăng nhập', 'auth-forgot': 'Quên mật khẩu', 'auth-register': 'Đăng ký', onboard: 'Thiết lập ban đầu', tour: 'Hướng dẫn từng bước',
   day: 'Lịch ngày', calendar: 'Chọn ngày', week: 'Tuần', month: 'Tháng', task: 'Chi tiết việc', create: 'Tạo việc', focus: 'Tập trung', dashboard: 'Tổng quan',
   search: 'Tìm kiếm', explore: 'Khám phá', pack: 'Gói nếp', feed: 'Bảng tin', profile: 'Hồ sơ', quick: 'Tác vụ nhanh', custom: 'Tùy biến', layout: 'Ba bố cục', accent: '6 màu nhấn', ai: 'Nếp AI',
 };
