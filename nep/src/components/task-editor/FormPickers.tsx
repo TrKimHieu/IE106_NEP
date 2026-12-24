@@ -34,7 +34,7 @@ function Chip({ selected, color, onPress, label, flex = true, expanded, fill }: 
   const fillColor = selected ? textFill(color) : t.chip;
   return (
     <Press onPress={onPress} style={[st.chip, flex && { flexGrow: 1 }, fill && st.fill]} accessibilityRole="radio" aria-checked={selected} aria-expanded={expanded} accessibilityLabel={typeof label === 'string' ? label : 'Chọn ngày khác'}>
-      <Selection outline={selected} key={selected ? 'selected' : 'idle'} color={fillColor} radius={CHIP_R} />
+      <Selection key={selected ? 'selected' : 'idle'} color={fillColor} radius={CHIP_R} />
       <Txt v="label" numberOfLines={1} color={selected ? onAccent(fillColor) : t.text}>{label}</Txt>
     </Press>
   );

@@ -3,7 +3,7 @@ import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { F, R, makeStyles, markColor, onAccent, useTheme } from '@/lib/theme';
+import { F, R, makeStyles, onAccent, useTheme } from '@/lib/theme';
 import { useViewport } from '@/lib/responsive';
 import { WEEKDAYS_SHORT, dateKey, parseKey, todayKey } from '@/lib/time';
 
@@ -98,7 +98,7 @@ export function MonthCalendar({
       {!picking && <Animated.View key={`${cursor.getFullYear()}-${cursor.getMonth()}`} entering={enter}>
       {Array.from({ length: cells.length / 7 }, (_, r) => (
         <View key={r} style={st.row}>
-          {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill, borderColor: markColor(fill, t.surface) }]} />}
+          {inWeek(r) && <View style={[st.band, { height: daySize, backgroundColor: fill }]} />}
           {cells.slice(r * 7, r * 7 + 7).map((k, i) => {
             const sel = week ? inWeek(r) && !!k : k === value;
             const isToday = k === today;
@@ -133,7 +133,7 @@ const useSt = makeStyles((t) => ({
   headCompact: { marginBottom: 8 },
   nav: { width: 48, height: 48, borderRadius: R.full, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row' },
-  band: { position: 'absolute', left: 0, right: 0, top: 0, borderRadius: R.full, borderWidth: 1.5 },
+  band: { position: 'absolute', left: 0, right: 0, top: 0, borderRadius: R.full },
   title: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 },
   months: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   month: { width: '25%', height: 48, borderRadius: R.full, alignItems: 'center', justifyContent: 'center' },

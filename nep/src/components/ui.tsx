@@ -240,14 +240,11 @@ export function Sheet({
  * Android (new architecture): the background drawable is created without it.
  * A freshly mounted View gets both props at once, so it stays rounded.
  */
-export function Selection({ color, radius, still, outline = true }: {
+export function Selection({ color, radius, still }: {
   color: string; radius: number; still?: boolean;
-  /** Pale accents sit at ~1.3:1 on a card, so the edge is darkened to >= 3:1. Off for neutral fills that are not a selection. */
-  outline?: boolean;
 }) {
-  const t = useTheme();
   return <Animated.View pointerEvents="none" entering={still ? undefined : layoutAnim(ZoomIn.duration(TIMING.fast.duration).easing(EASE_OUT))}
-    style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }, outline && { borderWidth: 1.5, borderColor: markColor(color, t.chip) }]} />;
+    style={[StyleSheet.absoluteFill, { backgroundColor: color, borderRadius: radius }]} />;
 }
 
 /** Scale bounce when something is ticked or unticked, but not on first render: a list of done rows should not all bounce on open. */
